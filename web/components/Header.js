@@ -184,6 +184,7 @@ function MainHeader() {
       {menu && (
         <div className="hd-menu" role="menu">
           <div className="hd-menu-who"><span className="hd-avatar" aria-hidden="true">{initial}</span><div><b>{user.name || user.email}</b><small>{user.email}</small></div></div>
+          <Link href="/profils" role="menuitem" aria-current={cur('/profils')}>{t('prSwitch')}</Link>
           <Link href="/account" role="menuitem" aria-current={cur('/account')}>{t('account')}</Link>
           <Link href="/pricing" role="menuitem">{t('pricing')}</Link>
           {feat('onboarding') && <Link href="/?tour=1" role="menuitem" onClick={() => setMenu(false)}>{t('tourMenu')}</Link>}
@@ -278,6 +279,7 @@ function MainHeader() {
             <div className="dr-foot">
               {user ? (
                 <>
+                  <Link href="/profils"><Ico d={ICONS.user} />{t('prSwitch')}</Link>
                   <Link href="/account"><Ico d={ICONS.user} />{t('account')}</Link>
                   <Link href="/pricing"><Ico d={ICONS.price} />{t('pricing')}</Link>
                   {feat('onboarding') && <Link href="/?tour=1" onClick={() => setDrawer(false)}><Ico d={ICONS.help} />{t('tourMenu')}</Link>}

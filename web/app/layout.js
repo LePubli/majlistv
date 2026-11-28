@@ -38,6 +38,7 @@ import StatsBeacon from '../components/StatsBeacon';
 import ErrorReporter from '../components/ErrorReporter'; // étape 39 : suivi des erreurs du navigateur
 import ResponsiveTables from '../components/ResponsiveTables';
 import SkipLink from '../components/SkipLink';
+import ProfileGate from '../components/ProfileGate'; // « Qui regarde ? » au début d'une session, si le compte a plusieurs profils
 import { DIR, getLocale } from '../lib/locales';
 import { seoSite } from '../lib/seo';
 import { siteTheme, themeBg } from '../lib/theme';
@@ -113,6 +114,7 @@ export default async function RootLayout({ children }) {
         <Providers skin={skin} skinChoice={skinCfg?.choice === true} locale={locale} dict={dict} appName={appName} trialDays={trialDays} prayerCfg={prayer} cards={cards} hasSeries={Boolean(hasSeries) && hasWebModule('series')} hasBooks={Boolean(hasBooks) && hasWebModule('books')} statsOn={stats !== false && hasWebModule('stats')} features={webFeatures(features || {})} modules={modules || {}} layout={layout} ext={theme?.ext || null}>
           <DirGuard locale={locale} />
           <StatsBeacon />
+          <ProfileGate />
           <ErrorReporter />
           <PwaRegister />
           <SeasonTheme />

@@ -195,6 +195,27 @@ bash /root/verify-deploy.sh
 
 **Tests.** `python3 api/tests/test_profiles.py` (écrit, non exécuté faute de base de test).
 
+## Profils adultes « Qui regarde ? » — étape 2 : site (28/11)
+
+**Description.** Page `/profils` : profils adultes et profils enfants côte à côte, ajout / modification / suppression des profils adultes, bascule de profil. S'ouvre toute seule au début d'une session seulement si le compte a plus d'un profil ; lien « Changer de profil » dans le menu du compte.
+
+**Prérequis.** Étape 1 déployée (API avec la migration 140).
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api` (si pas déjà fait) puis `majlistv-web`. Puis sur le VPS :
+
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Debug.** « Qui regarde ? » ne s'affiche pas : le compte n'a qu'un profil (normal). Boucle de redirection : vider `sessionStorage` (clé `pf_ok`). Un profil supprimé alors qu'il est en cours : retour au profil principal.
+
+**Exemple.** Menu du compte → « Changer de profil » → « Ajouter un profil » → prénom + avatar → Enregistrer → cliquer sur la tuile pour regarder avec ce profil.
+
+**Tests.** `node web/tests/test_profiles_web.mjs`.
+
 ## Règles de code à connaître
 
 - Textes du site : `web/lib/i18n.js` (un texte par ligne, trois langues). Un composant « use client » ne l'importe jamais : `web/lib/locales.js` pour la liste des langues, `useApp().t` pour les textes.

@@ -97,6 +97,7 @@ export default function PmHeader() {
                     <div className="pm-menu-who"><b>{user.name || user.email}</b><small>{user.email}</small></div>
                     {pratique && <Link href="/pratique" role="menuitem">{t('pqHub')}</Link>}
                     {(feat('favorites') || feat('lists')) && <Link href="/library" role="menuitem">{t('library')}</Link>}
+                    <Link href="/profils" role="menuitem">{t('prSwitch')}</Link>
                     <Link href="/account" role="menuitem">{t('account')}</Link>
                     <Link href="/pricing" role="menuitem">{t('pricing')}</Link>
                     {manager && <Link href={modOnly ? '/studio/moderation' : '/studio'} role="menuitem">{modOnly ? t('modNav') : t('studioNav')}</Link>}

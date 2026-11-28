@@ -130,8 +130,9 @@ export default function Providers({ skin = 'classique', skinChoice = false, loca
     return null;
   }, [favs, later, toggleFav, toggleLater, features.favorites, features.watchlater]);
 
+  // pf_ok : « Qui regarde ? » déjà passé dans cette session (voir ProfileGate) ; une nouvelle connexion ou une déconnexion le remet à zéro.
   const login = (tk, u) => { localStorage.setItem('token', tk); setToken(tk); setUser(u); setKid(null); };
-  const logout = () => { localStorage.removeItem('token'); setToken(null); setUser(null); setKid(null); };
+  const logout = () => { localStorage.removeItem('token'); try { sessionStorage.removeItem('pf_ok'); } catch { /* stockage bloqué */ } setToken(null); setUser(null); setKid(null); };
   // Entrée dans l'espace enfant (jeton enfant) ; la sortie passe par le code parental (POST /kids/exit) puis login().
   const enterKid = (tk, profile) => { localStorage.setItem('token', tk); setToken(tk); setUser(null); setKid(profile); };
 
