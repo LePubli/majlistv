@@ -216,6 +216,20 @@ bash /root/verify-deploy.sh
 
 **Tests.** `node web/tests/test_profiles_web.mjs`.
 
+## Profils adultes « Qui regarde ? » — étape 3 : appli mobile (28/11)
+
+**Description.** Écran `/profiles` de l'appli : profils adultes et enfants côte à côte, ajout / modification / suppression, bascule de profil. S'ouvre au lancement si le compte a plus d'un profil ; lien « Changer de profil » dans le menu ☰.
+
+**Prérequis.** Étape 1 (API, migration 140) déployée.
+
+**Déploiement.** Rien à faire : l'appli se met à jour toute seule après le push (publication automatique). Fermer puis rouvrir l'appli pour recevoir la mise à jour.
+
+**Debug.** Écran qui ne s'ouvre pas : le compte n'a qu'un profil (normal), ou l'API n'est pas encore à jour (`GET /me/profiles` en erreur). Boucle : fermer complètement l'appli.
+
+**Exemple.** Menu ☰ → « Mon espace » → « Changer de profil » → « Ajouter un profil » → prénom + avatar → Enregistrer → toucher la tuile.
+
+**Tests.** `cd mobile && npx tsc --noEmit && npm test`.
+
 ## Règles de code à connaître
 
 - Textes du site : `web/lib/i18n.js` (un texte par ligne, trois langues). Un composant « use client » ne l'importe jamais : `web/lib/locales.js` pour la liste des langues, `useApp().t` pour les textes.

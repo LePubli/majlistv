@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
+import { ProfileGate } from '@/components/ProfileGate'; // « Qui regarde ? » au lancement si le compte a plusieurs profils
 import { Montserrat_700Bold, Montserrat_800ExtraBold } from '@expo-google-fonts/montserrat';
 import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
 import { NotoSansArabic_400Regular, NotoSansArabic_500Medium, NotoSansArabic_700Bold } from '@expo-google-fonts/noto-sans-arabic';
@@ -122,6 +123,7 @@ function Shell() {
       <StatusBar style="light" />
       <NotificationRouter />
       <KidLock />
+      <ProfileGate />
       <PrayerGate />
       <WidgetSync />
       <AppUpdate />
@@ -145,6 +147,7 @@ function Shell() {
         <Stack.Screen name="offline/[id]" />
         <Stack.Screen name="offline/quiz/[id]" />
         <Stack.Screen name="kids" />
+        <Stack.Screen name="profiles" />
         <Stack.Screen name="athkar" />
         <Stack.Screen name="ramadan" />
         <Stack.Screen name="quran/index" />

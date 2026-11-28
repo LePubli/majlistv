@@ -775,3 +775,4 @@ Décision d'Epok : après le plan 45 (fonctions livrées sans contenu), on encha
 - ✅ **Import de séries d'autres sites — étape C** (26/11) : Vimeo, Dailymotion, archive.org + liste d'adresses (tout site public, copie d'office). Déploiement : API, web (transcriber inchangé depuis B). Import YouTube terminé (A shorts, B séries, C autres sites).
 - ✅ **Profils adultes « Qui regarde ? » — étape 1 : API** (28/11) : profils illimités par compte, données séparées, abonnement hérité ; étapes 2 (site), 3 (appli), 4 (télé), 5 (finitions) à suivre sur « go ».
 - ✅ **Profils adultes « Qui regarde ? » — étape 2 : site** (28/11) : page /profils, gestion des profils, garde de démarrage, lien dans le menu ; étapes 3 (appli), 4 (télé), 5 (finitions) à suivre sur « go ».
+- ✅ **Profils adultes « Qui regarde ? » — étape 3 : appli mobile** (28/11) : écran des profils, garde au lancement, lien dans le menu ; étapes 4 (télé), 5 (finitions) à suivre sur « go ».
