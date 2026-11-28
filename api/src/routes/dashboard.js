@@ -54,7 +54,7 @@ export default async function dashboardRoutes(app) {
                   count(*) FILTER (WHERE disabled_at IS NOT NULL)::int AS suspended,
                   count(*) FILTER (WHERE premium_until > now())::int AS complimentary,
                   count(*) FILTER (WHERE role = 'organizer')::int AS organizers
-             FROM users`),
+             FROM users WHERE owner_id IS NULL`),
       rows(`SELECT status, billing_interval AS interval, cancel_at_period_end AS cancelling, count(*)::int AS n
               FROM subscriptions GROUP BY 1, 2, 3`),
       one(`SELECT count(*)::int AS total,
@@ -79,7 +79,7 @@ export default async function dashboardRoutes(app) {
         (SELECT count(*)::int FROM talks WHERE transcript_status IN ('pending','processing') AND video_status = 'ready') AS q_transcript`),
       rows(`SELECT u.id, u.email, u.name, u.role, u.created_at AS "createdAt", u.disabled_at AS "disabledAt",
                    (SELECT s.status FROM subscriptions s WHERE s.user_id = u.id ORDER BY (s.status IN ('trialing','active','past_due')) DESC, s.updated_at DESC LIMIT 1) AS "subscription"
-              FROM users u ORDER BY u.created_at DESC LIMIT 8`),
+              FROM users u WHERE u.owner_id IS NULL ORDER BY u.created_at DESC LIMIT 8`),
       rows(`SELECT t.id, t.title, t.video_status AS "videoStatus", t.transcript_status AS "transcriptStatus", t.created_at AS "createdAt"
               FROM talks t WHERE t.video_status = 'failed' OR t.transcript_status = 'failed'
               ORDER BY t.created_at DESC LIMIT 6`),

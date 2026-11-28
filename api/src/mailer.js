@@ -80,7 +80,8 @@ export function compose(m, base) {
 
 // Même chose pour un utilisateur connu : e-mail, prénom et langue lus en base.
 export async function enqueueForUser(db, userId, kind, vars = {}, dedupeKey = null) {
-  const { rows } = await db.query('SELECT email, name, locale FROM users WHERE id = $1', [userId]);
+  // Un profil adulte n'a pas d'e-mail : le message va au compte principal.
+  const { rows } = await db.query('SELECT COALESCE(o.email, u.email) AS email, u.name, u.locale FROM users u LEFT JOIN users o ON o.id = u.owner_id WHERE u.id = $1', [userId]);
   if (!rows[0]) return;
   await enqueueEmail(db, { userId, to: rows[0].email, locale: rows[0].locale, kind, vars: { name: rows[0].name, ...vars }, dedupeKey });
 }

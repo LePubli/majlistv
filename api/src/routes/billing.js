@@ -163,16 +163,16 @@ export default async function billingRoutes(app) {
               cancel_at_period_end AS "cancelAtPeriodEnd"
          FROM subscriptions WHERE user_id = $1
         ORDER BY (status IN ('trialing', 'active', 'past_due')) DESC, updated_at DESC LIMIT 1`,
-      [req.user.sub]
+      [req.user.account]
     );
     const sub = rows[0] || null;
-    const { rows: u } = await pool.query('SELECT premium_until FROM users WHERE id = $1', [req.user.sub]);
+    const { rows: u } = await pool.query('SELECT premium_until FROM users WHERE id = $1', [req.user.account]);
     const complimentaryUntil = u[0]?.premium_until && new Date(u[0].premium_until) > new Date() ? u[0].premium_until : null;
     const paid = Boolean(sub) && ['trialing', 'active', 'past_due'].includes(sub.status)
       && (!sub.currentPeriodEnd || new Date(sub.currentPeriodEnd) > new Date(Date.now() - 2 * 86400000));
     const active = paid || Boolean(complimentaryUntil);
     // Palier : « learning » = Apprentissage (aussi pour un administrateur) ; « standard » = visionnage + quiz de fin de vidéo.
-    const learning = await hasLearningTier(req.user.sub);
+    const learning = await hasLearningTier(req.user.account);
     return { enabled: Boolean(await stripeContext()), active, tier: learning ? 'learning' : active ? 'standard' : null, learning, subscription: sub, complimentaryUntil };
   });
 
@@ -225,33 +225,33 @@ export default async function billingRoutes(app) {
     // Renonciation expresse au droit de rétractation, exigée avant tout paiement (contenu numérique).
     if (waiver !== true) return reply.code(400).send({ error: 'Merci de cocher la case de renonciation au droit de rétractation.', code: 'waiver_required' });
     const live = await pool.query(
-      "SELECT 1 FROM subscriptions WHERE user_id = $1 AND status IN ('trialing', 'active', 'past_due') LIMIT 1", [req.user.sub]);
+      "SELECT 1 FROM subscriptions WHERE user_id = $1 AND status IN ('trialing', 'active', 'past_due') LIMIT 1", [req.user.account]);
     if (live.rowCount) return reply.code(409).send({ error: 'Abonnement déjà actif : utilise « Gérer mon abonnement »' });
     // L'essai gratuit n'est offert qu'une fois par compte.
-    const before = await pool.query('SELECT 1 FROM subscriptions WHERE user_id = $1 LIMIT 1', [req.user.sub]);
-    const customer = await customerFor(ctx.stripe, req.user.sub);
+    const before = await pool.query('SELECT 1 FROM subscriptions WHERE user_id = $1 LIMIT 1', [req.user.account]);
+    const customer = await customerFor(ctx.stripe, req.user.account);
     const trialDays = await getNumber('trial_days');
     const webUrl = await getSetting('web_url');
-    const subscription_data = { metadata: { user_id: req.user.sub, ...(region ? { pricing_region: region.name.slice(0, 80) } : {}), ...(xp ? { xp_exp: xp.id, xp_vh: xp.hash } : {}) } };
+    const subscription_data = { metadata: { user_id: req.user.account, ...(region ? { pricing_region: region.name.slice(0, 80) } : {}), ...(xp ? { xp_exp: xp.id, xp_vh: xp.hash } : {}) } };
     // Une fois par personne : une autre adresse de la même boîte (points Gmail, « +étiquette ») ne rouvre pas l'essai.
-    const mailRow = (await pool.query('SELECT email FROM users WHERE id = $1', [req.user.sub])).rows[0];
-    const trialApplies = trialDays > 0 && !before.rowCount && await trialAvailable(pool, req.user.sub, mailRow?.email);
-    if (trialApplies) await claimTrial(pool, req.user.sub, mailRow?.email);
+    const mailRow = (await pool.query('SELECT email FROM users WHERE id = $1', [req.user.account])).rows[0];
+    const trialApplies = trialDays > 0 && !before.rowCount && await trialAvailable(pool, req.user.account, mailRow?.email);
+    if (trialApplies) await claimTrial(pool, req.user.account, mailRow?.email);
     if (trialApplies) subscription_data.trial_period_days = trialDays;
     // Essai sans carte : Stripe ne demande aucun moyen de paiement pendant l'essai ; à son terme, sans carte ajoutée, l'abonnement est annulé.
     const noCard = trialApplies && isOn(await getSetting('trial_no_card'));
     if (noCard) subscription_data.trial_settings = { end_behavior: { missing_payment_method: 'cancel' } };
-    const { rows: me } = await pool.query('SELECT email, locale FROM users WHERE id = $1', [req.user.sub]);
+    const { rows: me } = await pool.query('SELECT email, locale FROM users WHERE id = $1', [req.user.account]);
     const l = lang2(me[0].locale);
     // Preuve horodatée du consentement (texte exact, version, adresse IP, navigateur).
     await pool.query(
       `INSERT INTO consents(user_id, email, kind, version, text, context, ip, user_agent) VALUES ($1, $2, 'withdrawal_waiver', $3, $4, $5, $6, $7)`,
-      [req.user.sub, me[0].email, WAIVER_VERSION, WAIVER_TEXT[l], `checkout:${tier}:${interval}`, req.ip, String(req.headers['user-agent'] || '').slice(0, 300)]
+      [req.user.account, me[0].email, WAIVER_VERSION, WAIVER_TEXT[l], `checkout:${tier}:${interval}`, req.ip, String(req.headers['user-agent'] || '').slice(0, 300)]
     );
     const params = {
       mode: 'subscription',
       customer,
-      client_reference_id: req.user.sub,
+      client_reference_id: req.user.account,
       line_items: [{ price: priceId, quantity: 1 }],
       subscription_data,
       ...(noCard ? { payment_method_collection: 'if_required' } : {}),
@@ -290,7 +290,7 @@ export default async function billingRoutes(app) {
   app.post('/billing/portal', { preHandler: app.authenticate, ...strict }, async (req, reply) => {
     const ctx = await stripeContext();
     if (!ctx) return off(reply);
-    const { rows } = await pool.query('SELECT stripe_customer_id FROM users WHERE id = $1', [req.user.sub]);
+    const { rows } = await pool.query('SELECT stripe_customer_id FROM users WHERE id = $1', [req.user.account]);
     if (!rows[0]?.stripe_customer_id) return reply.code(404).send({ error: "Aucun abonnement pour l'instant" });
     const session = await ctx.stripe.billingPortal.sessions.create({
       customer: rows[0].stripe_customer_id,

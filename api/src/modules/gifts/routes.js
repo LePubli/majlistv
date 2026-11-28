@@ -55,7 +55,7 @@ export default async function giftsRoutes(app) {
     if (b.terms !== true) return reply.code(400).send({ error: "Merci d'accepter les conditions de vente.", code: 'terms_required' });
     const amount = (await giftOptions()).find((o) => o.months === b.months)?.amount;
     if (!amount) return reply.code(400).send({ error: "Cette durée n'est pas en vente" });
-    const me = (await pool.query('SELECT email, name, locale FROM users WHERE id = $1', [req.user.sub])).rows[0];
+    const me = (await pool.query('SELECT email, name, locale FROM users WHERE id = $1', [req.user.account])).rows[0];
     if (b.recipientEmail && b.recipientEmail === me.email) return reply.code(400).send({ error: "Pour vous offrir un abonnement, choisissez plutôt l'abonnement classique." });
     const l = lang2(me.locale);
     const currency = await getSetting('plan_currency');
@@ -68,21 +68,21 @@ export default async function giftsRoutes(app) {
         gift = (await pool.query(
           `INSERT INTO gift_cards(code, months, purchaser_id, purchaser_name, recipient_email, recipient_name, message, currency, amount)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
-          [newCode(), b.months, req.user.sub, me.name, b.recipientEmail || null, b.recipientName || null, b.message || null, currency, amount])).rows[0];
+          [newCode(), b.months, req.user.account, me.name, b.recipientEmail || null, b.recipientName || null, b.message || null, currency, amount])).rows[0];
       } catch (err) { if (err.code !== '23505') throw err; }
     }
     if (!gift) throw new Error('Code indisponible');
     await pool.query(
       `INSERT INTO consents(user_id, email, kind, version, text, context, ip, user_agent) VALUES ($1, $2, 'gift_terms', $3, $4, $5, $6, $7)`,
-      [req.user.sub, me.email, GIFT_TERMS_VERSION, GIFT_TERMS_TEXT[l], `gift:${b.months}`, req.ip, String(req.headers['user-agent'] || '').slice(0, 300)]);
+      [req.user.account, me.email, GIFT_TERMS_VERSION, GIFT_TERMS_TEXT[l], `gift:${b.months}`, req.ip, String(req.headers['user-agent'] || '').slice(0, 300)]);
     const tax = isOn(await getSetting('stripe_automatic_tax'));
     const params = {
       mode: 'payment',
       customer_email: me.email,
-      client_reference_id: req.user.sub,
+      client_reference_id: req.user.account,
       line_items: [{ quantity: 1, price_data: { currency, unit_amount: amount, ...(tax ? { tax_behavior: 'inclusive' } : {}),
         product_data: { name: `${{ fr: 'Carte cadeau', en: 'Gift card', ar: 'بطاقة هدية' }[l]} · ${monthsLabel(b.months, l)}` } } }],
-      metadata: { gift_id: gift.id, user_id: req.user.sub },
+      metadata: { gift_id: gift.id, user_id: req.user.account },
       payment_intent_data: { metadata: { gift_id: gift.id } },
       allow_promotion_codes: true,
       locale: l === 'ar' ? 'auto' : l,
@@ -106,7 +106,7 @@ export default async function giftsRoutes(app) {
     const { rows } = await pool.query(
       `SELECT id, months, status, CASE WHEN status IN ('paid', 'redeemed') THEN code END AS code, recipient_email AS "recipientEmail", recipient_name AS "recipientName",
               created_at AS "createdAt", paid_at AS "paidAt", redeemed_at AS "redeemedAt"
-         FROM gift_cards WHERE purchaser_id = $1 AND status <> 'pending' ORDER BY created_at DESC LIMIT 100`, [req.user.sub]);
+         FROM gift_cards WHERE purchaser_id = $1 AND status <> 'pending' ORDER BY created_at DESC LIMIT 100`, [req.user.account]);
     return rows;
   });
 
@@ -119,7 +119,7 @@ export default async function giftsRoutes(app) {
       await client.query('BEGIN');
       // Une seule personne peut activer un code, même si deux demandes arrivent en même temps.
       const g = (await client.query(
-        `UPDATE gift_cards SET status = 'redeemed', redeemed_by = $2, redeemed_at = now() WHERE code = $1 AND status = 'paid' RETURNING id, months, purchaser_id, tier`, [norm, req.user.sub])).rows[0];
+        `UPDATE gift_cards SET status = 'redeemed', redeemed_by = $2, redeemed_at = now() WHERE code = $1 AND status = 'paid' RETURNING id, months, purchaser_id, tier`, [norm, req.user.account])).rows[0];
       if (!g) {
         await client.query('ROLLBACK');
         const st = (await pool.query('SELECT status FROM gift_cards WHERE code = $1', [norm])).rows[0]?.status;
@@ -130,10 +130,10 @@ export default async function giftsRoutes(app) {
       const u = (await client.query(
         `UPDATE users SET premium_tier = CASE WHEN $3 = 'learning' OR (premium_until > now() AND premium_tier = 'learning') THEN 'learning' ELSE 'standard' END,
                 premium_until = GREATEST(COALESCE(premium_until, now()), now()) + make_interval(months => $2) WHERE id = $1 RETURNING premium_until, locale, name`,
-        [req.user.sub, g.months, g.tier])).rows[0];
-      const sub = await client.query("SELECT 1 FROM subscriptions WHERE user_id = $1 AND status IN ('trialing', 'active', 'past_due') LIMIT 1", [req.user.sub]);
-      await enqueueForUser(client, req.user.sub, 'gift_activated', { date: fmtDate(u.premium_until, u.locale), path: '/' }, `gift-act:${g.id}`);
-      if (g.purchaser_id && g.purchaser_id !== req.user.sub) {
+        [req.user.account, g.months, g.tier])).rows[0];
+      const sub = await client.query("SELECT 1 FROM subscriptions WHERE user_id = $1 AND status IN ('trialing', 'active', 'past_due') LIMIT 1", [req.user.account]);
+      await enqueueForUser(client, req.user.account, 'gift_activated', { date: fmtDate(u.premium_until, u.locale), path: '/' }, `gift-act:${g.id}`);
+      if (g.purchaser_id && g.purchaser_id !== req.user.account) {
         await enqueueForUser(client, g.purchaser_id, 'gift_redeemed', { redeemer: u.name || '', months: monthsLabel(g.months, u.locale), path: '/account?tab=billing&s=gifts' }, `gift-red:${g.id}`);
       }
       await client.query('COMMIT');

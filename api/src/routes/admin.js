@@ -66,7 +66,7 @@ export default async function adminRoutes(app) {
 
   app.get('/admin/users', adminOnly, async (req) => {
     const { q, role, status, sort, limit, offset } = listSchema.parse(req.query);
-    const where = [];
+    const where = ['u.owner_id IS NULL']; // les profils adultes ne sont pas des membres : ils restent dans le compte principal
     const params = [];
     if (q) { params.push(`%${q.replace(/[%_]/g, '\\$&')}%`); where.push(`(u.email ILIKE $${params.length} OR u.name ILIKE $${params.length})`); }
     if (role) { params.push(role); where.push(`u.role = $${params.length}`); }
@@ -86,7 +86,7 @@ export default async function adminRoutes(app) {
     const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
     const [talks, users, names] = await Promise.all([
       pool.query('SELECT id, title, speaker, publication FROM talks WHERE title ILIKE $1 OR speaker ILIKE $1 ORDER BY created_at DESC LIMIT 6', [like]),
-      pool.query('SELECT id, name, email, role FROM users WHERE name ILIKE $1 OR email ILIKE $1 ORDER BY created_at DESC LIMIT 6', [like]),
+      pool.query('SELECT id, name, email, role FROM users WHERE owner_id IS NULL AND (name ILIKE $1 OR email ILIKE $1) ORDER BY created_at DESC LIMIT 6', [like]),
       pool.query(`SELECT name FROM (SELECT trim(speaker) AS name FROM talks UNION SELECT trim(name) FROM speakers) x WHERE name <> '' AND name ILIKE $1 ORDER BY name LIMIT 20`, [like]),
     ]);
     const seen = new Set();
@@ -123,7 +123,7 @@ export default async function adminRoutes(app) {
             count(*) FILTER (WHERE ${STATUS_SQL.trialing})::int AS trialing,
             count(*) FILTER (WHERE ${STATUS_SQL.offered})::int AS offered,
             count(*) FILTER (WHERE ${STATUS_SQL.none})::int AS none
-       FROM users u`)).rows[0]);
+       FROM users u WHERE u.owner_id IS NULL`)).rows[0]);
 
   // Fiche complète d'un utilisateur (panneau latéral).
   app.get('/admin/users/:id', adminOnly, async (req, reply) => {

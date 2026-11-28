@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { config } from './config.js';
 import { pool, migrate, ensureAdmin, withMigrationLock } from './db.js';
 import authRoutes from './routes/auth.js';
+import profilesRoutes from './routes/profiles.js';
 import adminRoutes from './routes/admin.js';
 import talksRoutes from './routes/talks.js';
 import categoriesAdminRoutes from './routes/categoriesAdmin.js'; // nouveau catalogue, phase 2
@@ -95,6 +96,7 @@ app.decorate('authenticate', async (req, reply) => {
   const user = await currentUser(req.user.sub, req.user.iat);
   if (!user) return reply.code(401).send({ error: 'Compte indisponible' });
   req.user.role = user.role;
+  req.user.account = user.account; // compte principal (abonnement, facturation, profils enfants) : = sub pour le profil principal
   if (!req.user.kid) void ext.emit('user.active', req.user.sub).catch(() => {}); // mois d'activité (cohortes) : sans attendre, sans jamais gêner la requête
   // Jeton « espace enfant » : il ne sert qu'aux routes marquées config.kidOk (étape 26.1) ; partout ailleurs il est refusé.
   if (req.user.kid && !req.routeOptions?.config?.kidOk) return reply.code(403).send({ error: 'Espace enfant : action réservée au parent', code: 'kid_mode' });
@@ -181,6 +183,7 @@ await discoverModules(app.log); // fiches des modules + réglages qu'ils déclar
 await app.register(featureRoutes);
 await app.register(moduleRoutes);
 await app.register(authRoutes);
+await app.register(profilesRoutes);
 await app.register(adminRoutes);
 await app.register(talksRoutes);
 await app.register(catalogueCategoriesRoutes); // nouveau catalogue, phase 3 : catégories publiques

@@ -84,23 +84,23 @@ export default async function kidsRoutes(app) {
   app.get('/me/kids', auth, async (req, reply) => {
     if (await off(reply)) return;
     const [profiles, u, allowed, max] = await Promise.all([
-      pool.query('SELECT * FROM kid_profiles WHERE user_id = $1 ORDER BY created_at', [req.user.sub]),
-      pool.query('SELECT kids_pin_hash IS NOT NULL AS has_pin, kids_pin_locked_until, kids_report_email, kids_pending_email FROM users WHERE id = $1', [req.user.sub]),
-      parentAllowed(req.user.sub, req.user.role),
-      profileLimit(req.user.sub),
+      pool.query('SELECT * FROM kid_profiles WHERE user_id = $1 ORDER BY created_at', [req.user.account]),
+      pool.query('SELECT kids_pin_hash IS NOT NULL AS has_pin, kids_pin_locked_until, kids_report_email, kids_pending_email FROM users WHERE id = $1', [req.user.account]),
+      parentAllowed(req.user.account, req.user.role),
+      profileLimit(req.user.account),
     ]);
-    return { allowed, hasPin: u.rows[0].has_pin, max, learning: await hasLearningTier(req.user.sub), reportEmail: u.rows[0].kids_report_email, pendingEmail: u.rows[0].kids_pending_email, pending: await pendingFor(req.user.sub), profiles: profiles.rows.map((x) => ({ ...shape(x), dailyLimitMin: x.daily_limit_min, catalogMode: x.catalog_mode })), bands: BANDS, avatars: AVATARS };
+    return { allowed, hasPin: u.rows[0].has_pin, max, learning: await hasLearningTier(req.user.account), reportEmail: u.rows[0].kids_report_email, pendingEmail: u.rows[0].kids_pending_email, pending: await pendingFor(req.user.account), profiles: profiles.rows.map((x) => ({ ...shape(x), dailyLimitMin: x.daily_limit_min, catalogMode: x.catalog_mode })), bands: BANDS, avatars: AVATARS };
   });
 
   // Étape B5 — validations en attente (pastille du menu, bandeau de l'espace Kids) et choix de l'e-mail quotidien.
   app.get('/me/kids/pending', auth, async (req, reply) => {
     if (await off(reply)) return;
-    return pendingFor(req.user.sub);
+    return pendingFor(req.user.account);
   });
   app.put('/me/kids/pending-prefs', auth, async (req, reply) => {
     if (await off(reply)) return;
     const { email } = z.object({ email: z.boolean() }).parse(req.body ?? {});
-    await pool.query('UPDATE users SET kids_pending_email = $2 WHERE id = $1', [req.user.sub, email]);
+    await pool.query('UPDATE users SET kids_pending_email = $2 WHERE id = $1', [req.user.account, email]);
     return { email };
   });
 
@@ -108,23 +108,23 @@ export default async function kidsRoutes(app) {
   app.put('/me/kids/pin', auth, async (req, reply) => {
     if (await off(reply)) return;
     const b = z.object({ code: pinSchema, current: z.string().max(10).optional() }).parse(req.body ?? {});
-    const has = (await pool.query('SELECT kids_pin_hash IS NOT NULL AS x FROM users WHERE id = $1', [req.user.sub])).rows[0].x;
+    const has = (await pool.query('SELECT kids_pin_hash IS NOT NULL AS x FROM users WHERE id = $1', [req.user.account])).rows[0].x;
     if (has) {
-      const c = await checkPin(req.user.sub, b.current);
+      const c = await checkPin(req.user.account, b.current);
       if (!c.ok) return reply.code(403).send({ error: c.locked ? `Trop d'essais : réessayez dans ${c.minutes} min` : 'Code parental actuel incorrect', code: c.locked ? 'locked' : 'bad_pin' });
     }
-    await pool.query('UPDATE users SET kids_pin_hash = $2, kids_pin_fails = 0, kids_pin_locked_until = NULL WHERE id = $1', [req.user.sub, await bcrypt.hash(b.code, 10)]);
+    await pool.query('UPDATE users SET kids_pin_hash = $2, kids_pin_fails = 0, kids_pin_locked_until = NULL WHERE id = $1', [req.user.account, await bcrypt.hash(b.code, 10)]);
     return { ok: true };
   });
 
   app.post('/me/kids/profiles', auth, async (req, reply) => {
     if (await off(reply)) return;
     const b = profileBody.parse(req.body ?? {});
-    if (!(await parentAllowed(req.user.sub, req.user.role))) return reply.code(403).send({ error: 'Un abonnement est nécessaire pour créer un profil enfant', code: 'subscription_required' });
-    const [count, max] = [(await pool.query('SELECT count(*)::int AS n FROM kid_profiles WHERE user_id = $1', [req.user.sub])).rows[0].n, await profileLimit(req.user.sub)];
+    if (!(await parentAllowed(req.user.account, req.user.role))) return reply.code(403).send({ error: 'Un abonnement est nécessaire pour créer un profil enfant', code: 'subscription_required' });
+    const [count, max] = [(await pool.query('SELECT count(*)::int AS n FROM kid_profiles WHERE user_id = $1', [req.user.account])).rows[0].n, await profileLimit(req.user.account)];
     if (count >= max) return reply.code(409).send({ error: `Votre abonnement permet ${max} profil${max > 1 ? 's' : ''} enfant${max > 1 ? 's' : ''}`, code: 'limit', max });
     try {
-      const { rows } = await pool.query('INSERT INTO kid_profiles(user_id, name, avatar, band) VALUES ($1, $2, $3, $4) RETURNING *', [req.user.sub, b.name, b.avatar, b.band]);
+      const { rows } = await pool.query('INSERT INTO kid_profiles(user_id, name, avatar, band) VALUES ($1, $2, $3, $4) RETURNING *', [req.user.account, b.name, b.avatar, b.band]);
       return reply.code(201).send(shape(rows[0]));
     } catch (err) {
       if (err.code === '23505') return reply.code(409).send({ error: 'Un profil porte déjà ce prénom', code: 'duplicate' });
@@ -135,7 +135,7 @@ export default async function kidsRoutes(app) {
   app.patch('/me/kids/profiles/:id', auth, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
     const b = patchOf(profileBody).refine((x) => Object.keys(x).length > 0).parse(req.body ?? {});
-    const cur = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.sub])).rows[0];
+    const cur = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.account])).rows[0];
     if (!cur) return reply.code(404).send({ error: 'Profil introuvable' });
     try {
       const { rows } = await pool.query('UPDATE kid_profiles SET name = $2, avatar = $3, band = $4 WHERE id = $1 RETURNING *',
@@ -149,7 +149,7 @@ export default async function kidsRoutes(app) {
 
   app.delete('/me/kids/profiles/:id', auth, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
-    const { rowCount } = await pool.query('DELETE FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.sub]);
+    const { rowCount } = await pool.query('DELETE FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.account]);
     return rowCount ? reply.code(204).send() : reply.code(404).send({ error: 'Profil introuvable' });
   });
 
@@ -157,12 +157,12 @@ export default async function kidsRoutes(app) {
   app.post('/me/kids/profiles/:id/enter', auth, async (req, reply) => {
     if (await off(reply)) return;
     const { id } = idSchema.parse(req.params);
-    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.sub])).rows[0];
+    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.account])).rows[0];
     if (!p) return reply.code(404).send({ error: 'Profil introuvable' });
-    if (!(await parentAllowed(req.user.sub, req.user.role))) return reply.code(403).send({ error: 'Abonnement nécessaire', code: 'subscription_required' });
-    const has = (await pool.query('SELECT kids_pin_hash IS NOT NULL AS x FROM users WHERE id = $1', [req.user.sub])).rows[0].x;
+    if (!(await parentAllowed(req.user.account, req.user.role))) return reply.code(403).send({ error: 'Abonnement nécessaire', code: 'subscription_required' });
+    const has = (await pool.query('SELECT kids_pin_hash IS NOT NULL AS x FROM users WHERE id = $1', [req.user.account])).rows[0].x;
     if (!has) return reply.code(409).send({ error: "Définissez d'abord un code parental", code: 'pin_required' });
-    const token = app.jwt.sign({ sub: req.user.sub, kid: p.id }, { expiresIn: '12h' });
+    const token = app.jwt.sign({ sub: req.user.account, kid: p.id }, { expiresIn: '12h' });
     return { token, profile: shape(p) };
   });
 
@@ -313,7 +313,7 @@ export default async function kidsRoutes(app) {
   // ------------------------------------------------------------------ Contrôle parental (26.3) — parent connecté, pas de jeton enfant
   const ownProfile = async (req, reply) => {
     const { id } = idSchema.parse(req.params);
-    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.sub])).rows[0];
+    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.account])).rows[0];
     if (!p) { reply.code(404).send({ error: 'Profil introuvable' }); return null; }
     return p;
   };
@@ -382,20 +382,20 @@ export default async function kidsRoutes(app) {
   app.get('/me/kids/report', auth, async (req, reply) => {
     if (await off(reply)) return;
     const days = z.coerce.number().int().min(1).max(90).catch(7).parse(req.query?.days);
-    const learning = await hasLearningTier(req.user.sub);
-    const pref = (await pool.query('SELECT kids_report_email AS "email" FROM users WHERE id = $1', [req.user.sub])).rows[0];
-    return { ...(await kidReport(req.user.sub, days, learning)), email: pref.email };
+    const learning = await hasLearningTier(req.user.account);
+    const pref = (await pool.query('SELECT kids_report_email AS "email" FROM users WHERE id = $1', [req.user.account])).rows[0];
+    return { ...(await kidReport(req.user.account, days, learning)), email: pref.email };
   });
 
   app.put('/me/kids/report-prefs', auth, async (req) => {
     const b = z.object({ email: z.boolean() }).parse(req.body ?? {});
-    await pool.query('UPDATE users SET kids_report_email = $2 WHERE id = $1', [req.user.sub, b.email]);
+    await pool.query('UPDATE users SET kids_report_email = $2 WHERE id = $1', [req.user.account, b.email]);
     return { ok: true, email: b.email };
   });
 
   // Envoi immédiat du rapport (7 jours) à l'adresse du parent.
   app.post('/me/kids/report/send', auth, async (req, reply) => {
-    const n = await sendReportNow(req.user.sub);
+    const n = await sendReportNow(req.user.account);
     return n ? { ok: true } : reply.code(409).send({ error: "Aucun profil enfant", code: 'no_profile' });
   });
 

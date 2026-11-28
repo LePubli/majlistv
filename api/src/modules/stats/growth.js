@@ -68,7 +68,7 @@ export async function buildGrowth(days, now = todayStr()) {
   const visitors = num((await pool.query(
     `SELECT sum(visitors) AS n FROM stat_dim_daily WHERE audience = 'web' AND dim = 'all' AND day BETWEEN $1::date AND $2::date`, [since, until])).rows[0].n);
   const f = (await pool.query(
-    `WITH new_users AS (SELECT id FROM users WHERE role = 'user' AND (created_at AT TIME ZONE '${TZ}')::date BETWEEN $1::date AND $2::date)
+    `WITH new_users AS (SELECT id FROM users WHERE role = 'user' AND owner_id IS NULL AND (created_at AT TIME ZONE '${TZ}')::date BETWEEN $1::date AND $2::date)
      SELECT (SELECT count(*) FROM new_users)::int AS signups,
             (SELECT count(*) FROM new_users n WHERE EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = n.id AND s.trial_end IS NOT NULL))::int AS trials,
             (SELECT count(*) FROM new_users n WHERE EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = n.id AND ${PAID}))::int AS paid,
@@ -85,7 +85,7 @@ export async function buildGrowth(days, now = todayStr()) {
   const firstDay = `${months[0]}-01`;
   const subs = (await pool.query(
     `SELECT s.user_id, (${PAID_FROM} AT TIME ZONE '${TZ}')::date::text AS from_day, (${PAID_TO} AT TIME ZONE '${TZ}')::date::text AS to_day
-       FROM subscriptions s JOIN users u ON u.id = s.user_id WHERE u.role = 'user' AND ${PAID}`)).rows;
+       FROM subscriptions s JOIN users u ON u.id = s.user_id WHERE u.role = 'user' AND u.owner_id IS NULL AND ${PAID}`)).rows;
   const byUser = new Map();
   for (const r of subs) { if (!byUser.has(r.user_id)) byUser.set(r.user_id, []); byUser.get(r.user_id).push({ from: r.from_day, to: r.to_day }); }
   const payers = [];
@@ -97,7 +97,7 @@ export async function buildGrowth(days, now = todayStr()) {
     `SELECT to_char(date_trunc('month', u.created_at AT TIME ZONE '${TZ}'), 'YYYY-MM') AS cohort,
             coalesce(array_agg(to_char(a.month, 'YYYY-MM')) FILTER (WHERE a.month IS NOT NULL), '{}') AS active
        FROM users u LEFT JOIN user_activity_month a ON a.user_id = u.id
-      WHERE u.role = 'user' AND (u.created_at AT TIME ZONE '${TZ}')::date >= $1::date GROUP BY u.id, 1`, [firstDay])).rows;
+      WHERE u.role = 'user' AND u.owner_id IS NULL AND (u.created_at AT TIME ZONE '${TZ}')::date >= $1::date GROUP BY u.id, 1`, [firstDay])).rows;
   return {
     days, since, until, generatedAt: new Date().toISOString(), funnel,
     retention: retentionMatrix(payers, months, now), activity: activityMatrix(act, months, now),

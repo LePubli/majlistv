@@ -36,7 +36,7 @@ export async function settings() {
 }
 
 // Conditions communes : membre actif, qui accepte ces e-mails, sans autre e-mail de ce type pendant le délai minimum.
-const COMMON = (u, gapParam) => `${u}.notify_lifecycle AND ${u}.disabled_at IS NULL
+const COMMON = (u, gapParam) => `${u}.notify_lifecycle AND ${u}.disabled_at IS NULL AND ${u}.owner_id IS NULL
   AND NOT EXISTS (SELECT 1 FROM lifecycle_log l WHERE l.user_id = ${u}.id AND l.created_at > now() - make_interval(days => ${gapParam}))`;
 
 // Trois vidéos à proposer : les plus récentes, gratuites d'abord si `freeFirst`.

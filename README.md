@@ -172,6 +172,29 @@ bash /root/verify-deploy.sh
 
 **Tests.** `python3 api/tests/test_series_import.py`, `node web/tests/test_series_import.mjs`.
 
+## Profils adultes « Qui regarde ? » — étape 1 : API (28/11)
+
+**Description.** Un compte (e-mail, mot de passe, abonnement, facturation, profils enfants) peut contenir plusieurs profils adultes, comme Netflix, sans limite. Un profil adulte est une ligne de `users` rattachée au compte principal (`owner_id`) : historique, favoris, quiz, révision et bilan sont donc propres au profil, sans changer ces tables. Le profil n'a ni e-mail ni mot de passe utilisables ; il hérite de l'abonnement, de la formule et de l'accès offert du compte principal. Les profils n'apparaissent pas parmi les membres (Admin, tableau de bord, statistiques) et ne reçoivent pas d'e-mails (les messages vont au compte principal).
+
+**Routes.** `GET/POST /me/profiles`, `PATCH/DELETE /me/profiles/:id`, `POST /me/profiles/:id/switch` (jeton du profil). `GET /me/profiles` renvoie aussi les profils enfants (`kids`) et `needsPicker` (vrai s'il y a plus d'un profil). `req.user.sub` = profil courant ; `req.user.account` = compte principal (abonnement, facturation, Kids, 2FA, suppression du compte).
+
+**Prérequis.** Migration `140_profiles.sql` (appliquée au démarrage de l'API).
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api`. Rien à changer côté site, appli ou télé à cette étape (aucun écran). Puis sur le VPS :
+
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Debug.** Un profil qui ne se connecte pas : normal (connexion = compte principal, puis bascule). `401` après suppression d'un profil : son jeton est refusé. Une connexion existante n'est pas modifiée : chaque membre actuel garde un profil unique.
+
+**Exemple.** `curl -X POST $API/me/profiles -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' -d '{"name":"Aïcha","avatar":"owl"}'` puis `POST /me/profiles/<id>/switch`.
+
+**Tests.** `python3 api/tests/test_profiles.py` (écrit, non exécuté faute de base de test).
+
 ## Règles de code à connaître
 
 - Textes du site : `web/lib/i18n.js` (un texte par ligne, trois langues). Un composant « use client » ne l'importe jamais : `web/lib/locales.js` pour la liste des langues, `useApp().t` pour les textes.

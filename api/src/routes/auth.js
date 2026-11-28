@@ -55,7 +55,7 @@ export default async function authRoutes(app) {
   app.post('/auth/login', strictLimit, async (req, reply) => {
     const { email, password } = loginSchema.parse(req.body);
     const { rows } = await pool.query(
-      'SELECT id, email, name, role, locale, password_hash, disabled_at, totp_enabled_at FROM users WHERE email = $1',
+      'SELECT id, email, name, role, locale, password_hash, disabled_at, totp_enabled_at FROM users WHERE email = $1 AND owner_id IS NULL', // un profil adulte n'a pas de connexion propre
       [email]
     );
     const found = rows[0];
@@ -75,7 +75,9 @@ export default async function authRoutes(app) {
 
   app.get('/auth/me', { preHandler: app.authenticate }, async (req, reply) => {
     const { rows } = await pool.query(
-      'SELECT id, email, name, role, locale, onboarded_at IS NOT NULL AS onboarded FROM users WHERE id = $1',
+      `SELECT u.id, COALESCE(o.email, u.email) AS email, u.name, u.role, u.locale, u.onboarded_at IS NOT NULL AS onboarded,
+              u.profile_avatar AS "profileAvatar", (u.owner_id IS NULL) AS "isOwner", COALESCE(u.owner_id, u.id) AS account
+         FROM users u LEFT JOIN users o ON o.id = u.owner_id WHERE u.id = $1`,
       [req.user.sub]
     );
     if (!rows[0]) return reply.code(404).send({ error: 'Utilisateur introuvable' });

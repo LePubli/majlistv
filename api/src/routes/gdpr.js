@@ -16,9 +16,9 @@ export default async function gdprRoutes(app) {
   const auth = { preHandler: app.authenticate };
 
   app.get('/me/data/check', auth, async (req, reply) => {
-    const c = await deletionCheck(req.user.sub);
+    const c = await deletionCheck(req.user.account);
     if (!c) return reply.code(404).send({ error: 'Compte introuvable' });
-    const tf = (await pool.query('SELECT (totp_enabled_at IS NOT NULL) AS on FROM users WHERE id = $1', [req.user.sub])).rows[0].on;
+    const tf = (await pool.query('SELECT (totp_enabled_at IS NOT NULL) AS on FROM users WHERE id = $1', [req.user.account])).rows[0].on;
     reply.header('cache-control', 'no-store');
     return { blockers: c.blockers, hasSubscription: c.liveSubscriptions.length > 0, twoFactor: tf };
   });
@@ -33,17 +33,17 @@ export default async function gdprRoutes(app) {
 
   app.post('/me/delete', { ...auth, config: { rateLimit: { max: MAX(5), timeWindow: '10 minutes' } } }, async (req, reply) => {
     const b = z.object({ password: z.string().min(1).max(200), code: z.string().max(40).optional() }).parse(req.body ?? {});
-    const u = (await pool.query('SELECT password_hash, (totp_enabled_at IS NOT NULL) AS tf FROM users WHERE id = $1', [req.user.sub])).rows[0];
+    const u = (await pool.query('SELECT password_hash, (totp_enabled_at IS NOT NULL) AS tf FROM users WHERE id = $1', [req.user.account])).rows[0];
     if (!u) return reply.code(404).send({ error: 'Compte introuvable' });
     if (!(await bcrypt.compare(b.password, u.password_hash))) return reply.code(401).send({ error: 'Mot de passe incorrect', code: 'bad_password' });
     if (u.tf) {
       if (!b.code) return reply.code(401).send({ error: 'Code de double authentification requis', code: 'code_required' });
-      const r = await checkSecondFactor(req.user.sub, b.code);
+      const r = await checkSecondFactor(req.user.account, b.code);
       if (!r.ok) return reply.code(401).send({ error: r.locked ? `Trop d'erreurs : réessayez dans ${r.minutes} minutes` : 'Code incorrect', code: 'bad_code' });
     }
-    const r = await deleteAccount(req.user.sub, req.log);
+    const r = await deleteAccount(req.user.account, req.log);
     if (!r.ok) return reply.code(r.code === 'not_found' ? 404 : r.code === 'stripe_unavailable' ? 503 : 409).send({ error: r.message || 'Suppression impossible', code: r.code });
-    forgetUser(req.user.sub);
+    forgetUser(req.user.account);
     return reply.code(200).send({ deleted: true, subscriptionsStopped: r.subscriptionsStopped });
   });
 }
