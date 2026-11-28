@@ -65,8 +65,9 @@ function Signed() {
           <Txt size={u(24)} color={tvc.text2} style={{ lineHeight: u(35) }}>{t('tv.kidsManage')}</Txt>
         </View>
       ) : null}
-      <View style={{ flexDirection: 'row' }}>
-        <TvButton first label={t('tv.logoutTv')} icon="log-out" onPress={() => { void logout().then(() => router.replace('/tv')); }} />
+      <View style={{ flexDirection: 'row', gap: u(18) }}>
+        <TvButton first label={t('prSwitch')} icon="users" onPress={() => router.push('/tv/profiles')} />
+        <TvButton label={t('tv.logoutTv')} icon="log-out" onPress={() => { void logout().then(() => router.replace('/tv')); }} />
       </View>
       <Txt size={u(20)} color={tvc.faint}>{t('account.version', { v: Constants.expoConfig?.version ?? '' })}</Txt>
     </ScrollView>

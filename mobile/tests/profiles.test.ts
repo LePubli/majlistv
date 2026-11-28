@@ -35,3 +35,16 @@ test('branchements : écran, garde, menu', () => {
   assert.match(scr, /enter\(p\.id\)/, 'entrée dans un profil enfant');
   assert.match(scr, /pin_required/, 'code parental absent : renvoi vers l\'espace parent');
 });
+
+test('télé : écran des profils, garde au lancement, lien depuis le compte', () => {
+  assert.match(read('src/app/_layout.tsx'), /<ProfileGate to="\/tv\/profiles" \/>/, 'garde télé');
+  assert.match(read('src/app/tv/account.tsx'), /router\.push\('\/tv\/profiles'\)/, 'bouton « Changer de profil »');
+  const scr = read('src/app/tv/profiles.tsx');
+  assert.match(scr, /\/me\/profiles\/\$\{p\.id\}\/switch/);
+  assert.match(scr, /enter\(p\.id\)/);
+  assert.match(scr, /router\.replace\('\/tv\/kids'\)/, 'code parental absent');
+  for (const l of ['fr', 'en', 'ar']) {
+    const block = read('src/lib/i18n.ts').split('\n').filter((x) => x.includes("'tv.profilesManage'"));
+    assert.equal(block.length, 3, `texte télé ${l}`);
+  }
+});

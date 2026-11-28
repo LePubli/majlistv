@@ -9,7 +9,7 @@ import { needsPicker, type ProfilesState } from '@/lib/profiles';
 let checkedFor: string | null = null;
 export const markProfilePicked = (accountKey: string | null) => { checkedFor = accountKey; };
 
-export function ProfileGate() {
+export function ProfileGate({ to = '/profiles' }: { to?: string }) {
   const { ready, user, api } = useSession();
   const { kid } = useKid();
   useEffect(() => {
@@ -20,9 +20,9 @@ export function ProfileGate() {
     api.get<ProfilesState>('/me/profiles').then((d) => {
       if (!alive) return;
       checkedFor = d.current;
-      if (needsPicker(d)) router.replace('/profiles');
+      if (needsPicker(d)) router.replace(to as never);
     }).catch(() => { if (alive) checkedFor = null; }); // réseau absent : on réessaiera
     return () => { alive = false; if (checkedFor === 'pending') checkedFor = null; };
-  }, [ready, user, kid, api]);
+  }, [ready, user, kid, api, to]);
   return null;
 }

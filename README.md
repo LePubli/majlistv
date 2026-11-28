@@ -230,6 +230,20 @@ bash /root/verify-deploy.sh
 
 **Tests.** `cd mobile && npx tsc --noEmit && npm test`.
 
+## Profils adultes « Qui regarde ? » — étape 4 : télé (28/11)
+
+**Description.** Écran `tv/profiles` : profils adultes et enfants en grands ronds, choisis à la télécommande. S'ouvre au lancement si le compte a plus d'un profil ; bouton « Changer de profil » dans Compte. Ajouter, renommer ou supprimer un profil se fait sur le téléphone ou le site.
+
+**Prérequis.** Étape 1 (API, migration 140) déployée ; télé connectée au compte par code.
+
+**Déploiement.** Rien à faire : l'appli TV se met à jour toute seule après le push.
+
+**Debug.** L'écran ne s'ouvre pas : le compte n'a qu'un profil (normal). Focus perdu : revenir au bouton « Retour à la télé ». Enfant sans code parental : écran Kids → créer le code sur le téléphone.
+
+**Exemple.** Télé → Compte → « Changer de profil » → choisir avec les flèches → OK.
+
+**Tests.** `cd mobile && npx tsc --noEmit && npm test`.
+
 ## Règles de code à connaître
 
 - Textes du site : `web/lib/i18n.js` (un texte par ligne, trois langues). Un composant « use client » ne l'importe jamais : `web/lib/locales.js` pour la liste des langues, `useApp().t` pour les textes.

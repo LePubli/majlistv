@@ -110,6 +110,7 @@ function Shell() {
       <>
         <StatusBar hidden />
         <TvLock />
+        <ProfileGate to="/tv/profiles" />
         <AppUpdate />
         <Stack key={skin} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Screen name="tv" />
