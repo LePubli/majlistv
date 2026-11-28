@@ -74,7 +74,7 @@ export default async function selfcheckRoutes(app) {
       commitments: commits.map((c) => ({ id: c.id, text: openText(c.text_enc) })),
       consent: Boolean(u.practice_consent_at),
       prefs: { email: u.practice_email, weekday: u.practice_weekday },
-      emailEnabled: isOn(await getSetting('practice_email_enabled')), emailHour: Number(await getSetting('practice_email_hour')),
+      emailEnabled: req.user.sub === req.user.account && isOn(await getSetting('practice_email_enabled')), emailHour: Number(await getSetting('practice_email_hour')),
       themesEnabled: await themesOn(),
     };
   });
@@ -202,6 +202,7 @@ export default async function selfcheckRoutes(app) {
     const b = z.object({ email: z.boolean().optional(), weekday: z.number().int().min(1).max(7).optional() })
       .refine((x) => Object.keys(x).length > 0, { message: 'Rien à modifier' }).parse(req.body ?? {});
     if (!(await hasLearningTier(req.user.sub))) return required(reply);
+    if (b.email === true && req.user.sub !== req.user.account) return reply.code(403).send({ error: 'Les e-mails sont réservés au titulaire du compte', code: 'owner_only' });
     const { rows } = await pool.query(
       `UPDATE users SET practice_email = COALESCE($2, practice_email), practice_weekday = COALESCE($3, practice_weekday) WHERE id = $1
        RETURNING practice_email AS email, practice_weekday AS weekday`, [req.user.sub, b.email ?? null, b.weekday ?? null]);

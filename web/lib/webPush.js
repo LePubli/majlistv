@@ -67,3 +67,15 @@ export async function disablePush(call) {
   await sub.unsubscribe().catch(() => {});
   return { ok: true };
 }
+
+// Changement de profil sur ce navigateur : l'abonnement de CE navigateur passe au profil actif (l'ancien profil ne reçoit plus
+// ses notifications ici). Sans abonnement ou sans autorisation : ne fait rien. Ne demande jamais l'autorisation.
+export async function claimPush(call, locale, env = browserEnv()) {
+  try {
+    if (pushSupport(env) !== 'granted') return false;
+    const sub = await currentSubscription();
+    if (!sub) return false;
+    const r = await call('/me/web-push', { method: 'POST', body: JSON.stringify({ ...sub.toJSON(), locale }) });
+    return Boolean(r.ok);
+  } catch { return false; }
+}

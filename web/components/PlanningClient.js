@@ -388,7 +388,7 @@ function Reminders() {
       <p className="meta small">{t('pnRemSub')}</p>
       <div className="pn-remg">
         {sw('push', t('pnRemPush'))}
-        {sw('email', t('pnRemEmail'))}
+        {p.emailAllowed !== false && sw('email', t('pnRemEmail'))}
       </div>
       {p.push && <p className="meta small">{t('pnRemPushHint')}</p>}
       <div className="pn-remg">

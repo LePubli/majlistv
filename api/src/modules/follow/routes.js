@@ -22,15 +22,18 @@ export default async function notificationsRoutes(app) {
       `SELECT f.speaker_slug AS slug, COALESCE(NULLIF(c.name, ''), f.speaker_name) AS name, f.created_at AS "createdAt"
          FROM speaker_follows f LEFT JOIN speakers c ON c.slug = f.speaker_slug WHERE f.user_id = $1 ORDER BY 2`, [req.user.sub])).rows; // nom actuel de la chaîne
     return {
+      // Un profil adulte n'a pas d'e-mail : seules les notifications sont à lui ; lettre et e-mails de suivi restent au titulaire.
+      isProfile: req.user.sub !== req.user.account,
       prefs: { speakers: u.notify_speakers, weekly: u.notify_weekly, push: u.notify_push, lifecycle: u.notify_lifecycle },
-      available: { speakers: isOn(await getSetting('notify_speakers_enabled')), weekly: isOn(await getSetting('weekly_enabled')), push: await anyPushChannel(), lifecycle: isOn(await getSetting('lifecycle_enabled')) },
+      available: { speakers: isOn(await getSetting('notify_speakers_enabled')), weekly: req.user.sub === req.user.account && isOn(await getSetting('weekly_enabled')), push: await anyPushChannel(), lifecycle: req.user.sub === req.user.account && isOn(await getSetting('lifecycle_enabled')) },
       devices,
       follows, maxFollows: MAX_FOLLOWS,
     };
   });
 
-  app.put('/me/notifications', { preHandler: app.authenticate }, async (req) => {
+  app.put('/me/notifications', { preHandler: app.authenticate }, async (req, reply) => {
     const b = z.object({ speakers: z.boolean().optional(), weekly: z.boolean().optional(), push: z.boolean().optional(), lifecycle: z.boolean().optional() }).parse(req.body ?? {});
+    if (req.user.sub !== req.user.account && (b.weekly === true || b.lifecycle === true)) return reply.code(403).send({ error: 'Les e-mails sont réservés au titulaire du compte', code: 'owner_only' });
     const { rows } = await pool.query(
       `UPDATE users SET notify_speakers = COALESCE($2, notify_speakers), notify_weekly = COALESCE($3, notify_weekly), notify_push = COALESCE($4, notify_push), notify_lifecycle = COALESCE($5, notify_lifecycle) WHERE id = $1
        RETURNING notify_speakers AS speakers, notify_weekly AS weekly, notify_push AS push, notify_lifecycle AS lifecycle`, [req.user.sub, b.speakers ?? null, b.weekly ?? null, b.push ?? null, b.lifecycle ?? null]);

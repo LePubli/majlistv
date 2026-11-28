@@ -225,5 +225,5 @@ export type PlanResponse = {
   today: string; from: string; to: string; auto: PlanAuto[]; items: PlanItem[]; deadlines: PlanDeadline[]; rest: string[]; active: string[];
   week: { done: number }; goal: number; outlook: { reachable: boolean; missing: number } | null; monday: string;
 };
-export type PlanPrefs = { push: boolean; email: boolean; morning: boolean; deadline: boolean; streak: boolean; morningHour: number };
+export type PlanPrefs = { emailAllowed?: boolean; push: boolean; email: boolean; morning: boolean; deadline: boolean; streak: boolean; morningHour: number };
 export type DeadlinePreview = { id?: string; count: number; talks: number; days: number; perDayMax: number; busy: boolean };

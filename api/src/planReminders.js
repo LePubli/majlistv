@@ -55,7 +55,7 @@ export async function runPlanReminders(log, now = nowDate(), deps = {}) {
   if (!mailOn && !pushOn) return 0;
   const d = parisDay(now);
   const { rows } = await pool.query(
-    `SELECT p.user_id, p.push, p.email, p.morning, p.deadline, p.streak, p.morning_hour, u.locale
+    `SELECT p.user_id, p.push, p.email, p.morning, p.deadline, p.streak, p.morning_hour, u.locale, u.owner_id
        FROM learning_plan_prefs p JOIN users u ON u.id = p.user_id
       WHERE (p.push OR p.email) AND u.disabled_at IS NULL
         AND ((p.morning AND p.last_morning_on IS DISTINCT FROM $2::date AND p.morning_hour <= $1 AND $1 < p.morning_hour + 3)
@@ -68,7 +68,7 @@ export async function runPlanReminders(log, now = nowDate(), deps = {}) {
     try {
       if (!(await hasLearningTier(r.user_id))) continue;
       const lang = langOf(r.locale);
-      const viaPush = r.push && pushOn; const viaMail = r.email && mailOn;
+      const viaPush = r.push && pushOn; const viaMail = r.email && mailOn && !r.owner_id; // un profil n'a pas d'e-mail
       if (!viaPush && !viaMail) continue;
       const inMorning = d.hour >= r.morning_hour && d.hour < r.morning_hour + 3;
       // 1. Récapitulatif du matin

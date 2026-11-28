@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { usePathname, useRouter } from 'next/navigation';
 import { usePrayerState } from '../lib/usePrayer';
 import { captureAdRef } from '../lib/adref';
+import { claimPush } from '../lib/webPush';
 
 import { localizeCatNames } from '../lib/catNames';
 
@@ -69,6 +70,8 @@ export default function Providers({ skin = 'classique', skinChoice = false, loca
       .finally(() => setReady(true));
   }, []);
 
+  // Le navigateur notifie le profil actif (voir claimPush).
+  useEffect(() => { if (user?.id && token) void claimPush(call, locale); }, [user?.id, token]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { captureAdRef(window.location.search); }, [path]); // publicité : retient ?ad=<id> pour mesurer les inscriptions
   useEffect(() => { fetch('/api/formats').then((r) => (r.ok ? r.json() : [])).then((f) => Array.isArray(f) && setFormats(f)).catch(() => {}); }, []);
   useEffect(() => { fetch('/api/categories').then((r) => (r.ok ? r.json() : [])).then((c) => Array.isArray(c) && setAllCats(localizeCatNames(c, locale, '/categories'))).catch(() => {}); }, []);

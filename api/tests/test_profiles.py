@@ -68,6 +68,22 @@ H2 = hdr(requests.post(B + "/auth/login", json={"email": e2, "password": "Passw0
 ok(requests.post(B + f"/me/profiles/{pid}/switch", headers=H2).status_code == 404, "pas de bascule vers le profil d'un autre compte")
 ok(requests.delete(B + f"/me/profiles/{pid}", headers=H2).status_code == 404, "pas de suppression du profil d'un autre compte")
 
+# notifications : un profil règle les siennes, mais pas les e-mails (réservés au titulaire)
+n = requests.get(B + "/me/notifications", headers=HP).json()
+ok(n.get("isProfile") is True and n["available"]["weekly"] is False and n["available"]["lifecycle"] is False, "profil : lettre et e-mails de suivi indisponibles")
+ok(requests.put(B + "/me/notifications", headers=HP, json={"push": True}).json()["push"] is True, "profil : notifications activables")
+ok(requests.put(B + "/me/notifications", headers=HP, json={"weekly": True}).status_code == 403, "profil : lettre par e-mail refusée")
+ok(requests.get(B + "/me/notifications", headers=H).json().get("isProfile") is False, "titulaire : pas un profil")
+pp = requests.put(B + "/me/learning/plan/prefs", headers=HP, json={"push": True, "email": True})
+ok(pp.status_code == 200 and pp.json()["email"] is False and pp.json()["emailAllowed"] is False, "profil : rappels du planning par notification seulement")
+ok(requests.put(B + "/me/learning/plan/prefs", headers=H, json={"email": True}).json()["email"] is True, "titulaire : rappels du planning par e-mail possibles")
+ok(requests.put(B + "/me/selfcheck/prefs", headers=HP, json={"email": True}).status_code in (403, 409, 400), "profil : rappel e-mail du bilan refusé")
+# un même jeton de téléphone passe d'un profil à l'autre
+tok = "t" * 40 + uuid.uuid4().hex
+requests.put(B + "/me/push-token", headers=H, json={"token": tok})
+requests.put(B + "/me/push-token", headers=HP, json={"token": tok})
+cur.execute("select user_id from device_tokens where token=%s", (tok,)); ok(str(cur.fetchone()[0]) == pid, "le téléphone passe au profil actif")
+
 # espace Kids : on y entre depuis un profil adulte et on revient à CE profil en sortant
 r = requests.post(B + "/me/kids/profiles", headers=HP, json={"name": "Yacine", "band": "3-5"})
 ok(r.status_code == 201, "profil Kids créé depuis un profil adulte"); kid = r.json()["id"]

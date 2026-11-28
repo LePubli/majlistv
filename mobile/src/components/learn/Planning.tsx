@@ -427,7 +427,7 @@ function Reminders() {
           <Txt size={13} color={colors.muted} style={{ textAlign: isRTL ? 'right' : 'left' }}>{t('pnRemSub')}</Txt>
           {sw('push', t('pnRemPush'))}
           {p.push ? <Txt size={12} color={colors.muted} style={{ textAlign: isRTL ? 'right' : 'left' }}>{t('pnRemPushHint')}</Txt> : null}
-          {sw('email', t('pnRemEmail'))}
+          {p.emailAllowed !== false ? sw('email', t('pnRemEmail')) : null}
           {sw('morning', t('pnRemMorning'))}
           {p.morning ? (
             <View style={{ flexDirection: isRTL ? 'row-reverse' : 'row', flexWrap: 'wrap', gap: 6 }} accessibilityLabel={t('pnRemHour')}>

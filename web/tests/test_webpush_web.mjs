@@ -14,3 +14,10 @@ ok(pushSupport({ ...base, hasPush: false }) === 'unsupported', 'pas de PushManag
 ok(pushSupport({ ...base, secure: false }) === 'unsupported', 'page non sécurisée : non pris en charge');
 ok(pushSupport({ ...base, ios: true }) === 'ios_install', 'iPhone hors site installé : demander d\'installer d\'abord');
 ok(pushSupport({ ...base, ios: true, standalone: true }) === 'default', 'iPhone, site installé : possible');
+
+// Changement de profil : claimPush ne fait rien sans autorisation ni abonnement (et ne plante jamais).
+import { claimPush } from '../lib/webPush.js';
+let calls = 0;
+const call = async () => { calls += 1; return { ok: true }; };
+ok((await claimPush(call, 'fr', { ...base, permission: 'default' })) === false && calls === 0, 'claimPush : sans autorisation, aucun appel');
+ok((await claimPush(call, 'fr', { ...base, permission: 'granted' })) === false && calls === 0, 'claimPush : sans abonnement du navigateur, aucun appel');

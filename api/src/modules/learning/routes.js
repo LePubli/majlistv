@@ -177,7 +177,8 @@ export default async function learningRoutes(app) {
   // ─── Rappels du planning (étape 3) : canaux et types choisis par le membre ; rien n'est envoyé tant qu'aucun canal n'est activé ───
   app.get('/me/learning/plan/prefs', auth, async (req, reply) => {
     if (!(await hasLearningTier(req.user.sub))) return required(reply);
-    return planPrefsOf(req.user.sub);
+    // Un profil n'a pas d'e-mail : rappels par notification seulement (emailAllowed = false).
+    return { ...(await planPrefsOf(req.user.sub)), emailAllowed: req.user.sub === req.user.account };
   });
   app.put('/me/learning/plan/prefs', auth, async (req, reply) => {
     if (!(await hasLearningTier(req.user.sub))) return required(reply);
@@ -186,12 +187,13 @@ export default async function learningRoutes(app) {
       streak: z.boolean().optional(), morningHour: z.number().int().min(5).max(12).optional(),
     }).refine((x) => Object.keys(x).length > 0, 'Rien à modifier').parse(req.body ?? {});
     const cur = await planPrefsOf(req.user.sub);
-    const n = { ...cur, ...b };
+    const emailAllowed = req.user.sub === req.user.account;
+    const n = { ...cur, ...b, ...(emailAllowed ? {} : { email: false }) };
     await pool.query(
       `INSERT INTO learning_plan_prefs(user_id, push, email, morning, deadline, streak, morning_hour) VALUES ($1, $2, $3, $4, $5, $6, $7)
        ON CONFLICT (user_id) DO UPDATE SET push = $2, email = $3, morning = $4, deadline = $5, streak = $6, morning_hour = $7, updated_at = now()`,
       [req.user.sub, n.push, n.email, n.morning, n.deadline, n.streak, n.morningHour]);
-    return n;
+    return { ...n, emailAllowed };
   });
 
   // Délivre l'attestation d'une série dont tous les quiz sont réussis (une seule par série et par membre).

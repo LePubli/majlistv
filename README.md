@@ -267,3 +267,21 @@ bash /root/verify-deploy.sh
 **Debug.** Sortie de Kids qui revient au titulaire : le jeton enfant date d'avant la mise à jour (ré-entrer dans Kids). Tests : `python3 api/tests/test_profiles.py` (base de test + API sur 3055).
 
 **Exemple.** Profil « Aïcha » → entrer dans Kids → code parental → retour sur « Aïcha ».
+
+## Profils adultes « Qui regarde ? » — étape 6 : notifications par profil (28/11)
+
+**Description.** Chaque profil règle ses propres notifications (rappels adhkar, Ramadan, Coran, planning, intervenants suivis). Les e-mails (lettre de la semaine, rappels par e-mail, bilan) restent réservés au titulaire. Le téléphone ou le navigateur notifie le profil actif ; au changement de profil, l'appareil passe au nouveau profil.
+
+**Prérequis.** Étapes 1 à 5 déployées ; clé Firebase / Web Push déjà configurées (Admin → Paramètres → Notifications). Aucune migration.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api`, puis `majlistv-web`. Puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Debug.** Un profil ne reçoit rien : vérifier son interrupteur « Notifications » (Compte), l'autorisation du téléphone / navigateur, et que c'est bien lui le profil actif sur l'appareil. Tests : `python3 api/tests/test_profiles.py`.
+
+**Exemple.** Aïcha active les rappels adhkar sur son profil, sur le téléphone familial : quand le profil d'Epok est actif, c'est Epok qui est notifié ; quand Aïcha est active, c'est elle. Les rappels de prière (sur le téléphone) restent communs à l'appareil.
