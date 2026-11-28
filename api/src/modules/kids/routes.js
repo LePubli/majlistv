@@ -2,7 +2,7 @@
 //
 // Parent (jeton normal)
 //   GET    /me/kids                       état : profils, code défini ?, nombre de profils autorisés
-//   PUT    /me/kids/pin                   définit ou change le code parental (4 à 6 chiffres)
+//   PUT    /me/kids/pin                   définit ou change le code parental (4 chiffres)
 //   POST   /me/kids/profiles              crée un profil (prénom, avatar, tranche d'âge)
 //   PATCH  /me/kids/profiles/:id          modifie  ·  DELETE /me/kids/profiles/:id supprime
 //   POST   /me/kids/profiles/:id/enter    entre dans l'espace enfant : renvoie un JETON ENFANT (12 h)
@@ -31,7 +31,7 @@ const profileBody = z.object({
   avatar: z.enum(AVATARS).default('lion'),
   band: z.enum(BANDS),
 });
-const pinSchema = z.string().regex(/^\d{4,6}$/, '4 à 6 chiffres');
+const pinSchema = z.string().regex(/^\d{4}$/, '4 chiffres');
 
 
 // Une vidéo est-elle visible par ce profil ? (prête, publiée, marquée Kids, tranche d'âge compatible)
@@ -46,8 +46,11 @@ export async function kidCanSee(profile, talkId) {
 export async function parentAllowed(userId, role) {
   return role === 'admin' || (await hasActiveSubscription(userId)) || (await hasLearningTier(userId));
 }
+// 0 (réglage) = pas de plafond. On renvoie alors un grand nombre pour que les anciennes versions de l'appli ne se croient pas « pleines ».
+const UNLIMITED = 1000;
 async function profileLimit(userId) {
-  return (await hasLearningTier(userId)) ? getNumber('kids_max_learning') : getNumber('kids_max_standard');
+  const n = (await hasLearningTier(userId)) ? await getNumber('kids_max_learning') : await getNumber('kids_max_standard');
+  return n > 0 ? n : UNLIMITED;
 }
 
 const shape = (p) => ({ id: p.id, name: p.name, avatar: p.avatar, band: p.band });

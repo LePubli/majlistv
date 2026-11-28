@@ -17,7 +17,7 @@ export async function candidates() {
      SELECT u.id, to_char(n.wk, 'YYYY-MM-DD') AS week FROM users u, n
       WHERE u.practice_email AND u.practice_consent_at IS NOT NULL AND u.practice_weekday = n.dow
         AND (u.practice_last_week IS NULL OR u.practice_last_week < n.wk)
-        AND (u.role = 'admin' OR EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id AND s.tier = 'learning'
+        AND (u.role = 'admin' OR (u.premium_until > now() AND u.premium_tier = 'learning') OR EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id AND s.tier = 'learning'
               AND s.status IN ('trialing', 'active', 'past_due') AND (s.current_period_end IS NULL OR s.current_period_end > now() - interval '2 days')))`);
   return rows;
 }

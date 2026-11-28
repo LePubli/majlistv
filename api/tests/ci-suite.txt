@@ -113,3 +113,4 @@ test_shorts_import_many.py
 test_series_audience.py
 test_default_images.py
 test_category_images.py
+test_premium_tier.py

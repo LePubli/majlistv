@@ -40,7 +40,7 @@ export default function KidsParent() {
         {state.error && !s ? <View style={{ gap: 12 }}><KTxt color={KC.text2}>{t('common.error')}</KTxt><KButton label={t('common.retry')} variant="soft" onPress={state.reload} /></View> : null}
         {s ? (
           <>
-            <KTxt size={13} color={KC.muted}>{t('kdProfiles')} ({s.profiles.length}/{s.max})</KTxt>
+            <KTxt size={13} color={KC.muted}>{t('kdProfiles')} ({s.max >= 1000 ? s.profiles.length : `${s.profiles.length}/${s.max}`})</KTxt>
             {s.profiles.length === 0 ? <KTxt color={KC.text2}>{t('kdNoProfile')}</KTxt> : null}
             <KidsPendingBanner />
             {s.profiles.map((p) => <ParentProfile key={`${p.id}:${p.name}:${p.avatar}:${p.band}`} profile={p} onChanged={state.reload} initial={params.open === p.id ? sec : null} />)}

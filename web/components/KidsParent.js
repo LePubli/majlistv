@@ -27,7 +27,7 @@ function PinForm({ t, call, hasPin, onDone }) {
       <h2 className="panel-title">{t('kdPinTitle')}</h2>
       <p className="meta small">{hasPin ? t('kdPinHelp') : t('kdPinFirst')}</p>
       {hasPin && <label className="fld"><span>{t('kdPinCur')}</span><input type="password" inputMode="numeric" autoComplete="off" pattern="\d{4,6}" maxLength={6} required value={cur} onChange={(e) => setCur(e.target.value)} /></label>}
-      <label className="fld"><span>{hasPin ? t('kdPinNew') : t('kdPinTitle')}</span><input type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4,6}" minLength={4} maxLength={6} required value={code} onChange={(e) => setCode(e.target.value)} /></label>
+      <label className="fld"><span>{hasPin ? t('kdPinNew') : t('kdPinTitle')}</span><input type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4}" minLength={4} maxLength={4} required value={code} onChange={(e) => setCode(e.target.value)} /></label>
       {msg && <p className={msg.ok ? 'ok-msg' : 'error'} role="status">{msg.text}</p>}
       <div className="panel-actions"><button className="btn">{t('kdPinSave')}</button></div>
     </form>
@@ -95,7 +95,7 @@ export default function KidsParent() {
     enterKid(r.data.token, r.data.profile);
   };
   const del = async (p) => { if (window.confirm(t('kdDeleteConfirm').replace('{name}', p.name))) { await call(`/me/kids/profiles/${p.id}`, { method: 'DELETE' }); load(); } };
-  const full = d.profiles.length >= d.max;
+  const full = d.profiles.length >= d.max; // d.max vaut 1000 quand il n'y a pas de plafond
   // Étape B5 : ouvre la validation de l'enfant (petites actions, sinon circuit de Ramadan) et y amène la page.
   const openPending = (p) => {
     setManage(true); setEdit(null);
@@ -134,7 +134,7 @@ export default function KidsParent() {
           <PinForm t={t} call={call} hasPin={d.hasPin} onDone={load} />
           <label className="chk kp-pref"><input type="checkbox" role="switch" checked={d.pendingEmail !== false} onChange={(e) => savePendingEmail(e.target.checked)} /> {t('kpEmail')}</label>
           <div className="panel">
-            <h2 className="panel-title">{t('kdProfiles')} ({d.profiles.length}/{d.max})</h2>
+            <h2 className="panel-title">{t('kdProfiles')} ({d.max >= 1000 ? d.profiles.length : `${d.profiles.length}/${d.max}`})</h2>
             {!d.learning && <p className="meta small">{t('kdLimitUpgrade')}</p>}
             <ul className="kd-list">
               {d.profiles.map((p) => (

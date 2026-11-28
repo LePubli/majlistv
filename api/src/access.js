@@ -23,6 +23,8 @@ export async function hasLearningTier(userId) {
   const { rowCount } = await pool.query(
     `SELECT 1 FROM users WHERE id = $1 AND role = 'admin'
      UNION ALL
+     SELECT 1 FROM users WHERE id = $1 AND premium_until > now() AND premium_tier = 'learning'
+     UNION ALL
      SELECT 1 FROM subscriptions
       WHERE user_id = $1 AND tier = 'learning' AND status IN ('trialing', 'active', 'past_due')
         AND (current_period_end IS NULL OR current_period_end > now() - interval '2 days')

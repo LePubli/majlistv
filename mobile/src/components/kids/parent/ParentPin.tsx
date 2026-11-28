@@ -16,7 +16,7 @@ export function ParentPin() {
   const [again, setAgain] = useState('');
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
-  const digits = (v: string) => v.replace(/\D/g, '').slice(0, 6);
+  const digits = (v: string) => v.replace(/\D/g, '').slice(0, 4);
   const save = async () => {
     const bad = pinChangeError(cur, next, again);
     if (bad) { setMsg({ text: t(bad as never), ok: false }); return; }
@@ -31,9 +31,9 @@ export function ParentPin() {
   return (
     <View style={{ gap: 10, padding: 16, borderRadius: 22, backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
       <KTxt weight="extrabold" size={18} accessibilityRole="header">🔒 {t('kdPinTitle')}</KTxt>
-      <Field label={t('kdPinCur')} value={cur} onChangeText={(v) => setCur(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={6} style={fieldStyle} />
-      <Field label={t('kdPinNew')} value={next} onChangeText={(v) => setNext(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={6} style={fieldStyle} />
-      <Field label={t('kids.pinConfirm')} value={again} onChangeText={(v) => setAgain(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={6} style={fieldStyle} />
+      <Field label={t('kdPinCur')} value={cur} onChangeText={(v) => setCur(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={4} style={fieldStyle} />
+      <Field label={t('kdPinNew')} value={next} onChangeText={(v) => setNext(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={4} style={fieldStyle} />
+      <Field label={t('kids.pinConfirm')} value={again} onChangeText={(v) => setAgain(digits(v))} keyboardType="number-pad" secureTextEntry maxLength={4} style={fieldStyle} />
       {msg ? <KTxt color={msg.ok ? KC.ok : KC.danger} accessibilityRole="alert">{msg.text}</KTxt> : null}
       <KButton label={t('kdPinSave')} disabled={!cur || !next || !again} loading={busy} onPress={() => void save()} />
     </View>

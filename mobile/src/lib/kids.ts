@@ -15,7 +15,10 @@ export const KC = {
 
 // ---- Code parental ----
 export const PIN_RE = /^\d{4,6}$/;
+/** Vérification à la sortie : 4 à 6 chiffres, pour que les anciens codes de 5 ou 6 chiffres restent utilisables. */
 export const validPin = (s: string) => PIN_RE.test(s);
+/** Nouveau code parental : exactement 4 chiffres. */
+export const validNewPin = (s: string) => /^\d{4}$/.test(s);
 
 /** Message affiché après un code refusé (la réponse du serveur donne le nombre d'essais restants, ou le blocage). */
 export function exitMessage(err: { status?: number; code?: string; data?: Record<string, unknown>; message?: string } | null, t: (k: any, v?: Record<string, string | number>) => string): string {
@@ -157,7 +160,7 @@ export const reportDays = [7, 30] as const;
 /** Changement de code parental : renvoie la clé du message d'erreur, ou null si tout est bon. */
 export function pinChangeError(current: string, next: string, confirm: string, hasCurrent = true): 'kdPinBad' | 'kids.pinMismatch' | null {
   if (hasCurrent && !validPin(current)) return 'kdPinBad';
-  if (!validPin(next)) return 'kdPinBad';
+  if (!validNewPin(next)) return 'kdPinBad';
   if (next !== confirm) return 'kids.pinMismatch';
   return null;
 }

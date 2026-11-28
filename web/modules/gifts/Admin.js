@@ -18,7 +18,7 @@ export default function GiftsAdmin() {
   const [d, setD] = useState(null);
   const [status, setStatus] = useState('');
   const [q, setQ] = useState('');
-  const [gen, setGen] = useState({ months: 1, count: 5, note: '' });
+  const [gen, setGen] = useState({ months: 1, count: 5, tier: 'standard', note: '' });
   const [codes, setCodes] = useState('');
   const [msg, setMsg] = useState('');
   const load = () => call(`/admin/gifts?${new URLSearchParams({ ...(status ? { status } : {}), ...(q.trim() ? { q: q.trim() } : {}) })}`).then((r) => r.ok && setD(r.data));
@@ -27,7 +27,7 @@ export default function GiftsAdmin() {
   const STATE = { pending: 'En attente de paiement', paid: 'Disponible', redeemed: 'Activée', void: 'Annulée' };
   const generate = async (e) => {
     e.preventDefault(); setMsg('');
-    const r = await call('/admin/gifts/generate', { method: 'POST', body: JSON.stringify({ months: Number(gen.months), count: Number(gen.count), note: gen.note }) });
+    const r = await call('/admin/gifts/generate', { method: 'POST', body: JSON.stringify({ months: Number(gen.months), count: Number(gen.count), tier: gen.tier, note: gen.note }) });
     if (r.ok) { setCodes(r.data.codes.join('\n')); load(); } else setMsg(r.data?.error || 'Échec');
   };
   const voidCard = async (g) => {
@@ -59,7 +59,7 @@ export default function GiftsAdmin() {
             <Table headers={['Code', 'Durée', 'État', 'Origine', 'Acheteur', 'Activée par', 'Montant', '']} empty="Aucune carte."
               rows={(d ? d.gifts : []).map((g) => [
                 <code key="c" className={c('ax-code')}>{g.code}</code>,
-                `${g.months} mois`,
+                `${g.months} mois${g.tier === 'learning' ? ' · Apprentissage' : ''}`,
                 <Badge key="s" tone={tone[g.status] || 'gray'}>{`${STATE[g.status]}${g.refundedAt ? ' (remboursée)' : ''}`}</Badge>,
                 g.source === 'admin' ? `Agence${g.note ? ` · ${g.note}` : ''}` : 'Stripe',
                 <span key="p">{g.purchaserEmail || '—'}{g.recipientEmail ? <><br /><small>→ {g.recipientEmail}</small></> : null}</span>,
@@ -73,7 +73,9 @@ export default function GiftsAdmin() {
             <form className="bm-form" style={{ padding: '0 14px 14px' }} onSubmit={generate}>
               <label className="fld"><span>Durée</span><select value={gen.months} onChange={(e) => setGen({ ...gen, months: e.target.value })}><option value="1">1 mois</option><option value="3">3 mois</option><option value="12">12 mois</option></select></label>
               <label className="fld"><span>Quantité (50 au plus)</span><input type="number" min="1" max="50" value={gen.count} onChange={(e) => setGen({ ...gen, count: e.target.value })} /></label>
-              <label className="fld"><span>Note (concours, partenaire…)</span><input value={gen.note} maxLength={200} onChange={(e) => setGen({ ...gen, note: e.target.value })} /></label>
+              <label className="fld"><span>Formule offerte</span><select value={gen.tier} onChange={(e) => setGen({ ...gen, tier: e.target.value })}><option value="standard">Classique</option><option value="learning">Apprentissage</option></select></label>
+              <label className="fld"><span>Formule offerte</span><select value={gen.tier} onChange={(e) => setGen({ ...gen, tier: e.target.value })}><option value="standard">Classique</option><option value="learning">Apprentissage</option></select></label>
+        <label className="fld"><span>Note (concours, partenaire…)</span><input value={gen.note} maxLength={200} onChange={(e) => setGen({ ...gen, note: e.target.value })} /></label>
               <button className="btn">Générer des cartes offertes</button>
               {codes && <label className="fld"><span>Codes générés (à copier maintenant)</span><textarea readOnly rows={Math.min(8, codes.split('\n').length + 1)} value={codes} onFocus={(e) => e.target.select()} /></label>}
             </form>
@@ -96,6 +98,7 @@ export default function GiftsAdmin() {
       <form className="studio-tools" onSubmit={generate}>
         <label className="fld"><span>Durée</span><select value={gen.months} onChange={(e) => setGen({ ...gen, months: e.target.value })}><option value="1">1 mois</option><option value="3">3 mois</option><option value="12">12 mois</option></select></label>
         <label className="fld"><span>Quantité (50 au plus)</span><input type="number" min="1" max="50" value={gen.count} onChange={(e) => setGen({ ...gen, count: e.target.value })} /></label>
+        <label className="fld"><span>Formule offerte</span><select value={gen.tier} onChange={(e) => setGen({ ...gen, tier: e.target.value })}><option value="standard">Classique</option><option value="learning">Apprentissage</option></select></label>
         <label className="fld"><span>Note (concours, partenaire…)</span><input value={gen.note} maxLength={200} onChange={(e) => setGen({ ...gen, note: e.target.value })} /></label>
         <button className="btn">Générer des cartes offertes</button>
       </form>

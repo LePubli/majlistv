@@ -606,6 +606,7 @@ function UserSheet({ id, me, onClose, onChanged }) {
   const [del, setDel] = useState(null);
   const [transferTo, setTransferTo] = useState('');
   const [busy, setBusy] = useState(false);
+  const [tier, setTier] = useState('standard');
 
   const load = useCallback(async () => {
     const r = await call(`/admin/users/${id}`);
@@ -614,6 +615,7 @@ function UserSheet({ id, me, onClose, onChanged }) {
     const u = r.data.user;
     setId_({ name: u.name, email: u.email, locale: u.locale || 'fr' });
     setUntil(u.premiumUntil ? u.premiumUntil.slice(0, 10) : '');
+    setTier(u.premiumTier === 'learning' ? 'learning' : 'standard');
   }, [call, id]);
   useEffect(() => { setD(null); setMsg(null); setSecret(null); setDel(null); load(); }, [load]);
   useEffect(() => {
@@ -738,16 +740,25 @@ function UserSheet({ id, me, onClose, onChanged }) {
               <p className="meta">Les paiements, remboursements et résiliations se gèrent dans Stripe{u.stripeCustomerId ? ' (client lié)' : ''}.</p>
               <div className="gift">
                 <b>Accès premium offert</b>
-                <p className="meta">{offered ? `Actif jusqu'au ${fmt(u.premiumUntil)}.` : 'Aucun accès offert en cours.'} Donne l'accès aux vidéos premium sans abonnement.</p>
+                <p className="meta">{offered ? `Actif jusqu'au ${fmt(u.premiumUntil)} · formule ${u.premiumTier === 'learning' ? 'Apprentissage' : 'classique'}.` : 'Aucun accès offert en cours.'} Donne l'accès aux vidéos premium sans abonnement.</p>
                 <div className="adm-row">
-                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(30) }, 'Accès offert : 1 mois')}>+1 mois</button>
-                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(90) }, 'Accès offert : 3 mois')}>+3 mois</button>
-                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(365) }, 'Accès offert : 1 an')}>+1 an</button>
-                  {u.premiumUntil && <button type="button" className="link" disabled={busy} onClick={() => patch({ premiumUntil: null }, 'Accès offert retiré')}>Retirer</button>}
+                  <label className="fld"><span>Formule offerte</span>
+                    <select value={tier} onChange={(e) => setTier(e.target.value)} aria-label="Formule offerte">
+                      <option value="standard">Classique</option>
+                      <option value="learning">Apprentissage (classique + quiz, révision, bilan…)</option>
+                    </select>
+                  </label>
+                  {offered && tier !== (u.premiumTier || 'standard') && <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumTier: tier }, 'Formule modifiée')}>Changer la formule</button>}
+                </div>
+                <div className="adm-row">
+                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(30), premiumTier: tier }, 'Accès offert : 1 mois')}>+1 mois</button>
+                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(90), premiumTier: tier }, 'Accès offert : 3 mois')}>+3 mois</button>
+                  <button type="button" className="btn ghost" disabled={busy} onClick={() => patch({ premiumUntil: addDays(365), premiumTier: tier }, 'Accès offert : 1 an')}>+1 an</button>
+                  {u.premiumUntil && <button type="button" className="link" disabled={busy} onClick={() => patch({ premiumUntil: null, premiumTier: 'standard' }, 'Accès offert retiré')}>Retirer</button>}
                 </div>
                 <div className="adm-row">
                   <input type="date" value={until} onChange={(e) => setUntil(e.target.value)} aria-label="Date de fin de l'accès offert" />
-                  <button type="button" className="btn ghost" disabled={busy || !until} onClick={() => patch({ premiumUntil: toEnd(until) }, 'Date enregistrée')}>Fixer la date</button>
+                  <button type="button" className="btn ghost" disabled={busy || !until} onClick={() => patch({ premiumUntil: toEnd(until), premiumTier: tier }, 'Date enregistrée')}>Fixer la date</button>
                 </div>
               </div>
             </section>
@@ -854,7 +865,7 @@ function Users({ me }) {
     setSel(new Set()); load();
   };
   const pages = Math.max(1, Math.ceil(data.total / LIMIT));
-  const subLabel = (u) => (u.premiumUntil && new Date(u.premiumUntil) > new Date() ? `Offert → ${fmt(u.premiumUntil)}` : (SUB_LABEL[u.subscriptionStatus] || '—'));
+  const subLabel = (u) => (u.premiumUntil && new Date(u.premiumUntil) > new Date() ? `Offert${u.premiumTier === 'learning' ? ' (Apprentissage)' : ''} → ${fmt(u.premiumUntil)}` : (SUB_LABEL[u.subscriptionStatus] || '—'));
   if (skin === 'premium') {
     return (
       <section>

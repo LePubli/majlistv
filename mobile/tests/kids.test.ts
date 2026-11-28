@@ -7,7 +7,7 @@ import {
   LIMIT_CHOICES, allowedCount, catalogIds, dayLetter, fmtMinutes, hasActivity, limitLabel, pinChangeError, profilePatch, usageBars, withAllowed, reportDays,
   BADGE_CODES, BADGE_ICON, actionStateKey, actionsOpenCount, badgeIcon, clampStars, dueCards, neighbourShort, openActions, playableShorts, quizAnswers, reviewDate, starsMessageKey,
   AVATARS, AVATAR_EMOJI, BANDS, KC, KID_RENEW_AFTER_MS, ageFilter, avatarEmoji, bandKey, exitMessage, isKidExpired, isTimeUp, leftMin, needsRenew,
-  parseKidSession, progressBody, resolveShelves, rubricName, searchTerm, serializeKidSession, shelfKey, shelfTitle, validPin,
+  parseKidSession, progressBody, resolveShelves, rubricName, searchTerm, serializeKidSession, shelfKey, shelfTitle, validPin, validNewPin,
 } from '../src/lib/kids';
 import { APP_DICT, DICT, translate } from '../src/lib/i18n';
 import { ApiError, createApi } from '../src/lib/api';
@@ -214,6 +214,10 @@ test('rapport : barres, lettres des jours, activité', () => {
 
 test('code parental : changement validé avant l\'envoi', () => {
   assert.equal(pinChangeError('1234', '5678', '5678'), null);
+  assert.equal(pinChangeError('1234', '56789', '56789'), 'kdPinBad', 'nouveau code : exactement 4 chiffres');
+  assert.equal(validNewPin('1234'), true);
+  assert.equal(validNewPin('12345'), false);
+  assert.equal(pinChangeError('123456', '5678', '5678'), null, 'ancien code de 6 chiffres accepté comme code actuel');
   assert.equal(pinChangeError('12', '5678', '5678'), 'kdPinBad');
   assert.equal(pinChangeError('1234', '56', '56'), 'kdPinBad');
   assert.equal(pinChangeError('1234', '5678', '5679'), 'kids.pinMismatch');

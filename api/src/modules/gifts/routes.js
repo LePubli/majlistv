@@ -119,7 +119,7 @@ export default async function giftsRoutes(app) {
       await client.query('BEGIN');
       // Une seule personne peut activer un code, même si deux demandes arrivent en même temps.
       const g = (await client.query(
-        `UPDATE gift_cards SET status = 'redeemed', redeemed_by = $2, redeemed_at = now() WHERE code = $1 AND status = 'paid' RETURNING id, months, purchaser_id`, [norm, req.user.sub])).rows[0];
+        `UPDATE gift_cards SET status = 'redeemed', redeemed_by = $2, redeemed_at = now() WHERE code = $1 AND status = 'paid' RETURNING id, months, purchaser_id, tier`, [norm, req.user.sub])).rows[0];
       if (!g) {
         await client.query('ROLLBACK');
         const st = (await pool.query('SELECT status FROM gift_cards WHERE code = $1', [norm])).rows[0]?.status;
@@ -128,8 +128,9 @@ export default async function giftsRoutes(app) {
         return reply.code(404).send({ error: 'Code inconnu. Vérifiez la saisie.', code: 'unknown' });
       }
       const u = (await client.query(
-        `UPDATE users SET premium_until = GREATEST(COALESCE(premium_until, now()), now()) + make_interval(months => $2) WHERE id = $1 RETURNING premium_until, locale, name`,
-        [req.user.sub, g.months])).rows[0];
+        `UPDATE users SET premium_tier = CASE WHEN $3 = 'learning' OR (premium_until > now() AND premium_tier = 'learning') THEN 'learning' ELSE 'standard' END,
+                premium_until = GREATEST(COALESCE(premium_until, now()), now()) + make_interval(months => $2) WHERE id = $1 RETURNING premium_until, locale, name`,
+        [req.user.sub, g.months, g.tier])).rows[0];
       const sub = await client.query("SELECT 1 FROM subscriptions WHERE user_id = $1 AND status IN ('trialing', 'active', 'past_due') LIMIT 1", [req.user.sub]);
       await enqueueForUser(client, req.user.sub, 'gift_activated', { date: fmtDate(u.premium_until, u.locale), path: '/' }, `gift-act:${g.id}`);
       if (g.purchaser_id && g.purchaser_id !== req.user.sub) {
@@ -155,7 +156,7 @@ export default async function giftsRoutes(app) {
     if (status) { params.push(status); where.push(`g.status = $${params.length}`); }
     if (q) { params.push(`%${q.trim()}%`); where.push(`(g.code ILIKE $${params.length} OR p.email ILIKE $${params.length} OR g.recipient_email ILIKE $${params.length} OR r.email ILIKE $${params.length})`); }
     const { rows } = await pool.query(
-      `SELECT g.id, g.code, g.months, g.status, g.source, g.amount, g.currency, g.note, g.created_at AS "createdAt", g.paid_at AS "paidAt", g.redeemed_at AS "redeemedAt",
+      `SELECT g.id, g.code, g.months, g.status, g.source, g.tier, g.amount, g.currency, g.note, g.created_at AS "createdAt", g.paid_at AS "paidAt", g.redeemed_at AS "redeemedAt",
               g.voided_at AS "voidedAt", g.refunded_at AS "refundedAt", g.recipient_email AS "recipientEmail", p.email AS "purchaserEmail", r.email AS "redeemerEmail"
          FROM gift_cards g LEFT JOIN users p ON p.id = g.purchaser_id LEFT JOIN users r ON r.id = g.redeemed_by
         ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY g.created_at DESC LIMIT 300`, params);
@@ -169,12 +170,12 @@ export default async function giftsRoutes(app) {
 
   // Cartes offertes par l'agence (partenariats, concours, excuses) : aucun paiement, aucun e-mail, codes renvoyés à l'écran.
   app.post('/admin/gifts/generate', adminOnly, async (req) => {
-    const b = z.object({ months: z.coerce.number().int().refine((n) => GIFT_MONTHS.includes(n)), count: z.coerce.number().int().min(1).max(50), note: z.string().trim().max(200).optional() }).parse(req.body ?? {});
+    const b = z.object({ months: z.coerce.number().int().refine((n) => GIFT_MONTHS.includes(n)), count: z.coerce.number().int().min(1).max(50), tier: z.enum(['standard', 'learning']).default('standard'), note: z.string().trim().max(200).optional() }).parse(req.body ?? {});
     const codes = [];
     while (codes.length < b.count) {
       const code = newCode();
       const r = await pool.query(
-        `INSERT INTO gift_cards(code, months, status, source, note, paid_at) VALUES ($1, $2, 'paid', 'admin', $3, now()) ON CONFLICT (code) DO NOTHING`, [code, b.months, b.note || null]);
+        `INSERT INTO gift_cards(code, months, status, source, note, tier, paid_at) VALUES ($1, $2, 'paid', 'admin', $3, $4, now()) ON CONFLICT (code) DO NOTHING`, [code, b.months, b.note || null, b.tier]);
       if (r.rowCount) codes.push(code);
     }
     return { codes };

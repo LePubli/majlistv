@@ -84,6 +84,8 @@ r = rq("POST", "/me/kids/profiles", headers=P1, json={"name": "Salma", "band": "
 r = rq("POST", f"/me/kids/profiles/{k1}/enter", headers=P1); ok(r.status_code == 409 and r.json()["code"] == "pin_required", "entrée refusée tant qu'aucun code parental n'existe")
 ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "12ab"}).status_code == 400, "code non numérique refusé")
 ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "123"}).status_code == 400, "code trop court refusé")
+ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "12345"}).status_code == 400, "code de 5 chiffres refusé (4 chiffres exactement)")
+ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "123456"}).status_code == 400, "code de 6 chiffres refusé")
 ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "2468"}).status_code == 200, "code parental défini")
 cur.execute("select kids_pin_hash from users where id=%s", (u1,)); h = cur.fetchone()[0]; ok(h and "2468" not in h, "code stocké haché")
 ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "1357"}).status_code == 403, "changer le code exige l'ancien")
@@ -92,11 +94,12 @@ ok(rq("PUT", "/me/kids/pin", headers=P1, json={"code": "1357", "current": "2468"
 
 # --- abonnement Apprentissage (5 profils) -----------------------------------------------------------
 P2, u2 = member(); subscribe(u2, "learning"); rq("PUT", "/me/kids/pin", headers=P2, json={"code": "9999"})
-ok(rq("GET", "/me/kids", headers=P2).json()["max"] == 5, "Apprentissage : 5 profils")
+ok(rq("GET", "/me/kids", headers=P2).json()["max"] >= 1000, "Apprentissage : profils illimités")
 ids = []
 for i, n in enumerate(["Aya", "Bilal", "Chaïma", "Dawud", "Elias"]):
     r = rq("POST", "/me/kids/profiles", headers=P2, json={"name": n, "band": ["3-5", "6-8", "9-12", "6-8", "3-5"][i]}); ok(r.status_code == 201, f"profil {n}"); ids.append(r.json()["id"])
-ok(rq("POST", "/me/kids/profiles", headers=P2, json={"name": "Farah", "band": "3-5"}).status_code == 409, "6e profil refusé")
+r6 = rq("POST", "/me/kids/profiles", headers=P2, json={"name": "Farah", "band": "3-5"}); ok(r6.status_code == 201, "6e profil accepté (plus de plafond)")
+ok(rq("DELETE", f"/me/kids/profiles/{r6.json()['id']}", headers=P2).status_code == 204, "6e profil supprimé")
 ok(rq("PATCH", f"/me/kids/profiles/{ids[0]}", headers=P2, json={"name": "bilal"}).status_code == 409, "prénom en double refusé (insensible à la casse)")
 ok(rq("PATCH", f"/me/kids/profiles/{ids[0]}", headers=P2, json={"avatar": "owl"}).json()["avatar"] == "owl", "modification du profil")
 ok(rq("PATCH", f"/me/kids/profiles/{ids[0]}", headers=P1, json={"avatar": "fox"}).status_code == 404, "le profil d'un autre parent est introuvable")

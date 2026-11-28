@@ -9,7 +9,7 @@ import { useKid } from '@/lib/kidSession';
 import { useAsync } from '@/lib/useAsync';
 import { ApiError } from '@/lib/api';
 import { SITE_URL } from '@/lib/config';
-import { AVATARS, BANDS, KC, avatarEmoji, bandKey, validPin } from '@/lib/kids';
+import { AVATARS, BANDS, KC, avatarEmoji, bandKey, validNewPin } from '@/lib/kids';
 import type { KidsState } from '@/lib/types';
 import { Field } from '@/components/ui';
 import { KButton, KChip, KScreen, KTxt, PinPad } from '@/components/kids/KidUi';
@@ -70,7 +70,7 @@ export default function KidsHub() {
     const first = pin1 === null;
     const submit = async () => {
       setMsg('');
-      if (first) { if (!validPin(pin)) return; setPin1(pin); setPin(''); return; }
+      if (first) { if (!validNewPin(pin)) return; setPin1(pin); setPin(''); return; }
       if (pin !== pin1) { setMsg(t('kids.pinMismatch')); setPin(''); setPin1(null); return; }
       setBusy(true);
       try { await api.put('/me/kids/pin', { code: pin }); setPin(''); setPin1(null); state.reload(); } catch (e) { fail(e); } finally { setBusy(false); }
@@ -80,9 +80,9 @@ export default function KidsHub() {
         <KTxt weight="extrabold" size={22}>{t('kdPinTitle')}</KTxt>
         <KTxt style={{ textAlign: 'center' }} color={KC.text2}>{t('kdPinFirst')}</KTxt>
         <KTxt weight="bold" color={KC.accent}>{first ? t('kdPinNew') : t('kids.pinConfirm')}</KTxt>
-        <PinPad value={pin} onChange={setPin} disabled={busy} />
+        <PinPad value={pin} onChange={setPin} max={4} disabled={busy} />
         {msg ? <KTxt color={KC.danger} style={{ textAlign: 'center' }}>{msg}</KTxt> : null}
-        <KButton label={first ? t('kdOk') : t('kdPinSave')} disabled={!validPin(pin) || busy} loading={busy} onPress={submit} />
+        <KButton label={first ? t('kdOk') : t('kdPinSave')} disabled={!validNewPin(pin) || busy} loading={busy} onPress={submit} />
       </ScrollView>,
     );
   }

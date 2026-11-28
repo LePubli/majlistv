@@ -15,7 +15,7 @@ export async function candidates(today) {
   const { rows } = await pool.query(
     `SELECT u.id FROM users u LEFT JOIN learning_prefs p ON p.user_id = u.id
       WHERE COALESCE(p.daily_email, true) AND (p.last_emailed_on IS NULL OR p.last_emailed_on < $1::date)
-        AND (u.role = 'admin' OR EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id AND s.tier = 'learning'
+        AND (u.role = 'admin' OR (u.premium_until > now() AND u.premium_tier = 'learning') OR EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id AND s.tier = 'learning'
               AND s.status IN ('trialing', 'active', 'past_due') AND (s.current_period_end IS NULL OR s.current_period_end > now() - interval '2 days')))`, [today]);
   return rows.map((r) => r.id);
 }

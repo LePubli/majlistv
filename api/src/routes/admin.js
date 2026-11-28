@@ -35,13 +35,14 @@ const patchSchema = z.object({
   locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/).optional(),
   disabled: z.boolean().optional(),                       // suspendre / réactiver
   premiumUntil: isoDateTime().nullable().optional(), // accès premium offert (null = retirer)
+  premiumTier: z.enum(['standard', 'learning']).optional(), // formule offerte : classique ou Apprentissage
 });
 
 // Mot de passe provisoire lisible (affiché une seule fois à l'admin).
 const tempPassword = () => randomBytes(9).toString('base64url');
 
 const USER_COLS = `u.id, u.email, u.name, u.role, u.trusted_publisher AS "trustedPublisher", u.locale, u.created_at AS "createdAt", u.disabled_at AS "disabledAt",
-  u.premium_until AS "premiumUntil", (u.totp_enabled_at IS NOT NULL) AS "twoFactor",
+  u.premium_until AS "premiumUntil", u.premium_tier AS "premiumTier", (u.totp_enabled_at IS NOT NULL) AS "twoFactor",
   (SELECT status FROM subscriptions s WHERE s.user_id = u.id ORDER BY (s.status IN ('trialing','active','past_due')) DESC, s.updated_at DESC LIMIT 1) AS "subscriptionStatus",
   (SELECT count(*) FROM talks t WHERE t.organizer_id = u.id)::int AS "talksCount",
   (SELECT max(updated_at) FROM watch_progress w WHERE w.user_id = u.id) AS "lastWatchAt"`;
@@ -195,6 +196,7 @@ export default async function adminRoutes(app) {
     if (b.locale !== undefined) add('locale', b.locale);
     if (b.disabled !== undefined) sets.push(`disabled_at = ${b.disabled ? 'COALESCE(disabled_at, now())' : 'NULL'}`);
     if (b.premiumUntil !== undefined) add('premium_until', b.premiumUntil);
+    if (b.premiumTier !== undefined) add('premium_tier', b.premiumTier);
     if (!sets.length) return reply.code(400).send({ error: 'Rien à modifier' });
     params.push(id);
     try {
