@@ -53,6 +53,8 @@ export async function baseVars() {
 // vars.path (ex. /account) devient le lien du bouton.
 export async function enqueueEmail(db, { userId = null, to, locale, kind, vars = {}, dedupeKey = null }) {
   renderEmail(kind, locale, vars); // vérifie tout de suite que le modèle existe
+  // Les profils adultes ont une adresse interne fictive : on n'écrit jamais à une adresse « .invalid ».
+  if (!to || /@profils\.invalid$/i.test(String(to))) return;
   await db.query(
     `INSERT INTO email_outbox(user_id, to_email, kind, locale, vars, dedupe_key)
      VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (dedupe_key) DO NOTHING`,

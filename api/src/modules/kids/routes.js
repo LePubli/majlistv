@@ -162,7 +162,7 @@ export default async function kidsRoutes(app) {
     if (!(await parentAllowed(req.user.account, req.user.role))) return reply.code(403).send({ error: 'Abonnement nécessaire', code: 'subscription_required' });
     const has = (await pool.query('SELECT kids_pin_hash IS NOT NULL AS x FROM users WHERE id = $1', [req.user.account])).rows[0].x;
     if (!has) return reply.code(409).send({ error: "Définissez d'abord un code parental", code: 'pin_required' });
-    const token = app.jwt.sign({ sub: req.user.account, kid: p.id }, { expiresIn: '12h' });
+    const token = app.jwt.sign({ sub: req.user.account, kid: p.id, from: req.user.sub }, { expiresIn: '12h' });
     return { token, profile: shape(p) };
   });
 
@@ -408,7 +408,11 @@ export default async function kidsRoutes(app) {
       const code = r.locked ? 'locked' : 'bad_pin';
       return reply.code(403).send({ error: r.locked ? `Trop d'essais : réessayez dans ${r.minutes} min` : 'Code incorrect', code, left: r.left });
     }
-    const u = (await pool.query('SELECT id, email, name, role, locale FROM users WHERE id = $1', [c.parent.sub])).rows[0];
+    // Retour au profil adulte qui était actif à l'entrée (s'il appartient bien à ce compte), sinon au titulaire.
+    const acct = c.parent.account || c.parent.sub;
+    let u = null;
+    if (c.from) u = (await pool.query(`SELECT id, email, name, role, locale FROM users WHERE id = $1 AND (id = $2 OR owner_id = $2)`, [c.from, acct])).rows[0];
+    if (!u) u = (await pool.query('SELECT id, email, name, role, locale FROM users WHERE id = $1', [acct])).rows[0];
     return { token: app.jwt.sign({ sub: u.id, role: u.role }), user: u };
   });
 

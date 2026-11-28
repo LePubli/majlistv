@@ -101,7 +101,7 @@ export default async function kidsStories(app, { chaptersOf, cover, chapterRow, 
   // ------------------------------------------------------------------ Parent
   const own = async (req, reply) => {
     const { id } = idSchema.parse(req.params);
-    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.sub])).rows[0];
+    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [id, req.user.account])).rows[0];
     if (!p) { reply.code(404).send({ error: 'Profil introuvable' }); return null; }
     return p;
   };

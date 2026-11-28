@@ -777,3 +777,4 @@ Décision d'Epok : après le plan 45 (fonctions livrées sans contenu), on encha
 - ✅ **Profils adultes « Qui regarde ? » — étape 2 : site** (28/11) : page /profils, gestion des profils, garde de démarrage, lien dans le menu ; étapes 3 (appli), 4 (télé), 5 (finitions) à suivre sur « go ».
 - ✅ **Profils adultes « Qui regarde ? » — étape 3 : appli mobile** (28/11) : écran des profils, garde au lancement, lien dans le menu ; étapes 4 (télé), 5 (finitions) à suivre sur « go ».
 - ✅ **Profils adultes « Qui regarde ? » — étape 4 : télé** (28/11) : écran des profils à la télécommande, garde au lancement, bouton dans Compte ; étape 5 (finitions) à suivre sur « go ».
+- ✅ **Profils adultes « Qui regarde ? » — étape 5 : finitions** (28/11) : retour au profil précédent après Kids, profils Kids rattachés au compte partout, aucun e-mail vers un profil. **Projet profils terminé** ; à valider par Epok (tests API jamais exécutés).

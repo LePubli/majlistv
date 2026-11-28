@@ -68,6 +68,18 @@ H2 = hdr(requests.post(B + "/auth/login", json={"email": e2, "password": "Passw0
 ok(requests.post(B + f"/me/profiles/{pid}/switch", headers=H2).status_code == 404, "pas de bascule vers le profil d'un autre compte")
 ok(requests.delete(B + f"/me/profiles/{pid}", headers=H2).status_code == 404, "pas de suppression du profil d'un autre compte")
 
+# espace Kids : on y entre depuis un profil adulte et on revient à CE profil en sortant
+r = requests.post(B + "/me/kids/profiles", headers=HP, json={"name": "Yacine", "band": "3-5"})
+ok(r.status_code == 201, "profil Kids créé depuis un profil adulte"); kid = r.json()["id"]
+ok(requests.put(B + "/me/kids/pin", headers=HP, json={"code": "2468"}).status_code == 200, "code parental défini depuis un profil")
+ent = requests.post(B + f"/me/kids/profiles/{kid}/enter", headers=HP); ok(ent.status_code == 200, "entrée dans l'espace Kids")
+KT = hdr(ent.json()["token"])
+ex = requests.post(B + "/kids/exit", headers=KT, json={"code": "2468"}); ok(ex.status_code == 200, "sortie de l'espace Kids")
+ok(ex.json()["user"]["id"] == pid, "retour au profil adulte précédent (pas au titulaire)")
+ent = requests.post(B + f"/me/kids/profiles/{kid}/enter", headers=H); KT = hdr(ent.json()["token"])
+ex = requests.post(B + "/kids/exit", headers=KT, json={"code": "2468"})
+ok(ex.json()["user"]["id"] == owner, "depuis le profil principal, retour au profil principal")
+
 # suppression
 ok(requests.delete(B + f"/me/profiles/{pid}", headers=H).status_code == 204, "profil supprimé")
 ok(requests.delete(B + f"/me/profiles/{owner}", headers=H).status_code == 404, "le profil principal ne se supprime pas")

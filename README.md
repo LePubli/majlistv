@@ -249,3 +249,21 @@ bash /root/verify-deploy.sh
 - Textes du site : `web/lib/i18n.js` (un texte par ligne, trois langues). Un composant « use client » ne l'importe jamais : `web/lib/locales.js` pour la liste des langues, `useApp().t` pour les textes.
 - Styles : `web/app/globals.css` pour tout ce qu'une page publique utilise ; `web/app/back.css` pour le Studio et l'administration seulement.
 - Fichiers tenus en double entre l'API et le site (`navcfg.js`, `menus.js` / `menusCfg.js`, blocs, thème) : modifier les deux, un test vérifie leur égalité.
+
+## Profils adultes « Qui regarde ? » — étape 5 : finitions (28/11)
+
+**Description.** Retour au profil adulte précédent en quittant l'espace Kids (le jeton enfant mémorise le profil d'origine ; sinon retour au titulaire). Profils Kids rattachés au compte dans Ramadan et histoires du soir. Aucun e-mail n'est jamais mis en file vers l'adresse interne d'un profil (`@profils.invalid`). Les rapports Kids partent au titulaire.
+
+**Prérequis.** Étapes 1 à 4 déployées. Aucune migration.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api`, puis `majlistv-web`. Puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Debug.** Sortie de Kids qui revient au titulaire : le jeton enfant date d'avant la mise à jour (ré-entrer dans Kids). Tests : `python3 api/tests/test_profiles.py` (base de test + API sur 3055).
+
+**Exemple.** Profil « Aïcha » → entrer dans Kids → code parental → retour sur « Aïcha ».

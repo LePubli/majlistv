@@ -118,7 +118,7 @@ app.decorate('kidContext', async (req) => {
   const parent = await currentUser(req.user.sub, req.user.iat);
   if (!parent) return null;
   const { rows } = await pool.query('SELECT * FROM kid_profiles WHERE id = $1 AND user_id = $2', [req.user.kid, req.user.sub]);
-  return rows[0] ? { profile: rows[0], parent } : null;
+  return rows[0] ? { profile: rows[0], parent, from: req.user.from || null } : null;
 });
 
 // Vérifie le token puis le rôle (ex. app.requireRole('admin')).
