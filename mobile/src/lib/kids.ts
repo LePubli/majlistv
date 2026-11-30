@@ -89,6 +89,12 @@ export function resolveShelves(shelves: KidShelf[], talks: KidCard[], mine: bool
 export const searchTerm = (q: string): string | null => { const s = q.trim(); return s.length >= 2 ? s.slice(0, 80) : null; };
 
 /** Corps envoyé pour la reprise : rien avant 5 s de lecture (comme sur le site). */
+/** Étape Kids 3 : la vidéo vient d'être masquée aux enfants (« Masquer », modification, contrôle de la plateforme) : on arrête la lecture. */
+export function isKidLocked(err: unknown): boolean {
+  const e = err as { status?: number; code?: string } | null;
+  return !!e && e.status === 404 && e.code === 'kid_locked';
+}
+
 export function progressBody(positionSec: number, durationSec: number): { positionMs: number; durationMs: number } | null {
   const pos = Math.round((Number.isFinite(positionSec) ? positionSec : 0) * 1000);
   if (pos < 5000) return null;

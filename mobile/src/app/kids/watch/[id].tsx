@@ -16,7 +16,7 @@ import { formatDuration } from '@/lib/format';
 import { pickSource } from '@/lib/playback';
 import { registerMedia } from '@/lib/mediaRegistry';
 import type { EmbedMessage } from '@/lib/embed';
-import { KC, PROGRESS_EVERY_MS, avatarEmoji, bandKey, clampStars, isTimeUp, leftMin, progressBody } from '@/lib/kids';
+import { KC, PROGRESS_EVERY_MS, avatarEmoji, bandKey, clampStars, isKidLocked, isTimeUp, leftMin, progressBody } from '@/lib/kids';
 import type { KidCard, Talk } from '@/lib/types';
 import { ExternalVideo, PlayerHandle } from '@/components/ExternalVideo';
 import { KButton, KScreen, KTxt, KidVideoCard, starsText } from '@/components/kids/KidUi';
@@ -38,6 +38,7 @@ function Watch({ id }: { id: string }) {
   const list = useAsync(async () => (await kidApi.get<{ talks: KidCard[] }>('/kids/talks').catch(() => ({ talks: [] as KidCard[] }))).talks, [id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   const err = talk.error instanceof ApiError ? talk.error : null;
   const timeUp = !!time?.timeUp || isTimeUp(err);
+  const [gone, setGone] = useState(false); // masquée pendant la lecture : le lecteur est retiré
 
   const frame = (body: React.ReactNode) => <KScreen>{body}</KScreen>;
   const topBar = (
@@ -54,15 +55,15 @@ function Watch({ id }: { id: string }) {
       <KTxt style={{ textAlign: 'center' }} color={KC.text2}>{t('kdTimeUpText')}</KTxt></View></>);
   }
   if (talk.loading && !talk.data) return frame(<>{topBar}<View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><KTxt>…</KTxt></View></>);
-  if (!talk.data || talk.data.locked) {
+  if (!talk.data || talk.data.locked || gone) {
     return frame(<>{topBar}<View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, padding: 24 }}>
       <KTxt style={{ textAlign: 'center' }} color={KC.text2}>{err && err.status !== 404 && err.status !== 403 ? t('common.error') : t('kdUnavailableTalk')}</KTxt>
       {err && err.status !== 404 && err.status !== 403 ? <KButton label={t('common.retry')} variant="soft" onPress={talk.reload} /> : null}</View></>);
   }
-  return <Player talk={talk.data} next={(list.data ?? []).filter((x) => x.id !== id).slice(0, 8)} stars={(list.data ?? []).find((x) => x.id === id)?.stars ?? null} topBar={topBar} locale={locale} kidName={kid?.profile.name ?? ''} />;
+  return <Player onGone={() => setGone(true)} talk={talk.data} next={(list.data ?? []).filter((x) => x.id !== id).slice(0, 8)} stars={(list.data ?? []).find((x) => x.id === id)?.stars ?? null} topBar={topBar} locale={locale} kidName={kid?.profile.name ?? ''} />;
 }
 
-function Player({ talk, next, stars, topBar, locale, kidName }: { talk: Talk; next: KidCard[]; stars: number | null; topBar: React.ReactNode; locale: string; kidName: string }) {
+function Player({ talk, next, stars, topBar, locale, kidName, onGone }: { talk: Talk; next: KidCard[]; stars: number | null; topBar: React.ReactNode; locale: string; kidName: string; onGone: () => void }) {
   const { t, config } = useSession();
   const { kid, kidApi, time } = useKid();
   const src = useMemo(() => pickSource(talk, API_URL, config?.dailymotionPlayerId), [talk, config?.dailymotionPlayerId]);
@@ -83,7 +84,7 @@ function Player({ talk, next, stars, topBar, locale, kidName }: { talk: Talk; ne
 
   const save = () => {
     const b = progressBody(live.current.pos, live.current.dur || talk.durationSeconds || 0);
-    if (b) void kidApi.put(`/kids/progress/${talk.id}`, b).catch(() => { /* hors connexion ou temps écoulé : la prochaine sauvegarde réessaie */ });
+    if (b) void kidApi.put(`/kids/progress/${talk.id}`, b).catch((e) => { if (isKidLocked(e)) onGone(); /* sinon : hors connexion ou temps écoulé, la prochaine sauvegarde réessaie */ });
   };
   useEffect(() => {
     const timer = setInterval(() => { if (live.current.playing) save(); }, PROGRESS_EVERY_MS);

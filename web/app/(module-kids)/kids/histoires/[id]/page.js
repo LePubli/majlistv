@@ -20,7 +20,7 @@ export default function KidsStory() {
     if (!kid) return;
     call(`/kids/stories/${id}`).then((r) => { if (r.ok) setB({ ...r.data, kids: true, resumeId: `kid-${kid.id}-${r.data.id}` }); else setMissing(true); });
   }, [id, call, kid]);
-  useEffect(() => { if (b) { const s = au.savedFor(b.resumeId); setSaved(s ? resumePoint(b.chapters, s) : null); } }, [b, au.index]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (b) { const s = au.savedFor(b.resumeId, b.resume || null); setSaved(s ? resumePoint(b.chapters, s) : null); } }, [b, au.index]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!kid) return null;
   if (missing) return <main className="page kd-page"><p className="soon">{t('awkMissing')}</p><Link className="btn" href="/kids/histoires">{t('awkTitle')}</Link></main>;
   if (!b) return <main className="page kd-page"><p className="meta">…</p></main>;

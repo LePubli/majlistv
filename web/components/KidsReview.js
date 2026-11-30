@@ -38,16 +38,19 @@ function Content({ kind, id, c, t, locale }) {
         {ext && <a className="btn ghost" href={ext} target="_blank" rel="noopener noreferrer">{t('kvrSource').replace('{s}', c.source)}</a>}
       </p>
       <p className="meta">{t('kvrTalkHelp')}</p>
-      {ext && <p className="kdw-warn">{t('kvrExtWarn')}</p>}
+      {c.source === 'dailymotion' ? <p className="kdw-warn">{t('kvrDmWarn')}</p> : ext && <p className="kdw-warn">{t('kvrExtWarn')}</p>}
     </>);
   }
   if (kind === 'quiz') {
-    return (<ol className="kr-quiz">{c.questions.map((q, i) => (
+    return (<>
+      <p className="meta">{t('kvrQuizLang').replace('{l}', langName(c.lang, locale))}</p>
+      <ol className="kr-quiz">{c.questions.map((q, i) => (
       <li key={i}>
-        <p dir="auto" lang={q.lang}><strong>{q.question}</strong> <span className="chip">{langName(q.lang, locale)}</span></p>
+        <p dir="auto" lang={c.lang}><strong>{q.question}</strong></p>
         <ul>{q.options.map((o, j) => <li key={j} dir="auto" className={j === q.correct_index ? 'kr-good' : ''}>{j === q.correct_index ? '✓ ' : ''}{o}</li>)}</ul>
         {q.explanation && <p dir="auto" className="meta">{q.explanation}</p>}
-      </li>))}</ol>);
+      </li>))}</ol>
+    </>);
   }
   if (kind === 'subs') {
     return (<>

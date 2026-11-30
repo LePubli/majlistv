@@ -26,6 +26,11 @@ export function decodeResume(raw) {
     return { cid: v[0], pos: v[1], at: Number.isFinite(v[2]) ? v[2] : 0 };
   } catch { return null; }
 }
+/** Deux reprises (appareil, serveur) : la plus récente gagne (Kids, étape 3 : la reprise de l'enfant est aussi gardée sur le serveur). */
+export const newestResume = (a, b) => (!a ? (b || null) : !b ? a : ((b.at || 0) > (a.at || 0) ? b : a));
+/** Envoi au serveur : au plus toutes les 15 s pendant l'écoute ; tout de suite à la pause, à l'arrêt ou à un saut. */
+export const RESUME_PUSH_MS = 15000;
+export const shouldPushResume = (lastPushAt, now, force) => Boolean(force) || !Number.isFinite(lastPushAt) || now - lastPushAt >= RESUME_PUSH_MS;
 /** Où reprendre : chapitre enregistré s'il existe encore et est jouable (sinon le premier jouable) ; recule de 3 s ; début ou fin proche → début du chapitre. */
 export function resumePoint(chapters, saved) {
   const first = Math.max(0, chapters.findIndex((c) => c.playable));

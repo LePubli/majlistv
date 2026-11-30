@@ -1,5 +1,6 @@
 // Audyn — étape 4 : « Histoires du soir » dans l'espace Kids.
 //  Enfant (jeton enfant) : GET /kids/stories · GET /kids/stories/:id · GET /kids/stories/:id/chapters/:cid/play · POST /kids/stories/ping
+//                         PUT /kids/stories/:id/resume (étape 3 : reprise gardée sur le serveur, par enfant)
 //  Parent : GET|PUT /me/kids/profiles/:id/stories   (minuteur autorisé à l'enfant ? arrêt automatique ?)
 // Les histoires sont ILLIMITÉES : elles ne comptent pas dans la limite quotidienne de l'enfant. Le temps d'écoute est compté à part
 // (kid_story_usage) pour le rapport du parent. Accès complet = contenu ouvert à tous ou parent en formule « Apprentissage » ; sinon aperçu du 1er chapitre.
@@ -69,9 +70,12 @@ export default async function kidsStories(app, { chaptersOf, cover, chapterRow, 
     if (!r) return reply.code(404).send({ error: 'Histoire introuvable' });
     const full = fullAccess(r, await hasLearningTier(c.parent.sub));
     const chapters = await chaptersOf(id);
+    const rs = (await pool.query('SELECT chapter_id, pos, at FROM kid_story_resume WHERE profile_id = $1 AND item_id = $2', [c.profile.id, id])).rows[0];
     return {
       id: r.id, title: r.title, narrator: r.narrator, author: r.author, description: r.description, category: r.category, language: r.language,
       coverUrl: await cover(r), durationSeconds: sumDuration(chapters), ...opts(c.profile),
+      // Reprise de CET enfant (même format que celle gardée sur l'appareil : at en millisecondes)
+      resume: rs ? { cid: rs.chapter_id, pos: rs.pos, at: rs.at.getTime() } : null,
       access: { full, previewSeconds: full ? 0 : await getNumber('mod_audyn_preview_seconds'), learningRequired: r.access === 'learning' },
       chapters: chapters.map((ch, i) => ({ ...chapterRow(ch), playable: full || i === 0 })),
     };
@@ -90,6 +94,22 @@ export default async function kidsStories(app, { chaptersOf, cover, chapterRow, 
     if (fullAccess(r, await hasLearningTier(c.parent.sub))) return { preview: false, url: await presignGet(chapters[idx].audio_key), expiresIn: 3600 };
     if (idx !== 0) return reply.code(403).send({ error: "Cette suite est réservée à la formule « Apprentissage » du parent", code: 'learning_required' });
     return { preview: true, url: `/audyn/${id}/chapters/${cid}/preview`, limitSeconds: await getNumber('mod_audyn_preview_seconds') };
+  });
+
+  // Reprise : position de l'enfant dans cette histoire (enregistrée pendant l'écoute, toutes les 15 s au plus, et à la pause).
+  const resumeBody = z.object({ cid: z.guid(), pos: z.number().min(0).max(86400) }).strict();
+  app.put('/kids/stories/:id/resume', { ...kidAuth, config: { kidOk: true, rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const b = resumeBody.parse(req.body ?? {});
+    if (!(await item(id))) return reply.code(404).send({ error: 'Histoire introuvable' });
+    const { rowCount } = await pool.query(
+      `INSERT INTO kid_story_resume(profile_id, item_id, chapter_id, pos, at)
+         SELECT $1, $2, ch.id, $4, now() FROM audyn_chapters ch WHERE ch.id = $3 AND ch.item_id = $2
+       ON CONFLICT (profile_id, item_id) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, pos = EXCLUDED.pos, at = now()`,
+      [c.profile.id, id, b.cid, Math.round(b.pos)]);
+    if (!rowCount) return reply.code(404).send({ error: 'Chapitre introuvable' });
+    return { ok: true };
   });
 
   // « Ping » du lecteur (toutes les 30 s pendant l'écoute) : temps d'écoute des histoires, compté à part.

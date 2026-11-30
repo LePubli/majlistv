@@ -2,6 +2,7 @@
 // Studio → onglet « Quiz » d'une vidéo : activation, génération par l'IA, relecture et ajout de questions.
 import { useCallback, useEffect, useState } from 'react';
 import QuizQuestion, { QuestionForm } from './QuizQuestion';
+import QuizTranslations from './QuizTranslations';
 
 export default function QuizEditor({ id, t, call }) {
   const [d, setD] = useState(null);
@@ -106,6 +107,8 @@ export default function QuizEditor({ id, t, call }) {
         {list('approved', t('qzApproved'), true)}
         {list('rejected', t('qzRejected'), false)}
       </section>
+
+      <QuizTranslations id={id} d={d} t={t} call={call} reload={load} />
     </>
   );
 }

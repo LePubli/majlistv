@@ -332,7 +332,7 @@ Tests : `python3 api/tests/test_kids_review.py` (les autres tests Kids utilisent
 | Vidéo recachée par « Copier chez nous » | Comportement conservé | Le fichier n'est plus le même : la revalidation reste demandée. Avertissement avant la copie, motif « Copié chez nous » ensuite. |
 | Organisateur non prévenu ; écran en français seul | Réglée | Message dans le Studio (tableau de bord, contenus, séries, collections, fiche) avec la liste des contenus en attente. Écran de validation et message en français, anglais et arabe. |
 
-**Limites qui restent.**
+**Limites qui restent.** Plusieurs sont traitées à l'étape 3 (Dailymotion, réglage « vidéos copiées chez nous », voile du lecteur, contrôle quotidien, arrêt après « Masquer ») : voir « Mejliss Kids, étape 3 ».
 - Les coupures de sous-titres YouTube reposent sur une méthode que YouTube ne documente pas (`unloadModule`). Elles n'ont pas été essayées avec le vrai lecteur : à vérifier sur appareil.
 - Dailymotion : ses sous-titres ne sont pas coupés.
 - Sur le site, la barre d'origine de Vimeo reste ; seule la piste est coupée.
@@ -366,3 +366,62 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 **Exemples.**
 - L'administrateur renomme un univers : sa tuile disparaît de l'espace enfant, les vidéos restent. Il le valide dans « À valider » : la tuile revient.
 - Un organisateur ouvre sa vidéo dans le Studio : « Mejliss Kids : ce contenu attend une validation ».
+
+## Mejliss Kids, étape 3 : histoires, quiz FR / EN / AR, rapport et vidéos externes (30/11)
+
+**Description.**
+- **Histoires du soir** : la reprise de l'enfant est gardée sur le serveur (table `kid_story_resume`), en plus de l'appareil. Il reprend son histoire sur le site, le téléphone ou la télé ; la position la plus récente gagne. Envoi au plus toutes les 15 s pendant l'écoute, tout de suite à la pause et à l'arrêt.
+- **Quiz des enfants en français, anglais et arabe** : l'enfant reçoit le quiz dans sa langue si elle est validée, sinon dans une autre langue validée (avec la phrase « Ce quiz n'existe pas encore dans ta langue : il est en … »). Les traductions sont rangées à part (`quiz_translations`) : le quiz adulte, les révisions et les cartes mémoire ne changent pas.
+  - Studio → vidéo → Quiz → « Quiz des enfants : autres langues » : bouton « Traduire en anglais / arabe / français » (l'IA du service translator traduit les questions **validées**), puis relecture de chaque traduction (Valider, Corriger, Rejeter, Supprimer). Les réponses gardent l'ordre de l'original : la bonne réponse ne bouge pas.
+  - Validation Kids : le quiz se valide **par langue** (une ligne « Quiz · anglais », « Quiz · français »…). Une question d'origine modifiée remet toutes les langues « à valider » et ses traductions « à relire » ; une traduction modifiée ne touche que sa langue.
+- **Rapport du parent** (site et application) : tuile « Histoires du soir » avec les minutes d'écoute (elles n'étaient que dans l'e-mail).
+- **Vidéos externes et enfants** :
+  - Dailymotion n'est **jamais** montré aux enfants (ses sous-titres ne peuvent pas être coupés) ; « Copier cette vidéo chez nous » le rend possible.
+  - Réglage **Admin → Paramètres → Espace enfants → « Kids : vidéos copiées chez nous uniquement »** (désactivé au départ) : activé, YouTube, Vimeo, archive.org et les shorts YouTube disparaissent de l'espace enfant tant qu'ils ne sont pas copiés chez nous. C'est la seule protection sûre à 100 %.
+  - Lecteur enfant du site (YouTube et Vimeo) : avant la lecture, le haut et le bas de la vidéo sont couverts (titre, chaîne, logo, « Regarder sur YouTube ») ; seul le centre lance la vidéo. Ensuite, le voile couvre tout. Vimeo reçoit aussi notre barre de commandes.
+  - Application (téléphone et télé) : voile sur tout le lecteur (un toucher = lecture / pause) et navigation limitée aux adresses du lecteur : une page YouTube (`/watch`, chaîne) ou Vimeo ne peut plus s'ouvrir.
+  - Contrôle quotidien sur la plateforme (transcripteur, `kid_watch.py`) : la durée de chaque vidéo externe visible des enfants est relue une fois par jour ; si elle change de plus de 2 s, la vidéo redevient « à valider » (motif « Changée sur sa plateforme ») et disparaît de l'espace enfant.
+  - Vidéo masquée pendant la lecture : la sauvegarde de progression suivante (toutes les 10 s) répond `kid_locked` ; le site, le téléphone et la télé arrêtent la vidéo et affichent « vidéo indisponible ».
+
+**Limites.**
+- Les coupures et le voile n'ont pas été essayés avec les vrais lecteurs YouTube et Vimeo (inaccessibles depuis mon environnement) ni sur un vrai téléphone ou une vraie télé : essais avec un faux lecteur seulement.
+- Sur le site, avant la première lecture, le centre de la vidéo reste touchable (geste demandé par les téléphones) : si YouTube y place un lien, il reste accessible.
+- Vimeo : `controls=0` n'est respecté que pour les comptes payants du propriétaire de la vidéo ; sinon la barre de Vimeo reste visible mais couverte par le voile après la première lecture.
+- Contrôle quotidien : une vidéo remplacée par une autre de même durée (à 2 s près) n'est pas repérée ; une plateforme qui bloque le serveur ou ne donne pas la durée n'est pas contrôlée (rien n'est caché, nouvel essai le lendemain). Après une validation, la durée de référence est notée au contrôle suivant.
+- Après « Masquer », la lecture s'arrête au plus 10 s après (à la sauvegarde suivante), et seulement si la vidéo joue depuis au moins 5 s.
+- La traduction des questions n'a pas été essayée avec la vraie IA (Claude ou DeepSeek) : essais avec une IA factice. Les traductions sont toujours relues par une personne.
+- Le quiz adulte reste dans sa langue d'origine (non demandé).
+- L'application ne voit les changements qu'après sa mise à jour (voir ci-dessous).
+
+**Prérequis.** Aucune variable. Migrations au démarrage de l'API : `143_kids_step3.sql` et `audyn/010_kid_story_resume.sql`. Les validations de quiz déjà faites sont reprises pour chaque langue de leurs questions. Une IA réglée pour les résumés (Admin → Paramètres → Résumés et chapitres) est nécessaire pour traduire.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy, dans cet ordre : `majlistv-api` (migrations), `majlistv-web`, `majlistv-translator` (traduction des questions), `majlistv-transcriber` (contrôle quotidien). Worker, dubbing, search et storage ne changent pas. Puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (fichiers `mobile/`) et publie la mise à jour.
+
+**Debug.**
+- Quiz resté en français pour un enfant anglophone : Studio → Quiz → « autres langues » (traductions validées ?), puis Admin → Kids & familles → Validation, type « Quiz », langue anglais.
+- Traduction en échec : message affiché dans le Studio ; journal du traducteur :
+```
+docker logs --tail 100 dockpanel-git-majlistv-translator 2>&1 | grep quiz-tr
+```
+- Contrôle quotidien des vidéos externes :
+```
+docker logs --tail 200 dockpanel-git-majlistv-transcriber 2>&1 | grep "\[kids "
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select id, source, ext_duration_s, ext_checked_at from talks where cardinality(kids_bands) > 0 and source <> '"'"'upload'"'"' order by ext_checked_at desc nulls last limit 20"'
+```
+- Reprise des histoires :
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select profile_id, item_id, pos, at from kid_story_resume order by at desc limit 20"'
+```
+- Tests : `python3 api/tests/test_kids_step3.py`, `node web/tests/kids_step3.mjs`, `npm run check --prefix mobile`.
+
+**Exemples.**
+- Lina (profil en anglais) ouvre le quiz d'une vidéo dont seul le français est validé : elle le reçoit en français avec la phrase « This quiz isn't in your language yet: it's in French. ». Après traduction, relecture et validation de l'anglais, elle le reçoit en anglais.
+- Yacine écoute une histoire sur la tablette, s'arrête au chapitre 2 ; le soir, sur la télé, « Reprendre » repart au chapitre 2.
+- Une vidéo Vimeo est raccourcie par son auteur : le lendemain, elle disparaît de l'espace enfant et apparaît dans « À valider » avec le motif « Changée sur sa plateforme ».

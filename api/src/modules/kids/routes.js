@@ -20,6 +20,7 @@ import { bandOkSql } from '../../taxonomy.js';
 import { catalogSql, timeState, addPing, kidReport, MIN_LIMIT, MAX_LIMIT } from '../../kidsControl.js';
 import { sendReportNow } from '../../kidsReportMailer.js';
 import { pendingFor } from './pending.js';
+import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
 import { starsOf, starTotal, awardBadges, recordKidAttempt, KID_BADGES, KID_QUESTIONS } from '../../kidsLearning.js';
 
 export const BANDS = ['3-5', '6-8', '9-12', '13-15'];
@@ -42,8 +43,10 @@ export async function kidCanSee(profile, talkId) {
   return rowCount > 0;
 }
 
-// Le quiz d'une vidéo se valide à part de la vidéo (verrou de validation, migration 141).
-const quizValidated = async (talkId) => (await pool.query("SELECT kid_ok('quiz', $1) AS ok", [talkId])).rows[0].ok;
+// Le quiz d'une vidéo se valide à part de la vidéo, LANGUE PAR LANGUE (verrou de validation, migrations 141 et 143) : voir kidQuizSql.js.
+// Le quiz est-il proposé à l'enfant (au moins une langue validée avec assez de questions) ?
+const kidHasQuizSql = (T, minQ) => `EXISTS (SELECT 1 FROM kid_reviews kr_ WHERE kr_.kind = 'quiz' AND kr_.item_id = ${T} AND kr_.status <> 'pending'
+  AND (SELECT count(*) FROM (${kidQuizSql(T, 'kr_.lang')}) x_) >= ${minQ})`;
 
 // Le parent peut-il utiliser Kids ? Abonnement en cours (Mejliss ou Apprentissage) ou compte administrateur.
 export async function parentAllowed(userId, role) {
@@ -193,7 +196,7 @@ export default async function kidsRoutes(app) {
       `SELECT t.id, t.title, t.speaker, t.language, t.access, t.source, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds",
               t.poster_key, t.external_thumb, t.featured, left(regexp_replace(t.description, '\\s+', ' ', 'g'), 140) AS summary,
               COALESCE(k.completed, false) AS completed, COALESCE(k.position_ms, 0) AS "positionMs",
-              (COALESCE(t.quiz_enabled, $5::boolean) AND (SELECT count(*) FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved') >= $6 AND kid_ok('quiz', t.id)) AS "hasQuiz",
+              (COALESCE(t.quiz_enabled, $5::boolean) AND ${kidHasQuizSql('t.id', '$6')}) AS "hasQuiz",
               (SELECT max(stars) FROM kid_quiz_attempts a WHERE a.profile_id = $1 AND a.talk_id = t.id) AS stars
          FROM talks t LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
         WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 7)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
@@ -228,41 +231,48 @@ export default async function kidsRoutes(app) {
   const learningOf = (c) => hasLearningTier(c.parent.sub);
 
   // Questions d'un quiz pour l'enfant : 5 au plus, jamais les réponses. Le tirage change à chaque essai.
-  async function kidQuestions(profile, talkId) {
+  // lang : langue d'affichage de l'enfant (fr, en, ar) ; le quiz est servi dans cette langue si elle est validée.
+  async function kidQuestions(profile, talkId, wanted) {
     if (!(await kidCanSee(profile, talkId))) return null;
     const minQ = await getNumber('quiz_min_questions');
     const meta = (await pool.query(
-      `SELECT COALESCE(t.quiz_enabled, $2::boolean) AS on, (SELECT count(*) FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved')::int AS n,
-              (SELECT count(*) FROM kid_quiz_attempts a WHERE a.profile_id = $3 AND a.talk_id = t.id)::int AS tries
+      `SELECT COALESCE(t.quiz_enabled, $2::boolean) AS on, (SELECT count(*) FROM kid_quiz_attempts a WHERE a.profile_id = $3 AND a.talk_id = t.id)::int AS tries
          FROM talks t WHERE t.id = $1`, [talkId, isOn(await getSetting('quiz_default_enabled')), profile.id])).rows[0];
-    if (!meta || !meta.on || meta.n < minQ || !(await quizValidated(talkId))) return null;
+    if (!meta || !meta.on) return null;
+    const lang = await kidQuizLang(talkId, wanted, minQ);
+    if (!lang) return null;
     const { rows } = await pool.query(
-      `SELECT id, question, options, correct_index, explanation, evidence_ms FROM quiz_questions WHERE talk_id = $1 AND status = 'approved'
-        ORDER BY md5(id::text || $2::text) LIMIT ${KID_QUESTIONS}`, [talkId, String(meta.tries)]);
-    return rows.sort((a, b) => (a.evidence_ms ?? 1e9) - (b.evidence_ms ?? 1e9));
+      `SELECT * FROM (${kidQuizSql('$1', '$3')}) x ORDER BY md5(x.id::text || $2::text) LIMIT ${KID_QUESTIONS}`, [talkId, String(meta.tries), lang]);
+    return { lang, questions: rows.sort((a, b) => (a.evidence_ms ?? 1e9) - (b.evidence_ms ?? 1e9)) };
   }
+  const langQuery = z.object({ lang: z.enum(QUIZ_LANGS).optional().catch(undefined) });
 
   app.get('/kids/talks/:id/quiz', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { id } = idSchema.parse(req.params);
+    const { lang } = langQuery.parse(req.query ?? {});
     if ((await timeState(c.profile)).timeUp) return reply.code(403).send({ error: "C'est fini pour aujourd'hui", code: 'kid_time_up' });
-    const qs = await kidQuestions(c.profile, id);
+    const qs = await kidQuestions(c.profile, id, lang || 'fr');
     if (!qs) return reply.code(404).send({ error: "Pas de quiz pour cette vidéo", code: 'no_quiz' });
-    return { questions: qs.map((q) => ({ id: q.id, question: q.question, options: q.options })) };
+    return { lang: qs.lang, questions: qs.questions.map((q) => ({ id: q.id, question: q.question, options: q.options })) };
   });
 
-  const submitBody = z.object({ answers: z.array(z.object({ questionId: z.guid(), index: z.number().int().min(0).max(3) })).min(1).max(KID_QUESTIONS) });
+  const submitBody = z.object({
+    answers: z.array(z.object({ questionId: z.guid(), index: z.number().int().min(0).max(3) })).min(1).max(KID_QUESTIONS),
+    lang: z.enum(QUIZ_LANGS).optional(), // langue reçue avec les questions (explications dans la même langue)
+  });
   app.post('/kids/talks/:id/quiz/submit', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { id } = idSchema.parse(req.params);
     const b = submitBody.parse(req.body ?? {});
     if ((await timeState(c.profile)).timeUp) return reply.code(403).send({ error: "C'est fini pour aujourd'hui", code: 'kid_time_up' });
     if (!(await kidCanSee(c.profile, id))) return reply.code(404).send({ error: 'Vidéo introuvable', code: 'kid_locked' });
-    if (!(await quizValidated(id))) return reply.code(404).send({ error: "Pas de quiz pour cette vidéo", code: 'no_quiz' });
+    const lang = await kidQuizLang(id, b.lang || 'fr', 1);
+    if (!lang || (b.lang && lang !== b.lang)) return reply.code(404).send({ error: "Pas de quiz pour cette vidéo", code: 'no_quiz' });
     const ids = [...new Set(b.answers.map((a) => a.questionId))];
     if (ids.length !== b.answers.length) return reply.code(400).send({ error: 'Réponses en double' });
     const { rows } = await pool.query(
-      `SELECT id, correct_index, explanation, evidence_ms FROM quiz_questions WHERE talk_id = $1 AND status = 'approved' AND id = ANY($2::uuid[])`, [id, ids]);
+      `SELECT * FROM (${kidQuizSql('$1', '$3')}) x WHERE x.id = ANY($2::uuid[])`, [id, ids, lang]);
     if (rows.length !== ids.length) return reply.code(400).send({ error: 'Question inconnue' });
     const byId = new Map(rows.map((r) => [r.id, r]));
     const results = b.answers.map((a) => {
@@ -298,7 +308,7 @@ export default async function kidsRoutes(app) {
         `SELECT t.id, t.title, t.speaker, t.source, t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb
            FROM kid_revision r JOIN talks t ON t.id = r.talk_id
           WHERE r.profile_id = $1 AND r.due_on IS NOT NULL AND r.due_on <= (now() AT TIME ZONE 'Europe/Paris')::date
-            AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND kid_ok('quiz', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
+            AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND kid_quiz_ok(t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
           ORDER BY r.due_on LIMIT 6`, [c.profile.id, c.profile.band, open, c.profile.catalog_mode]);
       for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; }
       out.due = rows;

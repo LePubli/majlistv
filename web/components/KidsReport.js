@@ -39,6 +39,7 @@ export default function KidsReport({ hasProfiles }) {
                 <>
                   <div className="kd-tiles">
                     <Tile label={t('krTime')} value={fmtMin(p.minutes, t)} />
+                    {p.storyMinutes > 0 && <Tile label={t('krStories')} value={fmtMin(p.storyMinutes, t)} />}
                     <Tile label={t('krVideos')} value={p.watched} />
                     <Tile label={t('krQuizzes')} value={p.quizzes} />
                     {p.quizzes > 0 && <Tile label={t('krAvg')} value={`${p.avgPercent} %`} />}

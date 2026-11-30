@@ -1119,6 +1119,34 @@ def description_loop():
             time.sleep(60)
 
 
+def kid_watch_loop():
+    """Vidéos externes visibles des enfants : contrôle quotidien de leur durée sur la plateforme (kid_watch.py, migration 143)."""
+    import kid_watch
+    conn = None
+    while not stopping:
+        try:
+            if conn is None or conn.closed:
+                conn = psycopg2.connect(**conn_params(DATABASE_URL))
+                conn.autocommit = True
+
+            def local_query(sql, params=None, fetch=False):
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute(sql, params)
+                    return cur.fetchall() if fetch else cur.rowcount
+
+            work = os.path.join(WORK_DIR, "kidwatch")
+            os.makedirs(work, exist_ok=True)
+            opts = dict(external_options(work), skip_download=True)
+            done = kid_watch.run_once(local_query, opts, log)
+            time.sleep(12 if done else 600)
+        except (psycopg2.errors.UndefinedColumn, psycopg2.errors.UndefinedFunction):
+            time.sleep(300)  # migration 143 de l'API pas encore passée
+        except Exception as err:  # noqa: BLE001
+            log("Contrôle Kids : erreur :", err)
+            conn = None
+            time.sleep(60)
+
+
 def audyn_import_loop():
     conn = None
     requeued = False
@@ -1297,6 +1325,7 @@ def main():
     threading.Thread(target=audyn_import_loop, daemon=True).start()
     threading.Thread(target=shorts_copy_loop, daemon=True).start()
     threading.Thread(target=description_loop, daemon=True).start()
+    threading.Thread(target=kid_watch_loop, daemon=True).start()
     threading.Thread(target=live_loop, daemon=True).start()
     threading.Thread(target=watch_loop, daemon=True).start()
     log(f"Transcripteur prêt (modèle {MODEL_NAME}, {THREADS} threads).")

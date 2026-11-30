@@ -818,6 +818,15 @@ iframe.hc-video { width: 177.78%; height: 100%; margin-inline-start: -38.89%; } 
 .qz-talk { margin: 0; }
 .qz-q { font-size: 1.02rem; line-height: 1.4; }
 .qz-origin.ai { color: var(--accent); border-color: var(--accent); }
+[data-testid='quiz-translations'] { grid-template-columns: minmax(0, 1fr); }
+[data-testid='quiz-translations'] .qz-card { min-width: 0; }
+[data-testid='quiz-translations'] .panel-actions { flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+[data-testid='quiz-translations'] .qz-gen .btn { white-space: normal; text-align: center; }
+.qtr-src { margin: 0; color: var(--text-2); }
+.qtr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.qtr-tags .chip.ok { color: var(--ok); border-color: var(--ok); }
+.qtr-tags .chip.warn { color: var(--accent); border-color: var(--accent); }
+.qz-opts li.qz-ok { color: var(--ok); font-weight: 600; }
 .qz-opts { margin: 0; padding-inline-start: 24px; display: grid; gap: 4px; color: var(--text-2); }
 .qz-opts li.right { color: var(--text); font-weight: 600; }
 .qz-expl { margin: 0; color: var(--text-2); font-size: .93rem; }
@@ -4411,6 +4420,10 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .ext-player.kidc .ext-sub { bottom: calc(52px + 6%); }
 .kdc-veil { position: absolute; inset: 0 0 52px 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; color: #fff; font-size: 56px; }
 .kdc-veil.paused { background: rgba(0,0,0,.82); }
+/* Avant la lecture : haut et bas de la vidéo couverts (liens vers la plateforme), centre libre pour le bouton de lecture du lecteur. */
+.kdc-shield { position: absolute; inset-inline: 0; z-index: 1; background: transparent; }
+.kdc-top { top: 0; height: 22%; }
+.kdc-bottom { bottom: 52px; height: 20%; }
 .kdc-bar { position: absolute; inset-inline: 0; bottom: 0; height: 52px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #000; color: #fff; }
 .kdc-bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 16px; cursor: pointer; }
 .kdc-bar button:disabled { opacity: .45; cursor: default; }

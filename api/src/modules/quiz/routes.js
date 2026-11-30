@@ -13,6 +13,7 @@ import { viaChannel } from '../../channelAccess.js'; // droits par chaîne (prop
 import { learningBrief } from '../../learning.js';
 import { recordAttempt } from '../../revision.js';
 import { featureOn } from '../../features.js';
+import { QUIZ_LANGS } from '../../kidQuizSql.js';
 
 const idSchema = z.object({ id: z.guid() });
 const qidSchema = z.object({ qid: z.guid() });
@@ -131,7 +132,9 @@ export default async function quizRoutes(app) {
     const questions = qs.rows.map(shape);
     const approved = questions.filter((q) => q.status === 'approved').length;
     const j = job.rows[0];
+    const tr = await translationsOf(id, questions);
     return {
+      ...tr,
       lang: sourceOf(t), transcriptReady: t.transcript_status === 'ready',
       override: t.quiz_enabled, defaultEnabled: isOn(def), enabled: t.quiz_enabled ?? isOn(def),
       ...lim, approved, drafts: questions.filter((q) => q.status === 'draft').length,
@@ -149,6 +152,96 @@ export default async function quizRoutes(app) {
     if (!t) return;
     await pool.query('UPDATE talks SET quiz_enabled = $2 WHERE id = $1', [id, enabled]);
     return { ok: true, override: enabled, enabled: enabled ?? isOn(await getSetting('quiz_default_enabled')) };
+  });
+
+  // ------------------------------------------------------------------ Traductions (quiz des enfants en FR / EN / AR, étape Kids 3)
+  // Rangées à part des questions d'origine : le quiz adulte, les révisions et les cartes mémoire ne changent pas.
+  // L'IA (service translator) traduit les questions VALIDÉES ; chaque traduction est relue ici, puis la langue est validée
+  // pour les enfants dans Admin → Kids & familles → Validation des contenus.
+  const shapeTr = (r) => ({ id: r.id, questionId: r.question_id, lang: r.lang, question: r.question, options: r.options, explanation: r.explanation,
+    origin: r.origin, status: r.status, stale: r.stale, reviewedAt: r.reviewed_at, updatedAt: r.updated_at });
+  async function translationsOf(talkId, questions) {
+    const [rows, jobs] = await Promise.all([
+      pool.query(`SELECT tr.* FROM quiz_translations tr JOIN quiz_questions q ON q.id = tr.question_id
+                   WHERE tr.talk_id = $1 ORDER BY tr.lang, q.evidence_ms NULLS LAST, q.created_at, q.id`, [talkId]),
+      pool.query('SELECT lang, status, produced, error, updated_at FROM quiz_translate_jobs WHERE talk_id = $1 ORDER BY lang', [talkId]),
+    ]);
+    const approved = questions.filter((q) => q.status === 'approved');
+    const own = new Set(approved.map((q) => String(q.lang || '').toLowerCase().split('-')[0]));
+    return {
+      trLangs: QUIZ_LANGS.filter((l) => approved.some((q) => String(q.lang || '').toLowerCase().split('-')[0] !== l)),
+      ownLangs: [...own],
+      translations: rows.rows.map(shapeTr),
+      trJobs: jobs.rows.map((r) => ({ lang: r.lang, status: r.status, produced: r.produced, error: r.error, updatedAt: r.updated_at })),
+    };
+  }
+
+  // Demande de traduction des questions validées dans une langue (celles déjà traduites ne sont pas refaites).
+  app.post('/talks/:id/studio/quiz/translate', organizer, async (req, reply) => {
+    const { id } = idSchema.parse(req.params);
+    const { lang } = z.object({ lang: z.enum(QUIZ_LANGS) }).parse(req.body ?? {});
+    const t = await ownedTalk(req, reply, id);
+    if (!t) return;
+    const n = (await pool.query(
+      `SELECT count(*)::int AS n FROM quiz_questions q WHERE q.talk_id = $1 AND q.status = 'approved' AND quiz_lang(q.lang) <> $2`, [id, lang])).rows[0].n;
+    if (!n) return reply.code(409).send({ error: 'Aucune question validée à traduire dans cette langue', code: 'nothing' });
+    const cur = (await pool.query('SELECT status FROM quiz_translate_jobs WHERE talk_id = $1 AND lang = $2', [id, lang])).rows[0];
+    if (cur && ['pending', 'processing'].includes(cur.status)) return reply.code(409).send({ error: 'Une traduction est déjà en cours', code: 'busy' });
+    await pool.query(
+      `INSERT INTO quiz_translate_jobs(talk_id, lang) VALUES ($1, $2)
+       ON CONFLICT (talk_id, lang) DO UPDATE SET status = 'pending', produced = 0, error = NULL, attempts = 0, created_at = now(), updated_at = now()`, [id, lang]);
+    return reply.code(202).send({ ok: true });
+  });
+
+  async function ownedTranslation(req, reply, tid) {
+    const { rows } = await pool.query(
+      `SELECT tr.*, q.options AS src_options, q.status AS src_status, t.organizer_id FROM quiz_translations tr
+         JOIN quiz_questions q ON q.id = tr.question_id JOIN talks t ON t.id = tr.talk_id WHERE tr.id = $1`, [tid]);
+    const r = rows[0];
+    if (!r || (req.user.role !== 'admin' && r.organizer_id !== req.user.sub && !(await viaChannel(req.user, r.talk_id)))) {
+      reply.code(404).send({ error: 'Traduction introuvable' });
+      return null;
+    }
+    return r;
+  }
+  const tidSchema = z.object({ tid: z.guid() });
+  const trPatch = z.object({
+    question: z.string().trim().min(5).max(500).optional(),
+    options: optionsSchema.optional(),
+    explanation: z.string().trim().max(1000).optional(),
+    status: z.enum(['draft', 'approved', 'rejected']).optional(),
+  }).strict().refine((b) => Object.keys(b).length > 0, { message: 'Rien à modifier' });
+
+  app.patch('/studio/quiz/translations/:tid', organizer, async (req, reply) => {
+    const { tid } = tidSchema.parse(req.params);
+    const b = trPatch.parse(req.body ?? {});
+    const r = await ownedTranslation(req, reply, tid);
+    if (!r) return;
+    const next = { question: b.question ?? r.question, options: b.options ?? r.options, explanation: b.explanation ?? r.explanation, status: b.status ?? r.status };
+    // Même nombre de réponses que la question d'origine : la bonne réponse garde sa place.
+    if (next.options.length !== r.src_options.length) return reply.code(400).send({ error: `La traduction doit avoir ${r.src_options.length} réponses, dans le même ordre que l'original` });
+    const bad = checkOptions(next.options, 0);
+    if (bad) return reply.code(400).send({ error: bad });
+    if (next.status === 'approved' && !next.explanation.trim()) return reply.code(400).send({ error: "Ajoutez l'explication traduite" });
+    if (next.status === 'approved' && r.src_status !== 'approved') return reply.code(409).send({ error: "La question d'origine n'est pas validée" });
+    const reviewed = b.status !== undefined && b.status !== r.status;
+    const { rows } = await pool.query(
+      `UPDATE quiz_translations SET question = $2, options = $3, explanation = $4, status = $5,
+              origin = CASE WHEN $6 THEN 'manual' ELSE origin END,
+              stale = CASE WHEN $5 = 'approved' THEN false ELSE stale END,
+              reviewed_by = CASE WHEN $7 THEN $8::uuid ELSE reviewed_by END, reviewed_at = CASE WHEN $7 THEN now() ELSE reviewed_at END, updated_at = now()
+        WHERE id = $1 RETURNING *`,
+      [tid, next.question, JSON.stringify(next.options), next.explanation, next.status,
+        b.question !== undefined || b.options !== undefined || b.explanation !== undefined, reviewed, req.user.sub]);
+    return shapeTr(rows[0]);
+  });
+
+  app.delete('/studio/quiz/translations/:tid', organizer, async (req, reply) => {
+    const { tid } = tidSchema.parse(req.params);
+    const r = await ownedTranslation(req, reply, tid);
+    if (!r) return;
+    await pool.query('DELETE FROM quiz_translations WHERE id = $1', [tid]);
+    return reply.code(204).send();
   });
 
   // ------------------------------------------------------------------ Génération (reprise par le service translator)

@@ -115,3 +115,4 @@ test_default_images.py
 test_category_images.py
 test_premium_tier.py
 test_kids_review.py
+test_kids_step3.py

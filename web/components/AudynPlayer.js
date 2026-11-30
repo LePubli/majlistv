@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import Link from 'next/link';
 import { useQuranPlayer } from './QuranPlayer';
 import {
-  NO_TIMER, decodeResume, encodeResume, fmtClock, nextPlayable, nextSpeed, prevPlayable, resumeKey, resumePoint, seekTarget, shouldSaveResume,
+  NO_TIMER, decodeResume, encodeResume, newestResume, shouldPushResume, fmtClock, nextPlayable, nextSpeed, prevPlayable, resumeKey, resumePoint, seekTarget, shouldSaveResume,
   sleepTick, startSleep,
 } from '../lib/audyn';
 
@@ -45,11 +45,19 @@ export function AudynPlayerProvider({ children, t, call }) {
   };
   const freeBlob = () => { if (blobUrl.current) { URL.revokeObjectURL(blobUrl.current); blobUrl.current = null; } };
 
-  const save = useCallback((pos) => {
+  const lastPush = useRef(NaN);
+  const save = useCallback((pos, force = false) => {
     const s = stRef.current; const ch = s.book?.chapters[s.index];
     if (!s.book || !ch || s.preview) return;
-    lastSaved.current = pos; writeSaved(rid(s.book), { cid: ch.id, pos, at: Date.now() });
-  }, []);
+    const now = Date.now();
+    lastSaved.current = pos; writeSaved(rid(s.book), { cid: ch.id, pos, at: now });
+    // Histoires du soir : la reprise de l'enfant est aussi gardée sur le serveur (autre appareil, navigateur vidé).
+    const a = audioRef.current;
+    if (s.book.kids && shouldPushResume(lastPush.current, now, force || !a || a.paused)) {
+      lastPush.current = now;
+      call(`/kids/stories/${s.book.id}/resume`, { method: 'PUT', body: JSON.stringify({ cid: ch.id, pos: Math.max(0, Math.round(pos)) }) }).catch(() => {});
+    }
+  }, [call]);
 
   const media = (book, ch) => {
     try {
@@ -101,17 +109,18 @@ export function AudynPlayerProvider({ children, t, call }) {
   }, [call, patch]);
 
   const open = useCallback(async (book, index = 0, pos = 0) => {
-    quran.stop(); retries.current = 0; lastSaved.current = NaN;
+    quran.stop(); retries.current = 0; lastSaved.current = NaN; lastPush.current = NaN;
     // Arrêt automatique réglé par le parent (histoires du soir) : démarre avec la lecture.
     const tm = book.kids && book.autoStopMin ? startSleep(book.autoStopMin, Date.now()) : NO_TIMER;
     patch({ timer: tm, timerLeftMs: tm.endAt ? tm.endAt - Date.now() : null });
     await load(book, index, pos, true);
   }, [load, patch, quran]);
-  const savedFor = useCallback((id) => readSaved(id), []);
-  const openResume = useCallback(async (book) => { const rp = resumePoint(book.chapters, readSaved(rid(book))); await open(book, rp.index, rp.pos); }, [open]);
+  // server : reprise renvoyée par le serveur (histoires du soir) ; la plus récente des deux gagne.
+  const savedFor = useCallback((id, server = null) => newestResume(readSaved(id), server), []);
+  const openResume = useCallback(async (book) => { const rp = resumePoint(book.chapters, newestResume(readSaved(rid(book)), book.resume || null)); await open(book, rp.index, rp.pos); }, [open]);
 
   const stop = useCallback(() => {
-    token.current += 1; retries.current = 0; save(stRef.current.pos);
+    token.current += 1; retries.current = 0; save(stRef.current.pos, true);
     const a = audioRef.current; if (a) { a.pause(); a.volume = 1; a.removeAttribute('src'); a.load(); }
     freeBlob(); loaded.current = null; setDark(false);
     try { if ('mediaSession' in navigator) { navigator.mediaSession.playbackState = 'none'; navigator.mediaSession.metadata = null; } } catch { /* ignoré */ }
@@ -212,7 +221,7 @@ export function AudynPlayerProvider({ children, t, call }) {
 
   // Enregistre aussi la position quand l'onglet se ferme / passe en arrière-plan
   useEffect(() => {
-    const f = () => { if (stRef.current.book) save(stRef.current.pos); };
+    const f = () => { if (stRef.current.book) save(stRef.current.pos, true); };
     window.addEventListener('pagehide', f); document.addEventListener('visibilitychange', f);
     return () => { window.removeEventListener('pagehide', f); document.removeEventListener('visibilitychange', f); };
   }, [save]);

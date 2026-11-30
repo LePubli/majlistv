@@ -29,7 +29,7 @@ export default function KidsStory() {
   const book = d.data;
   useEffect(() => {
     if (!book) return;
-    void au.savedFor(audynResumeId(book)).then((s) => setSaved(s ? resumePoint(book.chapters, s as never) : null));
+    void au.savedFor(audynResumeId(book), book.resume ?? null).then((s) => setSaved(s ? resumePoint(book.chapters, s as never) : null));
   }, [book?.id, au.index]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!kid) return <Redirect href="/kids" />;
 

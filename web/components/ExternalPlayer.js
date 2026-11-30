@@ -197,7 +197,7 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
       loadScript('https://player.vimeo.com/api/player.js', () => Boolean(window.Vimeo && window.Vimeo.Player)).then(() => {
         if (!alive) return;
         const frame = document.createElement('iframe');
-        frame.src = `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?dnt=1&title=0&byline=0&portrait=0${auto.current ? '&autoplay=1' : ''}${start.current ? `#t=${Math.floor(start.current)}s` : ''}`;
+        frame.src = `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?dnt=1&title=0&byline=0&portrait=0${kid ? '&controls=0&keyboard=0' : ''}${auto.current ? '&autoplay=1' : ''}${start.current ? `#t=${Math.floor(start.current)}s` : ''}`;
         frame.allow = 'autoplay; fullscreen; picture-in-picture';
         frame.allowFullscreen = true;
         frame.title = title || 'Vimeo';
@@ -257,9 +257,9 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
 
   if (failed) return <p className="soon">{t ? t('playerUnavailable') : 'Lecteur indisponible'}</p>;
   return (
-    <div className={`ext-player${kid && source === 'youtube' ? ' kidc' : ''}`} ref={box}>
+    <div className={`ext-player${kid && (source === 'youtube' || source === 'vimeo') ? ' kidc' : ''}`} ref={box}>
       <div ref={host} className="ext-frame" />
-      {kid && source === 'youtube' && <KidControls adapter={adapter} box={box} t={t} />}
+      {kid && (source === 'youtube' || source === 'vimeo') && <KidControls adapter={adapter} box={box} t={t} />}
       {line && <div className="ext-sub" aria-live="off">{line}</div>}
       {tracks.length > 0 && (
         <label className="ext-cc">

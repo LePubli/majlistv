@@ -48,7 +48,10 @@ export default function KidsWatch() {
       const pos = Math.round((video.currentTime || 0) * 1000);
       if (pos < 5000) return;
       const dur = Number.isFinite(video.duration) ? Math.round(video.duration * 1000) : 0;
-      call(`/kids/progress/${id}`, { method: 'PUT', body: JSON.stringify({ positionMs: pos, durationMs: dur }), keepalive: true });
+      call(`/kids/progress/${id}`, { method: 'PUT', body: JSON.stringify({ positionMs: pos, durationMs: dur }), keepalive: true }).then((r) => {
+        // Vidéo masquée aux enfants pendant la lecture (« Masquer », modification, plateforme) : on arrête et on l'annonce.
+        if (r && r.status === 404 && r.data?.code === 'kid_locked') { try { video.pause?.(); } catch { /* lecteur parti */ } setTalk((x) => (x ? { ...x, locked: true } : x)); }
+      });
     };
     const timer = setInterval(() => { if (!video.paused && !video.ended) save(); }, 10000);
     const finished = () => { save(); if (hasQuizRef.current) { video.pause?.(); setQuiz(true); } }; // fin de la vidéo : on propose le quiz

@@ -12,7 +12,7 @@ import { ApiError } from '@/lib/api';
 import { API_URL } from '@/lib/config';
 import { pickSource } from '@/lib/playback';
 import type { EmbedMessage } from '@/lib/embed';
-import { KC, PROGRESS_EVERY_MS, isTimeUp, progressBody } from '@/lib/kids';
+import { KC, PROGRESS_EVERY_MS, isKidLocked, isTimeUp, progressBody } from '@/lib/kids';
 import type { Talk } from '@/lib/types';
 import { Txt } from '@/components/ui';
 import { ExternalVideo, type PlayerHandle } from '@/components/ExternalVideo';
@@ -30,15 +30,16 @@ export default function TvKidsWatch() {
   const { t } = useSession();
   const { kid, kidApi, epoch, time } = useKid();
   const talk = useAsync(() => kidApi.get<Talk>(`/talks/${id}`), [id, epoch]);
+  const [gone, setGone] = useState(false); // masquée pendant la lecture : le lecteur est retiré
   if (!kid) return <Redirect href="/tv/kids" />;
   const err = talk.error instanceof ApiError ? talk.error : null;
   if (time?.timeUp || isTimeUp(err)) return <Message moon text={t('kdTimeUpText')} />;
   if (talk.loading && !talk.data) return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: KC.bg }}><Txt color={KC.text2}>…</Txt></View>;
-  if (!talk.data || talk.data.locked) return <Message text={err && err.status !== 404 && err.status !== 403 ? t('common.error') : t('kdUnavailableTalk')} />;
-  return <Player key={talk.data.id} talk={talk.data} />;
+  if (!talk.data || talk.data.locked || gone) return <Message text={err && err.status !== 404 && err.status !== 403 ? t('common.error') : t('kdUnavailableTalk')} />;
+  return <Player key={talk.data.id} talk={talk.data} onGone={() => setGone(true)} />;
 }
 
-function Player({ talk }: { talk: Talk }) {
+function Player({ talk, onGone }: { talk: Talk; onGone: () => void }) {
   const { t, config } = useSession();
   const { kidApi } = useKid();
   const src = useMemo(() => pickSource(talk, API_URL, config?.dailymotionPlayerId), [talk, config?.dailymotionPlayerId]);
@@ -46,7 +47,7 @@ function Player({ talk }: { talk: Talk }) {
   const live = useRef({ pos: startSec, dur: talk.durationSeconds || 0, playing: false });
   const save = () => {
     const b = progressBody(live.current.pos, live.current.dur || talk.durationSeconds || 0);
-    if (b) void kidApi.put(`/kids/progress/${talk.id}`, b).catch(() => { /* la prochaine sauvegarde réessaie */ });
+    if (b) void kidApi.put(`/kids/progress/${talk.id}`, b).catch((e) => { if (isKidLocked(e)) onGone(); /* sinon la prochaine sauvegarde réessaie */ });
   };
   useEffect(() => {
     const timer = setInterval(() => { if (live.current.playing) save(); }, PROGRESS_EVERY_MS);

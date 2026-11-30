@@ -23,12 +23,16 @@ export function KidQuiz({ talkId, onClose, onDone }: Props) {
   const [res, setRes] = useState<KidQuizResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [qLang, setQLang] = useState<string | null>(null); // langue du quiz servie (la sienne si elle est validée, sinon une autre)
+  const want = String(locale || 'fr').slice(0, 2);
 
   const load = useCallback(async () => {
     setQs(undefined); setStep(0); setPicks([]); setRes(null); setFailed(false); setTimeUp(false);
-    try { setQs((await kidApi.get<{ questions: KidQuizQuestion[] }>(`/kids/talks/${talkId}/quiz`)).questions); }
-    catch (e) { if (isTimeUp(e as { code?: string })) setTimeUp(true); setQs(null); }
-  }, [kidApi, talkId]);
+    try {
+      const r = await kidApi.get<{ questions: KidQuizQuestion[]; lang?: string }>(`/kids/talks/${talkId}/quiz?lang=${encodeURIComponent(want)}`);
+      setQs(r.questions); setQLang(r.lang ?? null);
+    } catch (e) { if (isTimeUp(e as { code?: string })) setTimeUp(true); setQs(null); }
+  }, [kidApi, talkId, want]);
   useEffect(() => { void load(); }, [load, kid?.profile.id]);
 
   const frame = (body: React.ReactNode) => <View style={{ flex: 1, backgroundColor: KC.bg }}><ScrollView contentContainerStyle={{ padding: 20, gap: 16, flexGrow: 1 }}>{body}</ScrollView></View>;
@@ -47,7 +51,7 @@ export function KidQuiz({ talkId, onClose, onDone }: Props) {
     if (!answers) return;
     setBusy(true); setFailed(false);
     try {
-      const r = await kidApi.post<KidQuizResult>(`/kids/talks/${talkId}/quiz/submit`, { answers });
+      const r = await kidApi.post<KidQuizResult>(`/kids/talks/${talkId}/quiz/submit`, { answers, ...(qLang ? { lang: qLang } : {}) });
       setRes(r); onDone?.(r);
     } catch (e) {
       if (e instanceof ApiError && isTimeUp(e)) { setTimeUp(true); setQs(null); } else setFailed(true);
@@ -86,6 +90,7 @@ export function KidQuiz({ talkId, onClose, onDone }: Props) {
 
   return frame(<>
     <KTxt size={13} color={KC.text2}>{t('kdQuestionOf', { i: step + 1, n: qs.length })}</KTxt>
+    {qLang && qLang !== want && step === 0 ? <KTxt size={13} color={KC.text2}>{t('kdQuizOtherLang', { l: t(`kdLang_${qLang}` as never) })}</KTxt> : null}
     <KTxt weight="extrabold" size={22} accessibilityRole="header">{q.question}</KTxt>
     <View style={{ gap: 12 }} accessibilityRole="radiogroup">
       {q.options.map((o, i) => {

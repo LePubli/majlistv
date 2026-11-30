@@ -7,7 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useAsync } from '@/lib/useAsync';
 import { useAudyn } from '@/lib/audynPlayer';
-import type { AudynDetail } from '@/lib/audyn';
+import type { AudynDetail, Resume } from '@/lib/audyn';
 import { tvc, useTv } from '@/lib/tvTheme';
 import { ErrorBox, Loading, Txt } from '@/components/ui';
 import { TvSale } from '@/components/tv/TvSale';
@@ -20,7 +20,7 @@ export default function TvAudynItem() {
   const au = useAudyn();
   const { u } = useTv();
   const d = useAsync(() => api.get<AudynDetail>(`/audyn/${id}`), [id, user?.id]);
-  const [saved, setSaved] = useState<{ index: number; pos: number } | null>(null);
+  const [saved, setSaved] = useState<Resume | null>(null);
   useEffect(() => { if (d.data) void au.savedFor(d.data.id).then(setSaved); }, [d.data]); // eslint-disable-line react-hooks/exhaustive-deps
   if (d.loading && !d.data) return <View style={{ flex: 1, backgroundColor: tvc.bg }}><Loading /></View>;
   if (!d.data) return <View style={{ flex: 1, backgroundColor: tvc.bg }}><ErrorBox onRetry={d.reload} /></View>;

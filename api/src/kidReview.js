@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { pool } from './db.js';
 import { visibleSql } from './visibility.js';
+import { kidQuizSql } from './kidQuizSql.js';
 
 export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe'];
 
@@ -32,8 +33,11 @@ const KID_TALKS = "talks t WHERE cardinality(t.kids_bands) > 0 AND t.video_statu
 const CANDIDATES = `
   SELECT 'talk' AS kind, t.id AS item_id, '' AS lang, t.title, ${visibleSql('t')} AS online FROM ${KID_TALKS}
   UNION ALL
-  SELECT 'quiz', t.id, '', t.title, ${visibleSql('t')} FROM ${KID_TALKS}
-     AND EXISTS (SELECT 1 FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved')
+  SELECT 'quiz', t.id, l.lang, t.title, ${visibleSql('t')}
+    FROM talks t JOIN LATERAL (SELECT quiz_lang(q.lang) AS lang FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved'
+                               UNION SELECT tr.lang FROM quiz_translations tr JOIN quiz_questions q ON q.id = tr.question_id AND q.status = 'approved'
+                                      WHERE tr.talk_id = t.id AND tr.status = 'approved') l ON l.lang <> ''
+   WHERE cardinality(t.kids_bands) > 0 AND t.video_status = 'ready'
   UNION ALL
   SELECT 'subs', t.id, l.lang, t.title, ${visibleSql('t')}
     FROM talks t JOIN LATERAL (SELECT DISTINCT s.lang FROM transcript_segments s WHERE s.talk_id = t.id) l ON true
@@ -107,10 +111,11 @@ const many = async (db, sql, args) => (await db.query(sql, args)).rows;
 const LOADERS = {
   talk: (db, id) => one(db, `SELECT title, speaker, description, language, source, video_ref, external_file, media_prefix, poster_key, external_thumb,
       ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM talks WHERE id = $1`, [id]),
-  quiz: async (db, id) => {
-    const questions = await many(db, `SELECT lang, question, options, correct_index, explanation FROM quiz_questions
-        WHERE talk_id = $1 AND status = 'approved' ORDER BY lang, evidence_ms NULLS LAST, id`, [id]);
-    return questions.length ? { questions } : null;
+  // Quiz d'UNE langue, tel que l'enfant le verra (questions d'origine dans cette langue + traductions validées).
+  quiz: async (db, id, lang) => {
+    const questions = await many(db, `SELECT x.question, x.options, x.correct_index, x.explanation FROM (${kidQuizSql('$1', '$2')}) x
+        ORDER BY x.evidence_ms NULLS LAST, x.id`, [id, lang]);
+    return questions.length ? { lang, questions } : null;
   },
   subs: async (db, id, lang) => {
     const lines = (await many(db, 'SELECT text FROM transcript_segments WHERE talk_id = $1 AND lang = $2 ORDER BY idx', [id, lang])).map((r) => r.text);
@@ -151,6 +156,8 @@ export async function approve({ kind, id, lang = '', seen, userId }) {
     const content = await loadContent(kind, id, lang, c);
     if (!content || fingerprint(content) !== seen) { await c.query('ROLLBACK'); return content ? 'changed' : 'missing'; }
     await c.query(`UPDATE kid_reviews SET status = 'approved', reviewed_at = now(), reviewed_by = $4 WHERE kind = $1 AND item_id = $2 AND lang = $3`, [kind, id, lang, userId]);
+    // Vidéo externe validée : sa durée sur la plateforme est relevée de nouveau au prochain contrôle (référence = ce qui a été vu).
+    if (kind === 'talk') await c.query("UPDATE talks SET ext_duration_s = NULL, ext_checked_at = NULL WHERE id = $1 AND source <> 'upload'", [id]);
     await c.query('COMMIT');
     return 'ok';
   } catch (err) { await c.query('ROLLBACK').catch(() => {}); throw err; } finally { c.release(); }

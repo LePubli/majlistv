@@ -213,7 +213,7 @@ export type KidCatalogTalk = { id: string; title: string; speaker: string | null
 export type KidParentCatalog = { mode: 'all' | 'selected'; talks: KidCatalogTalk[] };
 export type KidReportProfile = {
   id: string; name: string; avatar: string; band: string; dailyLimitMin: number | null; catalogMode: string; usage: { day: string; seconds: number }[];
-  minutes: number; activeDays: number; watched: number; watchedTitles: string[]; quizzes: number; avgPercent: number | null; starsGained: number; stars: number; badges: string[]; retry: string[]; active: boolean;
+  minutes: number; storyMinutes?: number; activeDays: number; watched: number; watchedTitles: string[]; quizzes: number; avgPercent: number | null; starsGained: number; stars: number; badges: string[]; retry: string[]; active: boolean;
 };
 export type KidReport = { days: number; since: string; profiles: KidReportProfile[]; learning: boolean; email: boolean };
 

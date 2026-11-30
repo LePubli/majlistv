@@ -51,6 +51,7 @@ export function ParentReport() {
               <>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                   <Tile label={t('krTime')} value={fmtMinutes(p.minutes, t as never)} />
+                  {(p.storyMinutes ?? 0) > 0 ? <Tile label={t('krStories')} value={fmtMinutes(p.storyMinutes ?? 0, t as never)} /> : null}
                   <Tile label={t('krVideos')} value={p.watched} />
                   <Tile label={t('krQuizzes')} value={p.quizzes} />
                   {p.quizzes > 0 && p.avgPercent != null ? <Tile label={t('krAvg')} value={`${p.avgPercent} %`} /> : null}

@@ -14,7 +14,7 @@ export type PlayerHandle = { seek: (s: number) => void; play: () => void; pause:
 type Props = {
   kind: EmbedKind; id: string; playerId?: string; startSeconds: number; limitSeconds: number;
   onMessage: (m: EmbedMessage) => void;
-  noCaptions?: boolean; // espace enfant : sous-titres de la plateforme coupés (ils ne sont pas relus)
+  noCaptions?: boolean; // espace enfant : sous-titres de la plateforme coupés, voile sur le lecteur, navigation limitée au lecteur
 };
 
 export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVideo({ kind, id, playerId, startSeconds, limitSeconds, onMessage, noCaptions }, ref) {
@@ -35,7 +35,8 @@ export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVi
         ref={web}
         source={{ html, baseUrl: SITE_URL }}
         originWhitelist={['https://*', 'about:*']}
-        onShouldStartLoadWithRequest={(r: { url: string }) => allowEmbedNavigation(r.url, SITE_URL)}
+        onShouldStartLoadWithRequest={(r: { url: string }) => allowEmbedNavigation(r.url, SITE_URL, !!noCaptions)}
+        onOpenWindow={() => { /* fenêtre demandée par le lecteur (lien vers la plateforme) : refusée */ }}
         javaScriptEnabled
         domStorageEnabled
         allowsInlineMediaPlayback

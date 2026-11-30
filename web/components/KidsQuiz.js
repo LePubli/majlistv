@@ -13,13 +13,15 @@ export default function KidsQuiz({ talkId, onClose, onDone }) {
   const [picks, setPicks] = useState([]);
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [qLang, setQLang] = useState(null); // langue du quiz servie (la sienne si elle est validée, sinon une autre)
   const box = useRef(null);
   const load = async () => {
     setQs(undefined); setStep(0); setPicks([]); setRes(null);
-    const r = await call(`/kids/talks/${talkId}/quiz`);
+    const r = await call(`/kids/talks/${talkId}/quiz?lang=${encodeURIComponent(String(locale || 'fr').slice(0, 2))}`);
     setQs(r.ok ? r.data.questions : null);
+    setQLang(r.ok ? r.data.lang || null : null);
   };
-  useEffect(() => { load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [talkId]);
+  useEffect(() => { load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [talkId, locale]);
   useEffect(() => { box.current?.focus({ preventScroll: true }); }, [step, res]);
 
   if (qs === undefined) return <section className="kd-quiz" aria-busy="true"><p className="meta">…</p></section>;
@@ -30,7 +32,7 @@ export default function KidsQuiz({ talkId, onClose, onDone }) {
   const submit = async (finalPicks) => {
     setBusy(true);
     const answers = qs.map((x, i) => ({ questionId: x.id, index: finalPicks[i] }));
-    const r = await call(`/kids/talks/${talkId}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers }) });
+    const r = await call(`/kids/talks/${talkId}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers, ...(qLang ? { lang: qLang } : {}) }) });
     setBusy(false);
     if (r.ok) { setRes(r.data); onDone && onDone(r.data); }
   };
@@ -66,10 +68,11 @@ export default function KidsQuiz({ talkId, onClose, onDone }) {
   return (
     <section className="kd-quiz" aria-labelledby="kd-q" ref={box} tabIndex={-1}>
       <p className="meta">{t('kdQuestionOf').replace('{i}', step + 1).replace('{n}', qs.length)}</p>
-      <h2 id="kd-q">{q.question}</h2>
+      {qLang && qLang !== String(locale || 'fr').slice(0, 2) && step === 0 && <p className="meta small" role="note">{t('kdQuizOtherLang').replace('{l}', t(`kdLang_${qLang}`))}</p>}
+      <h2 id="kd-q" lang={qLang || undefined} dir="auto">{q.question}</h2>
       <div className="kd-options" role="radiogroup" aria-labelledby="kd-q">
         {q.options.map((o, i) => (
-          <button key={i} type="button" role="radio" aria-checked={picks[step] === i} className={picks[step] === i ? 'kd-option on' : 'kd-option'} onClick={() => choose(i)}>{o}</button>
+          <button key={i} type="button" role="radio" aria-checked={picks[step] === i} className={picks[step] === i ? 'kd-option on' : 'kd-option'} onClick={() => choose(i)} lang={qLang || undefined} dir="auto">{o}</button>
         ))}
       </div>
       <div className="panel-actions">

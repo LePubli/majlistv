@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   fmtClock, fmtLong, resumeKey, encodeResume, decodeResume, resumePoint, nextPlayable, prevPlayable, continueCandidates, listenState, CONTINUE_MAX,
-  startSleep, fadeVolume, audynBase, audynResumeId, canSetTimer, STORY_PING_MS, sleepTick, nextSpeed, seekTarget, shouldSaveResume, NO_TIMER, type AudynChapter,
+  startSleep, fadeVolume, audynBase, audynResumeId, canSetTimer, STORY_PING_MS, sleepTick, nextSpeed, seekTarget, shouldSaveResume, NO_TIMER, newestResume, shouldPushResume, RESUME_PUSH_MS, type AudynChapter,
 } from '../src/lib/audyn';
 import { DICT } from '../src/lib/i18n';
 
@@ -94,3 +94,13 @@ test("continuer l'écoute : commencés, pas finis, les plus récents d'abord", (
   for (const k of ['aud.continue', 'aud.chapterOf', 'aud.left'] as const) for (const l of ['fr', 'en', 'ar'] as const) assert.ok((DICT[l] as Record<string, string>)[k], `${k} (${l})`);
 });
 
+
+test('histoires du soir : reprise de l\'appareil ou du serveur, la plus récente gagne ; envoi au serveur limité', () => {
+  const a = { cid: 'c1', pos: 10, at: 1000 }; const b = { cid: 'c2', pos: 20, at: 2000 };
+  assert.deepEqual(newestResume(a, b), b); assert.deepEqual(newestResume(b, a), b);
+  assert.deepEqual(newestResume(null, b), b); assert.deepEqual(newestResume(a, null), a); assert.equal(newestResume(null, undefined), null);
+  assert.equal(shouldPushResume(NaN, 5000, false), true, 'premier envoi');
+  assert.equal(shouldPushResume(1000, 1000 + RESUME_PUSH_MS - 1, false), false, 'trop tôt');
+  assert.equal(shouldPushResume(1000, 1000 + RESUME_PUSH_MS, false), true, '15 s passées');
+  assert.equal(shouldPushResume(1000, 1001, true), true, 'pause, arrêt : tout de suite');
+});

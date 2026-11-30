@@ -24,7 +24,7 @@ export default function TvKidsStory() {
     return { ...r, kids: true, resumeId: `kid-${kid?.profile.id}-${r.id}` } as AudynDetail;
   }, [id, kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   const b = d.data;
-  useEffect(() => { if (b) void au.savedFor(audynResumeId(b)).then((s) => setSaved(!!s)); }, [b?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (b) void au.savedFor(audynResumeId(b), b.resume ?? null).then((s) => setSaved(!!s)); }, [b?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!kid) return <Redirect href="/tv/kids" />;
   if (!b) return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: KC.bg }}><Txt color={KC.text2}>{d.error ? t('common.error') : '…'}</Txt></View>;
   const first = Math.max(0, b.chapters.findIndex((c) => c.playable));

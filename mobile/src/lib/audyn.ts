@@ -19,6 +19,7 @@ export type AudynDetail = {
   resumeId?: string;           // clé de reprise propre à l'enfant
   timerAllowed?: boolean;      // l'enfant peut régler le minuteur de sommeil (accordé par le parent)
   autoStopMin?: number | null; // arrêt automatique réglé par le parent
+  resume?: Resume | null;      // histoires du soir : reprise de l'enfant gardée sur le serveur (étape 3)
 };
 export type AudynList = { items: AudynItem[]; categories: string[] };
 export type PlayInfo = { preview: boolean; url: string; limitSeconds?: number };
@@ -50,6 +51,18 @@ export const STORY_PING_MS = 30000;
 
 // ---------------------------------------------------------------- Reprise
 export type Resume = { cid: string; pos: number; at: number };
+
+/** Deux reprises (appareil, serveur) : la plus récente gagne (Kids, étape 3). */
+export function newestResume(a: Resume | null | undefined, b: Resume | null | undefined): Resume | null {
+  if (!a) return b || null;
+  if (!b) return a;
+  return (b.at || 0) > (a.at || 0) ? b : a;
+}
+/** Envoi de la reprise au serveur : au plus toutes les 15 s pendant l'écoute ; tout de suite à la pause, à l'arrêt ou à un saut. */
+export const RESUME_PUSH_MS = 15000;
+export function shouldPushResume(lastPushAt: number, now: number, force: boolean): boolean {
+  return force || !Number.isFinite(lastPushAt) || now - lastPushAt >= RESUME_PUSH_MS;
+}
 
 /** Clé de stockage de la reprise d'un livre (caractères autorisés par le coffre : lettres, chiffres, . - _). */
 export const resumeKey = (itemId: string) => `audyn.pos.${String(itemId).replace(/[^A-Za-z0-9._-]/g, '_')}`;

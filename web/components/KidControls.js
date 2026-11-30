@@ -1,8 +1,9 @@
 'use client';
-// Espace enfant, vidéo YouTube : la barre de YouTube est retirée (son bouton « sous-titres » affichait des textes jamais relus).
-// Voici la nôtre : lecture / pause, avancement, plein écran. Tant que la lecture n'a pas démarré, rien ne couvre la vidéo :
-// le premier toucher va à YouTube (les téléphones exigent un geste direct). Ensuite, un voile transparent transforme chaque
-// toucher en pause / reprise, et empêche de suivre les liens du lecteur vers YouTube.
+// Espace enfant, vidéo YouTube ou Vimeo : la barre de la plateforme est retirée quand elle le permet (son bouton « sous-titres »
+// affichait des textes jamais relus). Voici la nôtre : lecture / pause, avancement, plein écran.
+// Avant la lecture, seul le centre de la vidéo reste touchable (le premier toucher va au lecteur : les téléphones exigent un geste
+// direct) ; deux bandes transparentes couvrent le haut (titre, chaîne, partage) et le bas (logo, « Regarder sur YouTube »).
+// Ensuite, un voile transparent transforme chaque toucher en pause / reprise et empêche de suivre les liens vers la plateforme.
 import { useEffect, useState } from 'react';
 
 const clock = (s) => { const v = Math.max(0, Math.floor(Number(s) || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
@@ -27,7 +28,9 @@ export default function KidControls({ adapter, box, t }) {
   const label = st.paused ? t('kdcPlay') : t('kdcPause');
   return (
     <>
-      {st.started && <button type="button" className={`kdc-veil${st.paused ? ' paused' : ''}`} onClick={toggle} aria-label={label} tabIndex={-1}>{st.paused ? <span aria-hidden="true">▶</span> : null}</button>}
+      {st.started
+        ? <button type="button" className={`kdc-veil${st.paused ? ' paused' : ''}`} onClick={toggle} aria-label={label} tabIndex={-1}>{st.paused ? <span aria-hidden="true">▶</span> : null}</button>
+        : <><div className="kdc-shield kdc-top" aria-hidden="true" /><div className="kdc-shield kdc-bottom" aria-hidden="true" /></>}
       <div className="kdc-bar" role="group" aria-label={t('kdcBar')} dir="ltr">
         <button type="button" onClick={toggle} aria-label={label} disabled={!st.started}><span aria-hidden="true">{st.paused ? '▶' : '❚❚'}</span></button>
         <input type="range" min="0" max={Math.max(1, Math.floor(st.duration))} step="1" value={Math.min(Math.floor(st.time), Math.max(1, Math.floor(st.duration)))}

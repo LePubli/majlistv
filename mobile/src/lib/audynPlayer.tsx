@@ -13,8 +13,8 @@ import { absoluteUrl } from '@/lib/api';
 import { API_URL } from '@/lib/config';
 import { exchangeCarPositions, putCarPosition } from '../../modules/audyn-car';
 import {
-  NO_TIMER, STORY_PING_MS, audynBase, audynResumeId, decodeResume, encodeResume, nextPlayable, nextSpeed, prevPlayable, resumeKey, resumePoint, seekTarget, shouldSaveResume,
-  sleepTick, startSleep, type AudynChapter, type AudynDetail, type PlayInfo, type SleepTimer,
+  NO_TIMER, STORY_PING_MS, audynBase, audynResumeId, decodeResume, encodeResume, newestResume, shouldPushResume, nextPlayable, nextSpeed, prevPlayable, resumeKey, resumePoint, seekTarget, shouldSaveResume,
+  sleepTick, startSleep, type AudynChapter, type AudynDetail, type PlayInfo, type Resume, type SleepTimer,
 } from '@/lib/audyn';
 
 export type AudynState = {
@@ -43,7 +43,7 @@ type Ctx = AudynState & {
   cycleSpeed: () => void;
   setSleep: (minutes: number | null) => void;
   stop: () => void;
-  savedFor: (itemId: string) => Promise<{ index: number; pos: number } | null>;
+  savedFor: (itemId: string, server?: Resume | null) => Promise<Resume | null>;
 };
 
 const EMPTY: AudynState = {
@@ -80,23 +80,31 @@ export function AudynPlayerProvider({ children }: { children: React.ReactNode })
   const limit = useRef(0); // aperçu : durée écoutable (le fichier reçu est coupé mais sa durée annoncée reste celle du livre)
   const capDur = (d: number) => (limit.current > 0 ? Math.min(d, limit.current) : d);
 
-  const save = useCallback((pos: number) => {
+  const lastPush = useRef(NaN);
+  const save = useCallback((pos: number, force = false) => {
     const s = stRef.current; const ch = s.book?.chapters[s.index];
     if (!s.book || !ch || s.preview) return;
     lastSaved.current = pos;
-    const id = audynResumeId(s.book); const raw = encodeResume({ cid: ch.id, pos, at: Date.now() });
+    const now = Date.now();
+    const id = audynResumeId(s.book); const raw = encodeResume({ cid: ch.id, pos, at: now });
     SecureStore.setItemAsync(resumeKey(id), raw).catch(() => {});
     putCarPosition(id, raw); // Android Auto : même position dans la voiture
-  }, []);
+    // Histoires du soir : la reprise de l'enfant est aussi gardée sur le serveur (autre appareil, télé, site).
+    let playing = false; try { playing = player.playing; } catch { /* lecteur libéré */ }
+    if (s.book.kids && shouldPushResume(lastPush.current, now, force || !playing)) {
+      lastPush.current = now;
+      kidApi.put(`/kids/stories/${s.book.id}/resume`, { cid: ch.id, pos: Math.max(0, Math.round(pos)) }).catch(() => {});
+    }
+  }, [kidApi, player]);
 
-  const savedFor = useCallback(async (itemId: string) => {
+  const savedFor = useCallback(async (itemId: string, server: Resume | null = null): Promise<Resume | null> => {
     try {
       // Android Auto : la position la plus récente gagne (écoute dans la voiture ou sur le téléphone).
       let raw = await SecureStore.getItemAsync(resumeKey(itemId));
       const car = exchangeCarPositions({ [itemId]: raw })[itemId];
       if (car) { raw = car; SecureStore.setItemAsync(resumeKey(itemId), car).catch(() => {}); }
-      return decodeResume(raw) as never;
-    } catch { return null; }
+      return newestResume(decodeResume(raw), server);
+    } catch { return server; }
   }, []);
 
   // Charge un chapitre (lien signé ou aperçu), se place à `pos`, lit si `play`.
@@ -128,7 +136,7 @@ export function AudynPlayerProvider({ children }: { children: React.ReactNode })
 
   const open = useCallback(async (book: AudynDetail, index = 0, pos = 0) => {
     quran.stop();
-    retries.current = 0; lastSaved.current = NaN;
+    retries.current = 0; lastSaved.current = NaN; lastPush.current = NaN;
     // Histoires du soir : l'arrêt automatique réglé par le parent démarre avec la lecture.
     const tm = book.kids && book.autoStopMin ? startSleep(book.autoStopMin, Date.now()) : NO_TIMER;
     patch({ timer: tm, timerLeftMs: tm.endAt ? tm.endAt - Date.now() : null });
@@ -136,13 +144,13 @@ export function AudynPlayerProvider({ children }: { children: React.ReactNode })
   }, [load, patch, quran]);
 
   const openResume = useCallback(async (book: AudynDetail) => {
-    const rp = resumePoint(book.chapters, await savedFor(audynResumeId(book)));
+    const rp = resumePoint(book.chapters, await savedFor(audynResumeId(book), book.resume ?? null));
     await open(book, rp.index, rp.pos);
   }, [open, savedFor]);
 
   const stop = useCallback(() => {
     token.current += 1; retries.current = 0;
-    save(stRef.current.pos);
+    save(stRef.current.pos, true);
     try { player.pause(); player.volume = 1; } catch { /* lecteur libéré */ }
     loaded.current = null;
     stRef.current = { ...EMPTY, speed: stRef.current.speed }; setSt(stRef.current);

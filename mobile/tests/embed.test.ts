@@ -87,3 +87,20 @@ test('espace enfant : les sous-titres de la plateforme sont coupés, pas pour le
     for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
   }
 });
+
+test('espace enfant : voile sur le lecteur et navigation limitée au lecteur (pas de page YouTube ou Vimeo)', () => {
+  const site = 'https://majlisstv.le-publicitaire.fr';
+  for (const kind of ['youtube', 'vimeo'] as const) {
+    const id = kind === 'youtube' ? 'dQw4w9WgXcQ' : '76979871';
+    const kidHtml = buildEmbedHtml(kind, id, { origin: site, noCaptions: true });
+    assert.match(kidHtml, /<div id="k" style="position:absolute;inset:0;z-index:5/);
+    assert.match(kidHtml, /getElementById\('k'\)\.addEventListener\('click'/);
+    assert.doesNotMatch(buildEmbedHtml(kind, id, { origin: site }), /id="k"/);
+    for (const m of kidHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
+  }
+  for (const ok of ['about:blank', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?x=1', 'https://www.youtube.com/embed/abc', 'https://www.youtube.com/iframe_api',
+    'https://player.vimeo.com/video/1', 'https://f.vimeocdn.com/p/x.js', `${site}/`]) assert.equal(allowEmbedNavigation(ok, site, true), true, ok);
+  for (const no of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://m.youtube.com/', 'https://www.youtube.com/channel/UC1', 'https://youtu.be/dQw4w9WgXcQ',
+    'https://vimeo.com/76979871', 'https://www.dailymotion.com/video/x8abcd1', 'https://accounts.google.com/', 'https://evil.example/']) assert.equal(allowEmbedNavigation(no, site, true), false, no);
+  assert.equal(allowEmbedNavigation('https://www.youtube.com/watch?v=dQw4w9WgXcQ', site), true, 'adultes : inchangé');
+});

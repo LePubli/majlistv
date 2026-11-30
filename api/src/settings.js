@@ -224,6 +224,8 @@ export const FIELDS = [
     help: "illustration : le décor illustré du thème · featured : l'image de la vidéo mise en avant (Studio → fiche de la vidéo → « Mise en avant ») visible par l'enfant ; sans vidéo mise en avant, le décor illustré reste." },
   { key: 'kids_enabled', group: 'kids', type: 'bool', label: 'Espace Kids activé', env: 'KIDS_ENABLED', def: 'true',
     help: "Profils enfants sous le compte du parent, code parental, vidéos marquées « Kids » par tranche d'âge." },
+  { key: 'kids_hosted_only', group: 'kids', type: 'bool', label: 'Kids : vidéos copiées chez nous uniquement', def: 'false',
+    help: "Activé : les enfants ne voient que les vidéos copiées sur nos serveurs (YouTube, Vimeo et archive.org disparaissent de l'espace Kids tant qu'elles ne sont pas copiées avec « Copier chez nous »). Seule façon d'écarter à coup sûr les sous-titres et liens propres aux plateformes. Dailymotion n'est jamais montré aux enfants." },
   { key: 'kids_max_standard', group: 'kids', type: 'number', label: "Profils enfants : abonnement Mejliss (0 = illimité)", env: 'KIDS_MAX_STANDARD', def: '1', min: 0, max: 1000 },
   { key: 'kids_max_learning', group: 'kids', type: 'number', label: "Profils enfants : abonnement Mejliss Apprentissage (0 = illimité)", env: 'KIDS_MAX_LEARNING', def: '0', min: 0, max: 1000 },
   { key: 'kids_report_enabled', group: 'kids', type: 'bool', label: 'Rapport hebdomadaire envoyé aux parents', env: 'KIDS_REPORT_ENABLED', def: 'true',
