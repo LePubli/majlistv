@@ -1,7 +1,7 @@
-"""Mejliss Kids, verrou de validation (migration 141) : un contenu nouveau ou modifié est invisible des enfants tant qu'un administrateur
+"""Mejliss Kids, verrou de validation (migrations 141 et 142) : un contenu nouveau ou modifié est invisible des enfants tant qu'un administrateur
 ne l'a pas validé — par tous les chemins (catalogue, recherche, fiche, quiz, sous-titres, histoires, shorts, séries, accueil).
 Prérequis : API (3055), PG de test (5544), admin admin@test.local."""
-import sys, uuid, json, threading, time, requests, psycopg2
+import os, sys, uuid, json, threading, time, requests, psycopg2
 
 B = "http://127.0.0.1:3055"
 def connect():
@@ -216,6 +216,123 @@ approve("series", SE); ok(get(f"/kids/series/{SE}").status_code == 200, "série 
 cur.execute("update series set description='autre' where id=%s", (SE,)); ok(get(f"/kids/series/{SE}").status_code == 404 and listed(T), "description de série changée : la série est cachée, la vidéo reste")
 approve("series", SE)
 cur.execute("insert into seasons(series_id,position,title) values (%s,1,'Saison spéciale')", (SE,)); ok(get(f"/kids/series/{SE}").status_code == 404, "titre de saison ajouté : à revalider")
+
+# ------------------------------------------------------------------ Complément (migration 142) : jeton de lecture enfant
+approve("talk", T); approve("subs", T, "fr")
+tok = get(f"/talks/{T}").json()["playbackToken"]
+ok(tok.startswith("k"), "l'enfant reçoit un jeton de lecture « enfant »")
+vtt = lambda lang, t=tok: requests.get(f"{B}/talks/{T}/subs/{lang}.vtt?t={t}")
+r = vtt("fr")
+ok(r.status_code == 200 and "corrigé" in r.text and r.headers["cache-control"] == "private, no-store", "sous-titre validé : lu, sans copie gardée")
+ok(vtt("ar").status_code == 404, "adresse fabriquée à la main vers une langue non validée : refusée")
+ok(vtt("en").status_code == 404, "traduction non validée : introuvable avec le jeton enfant")
+tr = requests.get(f"{B}/talks/{T}/transcript?t={tok}").json()
+ok(tr["lang"] == "fr" and "en" not in tr["languages"], "transcription : seules les langues validées existent")
+tr = requests.get(f"{B}/talks/{T}/transcript?lang=en&t={tok}").json()
+ok(tr["segments"] == [] and "new translation" not in json.dumps(tr), "aucune ligne non validée par la transcription")
+ok(requests.get(f"{B}/talks/{T}/insights?t={tok}").status_code == 403, "résumé (non relu) : refusé au jeton enfant")
+d_ = requests.get(f"{B}/talks/{T}/dub?t={tok}")
+ok(d_.status_code in (200, 404) and not (d_.status_code == 200 and d_.json().get("urls")), "doublage : aucune piste pour le jeton enfant")
+ok(vtt("fr", tok[1:]).status_code == 403 and vtt("fr", "p" + tok[1:]).status_code == 403, "le jeton enfant ne se transforme pas en autre jeton")
+adult = requests.get(f"{B}/talks/{T}", headers=PAR).json()["playbackToken"]
+ok(not adult.startswith(("k", "p")) and vtt("en", adult).status_code == 200, "hors espace enfant, rien ne change (toutes les langues)")
+ok(vtt("fr", "k" + adult).status_code == 403, "un jeton adulte préfixé « k » ne passe pas")
+requests.post(f"{B}/admin/kids/review/talk/{T}/hide", headers=ADM, json={})
+ok(vtt("fr").status_code == 403 and requests.get(f"{B}/talks/{T}/transcript?t={tok}").status_code == 403, "vidéo masquée : le jeton déjà délivré ne donne plus rien")
+approve("talk", T)
+
+# ------------------------------------------------------------------ Complément : saisons
+def series_state():
+    return state("series", SE)[0]
+approve("series", SE)
+cur.execute("insert into seasons(series_id,position,title) values (%s,2,'') returning id", (SE,)); EMPTY = str(cur.fetchone()[0])
+cur.execute("delete from seasons where id=%s", (EMPTY,))
+ok(series_state() == "approved", "saison sans titre ajoutée puis supprimée : rien à relire")
+cur.execute("insert into seasons(series_id,position,title) values (%s,2,'Deuxième') returning id", (SE,)); S2 = str(cur.fetchone()[0])
+approve("series", SE)
+cur.execute("update seasons set position=7 where id=%s", (S2,))
+ok(series_state() == "pending", "ordre des saisons changé : à revalider")
+approve("series", SE); cur.execute("update seasons set position=position where series_id=%s", (SE,))
+ok(series_state() == "approved", "même ordre réécrit : rien à relire")
+cur.execute("delete from seasons where id=%s", (S2,))
+ok(series_state() == "pending", "saison titrée supprimée : à revalider")
+approve("series", SE); cur.execute("update series set has_seasons = not has_seasons where id=%s", (SE,))
+ok(series_state() == "pending", "saisons affichées ou retirées : à revalider")
+approve("series", SE)
+
+# ------------------------------------------------------------------ Complément : univers et thèmes
+uid = f"00000000-0000-0000-0000-{UNI:012x}"
+cur.execute("select name, display_order from categories where id=%s", (UNI,)); NAME, ORDER = cur.fetchone()
+approve("universe", uid)
+tiles = lambda: [u["id"] for u in get("/kids/universes").json()["universes"]]
+chips = lambda: [u["id"] for u in get("/kids/catalog").json()["rubrics"]]
+ok(UNI in tiles() and UNI in chips(), "univers validé : tuile visible")
+cur.execute("update categories set display_order = display_order + 50, color = '#112233' where id=%s", (UNI,))
+ok(state("universe", uid)[0] == "approved", "ordre ou couleur : rien à relire")
+cur.execute("update categories set name=%s where id=%s", (f"Nom {tag}", UNI))
+ok(state("universe", uid) == ("pending", "changed"), "nom d'univers modifié : à revalider")
+cat_ = get("/kids/catalog").json()
+ok(UNI not in tiles() and UNI not in chips() and get(f"/kids/universes/{SLUG}").status_code == 404 and f"Nom {tag}" not in json.dumps(cat_), "le nouveau nom n'arrive nulle part chez l'enfant")
+ok(listed(T) and all(UNI not in x["rubricIds"] for x in cat_["talks"]), "la vidéo validée reste visible, sans la tuile")
+ok(detail("universe", uid).json()["content"]["name"] == f"Nom {tag}", "l'administrateur voit le nouveau nom")
+cur.execute("update categories set name=%s, display_order=%s, color=null where id=%s", (NAME, ORDER, UNI))
+ok(approve("universe", uid).status_code == 200 and UNI in tiles(), "univers validé : de retour")
+cur.execute("insert into categories(name, slug, parent_id, catalogue_type) values (%s,%s,%s,'kids') returning id", (f"Thème {tag}", f"theme-{tag}", UNI)); SUB = cur.fetchone()[0]
+cur.execute("insert into talk_categories(talk_id, category_id) values (%s,%s)", (T, SUB))
+subs_ = lambda: [x["id"] for x in get(f"/kids/universes/{SLUG}").json()["subs"]]
+ok(SUB not in subs_(), "nouveau thème : caché")
+approve("universe", f"00000000-0000-0000-0000-{SUB:012x}")
+ok(SUB in subs_(), "thème validé : visible")
+cur.execute("delete from categories where id=%s", (SUB,))
+cur.execute("select count(*) from kid_reviews where item_id=%s", (f"00000000-0000-0000-0000-{SUB:012x}",)); ok(cur.fetchone()[0] == 0, "thème supprimé : sa validation aussi")
+
+# ------------------------------------------------------------------ Complément : collections
+cur.execute("""insert into collections(title, description, published, on_home, catalogue, mode, home_order, created_by)
+               values (%s,'Texte',true,true,'kids','manual',-1,%s) returning id""", (f"Rangée {tag}", ORGID)); CO = str(cur.fetchone()[0])
+cur.execute("insert into collection_items(collection_id, talk_id, position) values (%s,%s,0)", (CO, T))
+shelf = lambda c=CO: [s_ for s_ in get("/kids/catalog").json()["shelves"] if s_.get("collectionId") == c]
+ok(not shelf() and f"Rangée {tag}" not in json.dumps(get("/kids/catalog").json()), "collection nouvelle : invisible de l'enfant")
+ok(approve("collection", CO).status_code == 200 and shelf(), "collection validée : visible")
+cur.execute("update collections set home_order=-2 where id=%s", (CO,)); ok(shelf(), "changer sa place ne relance rien")
+cur.execute("update collections set description='Nouveau texte' where id=%s", (CO,)); ok(not shelf(), "présentation modifiée : à revalider")
+approve("collection", CO)
+
+# ------------------------------------------------------------------ Complément : « mes contenus en attente » (Studio)
+def waiting(h, q=""):
+    return requests.get(B + "/studio/kids/waiting" + q, headers=h)
+cur.execute("update collections set title=%s where id=%s", (f"Attente {tag}", CO))
+w = waiting(ORG).json()
+ok(any(x["kind"] == "collection" and x["id"] == CO for x in w["items"]) and any(x["kind"] == "subs" and x["id"] == T for x in w["items"]), "l'organisateur voit ses contenus en attente")
+ok(all(x["kind"] != "universe" for x in w["items"]), "les univers ne concernent que l'administrateur")
+other_h = user("organizer")[0]
+ok(waiting(other_h).json() == {"total": 0, "items": []}, "un autre organisateur ne voit rien")
+ok(waiting(other_h, f"?id={T}").json()["total"] == 0, "même en visant l'identifiant")
+one_ = waiting(ORG, f"?id={CO}").json()
+ok(one_["total"] == 1 and one_["items"][0]["reason"] == "changed", "filtre sur un contenu")
+ok(waiting({}).status_code in (401, 403) and waiting(KID).status_code == 403 and waiting(user()[0]).status_code == 403, "visiteur, enfant et membre : refusés")
+cur.execute("delete from collections where id=%s", (CO,))
+cur.execute("select count(*) from kid_reviews where item_id=%s", (CO,)); ok(cur.fetchone()[0] == 0, "collection supprimée : sa validation aussi")
+
+# ------------------------------------------------------------------ Complément : copie chez nous et description automatique
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "transcriber", "src"))
+import description_fill
+def q_(sql, args=(), fetch=False):
+    cur.execute(sql, args)
+    if not fetch:
+        return cur.rowcount
+    cols = [c[0] for c in cur.description]
+    return [dict(zip(cols, r_)) for r_ in cur.fetchall()]
+fake = lambda url, opts: {"description": "Texte venu de la plateforme"}
+row_ = {"id": T, "source": "youtube", "video_ref": "dQw4w9WgXcQ", "language": "fr"}
+cur.execute("update talks set description='' where id=%s", (T,)); approve("talk", T)
+ok(description_fill.fill_one(q_, row_, {}, fetch=fake) == 0 and listed(T), "description automatique : une vidéo déjà visible des enfants n'est pas touchée")
+cur.execute("select count(*) from talks where id=%s and description=''", (T,)); ok(cur.fetchone()[0] == 1, "sa description reste vide")
+requests.post(f"{B}/admin/kids/review/talk/{T}/hide", headers=ADM, json={})
+ok(description_fill.fill_one(q_, row_, {}, fetch=fake) > 0, "vidéo cachée : la description est complétée (elle sera relue)")
+approve("talk", T)
+cur.execute("update talks set source='upload', video_ref=%s where id=%s", (f"videos/{tag}.mp4", T))
+ok(state("talk", T) == ("pending", "copied") and not listed(T), "copiée chez nous : cachée, avec le motif « Copié chez nous »")
+approve("talk", T); ok(listed(T), "revalidée : visible")
 
 # ------------------------------------------------------------------ Journal et suppression
 cur.execute("select summary from audit_log where summary like %s", (f"Kids : %{T}%",)); logs = [r[0] for r in cur.fetchall()]

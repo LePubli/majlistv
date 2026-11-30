@@ -128,7 +128,7 @@ function Player({ talk, next, stars, topBar, locale, kidName }: { talk: Talk; ne
         {left != null && left <= 5 ? <KTxt weight="bold" color={KC.accent} style={{ paddingHorizontal: 20 }} accessibilityRole="alert">⏳ {t('kdTimeLow', { n: left })}</KTxt> : null}
         <View style={{ aspectRatio: 16 / 9, backgroundColor: '#000', marginHorizontal: 12, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' }}>
           {src.embed ? (
-            <ExternalVideo ref={embedRef} kind={src.embed.kind} id={src.embed.id} playerId={config?.dailymotionPlayerId} startSeconds={startMs / 1000} limitSeconds={0} onMessage={onEmbed} />
+            <ExternalVideo noCaptions ref={embedRef} kind={src.embed.kind} id={src.embed.id} playerId={config?.dailymotionPlayerId} startSeconds={startMs / 1000} limitSeconds={0} onMessage={onEmbed} />
           ) : src.uri ? (
             <VideoView player={player} style={{ flex: 1 }} nativeControls contentFit="contain" allowsPictureInPicture={false} fullscreenOptions={{ enable: true }} />
           ) : (

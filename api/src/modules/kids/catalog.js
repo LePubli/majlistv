@@ -36,6 +36,8 @@ const rubricRow = (c) => ({
 });
 const UNIVERSES = `FROM categories c WHERE c.catalogue_type = 'kids' AND c.parent_id IS NULL`;
 const SUBS = `FROM categories c WHERE c.catalogue_type = 'kids' AND c.parent_id IS NOT NULL`;
+// Côté enfant : seuls les univers et thèmes dont les noms et l'image sont validés (verrou Kids).
+const KID_OK = (a) => `AND ${a}.is_active AND kid_ok('universe', kid_cat_uuid(${a}.id))`;
 const names3 = (c) => ({ fr: c.name, en: c.translations?.en?.name || '', ar: c.translations?.ar?.name || '' });
 
 // Classement Kids d'une ou plusieurs vidéos : on écrit dans talk_categories (catégories supplémentaires), jamais ailleurs.
@@ -124,7 +126,7 @@ export default async function kidCatalogRoutes(app) {
       t.poster_key, t.external_thumb, COALESCE(t.publish_at, t.created_at) AS "at",
       COALESCE(k.completed, false) AS completed, COALESCE(k.position_ms, 0) AS "positionMs",
       (SELECT COALESCE(array_agg(u.id ORDER BY u.display_order, u.id), '{}') FROM categories u
-        WHERE u.catalogue_type = 'kids' AND u.parent_id IS NULL AND u.is_active AND ${inCategorySql('t', 'u.id')}) AS "rubricIds",
+        WHERE u.catalogue_type = 'kids' AND u.parent_id IS NULL ${KID_OK('u')} AND ${inCategorySql('t', 'u.id')}) AS "rubricIds",
       (SELECT max(stars) FROM kid_quiz_attempts a WHERE a.profile_id = $1 AND a.talk_id = t.id) AS stars`;
   // Règles de l'enfant ($1 profil, $2 SA tranche d'âge, $3 parent autorisé, $4 mode de catalogue). La tranche est toujours contrôlée ici.
   const BASE = `FROM talks t LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
@@ -139,7 +141,7 @@ export default async function kidCatalogRoutes(app) {
     if (await off(reply)) return undefined;
     const c = await ctx(req, reply); if (!c) return undefined;
     const time = await timeState(c.profile);
-    const rubrics = (await pool.query(`SELECT c.* ${UNIVERSES} AND c.is_active ORDER BY c.display_order, c.id`)).rows;
+    const rubrics = (await pool.query(`SELECT c.* ${UNIVERSES} ${KID_OK('c')} ORDER BY c.display_order, c.id`)).rows;
     if (time.timeUp) return { rubrics: rubrics.map(rubricRow), shelves: [], talks: [], time };
     const p = await params(c);
     const { rows } = await pool.query(
@@ -154,7 +156,7 @@ export default async function kidCatalogRoutes(app) {
       `SELECT t.id, t.title FROM kid_progress k JOIN talks t ON t.id = k.talk_id WHERE k.profile_id = $1 AND k.completed ORDER BY k.updated_at DESC LIMIT 1`, [c.profile.id])).rows[0];
     if (last) {
       const rr = rows.find((x) => x.id === last.id)?.rubricIds
-        || (await pool.query(`SELECT u.id FROM talks lt, categories u WHERE lt.id = $1 AND u.catalogue_type = 'kids' AND u.parent_id IS NULL AND u.is_active AND ${inCategorySql('lt', 'u.id')}`, [last.id])).rows.map((x) => x.id);
+        || (await pool.query(`SELECT u.id FROM talks lt, categories u WHERE lt.id = $1 AND u.catalogue_type = 'kids' AND u.parent_id IS NULL ${KID_OK('u')} AND ${inCategorySql('lt', 'u.id')}`, [last.id])).rows.map((x) => x.id);
       const like = rows.filter((x) => x.id !== last.id && !x.completed && x.rubricIds.some((i) => rr.includes(i)));
       if (like.length) shelves.push({ kind: 'because', basedOn: { id: last.id, title: last.title }, ids: top(like) });
     }
@@ -191,7 +193,7 @@ export default async function kidCatalogRoutes(app) {
     const c = await ctx(req, reply); if (!c) return undefined;
     if ((await timeState(c.profile)).timeUp) return { universes: [] };
     const p = await params(c);
-    const rows = (await pool.query(`SELECT c.*, ${COUNT('c.id')} AS n ${UNIVERSES} AND c.is_active ORDER BY c.display_order, c.id`, p)).rows.filter((r) => r.n > 0);
+    const rows = (await pool.query(`SELECT c.*, ${COUNT('c.id')} AS n ${UNIVERSES} ${KID_OK('c')} ORDER BY c.display_order, c.id`, p)).rows.filter((r) => r.n > 0);
     return { universes: rows.map(rubricRow) };
   });
 
@@ -201,11 +203,11 @@ export default async function kidCatalogRoutes(app) {
     const c = await ctx(req, reply); if (!c) return undefined;
     const { slug } = z.object({ slug: z.string().regex(/^[a-z0-9-]+$/).max(120) }).parse(req.params);
     const q = uniQuery.parse(req.query);
-    const uni = (await pool.query(`SELECT c.* ${UNIVERSES} AND c.is_active AND c.slug = $1`, [slug])).rows[0];
+    const uni = (await pool.query(`SELECT c.* ${UNIVERSES} ${KID_OK('c')} AND c.slug = $1`, [slug])).rows[0];
     if (!uni) return reply.code(404).send({ error: 'Univers introuvable' });
     if ((await timeState(c.profile)).timeUp) return { universe: rubricRow(uni), subs: [], series: [], talks: [], total: 0, page: 1, pageSize: PAGE };
     const p = await params(c);
-    const subs = (await pool.query(`SELECT c.*, ${COUNT('c.id')} AS n ${SUBS} AND c.parent_id = $5 AND c.is_active ORDER BY c.display_order, c.id`, [...p, uni.id])).rows.filter((r) => r.n > 0);
+    const subs = (await pool.query(`SELECT c.*, ${COUNT('c.id')} AS n ${SUBS} AND c.parent_id = $5 ${KID_OK('c')} ORDER BY c.display_order, c.id`, [...p, uni.id])).rows.filter((r) => r.n > 0);
     const sub = q.sub ? subs.find((x) => x.slug === q.sub) : null;
     if (q.sub && !sub) return reply.code(404).send({ error: 'Thème introuvable' });
     const scope = sub ? sub.id : uni.id;
@@ -260,7 +262,7 @@ export default async function kidCatalogRoutes(app) {
       const conds = words.map((w) => {
         vals.push(w); const n = vals.length;
         return `(${foldSql('t.title')} LIKE $${n} OR ${foldSql("coalesce(t.speaker, '')")} LIKE $${n} OR ${foldSql("coalesce(t.description, '')")} LIKE $${n}
-                 OR EXISTS (SELECT 1 FROM categories u WHERE u.catalogue_type = 'kids' AND u.parent_id IS NULL AND u.is_active AND ${foldSql('u.name')} LIKE $${n} AND ${inCategorySql('t', 'u.id')}))`;
+                 OR EXISTS (SELECT 1 FROM categories u WHERE u.catalogue_type = 'kids' AND u.parent_id IS NULL ${KID_OK('u')} AND ${foldSql('u.name')} LIKE $${n} AND ${inCategorySql('t', 'u.id')}))`;
       });
       // Dernier recours (anyWord) : un seul des mots suffit, les vidéos qui en contiennent le plus passent devant.
       const match = anyWord ? `(${conds.join(' OR ')})` : conds.join(' AND ');

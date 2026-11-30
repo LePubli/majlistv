@@ -14,6 +14,7 @@ import { hasWebModule, MODULE_STUDIO_LINKS } from '../lib/modules';
 import ManageShell, { ICONS } from './ManageShell';
 import { fmtBytes } from '../lib/format';
 import AdminPalette from './AdminPalette';
+import KidsWaiting from './KidsWaiting';
 
 // Entrées qui mènent aux écrans d'un module (identifiant du module = identifiant de sa fonction).
 const MODULE_OF_HREF = {
@@ -152,5 +153,5 @@ export default function StudioShell({ children }) {
   ) : null;
   // Recherche Ctrl + K (thème Premium) : écrans du menu ; la recherche de membres n'existe que côté administrateur.
   const screens = shown.flatMap((g) => g.items.map(([href, label]) => ({ href, label, group: g.title })));
-  return <ManageShell space="studio" groups={shown} links={links} isOn={isOn} extra={extra} crumb={(SUB_CRUMB.find(([re]) => re.test(path)) || [])[1]} barExtra={skin === 'premium' ? <AdminPalette screens={screens} server={isAdmin} /> : undefined}>{children}</ManageShell>;
+  return <ManageShell space="studio" groups={shown} links={links} isOn={isOn} extra={extra} crumb={(SUB_CRUMB.find(([re]) => re.test(path)) || [])[1]} barExtra={skin === 'premium' ? <AdminPalette screens={screens} server={isAdmin} /> : undefined}><KidsWaiting path={path} />{children}</ManageShell>;
 }

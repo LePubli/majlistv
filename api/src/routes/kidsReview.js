@@ -3,9 +3,12 @@
 //   GET  /admin/kids/review/:kind/:id?lang=                              contenu complet + empreinte
 //   POST /admin/kids/review/:kind/:id/approve  { lang, fingerprint }     visible des enfants
 //   POST /admin/kids/review/:kind/:id/hide     { lang }                  masqué aux enfants
+//   GET  /studio/kids/waiting?id=             Studio : MES contenus en attente de validation (organisateur, administrateur)
 import { z } from 'zod';
 import { presignGet } from '../storage.js';
-import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint, approve, withdraw } from '../kidReview.js';
+import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint, approve, withdraw, waitingFor } from '../kidReview.js';
+import { managedSpeakers } from '../channelAccess.js';
+import { getSetting, isOn } from '../settings.js';
 
 const params = z.object({ kind: z.enum(KINDS), id: z.guid() });
 const lang = z.string().regex(/^([a-z]{2,3}(-[A-Za-z0-9]{2,8})?)?$/).default('');
@@ -14,7 +17,10 @@ const listQuery = z.object({
   kind: z.enum(KINDS).optional(),
   page: z.coerce.number().int().min(1).max(10000).default(1),
 });
-const LABEL = { talk: 'vidéo', quiz: 'quiz', subs: 'sous-titres', story: 'histoire du soir', short: 'short', series: 'série' };
+const LABEL = {
+  talk: 'vidéo', quiz: 'quiz', subs: 'sous-titres', story: 'histoire du soir', short: 'short', series: 'série',
+  collection: 'collection', universe: 'univers ou thème',
+};
 
 const sign = async (key) => (key ? presignGet(key).catch(() => null) : null);
 
@@ -34,6 +40,12 @@ async function view(kind, content) {
 export default async function kidsReviewRoutes(app) {
   const adminOnly = { preHandler: app.requireRole('admin') };
   const missing = (reply) => reply.code(404).send({ error: 'Contenu introuvable' });
+
+  app.get('/studio/kids/waiting', { preHandler: app.requireRole('organizer', 'admin') }, async (req) => {
+    const q = z.object({ id: z.guid().optional() }).parse(req.query);
+    if (!isOn(await getSetting('kids_enabled'))) return { total: 0, items: [] };
+    return waitingFor({ userId: req.user.sub, speakers: await managedSpeakers(req.user.sub), id: q.id ?? null });
+  });
 
   app.get('/admin/kids/review', adminOnly, async (req) => {
     const q = listQuery.parse(req.query);

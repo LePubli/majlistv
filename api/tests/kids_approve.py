@@ -11,6 +11,8 @@ SELECT k, i, l, 'approved', now() FROM (
   UNION SELECT 'story', id, '' FROM audyn_items WHERE audience <> 'adults'
   UNION SELECT 'short', id, '' FROM public_shorts
   UNION SELECT 'series', id, '' FROM series
+  UNION SELECT 'collection', id, '' FROM collections WHERE catalogue = 'kids' AND series_id IS NULL
+  UNION SELECT 'universe', kid_cat_uuid(id), '' FROM categories WHERE catalogue_type = 'kids'
 ) x
 ON CONFLICT (kind, item_id, lang) DO UPDATE SET status = 'approved', reviewed_at = now()
 """

@@ -295,14 +295,7 @@ bash /root/verify-deploy.sh
 - La validation porte sur ce qui est affiché : si le contenu change entre l'affichage et le clic, elle est refusée (409) et l'écran se recharge.
 - Validations et masquages sont inscrits au journal d'audit ; la base garde qui a validé et quand.
 
-**Limites connues.**
-- Le jeton de lecture ne distingue pas un enfant : une piste de sous-titres non validée est retirée du lecteur, mais son adresse construite à la main resterait lisible.
-- Les sous-titres propres au lecteur YouTube et le contenu des plateformes externes ne sont pas contrôlés : si la vidéo est changée chez YouTube sans changer d'adresse, rien ne le détecte.
-- Non verrouillés : textes des collections et des catégories, actions écrites par les parents. Les contenus Ramadan gardent leur propre validation.
-- Supprimer ou réordonner des saisons ne relance pas la validation d'une série.
-- « Importer chez nous », ou une description complétée automatiquement après coup, recache la vidéo.
-- Un organisateur ne voit pas dans le Studio que son contenu attend une validation.
-- L'écran de validation est en français uniquement (comme le reste de Kids & familles).
+**Limites connues.** Celles relevées à cette étape ont été traitées : voir « Mejliss Kids : verrou, limites relevées (30/11) », avec ce qui reste ouvert.
 
 **Prérequis.** Aucun réglage ni variable. Migrations appliquées au démarrage de l'API : `141_kid_review.sql`, `audyn/009`, `series/004`, `shorts/005`.
 
@@ -321,3 +314,55 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 Tests : `python3 api/tests/test_kids_review.py` (les autres tests Kids utilisent `tests/kids_approve.py` pour valider leurs contenus d'essai).
 
 **Exemple.** Un organisateur corrige le titre d'une vidéo Kids en ligne : elle disparaît de l'espace enfant et apparaît dans « À valider » avec la mention « Modifié ». L'administrateur la regarde, clique « Valider pour les enfants » : elle réapparaît.
+
+
+## Mejliss Kids : verrou, limites relevées (30/11)
+
+**Description.** Suite du verrou de validation : les six limites notées à l'étape 2.
+
+| Limite | État | Ce qui a été fait |
+| --- | --- | --- |
+| Sous-titres non validés lisibles par une adresse fabriquée | Réglée pour la session enfant | L'enfant reçoit un jeton de lecture à part (`k…`). Il n'ouvre que la vidéo validée et les langues validées, contrôlées à chaque demande (sous-titres et transcription). Résumé, doublage et corrections le refusent. Plus d'aperçu pour un enfant sur une vidéo verrouillée. |
+| Sous-titres des plateformes | En partie | Site, YouTube : barre de YouTube retirée (donc son bouton sous-titres), barre Mejliss (lecture, avancement, plein écran) et module de sous-titres déchargé à répétition. Vimeo : toute piste activée est coupée. Applications (téléphone et télé) : même coupure. |
+| Vidéo changée sur sa plateforme | Non réglée | L'écran de validation le signale pour chaque vidéo externe. « Copier cette vidéo chez nous » fige le fichier. |
+| Textes non verrouillés | Réglée pour les univers, thèmes et collections | Deux nouveaux types à valider. Tuile ou rangée cachée tant qu'elle n'est pas validée ; les vidéos validées restent visibles. Une collection tenue par une série suit la validation de la série. |
+| Actions écrites par les parents | Volontairement inchangées | C'est le message d'un parent à son propre enfant : une validation par l'administrateur le bloquerait. |
+| Saisons supprimées ou réordonnées | Réglée | La série repasse « à valider » (aussi quand les saisons sont affichées ou retirées). Une saison sans titre supprimée ne change rien. |
+| Vidéo recachée par un automatisme | Réglée pour la description | Une description n'est plus complétée automatiquement sur une vidéo déjà visible des enfants. |
+| Vidéo recachée par « Copier chez nous » | Comportement conservé | Le fichier n'est plus le même : la revalidation reste demandée. Avertissement avant la copie, motif « Copié chez nous » ensuite. |
+| Organisateur non prévenu ; écran en français seul | Réglée | Message dans le Studio (tableau de bord, contenus, séries, collections, fiche) avec la liste des contenus en attente. Écran de validation et message en français, anglais et arabe. |
+
+**Limites qui restent.**
+- Les coupures de sous-titres YouTube reposent sur une méthode que YouTube ne documente pas (`unloadModule`). Elles n'ont pas été essayées avec le vrai lecteur : à vérifier sur appareil.
+- Dailymotion : ses sous-titres ne sont pas coupés.
+- Sur le site, la barre d'origine de Vimeo reste ; seule la piste est coupée.
+- Une vidéo gratuite reste publique sur le site adulte, sous-titres compris, pour un visiteur sans compte. Le verrou protège l'espace enfant.
+- Après « Masquer », une lecture déjà ouverte d'une vidéo hébergée peut continuer : ses liens de fichiers déjà délivrés restent valables jusqu'à leur expiration.
+- iPhone : pas de bouton plein écran dans la barre Mejliss si le navigateur ne le permet pas.
+- Le reste de l'écran « Kids & familles » (vue d'ensemble) reste en français.
+
+**Prérequis.** Aucun réglage ni variable. Migrations appliquées au démarrage de l'API : `142_kid_review_complement.sql` et `series/005_kid_review_seasons.sql`. Les univers actifs et les collections Kids publiées restent visibles, « à relire ».
+
+**Installation et déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migrations), `majlistv-web`, `majlistv-transcriber`. Worker, translator, dubbing, search et storage ne changent pas. Si l'étape 2 n'est pas encore déployée, ces mêmes redéploiements l'installent aussi. Puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Applications.** La coupure des sous-titres sur téléphone et télé demande une nouvelle version de l'application : GitHub → Actions → « Application Android (APK) » (lancée à chaque push qui touche `mobile/`). Le workflow publie ensuite la nouvelle version ; sur le téléphone, l'accepter quand elle est proposée (ou Compte → Rechercher une mise à jour). La mise à jour depuis l'application n'est pas encore validée sur un vrai téléphone (registre #85). Détail : `mobile/README.md`, « Mises à jour de l'application ». Les anciennes versions continuent de fonctionner, sans cette coupure.
+
+**Debug.**
+- Tuile ou rangée disparue chez l'enfant : Admin → Kids & familles → Validation, type « Univers ou thème » ou « Collection ».
+- Sous-titres absents chez l'enfant : valider la langue (type « Sous-titres »).
+- Contrôle en base :
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select kind, status, reason, count(*) from kid_reviews group by 1,2,3 order by 1,2"'
+```
+- Tests : `python3 api/tests/test_kids_review.py` et `npm run check --prefix mobile`.
+
+**Exemples.**
+- L'administrateur renomme un univers : sa tuile disparaît de l'espace enfant, les vidéos restent. Il le valide dans « À valider » : la tuile revient.
+- Un organisateur ouvre sa vidéo dans le Studio : « Mejliss Kids : ce contenu attend une validation ».

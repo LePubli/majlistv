@@ -1,7 +1,8 @@
 // Transcription et sous-titres : protégés par le même jeton de lecture que le flux HLS.
 import { z } from 'zod';
 import { pool } from '../db.js';
-import { checkPlaybackToken, playbackLevel } from '../playback.js';
+import { checkPlaybackToken, checkKidToken, playbackLevel } from '../playback.js';
+import { kidLangs } from '../kidReview.js';
 import { toVtt } from '../vtt.js';
 
 const idSchema = z.object({ id: z.guid() });
@@ -9,23 +10,34 @@ const langRe = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 
 export default async function transcriptRoutes(app) {
   // Récupère les segments d'une langue (par défaut : langue de la transcription).
-  async function load(id, lang) {
+  // `only` (jeton enfant) : seules ces langues, validées pour les enfants, existent.
+  async function load(id, lang, only = null) {
     const talk = await pool.query('SELECT transcript_language FROM talks WHERE id = $1', [id]);
     if (!talk.rows[0]) return null;
-    const code = lang || talk.rows[0].transcript_language;
-    if (!code) return { lang: null, segments: [], languages: [] };
+    const first = talk.rows[0].transcript_language;
+    const code = lang || (only && !only.includes(first) ? only[0] : first);
+    if (!code || (only && !only.includes(code))) return { lang: null, segments: [], languages: only || [] };
     const [seg, langs] = await Promise.all([
       pool.query('SELECT idx, start_ms, end_ms, text FROM transcript_segments WHERE talk_id = $1 AND lang = $2 ORDER BY idx', [id, code]),
       pool.query('SELECT DISTINCT lang FROM transcript_segments WHERE talk_id = $1 ORDER BY lang', [id]),
     ]);
-    return { lang: code, segments: seg.rows, languages: langs.rows.map((r) => r.lang) };
+    return { lang: code, segments: seg.rows, languages: langs.rows.map((r) => r.lang).filter((l) => !only || only.includes(l)) };
+  }
+
+  // Accès aux sous-titres : null = refusé ; { only: null } = lecture complète ; { only: [...] } = session enfant.
+  async function access(id, token) {
+    if (checkPlaybackToken(id, token)) return { only: null };
+    if (!checkKidToken(id, token)) return null;
+    const only = await kidLangs(id);
+    return only ? { only } : null;
   }
 
   app.get('/talks/:id/transcript', async (req, reply) => {
     const { id } = idSchema.parse(req.params);
     const { lang, t } = z.object({ lang: z.string().regex(langRe).optional(), t: z.string().optional() }).parse(req.query);
-    if (!checkPlaybackToken(id, t)) return reply.code(403).send({ error: 'Accès refusé' });
-    const data = await load(id, lang);
+    const a = await access(id, t);
+    if (!a) return reply.code(403).send({ error: 'Accès refusé' });
+    const data = await load(id, lang, a.only);
     if (!data) return reply.code(404).send({ error: 'Introuvable' });
     return {
       lang: data.lang,
@@ -38,10 +50,12 @@ export default async function transcriptRoutes(app) {
     const { id } = idSchema.parse(req.params);
     const m = req.params.file.match(/^(.+)\.vtt$/);
     if (!m || !langRe.test(m[1])) return reply.code(404).send({ error: 'Introuvable' });
-    if (!checkPlaybackToken(id, req.query.t)) return reply.code(403).send({ error: 'Accès refusé' });
-    const data = await load(id, m[1]);
+    const a = await access(id, req.query.t);
+    if (!a) return reply.code(403).send({ error: 'Accès refusé' });
+    const data = await load(id, m[1], a.only);
     if (!data || !data.segments.length) return reply.code(404).send({ error: 'Introuvable' });
-    return reply.header('content-type', 'text/vtt; charset=utf-8').header('cache-control', 'private, max-age=300').send(toVtt(data.segments));
+    // Session enfant : jamais de copie gardée, pour qu'un masquage prenne effet à la demande suivante.
+    return reply.header('content-type', 'text/vtt; charset=utf-8').header('cache-control', a.only ? 'private, no-store' : 'private, max-age=300').send(toVtt(data.segments));
   });
 
   // Résumé, points clés et chapitres (même jeton de lecture que la transcription).

@@ -982,7 +982,9 @@ def run_media_import(job, conn, conf):
         # Description de la vidéo d'origine reprise si la conférence n'en a pas (le serveur ne peut pas toujours la lire à l'enregistrement).
         desc = external.clean_description(report.get("description") or "")[:5000]
         if desc:
-            q("UPDATE talks SET description = %s WHERE id = %s AND description = ''", (desc, job["talk_id"]))
+            # … sauf pour une vidéo déjà visible des enfants : un texte ajouté sans relecture la masquerait (verrou Kids).
+            q("UPDATE talks SET description = %s WHERE id = %s AND description = '' AND NOT (cardinality(kids_bands) > 0 AND kid_ok('talk', id))",
+              (desc, job["talk_id"]))
         # Image de présentation d'origine (YouTube, Vimeo…) : adresse gardée sur la conférence ; le worker la télécharge et la propose
         # comme miniature (choisie d'office) en plus des images tirées de la vidéo.
         if report.get("thumb"):

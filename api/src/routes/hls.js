@@ -4,7 +4,8 @@ import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { config } from '../config.js';
 import { getNumber } from '../settings.js';
 import { storage, presignGet } from '../storage.js';
-import { playbackLevel } from '../playback.js';
+import { playbackLevel, checkKidToken } from '../playback.js';
+import { kidLangs } from '../kidReview.js';
 import { HLS_PATH, rewriteMaster, rewriteVariant, truncateVariant, prefixOf, versionOf } from '../hls.js';
 import { pool } from '../db.js';
 
@@ -14,7 +15,8 @@ export default async function hlsRoutes(app) {
     const path = req.params['*'];
     const token = req.query.t;
     if (!HLS_PATH.test(path)) return reply.code(404).send({ error: 'Introuvable' });
-    const level = playbackLevel(id, token); // 'full' | 'preview' | null
+    // 'full' | 'preview' | null. Jeton enfant : lecture complète tant que la vidéo reste validée pour les enfants.
+    const level = playbackLevel(id, token) || (checkKidToken(id, token) && (await kidLangs(id)) ? 'full' : null);
     if (!storage || !level) return reply.code(403).send({ error: 'Accès refusé' });
 
     // Dossier de la version : celle demandée par le lien (v, posé dans le master), sinon la version publiée (étape E4b).

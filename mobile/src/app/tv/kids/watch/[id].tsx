@@ -79,7 +79,7 @@ function Player({ talk }: { talk: Talk }) {
   if (src.embed) {
     return (
       <View style={{ flex: 1, backgroundColor: '#000' }}>
-        <ExternalVideo ref={embed} kind={src.embed.kind} id={src.embed.id} playerId={config?.dailymotionPlayerId} startSeconds={startSec} limitSeconds={0} onMessage={onEmbed} />
+        <ExternalVideo noCaptions ref={embed} kind={src.embed.kind} id={src.embed.id} playerId={config?.dailymotionPlayerId} startSeconds={startSec} limitSeconds={0} onMessage={onEmbed} />
         <TvPlayerBar title={talk.title} playing={embedPlaying} accent={KC.accent} onAccent={KC.onAccent}
           onToggle={() => (embedPlaying ? embed.current?.pause() : embed.current?.play())}
           onSeekBy={(d) => embed.current?.seek(Math.max(0, live.current.pos + d))} />

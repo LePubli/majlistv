@@ -15,7 +15,7 @@ const min = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart
 
 // Deux vues : « Validation » (?view=validation) et la vue d'ensemble.
 export default function KidsAdmin() {
-  const { call, skin } = useApp();
+  const { call, skin, t } = useApp();
   const router = useRouter();
   const review = useSearchParams().get('view') === 'validation';
   const [counts, setCounts] = useState(null);
@@ -24,13 +24,13 @@ export default function KidsAdmin() {
   const go = (v) => router.push(`/admin?tab=kids${v ? '&view=validation' : ''}`);
   return (
     <>
-      <div className="kr-bar kr-switch" role="group" aria-label="Vue">
-        <button type="button" className={`btn ${review ? 'ghost' : ''}`} aria-pressed={!review} onClick={() => go(false)}>Vue d’ensemble</button>
+      <div className="kr-bar kr-switch" role="group" aria-label={t('kvrViews')}>
+        <button type="button" className={`btn ${review ? 'ghost' : ''}`} aria-pressed={!review} onClick={() => go(false)}>{t('kvrOverview')}</button>
         <button type="button" className={`btn ${review ? '' : 'ghost'}`} aria-pressed={review} onClick={() => go(true)}>
-          Validation des contenus{counts?.pending ? <span className="kr-count">{counts.pending}</span> : null}
+          {t('kvrTab')}{counts?.pending ? <span className="kr-count">{counts.pending}</span> : null}
         </button>
       </div>
-      {review ? <section>{skin === 'premium' && <h1 className="studio-title">Kids : validation des contenus</h1>}<KidsReview onCounts={onCounts} /></section> : <Overview />}
+      {review ? <section>{skin === 'premium' && <h1 className="studio-title">{t('kvrTitle')}</h1>}<KidsReview onCounts={onCounts} /></section> : <Overview />}
     </>
   );
 }

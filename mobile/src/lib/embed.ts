@@ -45,7 +45,8 @@ export const commandScript = (cmd: EmbedCommand) => `window.cmd && window.cmd(${
 const BASE_CSS = 'html,body{margin:0;height:100%;background:#000;overflow:hidden}#w,#w>*,#p,#p iframe{position:absolute;inset:0;width:100%;height:100%;border:0}';
 
 /** Page HTML du lecteur. start = seconde de départ ; limit = fin de l'aperçu (0 = pas de limite) ; auto = lancement automatique. */
-export function buildEmbedHtml(kind: EmbedKind, id: string, opts: { start?: number; limit?: number; auto?: boolean; origin: string; playerId?: string }): string {
+// noCaptions (espace enfant) : les sous-titres de la plateforme ne sont pas relus, ils sont coupés.
+export function buildEmbedHtml(kind: EmbedKind, id: string, opts: { start?: number; limit?: number; auto?: boolean; origin: string; playerId?: string; noCaptions?: boolean }): string {
   if (!validEmbedId(kind, id)) throw new Error('identifiant de vidéo invalide');
   const start = Math.max(0, Math.floor(opts.start || 0));
   const limit = Math.max(0, Math.ceil(opts.limit || 0));
@@ -56,12 +57,13 @@ export function buildEmbedHtml(kind: EmbedKind, id: string, opts: { start?: numb
   if (kind === 'youtube') {
     return `${head}<script src="https://www.youtube.com/iframe_api"></script><script>
 ${post}
-var pl,playing=false,LIMIT=${limit};
-function tick(){try{var c=pl.getCurrentTime()||0;post({t:'time',c:c,d:pl.getDuration()||0,playing:playing});if(LIMIT&&c>=LIMIT){pl.pauseVideo();pl.seekTo(LIMIT,true);post({t:'ended'})}}catch(e){}}
+var pl,playing=false,LIMIT=${limit},NOCC=${opts.noCaptions ? 1 : 0};
+function nocc(){if(!NOCC||!pl||!pl.unloadModule)return;try{pl.unloadModule('captions');pl.unloadModule('cc')}catch(e){}}
+function tick(){try{nocc();var c=pl.getCurrentTime()||0;post({t:'time',c:c,d:pl.getDuration()||0,playing:playing});if(LIMIT&&c>=LIMIT){pl.pauseVideo();pl.seekTo(LIMIT,true);post({t:'ended'})}}catch(e){}}
 function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{videoId:'${id}',host:'https://www.youtube-nocookie.com',
-playerVars:{autoplay:${auto},start:${start},controls:0,fs:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,modestbranding:1,origin:'${opts.origin}'},
-events:{onReady:function(){post({t:'ready',d:pl.getDuration()||0});setInterval(tick,500)},
-onStateChange:function(e){playing=e.data===1;post({t:'state',playing:playing});if(e.data===0)post({t:'ended'})},
+playerVars:{autoplay:${auto},start:${start},controls:0,fs:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,cc_load_policy:0,modestbranding:1,origin:'${opts.origin}'},
+events:{onApiChange:nocc,onReady:function(){post({t:'ready',d:pl.getDuration()||0});setInterval(tick,500)},
+onStateChange:function(e){nocc();playing=e.data===1;post({t:'state',playing:playing});if(e.data===0)post({t:'ended'})},
 onError:function(e){post({t:'error',code:e.data})}}})}
 window.cmd=function(m){if(!pl)return;if(m.c==='seek')pl.seekTo(m.v,true);else if(m.c==='play')pl.playVideo();else if(m.c==='pause')pl.pauseVideo();else if(m.c==='rate')pl.setPlaybackRate(m.v)};
 </script></body></html>`;
@@ -87,6 +89,7 @@ var LIMIT=${limit},playing=false,cur=0,dur=0;
 var f=document.createElement('iframe');f.src='https://player.vimeo.com/video/${id}?dnt=1&title=0&byline=0&portrait=0&controls=0&playsinline=1${auto ? '&autoplay=1' : ''}${start ? `#t=${start}s` : ''}';
 f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;document.getElementById('p').appendChild(f);
 var pl=new Vimeo.Player(f);
+${opts.noCaptions ? "function nocc(){pl.disableTextTrack().catch(function(){})}pl.on('loaded',nocc);pl.on('texttrackchange',function(e){if(e&&e.language)nocc()});pl.ready().then(nocc);" : ''}
 pl.ready().then(function(){return pl.getDuration()}).then(function(d){dur=d||0;post({t:'ready',d:dur})}).catch(function(e){post({t:'error',code:'vimeo'})});
 pl.on('timeupdate',function(e){cur=e.seconds||0;dur=e.duration||dur;post({t:'time',c:cur,d:dur,playing:playing});if(LIMIT&&cur>=LIMIT){pl.pause();pl.setCurrentTime(LIMIT);post({t:'ended'})}});
 pl.on('play',function(){playing=true;post({t:'state',playing:true})});pl.on('pause',function(){playing=false;post({t:'state',playing:false})});

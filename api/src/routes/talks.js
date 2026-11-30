@@ -11,7 +11,7 @@ import { SERIES_POSTER, posterOfRow } from '../talkCards.js';
 import { presignGet, putObject, deleteObject, deletePrefix } from '../storage.js';
 import { visibleSql } from '../visibility.js';
 import { kidTalkFilter } from '../kidReview.js';
-import { makePlaybackToken, makePreviewToken } from '../playback.js';
+import { makePlaybackToken, makePreviewToken, makeKidToken } from '../playback.js';
 import { hasActiveSubscription } from '../access.js';
 import { saleAccess, notOnSaleSql } from '../sales.js'; // étape C-1 : contenu payant à l'unité
 import { getNumber } from '../settings.js';
@@ -317,7 +317,7 @@ export default async function talksRoutes(app) {
           const m = await resolveArchive(talk.video_ref);
           await pool.query(
             `UPDATE talks SET external_file = $2, duration_seconds = COALESCE(duration_seconds, $3), external_thumb = COALESCE(external_thumb, $4),
-                    description = CASE WHEN description = '' THEN $5 ELSE description END WHERE id = $1`,
+                    description = CASE WHEN description = '' AND NOT (cardinality(kids_bands) > 0 AND kid_ok('talk', id)) THEN $5 ELSE description END WHERE id = $1`,
             [id, m.file, m.duration, m.thumb, m.description]);
           talk.external_file = m.file;
         } catch (err) {
@@ -333,7 +333,7 @@ export default async function talksRoutes(app) {
     const allowed = sa ? sa.allowed : (talk.access === 'free' || isOwner || (viewer && await hasActiveSubscription(viewer.sub)));
     if (!allowed) {
       talk.locked = true;
-      if (external || talk.status === 'ready') {
+      if (!kv && (external || talk.status === 'ready')) { // pas d'aperçu pour un enfant : ni jeton ni résumé
         talk.playbackToken = makePreviewToken(id);
         talk.preview = true;
         talk.previewSeconds = await getNumber('preview_seconds');
@@ -346,7 +346,7 @@ export default async function talksRoutes(app) {
     } else {
       // Jeton de lecture : flux HLS (vidéo envoyée), transcription et sous-titres (toutes les sources).
       // Contenu réservé : jeton plus court (4 h, assez pour une longue conférence) afin qu'un abonnement résilié ou remboursé ne garde pas la vidéo ouverte 6 h.
-      talk.playbackToken = makePlaybackToken(id, talk.access === 'free' && !sa ? undefined : 4 * 3600);
+      talk.playbackToken = kv ? makeKidToken(id) : makePlaybackToken(id, talk.access === 'free' && !sa ? undefined : 4 * 3600);
       const langs = await pool.query('SELECT DISTINCT lang FROM transcript_segments WHERE talk_id = $1 ORDER BY lang', [id]);
       talk.tracks = langs.rows.map((r) => r.lang);
       talk.translating = (await pool.query(

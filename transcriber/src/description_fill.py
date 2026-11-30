@@ -4,7 +4,8 @@ Le serveur de l'API lit mal les pages YouTube (consentement, blocage) : à l'enr
 vide. Ce fil du transcripteur passe sur les conférences SANS description et la lit avec yt-dlp (comme pour les sous-titres) :
   - vidéos lues depuis leur plateforme (YouTube, Vimeo, Dailymotion, archive.org) : adresse de la vidéo ;
   - vidéos importées chez nous : adresse d'origine de leur dernier import réussi.
-Jamais d'écrasement (seulement si la description est toujours vide). 3 essais au plus, espacés de 6 heures, quelques vidéos par
+Jamais d'écrasement (seulement si la description est toujours vide). Les vidéos déjà visibles des enfants sont laissées telles
+quelles : un texte ajouté sans relecture les masquerait (verrou Kids). 3 essais au plus, espacés de 6 heures, quelques vidéos par
 minute pour ne pas solliciter les plateformes. La recherche se met à jour seule (signature du contenu)."""
 import external
 
@@ -18,6 +19,7 @@ def pick(q, limit=BATCH):
         """UPDATE talks SET meta_tries = meta_tries + 1, meta_checked_at = now()
            WHERE id IN (SELECT t.id FROM talks t
                         WHERE t.description = '' AND t.meta_tries < 3
+                          AND NOT (cardinality(t.kids_bands) > 0 AND kid_ok('talk', t.id))
                           AND (t.meta_checked_at IS NULL OR t.meta_checked_at < now() - interval '6 hours')
                           AND (t.source IN ('youtube', 'vimeo', 'dailymotion', 'archive')
                                OR EXISTS (SELECT 1 FROM media_imports m WHERE m.talk_id = t.id AND m.status = 'done'))
@@ -44,7 +46,8 @@ def fill_one(q, row, opts, fetch=None):
     desc = external.clean_description(info.get("description") or "")[:5000]
     if not desc:
         return 0
-    n = q("UPDATE talks SET description = %s WHERE id = %s AND description = ''", (desc, row["id"]))
+    n = q("UPDATE talks SET description = %s WHERE id = %s AND description = '' AND NOT (cardinality(kids_bands) > 0 AND kid_ok('talk', id))",
+          (desc, row["id"]))
     return len(desc) if n else 0
 
 

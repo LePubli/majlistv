@@ -57,6 +57,7 @@ export default function ImportVideoPanel({ talk, imp, setImp, canFetchAudio = fa
 
   const hosted = talk.source === 'upload';
   const canStart = !active && (!hosted || (imp?.newTalk && talk.status === 'failed'));
+  const forKids = Boolean(talk.kidsBands?.length); // Mejliss Kids : la copie demandera une nouvelle validation
   if (!hosted && !canStart && !imp) return null;
   if (hosted && !imp) return null;
 
@@ -79,6 +80,7 @@ export default function ImportVideoPanel({ talk, imp, setImp, canFetchAudio = fa
       {canStart && (
         <>
           {!imp?.newTalk && <p className="meta small">{t('impHelp').replaceAll('{s}', sourceName || '')}</p>}
+          {!imp?.newTalk && forKids && <p className="kdw-warn small" data-testid="import-kids-warn">{t('impKidsWarn')}</p>}
           {!imp?.newTalk && talk.source !== 'archive' && (
             <label className="check rights"><input type="checkbox" checked={frAudio} onChange={(e) => setFrAudio(e.target.checked)} /> {t('impAudioOpt')}</label>
           )}
@@ -89,6 +91,7 @@ export default function ImportVideoPanel({ talk, imp, setImp, canFetchAudio = fa
       {!canStart && !active && hosted && canFetchAudio && (
         <div data-testid="import-audio-fetch">
           <p className="meta small">{t('impAudioFetchHelp')}</p>
+          {forKids && <p className="kdw-warn small">{t('impKidsWarn')}</p>}
           <label className="check rights"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> {t('impRights')}</label>
           <button type="button" className="btn ghost" disabled={busy || !rights} onClick={() => start(true)}>{t('impAudioFetch')}</button>
         </div>

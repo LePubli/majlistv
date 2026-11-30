@@ -5,6 +5,7 @@
 // Les sous-titres traduits sont affichés par-dessus la vidéo (on ne peut pas les injecter dans le lecteur YouTube).
 import { useEffect, useRef, useState } from 'react';
 import { registerMedia } from '../lib/mediaRegistry';
+import KidControls from './KidControls';
 
 const scripts = {};
 function loadScript(src, ready) {
@@ -63,7 +64,8 @@ function parseVtt(text) {
   return cues;
 }
 
-export default function ExternalPlayer({ source, videoId, title, startSeconds = 0, previewSeconds = 0, onPreviewEnd, tracks = [], videoRef, t, autoPlay = false, rate = 1 }) {
+export default function ExternalPlayer({ source, videoId, title, startSeconds = 0, previewSeconds = 0, onPreviewEnd, tracks = [], videoRef, t, autoPlay = false, rate = 1, kid = false }) {
+  const box = useRef(null);
   const auto = useRef(autoPlay); // lancement automatique (épisode suivant d'une série)
   const [adapter] = useState(() => new MediaAdapter());
   if (videoRef) videoRef.current = adapter; // disponible avant les effets des composants parents
@@ -95,6 +97,12 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
         if (onPreviewEnd) onPreviewEnd();
       }
     };
+    // Espace enfant : les sous-titres de la plateforme ne sont pas relus. On les décharge (méthode non documentée par YouTube,
+    // d'où la répétition) ; seuls nos sous-titres validés restent proposés.
+    const noCaptions = () => {
+      if (!kid) return;
+      try { player?.unloadModule?.('captions'); player?.unloadModule?.('cc'); } catch { /* lecteur pas prêt */ }
+    };
     if (source === 'youtube') {
       loadScript('https://www.youtube.com/iframe_api', () => Boolean(window.YT && window.YT.Player)).then(() => {
         if (!alive) return;
@@ -103,8 +111,10 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
         player = new window.YT.Player(el, {
           videoId,
           host: 'https://www.youtube-nocookie.com',
-          playerVars: { ...(auto.current ? { autoplay: 1 } : {}), start: Math.floor(start.current || 0), ...(limit ? { end: Math.ceil(limit) } : {}), rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0 },
+          // Espace enfant : barre de YouTube retirée (donc son bouton « sous-titres »), clavier coupé ; la barre est la nôtre (KidControls).
+          playerVars: { ...(auto.current ? { autoplay: 1 } : {}), start: Math.floor(start.current || 0), ...(limit ? { end: Math.ceil(limit) } : {}), rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, ...(kid ? { controls: 0, fs: 0, disablekb: 1 } : {}) },
           events: {
+            onApiChange: () => noCaptions(),
             onReady: () => {
               adapter.d = player.getDuration() || NaN;
               adapter.t = player.getCurrentTime() || 0;
@@ -113,7 +123,7 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
             },
             onStateChange: (e) => {
               const S = window.YT.PlayerState;
-              if (e.data === S.PLAYING) { adapter.isPaused = false; adapter.isEnded = false; adapter.emit('play'); }
+              if (e.data === S.PLAYING) { noCaptions(); adapter.isPaused = false; adapter.isEnded = false; adapter.emit('play'); }
               if (e.data === S.PAUSED) { adapter.isPaused = true; adapter.emit('pause'); }
               if (e.data === S.ENDED) { adapter.isPaused = true; adapter.isEnded = true; adapter.emit('ended'); if (limit && onPreviewEnd) onPreviewEnd(); }
             },
@@ -131,7 +141,7 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
           if (!player.getCurrentTime) return;
           adapter.t = player.getCurrentTime() || 0;
           if (!Number.isFinite(adapter.d) || !adapter.d) adapter.d = player.getDuration?.() || NaN;
-          if (!adapter.isPaused) { adapter.emit('timeupdate'); guard(); }
+          if (!adapter.isPaused) { noCaptions(); adapter.emit('timeupdate'); guard(); }
         }, 250);
       }).catch(() => alive && setFailed(true));
     } else if (source === 'dailymotion') {
@@ -193,6 +203,12 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
         frame.title = title || 'Vimeo';
         host.current.appendChild(frame);
         player = new window.Vimeo.Player(frame);
+        if (kid) {
+          // Espace enfant : toute piste de sous-titres de Vimeo est coupée, y compris si l'enfant en choisit une.
+          const off = () => { player.disableTextTrack?.()?.catch?.(() => {}); };
+          player.on('loaded', off);
+          player.on('texttrackchange', (x) => { if (x?.language) off(); });
+        }
         player.on('loaded', () => player.getDuration().then((d) => { adapter.d = d; adapter.emit('loadedmetadata'); adapter.emit('canplay'); }));
         player.on('timeupdate', (d) => { adapter.t = d.seconds; adapter.d = d.duration; adapter.emit('timeupdate'); guard(); });
         player.on('play', () => { adapter.isPaused = false; adapter.isEnded = false; adapter.emit('play'); });
@@ -241,8 +257,9 @@ export default function ExternalPlayer({ source, videoId, title, startSeconds = 
 
   if (failed) return <p className="soon">{t ? t('playerUnavailable') : 'Lecteur indisponible'}</p>;
   return (
-    <div className="ext-player">
+    <div className={`ext-player${kid && source === 'youtube' ? ' kidc' : ''}`} ref={box}>
       <div ref={host} className="ext-frame" />
+      {kid && source === 'youtube' && <KidControls adapter={adapter} box={box} t={t} />}
       {line && <div className="ext-sub" aria-live="off">{line}</div>}
       {tracks.length > 0 && (
         <label className="ext-cc">

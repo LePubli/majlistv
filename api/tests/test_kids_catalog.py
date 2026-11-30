@@ -156,6 +156,7 @@ ok(requests.get(f"{B}/kids/universes/{L[R1['id']]['slug']}", headers=K, params={
 r = requests.post(B + "/categories", headers=ADM, json={"name": f"Thème {tag}", "parentId": R1["id"]}); S1 = r.json()
 ok(r.status_code == 201 and S1["catalogueType"] == "kids", "thème créé : il suit le catalogue de son univers")
 requests.post(f"{B}/categories/{S1['id']}/talks", headers=ADM, json={"add": [Bt]})
+approve_all(cur)  # verrou Kids : collection et thème de test validés
 P1 = requests.get(f"{B}/kids/universes/{L[R1['id']]['slug']}", headers=K).json()
 ok([x["id"] for x in P1["subs"]] == [S1["id"]] and P1["subs"][0]["talks"] == 1, "thèmes de l'univers avec leur compteur")
 ok({t["id"] for t in requests.get(f"{B}/kids/universes/{L[R1['id']]['slug']}", headers=K, params={"sub": S1["slug"]}).json()["talks"]} == {Bt}, "filtre par thème")

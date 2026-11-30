@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { pool } from './db.js';
 import { visibleSql } from './visibility.js';
 
-export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series'];
+export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe'];
 
 /** Fiche vidéo d'un enfant : on retire le quiz et les langues de sous-titres qui ne sont pas validés. */
 export async function kidTalkFilter(talk, id, db = pool) {
@@ -17,6 +17,13 @@ export async function kidTalkFilter(talk, id, db = pool) {
     talk.tracks = talk.tracks.filter((l) => ok.has(l));
     talk.translating = false;
   }
+}
+
+/** Jeton enfant : null si la vidéo n'est plus validée, sinon les langues de sous-titres validées. */
+export async function kidLangs(id, db = pool) {
+  const { rows } = await db.query(
+    `SELECT kid_ok('talk', $1) AS ok, ARRAY(SELECT lang FROM kid_reviews WHERE kind = 'subs' AND item_id = $1 AND status <> 'pending' ORDER BY lang) AS langs`, [id]);
+  return rows[0].ok ? rows[0].langs : null;
 }
 
 // ------------------------------------------------------------------ Liste des contenus destinés aux enfants
@@ -42,7 +49,12 @@ const CANDIDATES = `
   UNION ALL
   SELECT 'series', s.id, '', s.title, s.published FROM series s
    WHERE s.audience <> 'adult'
-      OR EXISTS (SELECT 1 FROM series_episodes e JOIN talks t ON t.id = e.talk_id WHERE e.series_id = s.id AND cardinality(t.kids_bands) > 0)`;
+      OR EXISTS (SELECT 1 FROM series_episodes e JOIN talks t ON t.id = e.talk_id WHERE e.series_id = s.id AND cardinality(t.kids_bands) > 0)
+  UNION ALL
+  SELECT 'collection', o.id, '', o.title, o.published AND o.on_home FROM collections o WHERE o.catalogue = 'kids' AND o.series_id IS NULL
+  UNION ALL
+  SELECT 'universe', kid_cat_uuid(g.id), '', g.name, k.is_active FROM category_names g JOIN categories k ON k.id = g.id
+   WHERE k.catalogue_type = 'kids'`;
 
 const JOINED = `SELECT c.kind, c.item_id AS id, c.lang, c.title, c.online,
     COALESCE(r.status, 'pending') AS state, COALESCE(r.reason, 'new') AS reason,
@@ -63,6 +75,25 @@ export async function reviewList({ state, kind = null, page = 1, pageSize = 50 }
       ORDER BY x.online DESC, x."changedAt" DESC NULLS FIRST, lower(x.title), x.id, x.kind, x.lang LIMIT $3 OFFSET $4`,
     [state, kind, pageSize, (page - 1) * pageSize]);
   return { items: rows, total, page, pageSize };
+}
+
+/**
+ * Studio : les contenus DE cette personne qui attendent la validation Kids (cachés aux enfants pour l'instant).
+ * « À elle » : ses vidéos (et celles de ses chaînes, avec leur quiz et leurs sous-titres), ses séries, histoires, shorts et
+ * collections. Les univers sont tenus par l'administrateur seul : ils n'apparaissent pas ici.
+ */
+export async function waitingFor({ userId, speakers, id = null }, db = pool) {
+  const { rows } = await db.query(
+    `SELECT x.kind, x.id, x.lang, x.title, x.reason, x.online FROM (${JOINED}) x
+      WHERE x.state = 'pending' AND ($3::uuid IS NULL OR x.id = $3) AND (
+        (x.kind IN ('talk', 'quiz', 'subs') AND EXISTS (SELECT 1 FROM talks t WHERE t.id = x.id AND (t.organizer_id = $1 OR lower(trim(t.speaker)) = ANY($2::text[]))))
+        OR (x.kind = 'series' AND EXISTS (SELECT 1 FROM series s WHERE s.id = x.id AND s.owner_id = $1))
+        OR (x.kind = 'story' AND EXISTS (SELECT 1 FROM audyn_items a WHERE a.id = x.id AND a.created_by = $1))
+        OR (x.kind = 'short' AND EXISTS (SELECT 1 FROM public_shorts p WHERE p.id = x.id AND p.created_by = $1))
+        OR (x.kind = 'collection' AND EXISTS (SELECT 1 FROM collections o WHERE o.id = x.id AND o.created_by = $1)))
+      ORDER BY x.online DESC, x."changedAt" DESC NULLS FIRST, lower(x.title), x.id, x.kind, x.lang`,
+    [userId, speakers, id]);
+  return { total: rows.length, items: rows.slice(0, 30) };
 }
 
 export async function reviewState(kind, id, lang, db = pool) {
@@ -92,6 +123,9 @@ const LOADERS = {
   },
   short: (db, id) => one(db, `SELECT talk_id, title, description, author, play, video_key, video_ref, poster_key, thumb_url, catalogue,
       ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM public_shorts WHERE id = $1`, [id]),
+  collection: (db, id) => one(db, 'SELECT title, description FROM collections WHERE id = $1', [id]),
+  universe: (db, id) => one(db, `SELECT c.name, c.translations -> 'en' ->> 'name' AS name_en, c.translations -> 'ar' ->> 'name' AS name_ar, c.icon, c.image,
+      p.name AS parent FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE kid_cat_uuid(c.id) = $1`, [id]),
   series: async (db, id) => {
     const s = await one(db, `SELECT title, description, speaker, poster_key, cover_key, audience, ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM series WHERE id = $1`, [id]);
     if (!s) return null;

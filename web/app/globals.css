@@ -4397,3 +4397,23 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kr-actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; background: var(--bg); }
 .kr-actions .btn.danger.danger { background: var(--danger-bg) !important; border-color: transparent !important; color: #fff; }
 @media (max-width: 600px) { .kr-actions .btn { flex: 1 1 100%; } .kr-bar .btn { flex: 1 1 auto; } }
+/* Mejliss Kids : message « en attente de validation » du Studio, avertissement avant copie ; flèche de retour en arabe */
+.kdw { border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; margin: 16px 16px 0; background: var(--surface); color: var(--text); }
+@media (min-width: 900px) { .kdw { margin: 20px 40px 0; } }
+.kdw p { margin: 0 0 6px; }
+.kdw-title { font-weight: 700; }
+.kdw ul { margin: 6px 0; padding-inline-start: 18px; }
+.kdw li { overflow-wrap: anywhere; margin-bottom: 2px; }
+.kdw-warn { border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; color: var(--text); }
+[dir='rtl'] .kr-arrow { display: inline-block; transform: scaleX(-1); }
+/* Mejliss Kids : barre de lecture des vidéos YouTube (remplace celle de la plateforme). La vidéo est au-dessus, la barre dessous. */
+.ext-player.kidc .ext-frame { position: absolute; inset: 0 0 52px 0; }
+.ext-player.kidc .ext-sub { bottom: calc(52px + 6%); }
+.kdc-veil { position: absolute; inset: 0 0 52px 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; color: #fff; font-size: 56px; }
+.kdc-veil.paused { background: rgba(0,0,0,.82); }
+.kdc-bar { position: absolute; inset-inline: 0; bottom: 0; height: 52px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #000; color: #fff; }
+.kdc-bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 16px; cursor: pointer; }
+.kdc-bar button:disabled { opacity: .45; cursor: default; }
+.kdc-bar input[type='range'] { flex: 1; min-width: 0; margin: 0; padding: 0; height: 44px; background: transparent; border: 0; accent-color: var(--accent); }
+.kdc-time { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .kdc-time { display: none; } }

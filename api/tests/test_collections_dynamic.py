@@ -119,6 +119,7 @@ cur.execute("update talks set access='free' where id=%s", (t1,))
 requests.put(B + "/me/kids/pin", headers=ADM, json={"code": "2468"})  # le parent (administrateur) n'a pas besoin d'abonnement
 kp = requests.post(B + "/me/kids/profiles", headers=ADM, json={"name": "Yacine", "band": "6-8"}).json().get("id")
 KT = {"authorization": "Bearer " + requests.post(f"{B}/me/kids/profiles/{kp}/enter", headers=ADM).json()["token"]}
+approve_all(cur)  # verrou Kids : collection et thème de test validés
 shelves = requests.get(B + "/kids/catalog", headers=KT).json()["shelves"]
 col = [x for x in shelves if x["kind"] == "collection" and x["collectionId"] == kcid]
 ok(len(col) == 1 and col[0]["ids"] == [t1], "Kids : rangée de collection dans le catalogue de l'enfant (sa vidéo seulement)")

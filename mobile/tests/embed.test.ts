@@ -72,3 +72,18 @@ test('navigation de la WebView : seulement le site et les plateformes de lecture
   for (const ok of ['about:blank', 'https://www.youtube.com/embed/abc', 'https://www.youtube-nocookie.com/embed/abc', 'https://player.vimeo.com/video/1', 'https://geo.dailymotion.com/player.html', `${site}/x`]) assert.equal(allowEmbedNavigation(ok, site), true, ok);
   for (const no of ['http://www.youtube.com/', 'https://evil.example/', 'https://youtube.com.evil.example/', 'intent://x#Intent;end', 'market://details?id=a', 'javascript:alert(1)', 'file:///etc/passwd', 'pas une adresse']) assert.equal(allowEmbedNavigation(no, site), false, no);
 });
+
+test('espace enfant : les sous-titres de la plateforme sont coupés, pas pour les adultes', () => {
+  const yt = buildEmbedHtml('youtube', 'dQw4w9WgXcQ', { origin: 'https://x.fr', noCaptions: true });
+  assert.match(yt, /NOCC=1/);
+  assert.match(yt, /unloadModule\('captions'\)/);
+  assert.match(yt, /onApiChange:nocc/);
+  assert.match(buildEmbedHtml('youtube', 'dQw4w9WgXcQ', { origin: 'https://x.fr' }), /NOCC=0/);
+  assert.match(buildEmbedHtml('vimeo', '76979871', { origin: 'https://x.fr', noCaptions: true }), /disableTextTrack/);
+  assert.doesNotMatch(buildEmbedHtml('vimeo', '76979871', { origin: 'https://x.fr' }), /disableTextTrack/);
+  // Le script de la page doit rester du JavaScript valide.
+  for (const kind of ['youtube', 'vimeo'] as const) {
+    const html = buildEmbedHtml(kind, kind === 'youtube' ? 'dQw4w9WgXcQ' : '76979871', { origin: 'https://x.fr', noCaptions: true });
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
+  }
+});

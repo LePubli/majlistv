@@ -14,13 +14,14 @@ export type PlayerHandle = { seek: (s: number) => void; play: () => void; pause:
 type Props = {
   kind: EmbedKind; id: string; playerId?: string; startSeconds: number; limitSeconds: number;
   onMessage: (m: EmbedMessage) => void;
+  noCaptions?: boolean; // espace enfant : sous-titres de la plateforme coupés (ils ne sont pas relus)
 };
 
-export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVideo({ kind, id, playerId, startSeconds, limitSeconds, onMessage }, ref) {
+export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVideo({ kind, id, playerId, startSeconds, limitSeconds, onMessage, noCaptions }, ref) {
   const web = useRef<{ injectJavaScript: (s: string) => void } | null>(null);
   // La page n'est construite qu'une fois : changer de position ne doit pas recharger le lecteur.
   const html = useMemo(
-    () => buildEmbedHtml(kind, id, { start: startSeconds, limit: limitSeconds, auto: true, origin: SITE_URL, playerId }),
+    () => buildEmbedHtml(kind, id, { start: startSeconds, limit: limitSeconds, auto: true, origin: SITE_URL, playerId, noCaptions }),
     [kind, id], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const send = (c: EmbedCommand) => web.current?.injectJavaScript(commandScript(c));

@@ -152,7 +152,10 @@ export async function resolveCollection(c, viewer, { size, preview = false } = {
 export async function homeCollections(catalogue, viewer, { allowed = null, size = DEFAULT_LIMIT } = {}) {
   const { rows } = await pool.query(
     `SELECT id, slug, title, description, mode, catalogue, rule, season FROM collections
-      WHERE published AND on_home AND catalogue = $1 ORDER BY home_order, title`, [catalogue]);
+      WHERE published AND on_home AND catalogue = $1
+        -- Verrou Kids : titre et présentation validés (une collection tenue par une série suit la série).
+        AND (catalogue <> 'kids' OR CASE WHEN series_id IS NULL THEN kid_ok('collection', id) ELSE kid_ok('series', series_id) END)
+      ORDER BY home_order, title`, [catalogue]);
   const out = [];
   for (const c of rows) {
     const r = await resolveCollection(c, viewer, { size: allowed ? 50 : size });
