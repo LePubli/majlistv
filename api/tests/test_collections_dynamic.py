@@ -1,6 +1,7 @@
 """Phase 6 (20/11) : collections dynamiques — manuelles, automatiques, saisonnières, personnelles ; Kids ; aperçu.
 Prérequis : API (3055), PG de test (5544)."""
 import sys, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -102,6 +103,7 @@ ok(cur.fetchone()[0] == 0, "collections de départ : brouillons, rien n'est publ
 
 # --- Kids : auto limitée à la tranche d'âge de l'enfant
 cur.execute("update talks set kids_bands=ARRAY['6-8'], show_adults=false where id=%s", (t1,))
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 r = create(n="kids", mode="auto", catalogue="kids", published=True, onHome=True, homeOrder=4, rule={"speaker": f"Orateur {tag}"})
 ok(r.status_code == 201, "collection Kids créée")
 ok(requests.get(f"{B}/collections/{r.json()['id']}").status_code == 404, "Kids : absente du catalogue adulte")

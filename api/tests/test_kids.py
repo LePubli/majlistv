@@ -1,6 +1,7 @@
 """26.1 : Mejliss Kids — profils enfants, code parental, jeton enfant verrouillé, catalogue par tranche d'âge, sortie par code.
 Prérequis : API (3055), PG de test (5544)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -126,6 +127,7 @@ ok(rq("GET", "/kids/me", headers=P1).status_code == 401, "un jeton parent n'ouvr
 ok(rq("GET", "/kids/me").status_code == 401, "visiteur refusé")
 
 # --- catalogue par tranche d'âge --------------------------------------------------------------------
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 tk = rq("GET", "/kids/talks", headers=K1).json(); got = {t["id"] for t in tk["talks"]}
 ok(T36 in got and T710 not in got and T1114 not in got and TADULT not in got, "3-6 ans : uniquement le contenu 3-6")
 ok(TDRAFT not in got and TPROC not in got, "brouillon et conférence en conversion absents")

@@ -1,6 +1,6 @@
 """Fabrique un parent (administrateur : pas d'abonnement à simuler) et une conférence Kids prête (vrai HLS) rangée dans une rubrique,
 et affiche {"token", "talkId", "rubricId"} pour mobile/tests/kids_contract.ts."""
-import json, os, uuid, requests, importlib.util
+import json, os, sys, uuid, requests, importlib.util
 spec = importlib.util.spec_from_file_location("t", os.path.join(os.path.dirname(__file__), "test_offline.py"))
 src = open(spec.origin, encoding="utf-8").read().split("# Réglage de validité")[0]
 ns = {"__name__": "kidsfixture"}; exec(compile(src, "test_offline_head", "exec"), ns)
@@ -16,6 +16,8 @@ for i in range(5):
                 (talk, f"Question {i + 1} ?", json.dumps(["Faux", "Vrai", "Peut-être"]), f"Explication {i + 1}", 1000 * (i + 1)))
 cur.execute("insert into public_shorts(talk_id, title, video_key, duration_s, status, published_at) values (%s,%s,%s,12,'published', now()) returning id", (talk, "Un court sur les étoiles", "shorts/test-kids.mp4"))
 short = cur.fetchone()[0]
+sys.path.insert(0, os.path.dirname(__file__)); from kids_approve import approve_all
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 em = f"kc-{uuid.uuid4().hex[:6]}@test.local"
 requests.post(B + "/auth/register", json={"email": em, "password": "Passw0rd-test", "name": "Parent"})
 cur.execute("update users set role='admin' where email=%s", (em,))

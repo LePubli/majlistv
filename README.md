@@ -285,3 +285,39 @@ bash /root/verify-deploy.sh
 **Debug.** Un profil ne reçoit rien : vérifier son interrupteur « Notifications » (Compte), l'autorisation du téléphone / navigateur, et que c'est bien lui le profil actif sur l'appareil. Tests : `python3 api/tests/test_profiles.py`.
 
 **Exemple.** Aïcha active les rappels adhkar sur son profil, sur le téléphone familial : quand le profil d'Epok est actif, c'est Epok qui est notifié ; quand Aïcha est active, c'est elle. Les rappels de prière (sur le téléphone) restent communs à l'appareil.
+
+## Mejliss Kids : verrou de validation des contenus (30/11)
+
+**Description.** Un contenu Kids nouveau ou modifié reste **invisible des enfants** tant qu'un **administrateur** ne l'a pas validé dans Admin → Kids & familles → **Validation des contenus** (`/admin?tab=kids&view=validation`). Se valident séparément : la vidéo, son quiz, chaque langue de sous-titres, l'histoire du soir, le short, la série. Les contenus **déjà en ligne** à l'installation restent visibles, classés « Déjà en ligne, à relire ».
+
+- Le verrou est dans la base (table `kid_reviews`, fonction `kid_ok`, déclencheurs) : il s'applique quel que soit le chemin de modification (Studio, import, IA, traduction). Sans ligne de validation, le contenu est caché.
+- Ce qui relance la validation : titre, description, intervenant, fichier ou source de la vidéo, image envoyée, ajout d'une tranche d'âge ; question de quiz approuvée ajoutée, modifiée ou retirée ; texte d'un sous-titre ; chapitre, couverture ou texte d'une histoire ; contenu d'un short ; texte, image ou nom de saison d'une série. Retirer une tranche d'âge, changer la formule ou recaler les temps des sous-titres ne relance rien.
+- La validation porte sur ce qui est affiché : si le contenu change entre l'affichage et le clic, elle est refusée (409) et l'écran se recharge.
+- Validations et masquages sont inscrits au journal d'audit ; la base garde qui a validé et quand.
+
+**Limites connues.**
+- Le jeton de lecture ne distingue pas un enfant : une piste de sous-titres non validée est retirée du lecteur, mais son adresse construite à la main resterait lisible.
+- Les sous-titres propres au lecteur YouTube et le contenu des plateformes externes ne sont pas contrôlés : si la vidéo est changée chez YouTube sans changer d'adresse, rien ne le détecte.
+- Non verrouillés : textes des collections et des catégories, actions écrites par les parents. Les contenus Ramadan gardent leur propre validation.
+- Supprimer ou réordonner des saisons ne relance pas la validation d'une série.
+- « Importer chez nous », ou une description complétée automatiquement après coup, recache la vidéo.
+- Un organisateur ne voit pas dans le Studio que son contenu attend une validation.
+- L'écran de validation est en français uniquement (comme le reste de Kids & familles).
+
+**Prérequis.** Aucun réglage ni variable. Migrations appliquées au démarrage de l'API : `141_kid_review.sql`, `audyn/009`, `series/004`, `shorts/005`.
+
+**Installation et déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api` (migrations), puis `majlistv-web`. Les autres services ne changent pas. Déployer les deux à la suite : entre les deux, les nouveaux contenus sont cachés et l'écran de validation n'existe pas encore. Puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Debug.** Une vidéo n'apparaît pas chez l'enfant : chercher son titre dans « À valider » (puis vérifier publication, tranches d'âge, choix du parent). Pas de quiz ou de sous-titres : ils se valident à part. En base :
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select kind, status, reason, count(*) from kid_reviews group by 1,2,3 order by 1,2"'
+```
+Tests : `python3 api/tests/test_kids_review.py` (les autres tests Kids utilisent `tests/kids_approve.py` pour valider leurs contenus d'essai).
+
+**Exemple.** Un organisateur corrige le titre d'une vidéo Kids en ligne : elle disparaît de l'espace enfant et apparaît dans « À valider » avec la mention « Modifié ». L'administrateur la regarde, clique « Valider pour les enfants » : elle réapparaît.

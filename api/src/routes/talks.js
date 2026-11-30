@@ -10,6 +10,7 @@ import { pool } from '../db.js';
 import { SERIES_POSTER, posterOfRow } from '../talkCards.js';
 import { presignGet, putObject, deleteObject, deletePrefix } from '../storage.js';
 import { visibleSql } from '../visibility.js';
+import { kidTalkFilter } from '../kidReview.js';
 import { makePlaybackToken, makePreviewToken } from '../playback.js';
 import { hasActiveSubscription } from '../access.js';
 import { saleAccess, notOnSaleSql } from '../sales.js'; // étape C-1 : contenu payant à l'unité
@@ -366,6 +367,7 @@ export default async function talksRoutes(app) {
     if (!external) delete talk.video_ref;
     delete talk.audio_status;
     talk.quiz = await ext.call('talk.quiz', { available: false, count: 0 }, id);
+    if (kv) await kidTalkFilter(talk, id); // quiz et langues de sous-titres non validés : masqués à l'enfant
     talk.practice = await ext.call('talk.practice', { available: false, count: 0 }, id);
     talk.references = await ext.call('talk.references', { available: false, count: 0 }, id);
     talk.themes = await talkThemes(id);

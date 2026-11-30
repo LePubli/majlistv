@@ -128,7 +128,7 @@ export default async function kidCatalogRoutes(app) {
       (SELECT max(stars) FROM kid_quiz_attempts a WHERE a.profile_id = $1 AND a.talk_id = t.id) AS stars`;
   // Règles de l'enfant ($1 profil, $2 SA tranche d'âge, $3 parent autorisé, $4 mode de catalogue). La tranche est toujours contrôlée ici.
   const BASE = `FROM talks t LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
-      WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)`;
+      WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)`;
   const params = async (c) => [c.profile.id, c.profile.band, await parentAllowed(c.parent.sub, c.parent.role), c.profile.catalog_mode];
   async function withPosters(rows) {
     for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; delete r.at; delete r.pop; }
@@ -178,11 +178,11 @@ export default async function kidCatalogRoutes(app) {
   // ------------------------------------------------------------------ Enfant : univers (tuiles) et page d'un univers
   // Compte exact des vidéos que CET enfant peut voir (sa tranche d'âge, son catalogue) ; un univers vide n'est pas proposé.
   const COUNT = (ref) => `(SELECT count(*)::int ${BASE} AND ${inCategorySql('t', ref)})`;
-  const SERIES_OK = `s.published AND EXISTS (SELECT 1 FROM series_episodes e JOIN talks t ON t.id = e.talk_id LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
-      WHERE e.series_id = s.id AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free')
+  const SERIES_OK = `s.published AND kid_ok('series', s.id) AND EXISTS (SELECT 1 FROM series_episodes e JOIN talks t ON t.id = e.talk_id LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
+      WHERE e.series_id = s.id AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free')
         AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id))`;
   const SERIES_COLS = `s.id, s.title, s.description, s.speaker, s.poster_key, s.has_seasons AS "hasSeasons",
-      (SELECT count(*)::int FROM series_episodes e JOIN talks t ON t.id = e.talk_id WHERE e.series_id = s.id AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free')
+      (SELECT count(*)::int FROM series_episodes e JOIN talks t ON t.id = e.talk_id WHERE e.series_id = s.id AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free')
         AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)) AS episodes`;
   const seriesCards = async (rows) => { for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : null; delete r.poster_key; } return rows; };
 

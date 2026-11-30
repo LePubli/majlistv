@@ -1,5 +1,6 @@
 """26.2 : quiz, étoiles, badges et révision pour les enfants. Prérequis : API (3055), PG de test (5544)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all  # verrou Kids : contenus de test considérés comme validés
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -70,6 +71,7 @@ TQ = talk("Avec quiz", nq=8); TQ2 = talk("Avec quiz 2", nq=5); TQ3 = talk("Avec 
 
 # ================== palier Mejliss : étoiles seulement ==================
 HS, uS = parent("standard"); KS, pS = kid(HS, "Aya")
+approve_all(cur)
 lst = {t["id"]: t for t in rq("GET", "/kids/talks", headers=KS).json()["talks"]}
 ok(lst[TQ]["hasQuiz"] is True and lst[TNO]["hasQuiz"] is False and lst[TQ]["stars"] is None, "liste : quiz disponible ou non, pas encore d'étoiles")
 r = rq("GET", f"/kids/talks/{TQ}/quiz", headers=KS); d = r.json()

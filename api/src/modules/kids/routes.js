@@ -37,10 +37,13 @@ const pinSchema = z.string().regex(/^\d{4}$/, '4 chiffres');
 // Une vidéo est-elle visible par ce profil ? (prête, publiée, marquée Kids, tranche d'âge compatible)
 export async function kidCanSee(profile, talkId) {
   const { rowCount } = await pool.query(
-    `SELECT 1 FROM talks t WHERE t.id = $1 AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 3, 4)}`,
+    `SELECT 1 FROM talks t WHERE t.id = $1 AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 3, 4)} AND kid_ok('talk', t.id)`,
     [talkId, profile.band, profile.id, profile.catalog_mode || 'all']);
   return rowCount > 0;
 }
+
+// Le quiz d'une vidéo se valide à part de la vidéo (verrou de validation, migration 141).
+const quizValidated = async (talkId) => (await pool.query("SELECT kid_ok('quiz', $1) AS ok", [talkId])).rows[0].ok;
 
 // Le parent peut-il utiliser Kids ? Abonnement en cours (Mejliss ou Apprentissage) ou compte administrateur.
 export async function parentAllowed(userId, role) {
@@ -190,10 +193,10 @@ export default async function kidsRoutes(app) {
       `SELECT t.id, t.title, t.speaker, t.language, t.access, t.source, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds",
               t.poster_key, t.external_thumb, t.featured, left(regexp_replace(t.description, '\\s+', ' ', 'g'), 140) AS summary,
               COALESCE(k.completed, false) AS completed, COALESCE(k.position_ms, 0) AS "positionMs",
-              (COALESCE(t.quiz_enabled, $5::boolean) AND (SELECT count(*) FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved') >= $6) AS "hasQuiz",
+              (COALESCE(t.quiz_enabled, $5::boolean) AND (SELECT count(*) FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved') >= $6 AND kid_ok('quiz', t.id)) AS "hasQuiz",
               (SELECT max(stars) FROM kid_quiz_attempts a WHERE a.profile_id = $1 AND a.talk_id = t.id) AS stars
          FROM talks t LEFT JOIN kid_progress k ON k.talk_id = t.id AND k.profile_id = $1
-        WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 7)} AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
+        WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 7)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
         ORDER BY (t.kids_bands[1] = $4) DESC, COALESCE(t.publish_at, t.created_at) DESC LIMIT 60`,
       [c.profile.id, c.profile.band, open, c.profile.band, quizDefault, minQ, c.profile.catalog_mode]);
     for (const r of rows) {
@@ -232,7 +235,7 @@ export default async function kidsRoutes(app) {
       `SELECT COALESCE(t.quiz_enabled, $2::boolean) AS on, (SELECT count(*) FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved')::int AS n,
               (SELECT count(*) FROM kid_quiz_attempts a WHERE a.profile_id = $3 AND a.talk_id = t.id)::int AS tries
          FROM talks t WHERE t.id = $1`, [talkId, isOn(await getSetting('quiz_default_enabled')), profile.id])).rows[0];
-    if (!meta || !meta.on || meta.n < minQ) return null;
+    if (!meta || !meta.on || meta.n < minQ || !(await quizValidated(talkId))) return null;
     const { rows } = await pool.query(
       `SELECT id, question, options, correct_index, explanation, evidence_ms FROM quiz_questions WHERE talk_id = $1 AND status = 'approved'
         ORDER BY md5(id::text || $2::text) LIMIT ${KID_QUESTIONS}`, [talkId, String(meta.tries)]);
@@ -255,6 +258,7 @@ export default async function kidsRoutes(app) {
     const b = submitBody.parse(req.body ?? {});
     if ((await timeState(c.profile)).timeUp) return reply.code(403).send({ error: "C'est fini pour aujourd'hui", code: 'kid_time_up' });
     if (!(await kidCanSee(c.profile, id))) return reply.code(404).send({ error: 'Vidéo introuvable', code: 'kid_locked' });
+    if (!(await quizValidated(id))) return reply.code(404).send({ error: "Pas de quiz pour cette vidéo", code: 'no_quiz' });
     const ids = [...new Set(b.answers.map((a) => a.questionId))];
     if (ids.length !== b.answers.length) return reply.code(400).send({ error: 'Réponses en double' });
     const { rows } = await pool.query(
@@ -294,7 +298,7 @@ export default async function kidsRoutes(app) {
         `SELECT t.id, t.title, t.speaker, t.source, t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb
            FROM kid_revision r JOIN talks t ON t.id = r.talk_id
           WHERE r.profile_id = $1 AND r.due_on IS NOT NULL AND r.due_on <= (now() AT TIME ZONE 'Europe/Paris')::date
-            AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
+            AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND kid_ok('quiz', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
           ORDER BY r.due_on LIMIT 6`, [c.profile.id, c.profile.band, open, c.profile.catalog_mode]);
       for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; }
       out.due = rows;
@@ -360,7 +364,7 @@ export default async function kidsRoutes(app) {
     const p = await ownProfile(req, reply); if (!p) return;
     const { rows } = await pool.query(
       `SELECT t.id, t.title, t.speaker, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds", t.access, ${catalogSql('t', 2, 3)} AS allowed
-         FROM talks t WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 1)}
+         FROM talks t WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 1)} AND kid_ok('talk', t.id)
         ORDER BY COALESCE(t.publish_at, t.created_at) DESC LIMIT 200`, [p.band, p.id, p.catalog_mode]);
     return { mode: p.catalog_mode, talks: rows };
   });

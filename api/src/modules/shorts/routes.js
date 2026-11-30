@@ -46,7 +46,7 @@ const OWN = z.enum(['draft', 'published']);
 const READY = `(s.play = 'youtube' OR s.copy_status IS NULL OR s.copy_status = 'done')`;
 const TALK_OK = `(s.talk_id IS NOT NULL AND t.video_status = 'ready' AND ${visibleSql('t')})`;
 const ADULT_WHERE = `s.status = 'published' AND ${READY} AND ((${TALK_OK} AND ${adultSql('t')}) OR (s.talk_id IS NULL AND s.catalogue = 'adult'))`;
-const KID_WHERE = `s.status = 'published' AND ${READY} AND ((${TALK_OK} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id))
+const KID_WHERE = `s.status = 'published' AND ${READY} AND kid_ok('short', s.id) AND (s.talk_id IS NULL OR kid_ok('talk', s.talk_id)) AND ((${TALK_OK} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id))
   OR (s.talk_id IS NULL AND s.catalogue = 'kids' AND (cardinality(s.kids_bands) = 0 OR $2::text = ANY(s.kids_bands))))`;
 // Thèmes d'un short = les catégories PRINCIPALES de sa vidéo : la catégorie de la vidéo et ses catégories en plus, ramenées à leur catégorie
 // parente quand ce sont des sous-catégories (le classement de la vidéo fait foi ; un short autonome a ses propres catégories).

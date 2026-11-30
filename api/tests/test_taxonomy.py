@@ -1,5 +1,6 @@
 """26.5 : classement — sous-catégories, plusieurs catégories, tranches d'âge multiples, public adultes. Prérequis : API (3055), PG de test (5544)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -131,12 +132,15 @@ cur.execute("select id from users where email=%s", (email,)); uid = cur.fetchone
 cur.execute("insert into subscriptions(id,user_id,status,price_id,billing_interval,current_period_end,event_created,tier) values (%s,%s,'active','p','month',now()+interval '20 days',1,'learning')", ("sub_" + uuid.uuid4().hex[:12], uid))
 PH = login(email, "Passw0rd-test"); rq("PUT", "/me/kids/pin", headers=PH, json={"code": "2468"})
 K1, p1 = kidtoken(PH, "3-5", "Petit"); K2, p2 = kidtoken(PH, "6-8", "Moyen"); K3, p3 = kidtoken(PH, "9-12", "Grand")
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 ids = lambda K: {t["id"] for t in rq("GET", "/kids/talks", headers=K).json()["talks"]}
 ok(T_k in ids(K1) and T_k in ids(K2) and T_k not in ids(K3), "3-6 + 7-10 : vue par les petits et les moyens, pas par les grands")
 ok(rq("GET", f"/talks/{T_k}", headers=K3).status_code == 404, "les grands n'ouvrent pas la conférence en accès direct")
 rq("PATCH", f"/talks/{T_k}", headers=ORG, json={"kidsBands": ["9-12"]})
+approve_all(cur)
 ok(T_k not in ids(K1) and T_k not in ids(K2) and T_k in ids(K3), "11-14 seulement : réservée aux grands (les petits ne la voient plus)")
 rq("PATCH", f"/talks/{T_k}", headers=ORG, json={"kidsBands": ["3-5", "6-8", "9-12"]})
+approve_all(cur)
 ok(all(T_k in ids(K) for K in (K1, K2, K3)), "toutes les tranches : vue par tous")
 ok(rq("GET", f"/talks/{T_k}", headers=K1).json()["kidsBands"] == ["3-5", "6-8", "9-12"], "fiche côté enfant : tranches exposées")
 hk = rq("GET", "/home/kids").json()["talks"]; ok(any(x["id"] == T_k and x["kidsBands"] == ["3-5", "6-8", "9-12"] for x in hk), "bande de l'accueil : tranches exposées")
@@ -148,6 +152,7 @@ rq("PATCH", f"/talks/{T_k}", headers=ORG, json={"showAdults": False})
 ok(T_k not in cat_ids("/talks"), "masquée du catalogue adultes")
 T_kc = talk("Kids Coran", LECT); rq("PATCH", f"/talks/{T_kc}", headers=ORG, json={"kidsBands": ["3-5"], "showAdults": False})
 ok(T_kc not in cat_ids("/talks", category=CORAN) and T_kc not in {x["id"] for x in home_rows()[f"cat:{CORAN}"]["talks"]}, "masquée aussi des rangées de l'accueil")
+approve_all(cur)
 ok(T_k in ids(K1) and T_kc in ids(K1), "toujours visible dans l'espace Kids")
 ok(rq("GET", f"/talks/{T_k}").status_code == 200, "toujours accessible par son lien")
 new_ids = {h["id"] for h in rq("GET", "/search", params={"q": f"Kids Coran {tag}"}).json()["hits"]}

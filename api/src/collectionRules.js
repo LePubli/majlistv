@@ -51,7 +51,7 @@ const limitOf = (rule, size) => Math.max(1, Math.min(50, Number(size ?? rule.lim
 export async function autoIds(rule, catalogue, size) {
   const vals = [];
   const bind = (v) => { vals.push(v); return `$${vals.length}`; };
-  const w = [`t.video_status = 'ready'`, visibleSql('t'), catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0` : adultSql('t')];
+  const w = [`t.video_status = 'ready'`, visibleSql('t'), catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0 AND kid_ok('talk', t.id)` : adultSql('t')];
   if (rule.category) {
     const c = (await pool.query('SELECT id FROM categories WHERE slug = $1 AND catalogue_type = $2 AND is_active', [rule.category, catalogue])).rows[0];
     if (!c) return []; // catégorie inconnue, désactivée ou de l'autre catalogue : aucune vidéo (jamais « tout »)
@@ -75,7 +75,7 @@ export async function autoIds(rule, catalogue, size) {
 export async function personalIds(rule, catalogue, viewer, size) {
   if (!viewer?.sub) return [];
   const n = limitOf(rule, size);
-  const vis = `t.video_status = 'ready' AND ${visibleSql('t')} AND ${catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0` : adultSql('t')}`;
+  const vis = `t.video_status = 'ready' AND ${visibleSql('t')} AND ${catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0 AND kid_ok('talk', t.id)` : adultSql('t')}`;
   if (catalogue === 'kids') {
     if (!viewer.profileId) return [];
     if (rule.type !== 'continue') return [];
@@ -139,7 +139,7 @@ export async function resolveCollection(c, viewer, { size, preview = false } = {
     const n = limitOf(c.rule || {}, size);
     rows = (await pool.query(
       `SELECT ${CARD} FROM collection_items i JOIN talks t ON t.id = i.talk_id LEFT JOIN category_names c ON c.id = t.category_id
-        WHERE i.collection_id = $1 AND ${vis} AND ${c.catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0` : adultSql('t')} ORDER BY i.position LIMIT ${n}`, [c.id])).rows;
+        WHERE i.collection_id = $1 AND ${vis} AND ${c.catalogue === 'kids' ? `COALESCE(array_length(t.kids_bands, 1), 0) > 0 AND kid_ok('talk', t.id)` : adultSql('t')} ORDER BY i.position LIMIT ${n}`, [c.id])).rows;
   }
   return { open: true, talks: await cards(rows) };
 }

@@ -2,8 +2,10 @@
 // Administration → « Kids & familles » : vue d'ensemble de l'espace enfant (Mejliss TV Kids), UNIQUEMENT agrégée (GET /admin/kids).
 // Vie privée : aucun prénom d'enfant, aucune adresse de parent ; seulement des nombres et les titres publics des vidéos.
 // Les réglages détaillés restent chez les parents (Espace parents) et les univers dans Admin → Catégories.
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import KidsReview from './KidsReview';
 import { useApp } from './Providers';
 import { Page, Metrics, Panel, Cols, Table, Line, Meta, Badge } from './backoffice/Kit';
 
@@ -11,7 +13,29 @@ const n = (v) => Number(v || 0).toLocaleString('fr-FR');
 const pct = (a, b) => (b ? `${Math.round((100 * a) / b)} %` : '—');
 const min = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min`);
 
+// Deux vues : « Validation » (?view=validation) et la vue d'ensemble.
 export default function KidsAdmin() {
+  const { call, skin } = useApp();
+  const router = useRouter();
+  const review = useSearchParams().get('view') === 'validation';
+  const [counts, setCounts] = useState(null);
+  const onCounts = useCallback((c) => setCounts(c), []);
+  useEffect(() => { if (!review) call('/admin/kids/review').then((r) => { if (r.ok) setCounts(r.data.counts); }); }, [call, review]);
+  const go = (v) => router.push(`/admin?tab=kids${v ? '&view=validation' : ''}`);
+  return (
+    <>
+      <div className="kr-bar kr-switch" role="group" aria-label="Vue">
+        <button type="button" className={`btn ${review ? 'ghost' : ''}`} aria-pressed={!review} onClick={() => go(false)}>Vue d’ensemble</button>
+        <button type="button" className={`btn ${review ? '' : 'ghost'}`} aria-pressed={review} onClick={() => go(true)}>
+          Validation des contenus{counts?.pending ? <span className="kr-count">{counts.pending}</span> : null}
+        </button>
+      </div>
+      {review ? <section>{skin === 'premium' && <h1 className="studio-title">Kids : validation des contenus</h1>}<KidsReview onCounts={onCounts} /></section> : <Overview />}
+    </>
+  );
+}
+
+function Overview() {
   const { call, skin } = useApp();
   const [d, setD] = useState(null);
   useEffect(() => { call('/admin/kids').then((r) => setD(r.ok ? r.data : { error: r.data?.error || 'Chargement impossible.' })); }, [call]);

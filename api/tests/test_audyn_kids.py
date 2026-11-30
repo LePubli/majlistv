@@ -2,6 +2,7 @@
 compté à part (hors limite quotidienne), réglages par enfant (minuteur autorisé, arrêt automatique), ligne du rapport hebdomadaire.
 Prérequis : API (3055), PG de test (5544), admin admin@test.local. Avec le stockage de test (moto 5599) la lecture et l'aperçu sont aussi testés."""
 import os, sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -43,6 +44,7 @@ def item(title, audience, access, status="published", chapters=2):
 
 SL = item("Histoire du soir A", "kids", "learning"); SF = item("Histoire ouverte", "both", "free"); AD = item("Livre adulte", "adults", "learning"); DR = item("Brouillon enfants", "kids", "learning", "draft")
 
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 ok(requests.get(B + "/kids/stories").status_code == 401, "liste : connexion enfant obligatoire")
 ok(requests.get(B + "/kids/stories", headers=H1).status_code == 401, "liste : le jeton du parent est refusé (réservé à l'enfant)")
 L1 = requests.get(B + "/kids/stories", headers=K1).json()

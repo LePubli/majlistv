@@ -2,6 +2,7 @@
 (Studio, lot), catalogue enfant (rangées : univers, nouveautés, pour ton âge, parce que tu as aimé, plus regardés), pages univers et série,
 tranche d'âge contrôlée côté serveur, recherche enfant (titre, intervenant, univers ; jamais d'adulte, de brouillon ni de saisie dangereuse), droits. Prérequis : API (3055), PG de test (5544)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all  # verrou Kids : contenus de test considérés comme validés
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -81,6 +82,7 @@ k = requests.post(B + "/me/kids/profiles", headers=P, json={"name": "Yacine", "b
 tok = requests.post(f"{B}/me/kids/profiles/{k}/enter", headers=P).json()["token"]; K = {"authorization": "Bearer " + tok}
 ok(requests.get(B + "/kids/catalog").status_code == 401, "catalogue : visiteur refusé")
 ok(requests.get(B + "/kids/catalog", headers=ORG).status_code in (401, 403), "catalogue : jeton adulte refusé")
+approve_all(cur)
 d = requests.get(B + "/kids/catalog", headers=K).json()
 ids = {t["id"] for t in d["talks"]}
 ok({A, Bt, C} <= ids and D not in ids and ADULT not in ids, "catalogue : brouillon et adulte absents, Kids présents")
@@ -118,6 +120,7 @@ ok(C in {t["id"] for t in S("cheikh kids")}, "recherche par intervenant")
 ok(C in {t["id"] for t in S("deuxieme")}, "sans accent : « deuxieme » trouve « Deuxième » (registre 47)")
 ok(A in {t["id"] for t in S("Pätiénce")}, "accents en trop : trouvé quand même")
 cur.execute("update talks set description = description || ' الصَّلاةُ' where id=%s", (C,))
+approve_all(cur)
 ok(C in {t["id"] for t in S("الصلاة")} and C in {t["id"] for t in S("صلاه")}, "arabe : sans voyelles courtes, tâ marbûta = hâ")
 ok({A, Bt} <= {t["id"] for t in S("histoirr")}, "faute de frappe : « histoirr » trouve « Histoire » (début du mot)")
 ok({A, Bt} <= {t["id"] for t in S(f"histoires {tag}")}, "pluriel : « histoires » trouve « Histoire » (phase 5)")
@@ -137,6 +140,7 @@ ok(all("transcript" not in str(t.keys()) for t in S("histoire")), "aucun extrait
 # --- Univers (tuiles), page d'un univers, thèmes, tranche d'âge côté serveur
 r = requests.post(B + "/categories", headers=ADM, json={"name": f"Vide {tag}", "catalogueType": "kids"}); R3 = r.json(); rubrics.append(R3["id"])
 F = talk("Grand F", "9-12")                                             # 9-12 seulement : jamais proposé à un enfant de 6-8 ans
+approve_all(cur)
 requests.post(B + "/studio/kids/rubrics/bulk", headers=ORG, json={"ids": [F], "rubricIds": [R1["id"]], "mode": "add"})
 ok(requests.get(B + "/kids/universes").status_code == 401 and requests.get(B + "/kids/universes", headers=ORG).status_code in (401, 403), "univers : visiteur et jeton adulte refusés")
 U = {x["id"]: x for x in requests.get(B + "/kids/universes", headers=K).json()["universes"]}
@@ -167,6 +171,7 @@ cur.execute("insert into series(owner_id,title,category_id,published) values (%s
 cur.execute("insert into series(owner_id,title,category_id,published) values (%s,%s,%s,true) returning id", (aid, f"Série grands {tag}", R1["id"])); SE3 = str(cur.fetchone()[0]); series_ids.append(SE3)
 cur.execute("insert into talks(title,description,speaker,source,video_ref,organizer_id,publication,video_status,access,duration_seconds,kids_bands) values (%s,'x','Cheikh Kids','youtube',%s,%s,'published','ready','free',600,%s) returning id", (f"Grand G {tag}", "v" + uuid.uuid4().hex[:9], oid, ["13-15"])); G = str(cur.fetchone()[0]); talks.append(G)
 cur.execute("insert into series_episodes(talk_id, series_id, position) values (%s,%s,1)", (G, SE3))
+approve_all(cur)
 r = requests.get(f"{B}/kids/series/{SE}", headers=K); d = r.json()
 ok(r.status_code == 200 and [e["id"] for e in d["episodes"]] == [A, Bt] and d["series"]["episodes"] == 2, "série : seulement les épisodes de sa tranche d'âge, dans l'ordre")
 ok(requests.get(f"{B}/kids/series/{SE2}", headers=K).status_code == 404, "série non publiée : 404")

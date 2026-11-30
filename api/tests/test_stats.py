@@ -1,6 +1,7 @@
 """18 : statistiques d'audience anonymes — collecte (site + Kids), rapports admin / organisateur, droits, CSV, confidentialité.
 Prérequis : API (3055), PG de test (5544). Attendre ~30 s entre deux suites (limite de débit)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -139,6 +140,7 @@ kid = requests.post(B + "/me/kids/profiles", headers=PAR, json={"name": "Enfant"
 KT = requests.post(B + f"/me/kids/profiles/{kid}/enter", headers=PAR, json={}).json()["token"]
 K = {"authorization": "Bearer " + KT}
 TK = mk("Conf Kids", o1, bands=["6-8", "9-12"]); TA = mk("Conf adulte", o1)
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 ks = lambda body: requests.post(B + "/kids/stats", json=body, headers=K)
 ok(ks({"type": "view", "talkId": TK}).status_code == 204, "kids/stats : 204")
 ks({"type": "view", "talkId": TK}); ks({"type": "play", "talkId": TK}); ks({"type": "progress", "talkId": TK, "seconds": 45}); ks({"type": "complete", "talkId": TK})

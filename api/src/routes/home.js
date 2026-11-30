@@ -60,7 +60,7 @@ export default async function homeRoutes(app) {
     if (!isOn(await getSetting('kids_enabled'))) return { enabled: false, talks: [] };
     const { rows } = await pool.query(
       `SELECT t.id, t.title, t.speaker, t.access, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb
-         FROM talks t WHERE cardinality(t.kids_bands) > 0 AND t.video_status = 'ready' AND ${visibleSql('t')}
+         FROM talks t WHERE cardinality(t.kids_bands) > 0 AND t.video_status = 'ready' AND ${visibleSql('t')} AND kid_ok('talk', t.id)
         ORDER BY COALESCE(t.publish_at, t.created_at) DESC LIMIT 10`);
     for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; }
     return { enabled: true, talks: rows };

@@ -1,5 +1,6 @@
 """26.3 : contrôle parental — durée quotidienne, catalogue autorisé, rapport. Prérequis : API (3055), PG de test (5544)."""
 import sys, time, uuid, requests, psycopg2
+from kids_approve import approve_all
 
 B = "http://127.0.0.1:3055"
 db = psycopg2.connect(host="127.0.0.1", port=5544, dbname="majlis", user="majlis", password="pw"); db.autocommit = True; cur = db.cursor()
@@ -79,6 +80,7 @@ ok(rq("PUT", f"/me/kids/profiles/{pid}/controls", headers=H, json={"dailyLimitMi
 other, _, _ = parent("standard")
 ok(rq("GET", f"/me/kids/profiles/{pid}/controls", headers=other).status_code == 404, "le profil d'un autre parent est introuvable")
 
+approve_all(cur)  # verrou Kids : contenus de test considérés comme validés
 p = rq("POST", "/kids/ping", headers=K).json()
 ok(p["limitMin"] == 10 and 0 < p["usedSec"] <= 10 and p["leftSec"] > 500 and not p["timeUp"], "premier ping : 10 s comptées, il reste du temps")
 time.sleep(3)
@@ -131,6 +133,7 @@ mine = {t["id"]: t for t in cat["talks"]}
 ok(cat["mode"] == "selected" and mine[T1]["allowed"] and mine[T2]["allowed"] and not mine[T3]["allowed"], "passage en « sélection » : l'état actuel est conservé")
 ok(T3 not in ids(K) and {T1, T2} <= set(ids(K)), "l'enfant voit toujours la même chose")
 new = talk("Delta")  # une nouvelle conférence Kids n'apparaît pas toute seule en mode sélection
+approve_all(cur)
 ok(new not in ids(K), "mode sélection : une nouvelle conférence n'apparaît pas sans accord du parent")
 rq("PUT", f"/me/kids/profiles/{pid}/catalog", headers=H, json={"talkIds": [new], "allowed": True})
 ok(new in ids(K), "le parent l'autorise : elle apparaît")
@@ -142,6 +145,7 @@ rq("PUT", f"/me/kids/profiles/{pid}/catalog", headers=H, json={"talkIds": [T2], 
 rq("PUT", f"/me/kids/profiles/{pid}/controls", headers=H, json={"catalogMode": "all"})
 ok(T2 not in ids(K) and {T1, T3, new} <= set(ids(K)), "retour au mode « tout » : Beta reste bloquée")
 newer = talk("Epsilon")
+approve_all(cur)
 ok(newer in ids(K), "mode « tout » : une nouvelle conférence apparaît")
 # Âge : le catalogue parent ne propose que ce qui convient à l'âge de l'enfant
 old = talk("Pour grands", band="9-12")
