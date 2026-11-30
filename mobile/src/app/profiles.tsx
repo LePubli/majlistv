@@ -60,7 +60,7 @@ export default function ProfilesScreen() {
   };
   const pickKid = async (p: KidProfileLite) => {
     setMsg(''); setBusy(true);
-    try { await enter(p.id); markProfilePicked('kids'); router.replace('/kids/home'); }
+    try { await enter(p.id); markProfilePicked('kids'); router.replace('/kids/garden'); }
     catch (e) { if (e instanceof ApiError && e.code === 'pin_required') router.push('/kids'); else fail(e); }
     finally { setBusy(false); }
   };

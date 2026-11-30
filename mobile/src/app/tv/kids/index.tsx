@@ -23,7 +23,7 @@ export default function TvKidsHub() {
   const st = useAsync(async () => (user && feat('kids') ? await api.get<KidsState>('/me/kids') : null), [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
-  if (kid) return <Redirect href="/tv/kids/home" />;
+  if (kid) return <Redirect href="/tv/kids/garden" />;
   const note = (text: string, login = false) => (
     <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: u(200), gap: u(28) }}>
       <Txt weight="extrabold" size={u(64)} color={KC.accent}>Mejliss Kids</Txt>
@@ -45,7 +45,7 @@ export default function TvKidsHub() {
   else {
     const go = async (id: string) => {
       setBusy(true); setMsg('');
-      try { await enter(id); router.replace('/tv/kids/home'); } catch (e) { setMsg(e instanceof ApiError ? e.message : t('common.error')); } finally { setBusy(false); }
+      try { await enter(id); router.replace('/tv/kids/garden'); } catch (e) { setMsg(e instanceof ApiError ? e.message : t('common.error')); } finally { setBusy(false); }
     };
     const tones = [KC.accent, '#2BD4B4', '#8B7CFF', '#FF6B6B', '#45A3FF'];
     body = (

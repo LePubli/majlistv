@@ -10,16 +10,17 @@ export default function KidsLayout() {
   const { kid } = useKid();
   const segments = useSegments() as string[];
   const leaf = segments[1] ?? 'index';
-  // Sur l'accueil enfant, « retour » est absorbé (on ne quitte pas l'espace). Ailleurs, il revient à l'écran précédent de l'espace.
+  // Sur l'accueil enfant (le Jardin, étape Kids 6), « retour » est absorbé (on ne quitte pas l'espace). Ailleurs, il revient à l'écran précédent de l'espace.
   useEffect(() => {
     if (!kid) return undefined;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => leaf === 'home' || leaf === 'index');
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => leaf === 'garden' || leaf === 'index');
     return () => sub.remove();
   }, [kid, leaf]);
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: KC.bg } }}>
       <Stack.Screen name="index" />
-      <Stack.Screen name="home" options={{ gestureEnabled: false }} />
+      <Stack.Screen name="garden" options={{ gestureEnabled: false }} />
+      <Stack.Screen name="home" />
       <Stack.Screen name="watch/[id]" />
       <Stack.Screen name="shorts" />
       <Stack.Screen name="stories" />

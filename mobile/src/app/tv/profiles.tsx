@@ -41,7 +41,7 @@ export default function TvProfiles() {
   const st = useAsync(async () => (user ? await api.get<ProfilesState>('/me/profiles') : null), [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
-  if (kid) return <Redirect href="/tv/kids/home" />;
+  if (kid) return <Redirect href="/tv/kids/garden" />;
   if (!user) return <Redirect href="/tv/account" />;
   const d = st.data;
 
@@ -57,7 +57,7 @@ export default function TvProfiles() {
   };
   const pickKid = async (p: KidProfileLite) => {
     setMsg(''); setBusy(true);
-    try { await enter(p.id); markProfilePicked('kids'); router.replace('/tv/kids/home'); }
+    try { await enter(p.id); markProfilePicked('kids'); router.replace('/tv/kids/garden'); }
     catch (e) { if (e instanceof ApiError && e.code === 'pin_required') router.replace('/tv/kids'); else setMsg(e instanceof ApiError ? e.message : t('common.error')); }
     finally { setBusy(false); }
   };

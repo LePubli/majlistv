@@ -61,7 +61,7 @@ export default function KidsWatch() {
 
   if (!kid) return null;
   if (talk === undefined) return <main className="page kd-page" />;
-  const back = <p><Link className="btn kd-back" href="/kids">{t('kdBack')}</Link></p>;
+  const back = <p><Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link></p>;
   if (talk?.timeUp || time?.timeUp) return (
     <main className="page kd-page"><section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>{back}</section></main>
   );
@@ -79,7 +79,7 @@ export default function KidsWatch() {
   return (
     <main className="page kd-page kd-watch">
       <div className="kd-topbar">
-        <Link className="btn kd-back" href="/kids">{t('kdBack')}</Link>
+        <Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link>
         {sum && <span className="kd-chip kd-chip-stars"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</span>}
       </div>
       {leftMin(time) != null && leftMin(time) <= 5 && <p className="kd-timeleft low" role="status"><span aria-hidden="true">⏳</span> {t('kdTimeLow').replace('{n}', leftMin(time))}</p>}

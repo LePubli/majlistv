@@ -68,7 +68,9 @@ export async function kidReport(parentId, days = 7, learning = false, db = pool)
     const seconds = usage.reduce((s, x) => s + x.seconds, 0);
     // Audyn étape 4 : temps d'écoute des « Histoires du soir », compté à part (hors limite quotidienne).
     const storySeconds = (await db.query(`SELECT COALESCE(sum(seconds), 0)::int AS s FROM kid_story_usage WHERE profile_id = $1 AND day >= $2::date`, [p.id, since]).catch(() => ({ rows: [{ s: 0 }] }))).rows[0].s;
-    out.push({ id: p.id, name: p.name, avatar: p.avatar, band: p.band, dailyLimitMin: p.daily_limit_min, catalogMode: p.catalog_mode,
+    // Étape Kids 5 : stade de la plante du Jardin de la foi (sans chiffre ni classement).
+    const plant = (await db.query('SELECT kid_stage(points) AS stage, (kid_today() - last_active) > 3 AS thirsty FROM kid_garden_settle($1)', [p.id]).catch(() => ({ rows: [{ stage: 1, thirsty: false }] }))).rows[0];
+    out.push({ id: p.id, name: p.name, avatar: p.avatar, band: p.band, gardenStage: plant.stage, gardenThirsty: plant.thirsty, dailyLimitMin: p.daily_limit_min, catalogMode: p.catalog_mode,
       usage, minutes: Math.round(seconds / 60), storyMinutes: Math.round(storySeconds / 60), activeDays: usage.filter((x) => x.seconds > 0).length,
       watched: watched.length, watchedTitles: watched.slice(0, 5).map((x) => x.title), learned, quizzes: q.n, avgPercent: q.n ? q.avg : null,
       starsGained: Math.max(0, total - before), stars: total, badges, retry: retry.map((x) => x.title), active: seconds > 0 || storySeconds > 0 || watched.length > 0 || q.n > 0 });

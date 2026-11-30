@@ -425,3 +425,46 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 - Lina (profil en anglais) ouvre le quiz d'une vidéo dont seul le français est validé : elle le reçoit en français avec la phrase « This quiz isn't in your language yet: it's in French. ». Après traduction, relecture et validation de l'anglais, elle le reçoit en anglais.
 - Yacine écoute une histoire sur la tablette, s'arrête au chapitre 2 ; le soir, sur la télé, « Reprendre » repart au chapitre 2.
 - Une vidéo Vimeo est raccourcie par son auteur : le lendemain, elle disparaît de l'espace enfant et apparaît dans « À valider » avec le motif « Changée sur sa plateforme ».
+
+## Mejliss Kids, étapes 5 et 6 : le Jardin de la foi (site, téléphone, télé) (30/11)
+
+**Description.**
+- **La plante de l'enfant** (« le Jardin de la foi », page d'accueil de l'espace Kids) pousse avec ce qu'il fait vraiment. Six étapes : Graine, Jeune plant, Arbuste, Jeune arbre en bourgeons, Arbre, Arbre en fleurs. L'enfant ne voit **jamais de chiffre** : seulement « Étape 3 sur 6 » et un message.
+- **Points par nouvelle activité terminée** (les révisions ne comptent pas, le passé non plus) : vidéo regardée jusqu'au bout 2 ; quiz d'une vidéo terminé 2 (quel que soit le score) ; histoire du soir écoutée en entier 2 ; petite action validée par le parent 3 ; case du circuit du Ramadan validée par le parent 1. **Plafond : 10 points par jour** (le surplus est perdu).
+- **Étapes (total de points)** : 1 = 0, 2 = 10, 3 = 30, 4 = 60, 5 = 100, 6 = 150. Après la 6, la plante reste en fleurs, les points continuent d'être comptés.
+- **La plante peut reculer, doucement** (« comme la foi monte et descend ») : seulement par inactivité. Au bout de 3 jours sans activité, −2 points par jour ; jamais plus d'une étape perdue par semaine ; jamais sous la graine. Elle remonte dès que l'enfant revient. Message « Ta plante a soif ». Toutes les tranches d'âge (3 à 15 ans). Style des images : enfantin pour 3 à 8 ans, réaliste pour 9 à 15 ans.
+- **Quatre onglets** : Mon jardin · Activités (ce qui fait pousser la plante ; Grand Voyage, défi du mois, jeux en famille et Grande Aventure marqués « Bientôt ») · Histoires (renvoie aux histoires du soir) · Famille (le jardin de la fratrie : une plante par enfant du compte, 12 par vue puis des pages ; aucun classement).
+- **Parent** : dans le rapport de chaque enfant, tuile « Étape de la plante » (pas de chiffre de points).
+- **Où** : site (`/kids`, onglet par défaut), application téléphone (`/kids/garden`), télé (`/tv/kids/garden`, à la télécommande ; « Retour » ne quitte pas l'espace). Les langues FR / EN / AR (arabe en RTL, positions des plantes en miroir).
+- **Serveur** : migration `144_kid_garden.sql` (tables `kid_garden`, `kid_garden_events`, fonctions de calcul et déclencheurs), routes `GET /kids/garden` (enfant) et `GET /me/kids/garden` (parent), `POST /kids/stories/:id/finished` (histoire écoutée jusqu'au bout). Effacement RGPD du profil : les deux tables sont vidées.
+
+**Limites.**
+- Les images « plante assoiffée » n'existent pas encore (demandées à ChatGPT) : en attendant, l'image du stade est utilisée, assombrie.
+- Le jardin n'a pas été essayé sur un vrai téléphone ni une vraie télé (captures du site à 390 et 1440 px en FR et AR seulement ; l'écran télé est vérifié par les tests de code, pas à la télécommande).
+- Le jardin ne compte pas ce qui a été fait avant son lancement (décision d'Epok). Les activités « Bientôt » (Grand Voyage, défi, jeux, Grande Aventure) ne donnent pas encore de points.
+- Une histoire n'est « finie » que si l'enfant est à la fin du dernier chapitre (à 2 minutes près) ; l'écouter en avançant d'un coup est refusé (`not_finished`).
+- L'application ne voit les changements qu'après sa mise à jour.
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `144_kid_garden.sql`. Les images sont dans `web/public/kids/jardin/{enfantin,realiste}/` (livrées avec le site).
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy, dans cet ordre : `majlistv-api` (migration), puis `majlistv-web`. Aucun autre service. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (fichiers `mobile/`).
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Debug.**
+- Points d'un enfant et dernières activités comptées :
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select profile_id, points, day_points, last_active, week_floor from kid_garden order by last_active desc limit 20"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select profile_id, key, points, at from kid_garden_events order by at desc limit 30"'
+```
+- La plante ne pousse pas : la vidéo doit être regardée jusqu'au bout, le quiz terminé, l'histoire écoutée en entier ; au-delà de 10 points ce jour-là, le surplus est perdu.
+- Image manquante : vérifier `https://majlisstv.le-publicitaire.fr/kids/jardin/enfantin/plante-a-stade-1.webp` (200 attendu).
+
+**Exemples.** Un enfant de 7 ans regarde une vidéo (+2), fait son quiz (+2) et écoute l'histoire du soir (+2) : 6 points. Le parent valide sa petite action : +3 (9). Il passe à l'étape 2 à 10 points. S'il s'arrête 6 jours, il perd 2 points par jour dès le 4ᵉ jour, sans jamais redescendre de plus d'une étape dans la semaine.
+
+**Tests.** `python3 api/tests/test_kids_garden.py` (API) ; `cd mobile && npm run check` (mise en page, messages, routes TV).

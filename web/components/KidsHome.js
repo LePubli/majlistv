@@ -14,6 +14,7 @@ import KidCatalog from './KidCatalog';
 import KidShorts from './KidShorts';
 import KidUniverses from './KidUniverses';
 import { PmKidsTop } from './premium/PmKids';
+import KidGarden from './KidGarden';
 
 const mins = (s) => (s ? `${Math.max(1, Math.round(s / 60))} min` : '');
 
@@ -50,7 +51,8 @@ export default function KidsHome() {
         {feat('audyn') && <p><Link href="/kids/histoires" className="btn">🌙 {t('awkNav')}</Link></p>}</section>
     </main>
   );
-  const tab = ['watch', 'learn', 'act'].includes(tab0) ? tab0 : 'home';
+  // Étape Kids 6 : le Jardin de la foi est la page d'accueil (décision d'Epok du 30/11) ; l'ancien accueil vidéo est l'onglet « home ».
+  const tab = ['home', 'watch', 'learn', 'act'].includes(tab0) ? tab0 : 'garden';
   const talks = d?.talks || [];
   const seen = talks.filter((x) => x.completed).length;
   // Thème Premium, réglage « Bandeau Kids = vidéo mise en avant » : la vidéo mise en avant (visible par l'enfant) prend le bandeau ;
@@ -58,7 +60,7 @@ export default function KidsHome() {
   const featuredHero = d?.heroMode === 'featured' ? talks.find((x) => x.featured && x.posterUrl) || null : null;
   const hero = featuredHero || (d?.resume || [])[0] || talks.find((x) => !x.completed) || talks[0] || null;
   const earned = sum?.badges?.length || 0;
-  const MENU = [['home', 'kdMHome', '🏠', '/kids'], ['watch', 'kdMWatch', '▶️', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '🧠', '/kids?tab=learn']] : []), ['act', 'kdMAct', '🌱', '/kids?tab=act']];
+  const MENU = [['garden', 'kgTMine', '🌳', '/kids'], ['home', 'kdMHome', '🏠', '/kids?tab=home'], ['watch', 'kdMWatch', '▶️', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '🧠', '/kids?tab=learn']] : []), ['act', 'kdMAct', '🌱', '/kids?tab=act']];
   const Stars3 = () => sum && <p className="kd-total"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</p>;
   const Badges = ({ detail }) => sum?.learning && (
     <ul className={detail ? 'kd-badges kd-badges-big' : 'kd-badges'} aria-label={t('kdBadges')}>
@@ -81,9 +83,11 @@ export default function KidsHome() {
         <p className="kd-side-note">{t('kdMNote')}</p>
       </aside>}
       <main className={`page kd-page kd-home${pm ? ' pm-kd-body' : ''}`}>
-        {!pm && <KidsBanner variant="compact" />}
-        {!pm && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}
+        {!pm && tab !== 'garden' && <KidsBanner variant="compact" />}
+        {!pm && tab !== 'garden' && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}
         {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
+
+        {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} />}
 
         {tab === 'home' && (
           <>

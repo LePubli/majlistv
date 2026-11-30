@@ -1,6 +1,7 @@
 // Audyn — étape 4 : « Histoires du soir » dans l'espace Kids.
 //  Enfant (jeton enfant) : GET /kids/stories · GET /kids/stories/:id · GET /kids/stories/:id/chapters/:cid/play · POST /kids/stories/ping
 //                         PUT /kids/stories/:id/resume (étape 3 : reprise gardée sur le serveur, par enfant)
+//                         POST /kids/stories/:id/finished (étape 5 : histoire finie, la plante grandit)
 //  Parent : GET|PUT /me/kids/profiles/:id/stories   (minuteur autorisé à l'enfant ? arrêt automatique ?)
 // Les histoires sont ILLIMITÉES : elles ne comptent pas dans la limite quotidienne de l'enfant. Le temps d'écoute est compté à part
 // (kid_story_usage) pour le rapport du parent. Accès complet = contenu ouvert à tous ou parent en formule « Apprentissage » ; sinon aperçu du 1er chapitre.
@@ -110,6 +111,22 @@ export default async function kidsStories(app, { chaptersOf, cover, chapterRow, 
       [c.profile.id, id, b.cid, Math.round(b.pos)]);
     if (!rowCount) return reply.code(404).send({ error: 'Chapitre introuvable' });
     return { ok: true };
+  });
+
+  // Étape Kids 5 : histoire écoutée en entier → la plante grandit (une seule fois par histoire).
+  // Contrôle : la dernière position enregistrée sur le serveur est sur le DERNIER chapitre, à moins de 2 minutes de la fin.
+  app.post('/kids/stories/:id/finished', { ...kidAuth, config: { kidOk: true, rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    if (!(await item(id))) return reply.code(404).send({ error: 'Histoire introuvable' });
+    const { rows } = await pool.query(
+      `SELECT r.pos, ch.duration_seconds AS dur,
+              ch.position = (SELECT max(position) FROM audyn_chapters WHERE item_id = $2) AS last
+         FROM kid_story_resume r JOIN audyn_chapters ch ON ch.id = r.chapter_id WHERE r.profile_id = $1 AND r.item_id = $2`, [c.profile.id, id]);
+    const r = rows[0];
+    if (!r || !r.last || !(r.pos >= Math.max(0, (r.dur || 0) - 120))) return reply.code(409).send({ error: "L'histoire n'est pas encore finie", code: 'not_finished' });
+    const got = (await pool.query("SELECT kid_garden_award($1, 'story:' || $2::text, 2) AS n", [c.profile.id, id])).rows[0].n;
+    return { ok: true, points: got > 0 };
   });
 
   // « Ping » du lecteur (toutes les 30 s pendant l'écoute) : temps d'écoute des histoires, compté à part.

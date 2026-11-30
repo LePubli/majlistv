@@ -16,7 +16,9 @@ const PREFIXES = ['pn', 'lic', 'hero', 'row', 'cit', 'fm', 'kdBand', 'rev', 'qp'
   // Étape M5 : Apprendre (onglets, cartes mémoire, bilan, évolution, assistant, offre).
   'lg', 'tb', 'mc', 'sc', 'ev', 'ask', 'lz', 'pz',
   // Étape M6 : premiers pas, visite guidée, parrainage, cartes cadeaux.
-  'ob', 'tour', 'ref', 'gf', 'rd'];
+  'ob', 'tour', 'ref', 'gf', 'rd',
+  // Étape Kids 6 : Jardin de la foi (clés construites, ex. t(`kgSt${n}`)).
+  'kg'];
 // Clés isolées.
 const EXACT = ['home', 'library', 'navCatalogue', 'navExplorer', 'pmSelection', 'pmExploreCollection', 'prWho', 'prManage', 'prDone', 'prAdd', 'prEdit', 'prName', 'prAvatar', 'prSave', 'prCancel', 'prDelete', 'prDeleteConfirm', 'prKids', 'prOwner', 'prDuplicate', 'prSwitch', 'prKidMode', 'prKidsManage', 'exTitle', 'exSub', 'navLearn', 'seriesNav', 'colNav', 'minutes', 'login', 'register', 'email', 'password', 'submit', 'free', 'premium', 'mixed',
   'noTalks', 'summary', 'chapters', 'transcript', 'dSpeaker', 'dCategory', 'dLang', 'dDuration', 'dAccess', 'dSubs', 'lvLabel', 'pricing', 'subscribe', 'logout', 'account',

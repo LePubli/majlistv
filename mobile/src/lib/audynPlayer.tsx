@@ -225,6 +225,11 @@ export function AudynPlayerProvider({ children }: { children: React.ReactNode })
     }
     if (n >= 0) goTo(n);
     else { // livre terminé
+      if (s.book.kids) { // histoire du soir finie : position finale au serveur, puis la plante grandit (étape Kids 5)
+        const ch = s.book.chapters[s.index]; const id = s.book.id;
+        void kidApi.put(`/kids/stories/${id}/resume`, { cid: ch.id, pos: Math.round(ch.durationSeconds || 0) })
+          .then(() => kidApi.post(`/kids/stories/${id}/finished`)).catch(() => {});
+      }
       loaded.current = null;
       SecureStore.setItemAsync(resumeKey(audynResumeId(s.book)), encodeResume({ cid: s.book.chapters[0].id, pos: 0, at: Date.now() })).catch(() => {});
       patch({ playing: false, index: 0, pos: 0 });

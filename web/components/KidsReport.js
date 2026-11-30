@@ -29,6 +29,7 @@ export default function KidsReport({ hasProfiles }) {
         {[7, 30].map((d) => <button key={d} type="button" className={days === d ? 'pill on' : 'pill'} aria-pressed={days === d} onClick={() => setDays(d)}>{t(d === 7 ? 'krDays7' : 'krDays30')}</button>)}
       </p>
       <p className="meta small">{t('krNoRank')}</p>
+      <p className="meta small">{t('kgParentHelp')}</p>
       <div className="kd-reports">
         {r.profiles.map((p) => {
           const peak = Math.max(1, ...p.usage.map((u) => u.seconds));
@@ -40,6 +41,7 @@ export default function KidsReport({ hasProfiles }) {
                   <div className="kd-tiles">
                     <Tile label={t('krTime')} value={fmtMin(p.minutes, t)} />
                     {p.storyMinutes > 0 && <Tile label={t('krStories')} value={fmtMin(p.storyMinutes, t)} />}
+                    {p.gardenStage ? <Tile label={t('kgParentTitle')} value={`${t(`kgSt${p.gardenStage}`)}${p.gardenThirsty ? ` · ${t('kgThirstyShort')}` : ''}`} /> : null}
                     <Tile label={t('krVideos')} value={p.watched} />
                     <Tile label={t('krQuizzes')} value={p.quizzes} />
                     {p.quizzes > 0 && <Tile label={t('krAvg')} value={`${p.avgPercent} %`} />}

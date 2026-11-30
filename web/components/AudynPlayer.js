@@ -46,6 +46,10 @@ export function AudynPlayerProvider({ children, t, call }) {
   const freeBlob = () => { if (blobUrl.current) { URL.revokeObjectURL(blobUrl.current); blobUrl.current = null; } };
 
   const lastPush = useRef(NaN);
+  const finish = useCallback((id, cid, pos) => {
+    call(`/kids/stories/${id}/resume`, { method: 'PUT', body: JSON.stringify({ cid, pos: Math.max(0, Math.round(pos)) }) })
+      .then(() => call(`/kids/stories/${id}/finished`, { method: 'POST', body: '{}' })).catch(() => {});
+  }, [call]);
   const save = useCallback((pos, force = false) => {
     const s = stRef.current; const ch = s.book?.chapters[s.index];
     if (!s.book || !ch || s.preview) return;
@@ -177,7 +181,11 @@ export function AudynPlayerProvider({ children, t, call }) {
         return;
       }
       if (n >= 0) goTo(n);
-      else { loaded.current = null; writeSaved(rid(s.book), { cid: s.book.chapters[0].id, pos: 0, at: Date.now() }); patch({ playing: false, index: 0, pos: 0 }); }
+      else {
+        // Histoire du soir finie : la position finale part au serveur, puis la plante grandit (étape Kids 5).
+        if (s.book.kids) { const ch = s.book.chapters[s.index]; finish(s.book.id, ch.id, a.duration || ch.durationSeconds || 0); }
+        loaded.current = null; writeSaved(rid(s.book), { cid: s.book.chapters[0].id, pos: 0, at: Date.now() }); patch({ playing: false, index: 0, pos: 0 });
+      }
     };
     const onErr = () => {
       const s = stRef.current; if (!s.book || s.loading || !loaded.current) return;

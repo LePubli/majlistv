@@ -15,7 +15,7 @@ import { KC, isTimeUp, playableShorts } from '@/lib/kids';
 import type { KidShort } from '@/lib/types';
 import { KButton, KScreen, KTxt } from '@/components/kids/KidUi';
 
-const back = () => { if (router.canGoBack()) router.back(); else router.replace('/kids/home'); };
+const back = () => { if (router.canGoBack()) router.back(); else router.replace('/kids/garden'); };
 
 export default function KidsShorts() {
   const { kid } = useKid();

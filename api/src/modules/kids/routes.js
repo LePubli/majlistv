@@ -20,6 +20,7 @@ import { bandOkSql } from '../../taxonomy.js';
 import { catalogSql, timeState, addPing, kidReport, MIN_LIMIT, MAX_LIMIT } from '../../kidsControl.js';
 import { sendReportNow } from '../../kidsReportMailer.js';
 import { pendingFor } from './pending.js';
+import { gardenFor, gardenForParent } from '../../kidGarden.js';
 import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
 import { starsOf, starTotal, awardBadges, recordKidAttempt, KID_BADGES, KID_QUESTIONS } from '../../kidsLearning.js';
 
@@ -178,6 +179,19 @@ export default async function kidsRoutes(app) {
     if (!c) { reply.code(401).send({ error: 'Session enfant expirée', code: 'kid_expired' }); return null; }
     return c;
   };
+
+  // ------------------------------------------------------------------ Jardin de la foi (étape Kids 5)
+  // Enfant : sa plante (stade, soif, plafond du jour) et le jardin de sa famille, dans le style de son âge. Aucun chiffre.
+  app.get('/kids/garden', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const p = (await pool.query('SELECT * FROM kid_profiles WHERE id = $1', [c.profile.id])).rows[0];
+    return gardenFor(p);
+  });
+  // Parent : le stade de chacun de ses enfants (sans classement) et ce qui a fait grandir la plante cette semaine.
+  app.get('/me/kids/garden', auth, async (req, reply) => {
+    if (await off(reply)) return;
+    return gardenForParent(req.user.account);
+  });
 
   app.get('/kids/me', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;

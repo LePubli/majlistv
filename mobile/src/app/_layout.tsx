@@ -71,7 +71,7 @@ function KidLock() {
   const { kid, ready } = useKid();
   const segments = useSegments() as string[];
   useEffect(() => {
-    if (ready && kid && segments[0] !== 'kids') router.replace('/kids/home');
+    if (ready && kid && segments[0] !== 'kids') router.replace('/kids/garden');
   }, [ready, kid, segments]);
   return null;
 }

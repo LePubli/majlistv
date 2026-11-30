@@ -86,16 +86,17 @@ test('TV-3 : écrans direct et Audyn présents, menu conditionné aux fonctions'
 
 test('TV-4 : verrou de l’espace Kids sur la télé', () => {
   assert.equal(tvRouteFor(['tv', 'kids', 'home'], true), null);
+  assert.equal(tvRouteFor(['tv', 'kids', 'garden'], true), null);
   assert.equal(tvRouteFor(['tv', 'kids', 'watch', '[id]'], true), null);
   assert.equal(tvRouteFor(['tv', 'kids', 'exit'], true), null);
   assert.equal(tvRouteFor(['tv', 'kids', 'stories'], true), null);
   assert.equal(tvRouteFor(['tv', 'kids', 'story', '[id]'], true), null);
   assert.equal(tvRouteFor(['tv', 'kids', 'listen'], true), null);
-  assert.equal(tvRouteFor(['tv', 'kids'], true), '/tv/kids/home', 'choix du profil fermé à l’enfant');
-  assert.equal(tvRouteFor(['tv'], true), '/tv/kids/home', 'accueil adulte fermé');
-  assert.equal(tvRouteFor(['tv', 'account'], true), '/tv/kids/home');
-  assert.equal(tvRouteFor(['tv', 'audyn', 'player'], true), '/tv/kids/home');
-  assert.equal(tvRouteFor(['(tabs)'], true), '/tv/kids/home');
+  assert.equal(tvRouteFor(['tv', 'kids'], true), '/tv/kids/garden', 'choix du profil fermé à l’enfant');
+  assert.equal(tvRouteFor(['tv'], true), '/tv/kids/garden', 'accueil adulte fermé');
+  assert.equal(tvRouteFor(['tv', 'account'], true), '/tv/kids/garden');
+  assert.equal(tvRouteFor(['tv', 'audyn', 'player'], true), '/tv/kids/garden');
+  assert.equal(tvRouteFor(['(tabs)'], true), '/tv/kids/garden');
   assert.equal(tvRouteFor(['tv', 'kids'], false), null);
 });
 
