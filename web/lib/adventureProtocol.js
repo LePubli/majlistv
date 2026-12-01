@@ -10,10 +10,22 @@ export const SAVE_MAX = 256 * 1024;
 const MILESTONE_RE = /^[a-z0-9][a-z0-9_.-]{1,60}$/;
 export const PAUSE_REASONS = ['time', 'prayer', 'parent', 'exit'];
 
+// Compatibilité avec le jeu Unity « Canaan » (dépôt mejliss-kids-unity) : il écrit { source: 'mejliss-grand-aventure', protocol: 1, type, payload }.
+// On le ramène au format de ce contrat : « ready » reste « ready » ; « save » devient une sauvegarde complète (le payload entier, version = schema_version).
+// Le jeu n'envoie pas de « milestone » : aucune étape n'est comptée tant qu'Epok n'a pas décidé lesquelles (voir docs/KIDS-AVENTURE-PROTOCOLE.md §7).
+export function fromUnityEnvelope(m) {
+  if (!m || typeof m !== 'object' || m.source !== 'mejliss-grand-aventure' || m.protocol !== PROTOCOL || typeof m.type !== 'string') return m;
+  const p = m.payload && typeof m.payload === 'object' && !Array.isArray(m.payload) ? m.payload : {};
+  if (m.type === 'ready') return { mejliss: PROTOCOL, type: 'ready' };
+  if (m.type === 'save') return { mejliss: PROTOCOL, type: 'save', version: Number.isInteger(p.schema_version) ? p.schema_version : 1, data: p };
+  return null;
+}
+
 /** Lit un message venant du jeu ; renvoie null s'il est invalide (ignoré). Aucune donnée du jeu n'est exécutée ni affichée telle quelle. */
 export function parseGameMessage(raw) {
   let m = raw;
   if (typeof raw === 'string') { try { m = JSON.parse(raw); } catch { return null; } }
+  m = fromUnityEnvelope(m);
   if (!m || typeof m !== 'object' || m.mejliss !== PROTOCOL || typeof m.type !== 'string') return null;
   switch (m.type) {
     case 'ready': case 'restart': case 'exit': case 'pause_ack': return { type: m.type };
@@ -29,6 +41,12 @@ export function parseGameMessage(raw) {
 }
 
 /** Message envoyé au jeu quand il est prêt : langue, sens d'écriture, dernière sauvegarde (ou null), étapes déjà accomplies. */
-export const initMessage = ({ lang, dir, save, milestones }) => ({ mejliss: PROTOCOL, type: 'init', lang, dir: dir === 'rtl' ? 'rtl' : 'ltr', save: save || null, milestones: milestones || [] });
-export const hostMessage = (type, extra = {}) => ({ mejliss: PROTOCOL, type, ...extra });
+// Chaque message de l'hôte porte aussi l'enveloppe du jeu Unity ({ source: 'mejliss-tv', protocol: 1, payload }) : un jeu qui suit ce contrat lit les champs
+// à plat, le jeu Unity lit « payload » (pour « init », payload.save = la sauvegarde elle-même, telle que le jeu l'a envoyée).
+export const hostMessage = (type, extra = {}) => ({
+  mejliss: PROTOCOL, type, ...extra,
+  source: 'mejliss-tv', protocol: PROTOCOL,
+  payload: type === 'init' ? { lang: extra.lang, dir: extra.dir, milestones: extra.milestones, save: extra.save?.data ?? null } : { ...extra },
+});
+export const initMessage = ({ lang, dir, save, milestones }) => hostMessage('init', { lang, dir: dir === 'rtl' ? 'rtl' : 'ltr', save: save || null, milestones: milestones || [] });
 export const pauseMessage = (reason) => hostMessage('pause', { reason: PAUSE_REASONS.includes(reason) ? reason : 'parent' });

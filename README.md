@@ -748,3 +748,18 @@ Les illustrations d'entrée de ChatGPT (`web/public/kids/img/enfantin|realiste/e
 **Debug.** `POST /admin/kids/review/batch` renvoie `{ approved | hidden | deleted, changed, missing, total, counts }`. Chaque action en lot est écrite dans le journal d'audit.
 
 **Tests.** `api/tests/test_kids_review_batch.py`, `web/tests/test_kids_review_batch.mjs`.
+
+### Mejliss Kids : la grande aventure et le jeu Unity (format de messages)
+
+**Ce que c'est.** Le jeu Unity « Canaan » (dépôt `LePubli/mejliss-kids-unity`) n'écrit pas le même format de messages que celui de `docs/KIDS-AVENTURE-PROTOCOLE.md`. L'hôte (site, application, télé) accepte maintenant les deux : voir le §7 de ce document.
+
+**Prérequis.** Aucun. Pas de migration. Déploiement : `majlistv-web` (DockPanel → Git Deploy → Redeploy), puis les commandes VPS habituelles. L'application mobile est reconstruite par l'intégration continue.
+
+**Utilisation.** Rien à faire tant qu'aucun build du jeu n'est copié dans `web/public/aventure/<dossier>/`. Quand il y en aura un : Admin → Kids & familles → Validation → « La grande aventure : réglage », puis valider.
+
+**Limites.** Aucun essai avec un vrai build Unity (il n'en existe pas encore). Le jeu n'envoie pas d'étapes accomplies : la plante ne grandit pas avec l'aventure tant qu'Epok n'a pas choisi lesquelles comptent.
+
+**Debug.** Les messages invalides sont ignorés sans erreur. Pour voir ce que le jeu envoie, ouvrir la console du navigateur sur la page `/kids/aventure`.
+
+**Tests.** `web/tests/test_adventure_protocol.mjs`, `mobile/tests/garden.test.ts`.
+

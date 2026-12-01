@@ -66,3 +66,18 @@ Sauvegarder **à chaque étape et à la mise en pause**.
 1. Copier le dossier du jeu dans `web/public/aventure/<nom>/` ; Administration → Kids & familles → Validation → « La grande aventure : réglage » : adresse `/aventure/<nom>/index.html`, version.
 2. Entrer dans un profil enfant → Jardin → « La grande aventure » : essayer (sauvegarde, étape, recommencer, pause prière, sortie, FR / EN / AR).
 3. Valider dans la liste (type « La grande aventure »).
+
+## 7. Jeu Unity « Canaan » : format de messages accepté en plus (01/12/2026)
+Le jeu du dépôt `mejliss-kids-unity` écrit `{ "source": "mejliss-grand-aventure", "protocol": 1, "type", "payload" }` au lieu de `{ "mejliss": 1, "type", … }`. Le site et l'application acceptent **les deux** (`fromUnityEnvelope`, tests dans `web/tests/test_adventure_protocol.mjs` et `mobile/tests/garden.test.ts`) :
+
+| Jeu → hôte (format Unity) | Compris comme |
+|---|---|
+| `ready` (payload : engine, zone, schema_version) | `ready` → l'hôte répond `init` |
+| `save` (payload : schema_version, zone, found, canaanNotes, fieldObservations) | sauvegarde complète : `version` = `schema_version` (1 si absent), `data` = **tout le payload** |
+| tout autre type | ignoré |
+
+Tous les messages de l'hôte portent les champs à plat (contrat §3) **et** `source: 'mejliss-tv'`, `protocol: 1`, `payload`. Pour `init`, `payload` = `{ lang, dir, milestones, save }` où **`payload.save` est la sauvegarde telle que le jeu l'a envoyée** (ou `null`). Pour `pause`, `payload.reason` ; `resume`, `saved`, `restarted` : payload vide ; `save_error` : `payload.reason`.
+
+**Étapes accomplies : décision d'Epok attendue.** Le jeu n'envoie aucun `milestone` ; l'hôte n'en déduit donc aucun et **la plante ne grandit pas** avec l'aventure pour l'instant. Pour la faire grandir, il faut choisir quels événements comptent (par exemple chaque note de `canaanNotes`) : une étape = 2 points au Jardin, une seule fois par enfant.
+
+**Non testé** : aucun essai avec un vrai build Unity (aucun build n'existe encore dans le dépôt) ; l'ajout des champs `source`, `protocol` et `payload` aux messages de l'hôte suppose que le jeu ignore les champs qu'il ne connaît pas.

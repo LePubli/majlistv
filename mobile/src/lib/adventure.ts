@@ -13,12 +13,23 @@ export type GameMessage =
   | { type: 'milestone'; id: string }
   | { type: 'save'; version: number; data: Record<string, unknown> };
 
+/** Compatibilité avec le jeu Unity « Canaan » : { source: 'mejliss-grand-aventure', protocol: 1, type, payload } est ramené au format de ce contrat
+ *  (même règle que le site, web/lib/adventureProtocol.js). Pas de « milestone » : le jeu n'en envoie pas. */
+export function fromUnityEnvelope(m: Record<string, unknown>): Record<string, unknown> | null {
+  if (m.source !== 'mejliss-grand-aventure' || m.protocol !== PROTOCOL || typeof m.type !== 'string') return m;
+  const p = m.payload && typeof m.payload === 'object' && !Array.isArray(m.payload) ? (m.payload as Record<string, unknown>) : {};
+  if (m.type === 'ready') return { mejliss: PROTOCOL, type: 'ready' };
+  if (m.type === 'save') return { mejliss: PROTOCOL, type: 'save', version: Number.isInteger(p.schema_version) ? p.schema_version : 1, data: p };
+  return null;
+}
+
 /** Lit un message du jeu ; null s'il est invalide (ignoré). */
 export function parseGameMessage(raw: unknown): GameMessage | null {
   let m: unknown = raw;
   if (typeof raw === 'string') { try { m = JSON.parse(raw); } catch { return null; } }
   if (!m || typeof m !== 'object') return null;
-  const o = m as Record<string, unknown>;
+  const o = fromUnityEnvelope(m as Record<string, unknown>);
+  if (!o) return null;
   if (o.mejliss !== PROTOCOL || typeof o.type !== 'string') return null;
   switch (o.type) {
     case 'ready': case 'restart': case 'exit': case 'pause_ack': return { type: o.type };
@@ -34,7 +45,14 @@ export function parseGameMessage(raw: unknown): GameMessage | null {
   }
 }
 
-export const hostMessage = (type: string, extra: Record<string, unknown> = {}) => ({ mejliss: PROTOCOL, type, ...extra });
+// Chaque message de l'hôte porte aussi l'enveloppe du jeu Unity ({ source: 'mejliss-tv', protocol: 1, payload }), comme sur le site.
+export const hostMessage = (type: string, extra: Record<string, unknown> = {}) => ({
+  mejliss: PROTOCOL, type, ...extra,
+  source: 'mejliss-tv', protocol: PROTOCOL,
+  payload: type === 'init'
+    ? { lang: extra.lang, dir: extra.dir, milestones: extra.milestones, save: (extra.save as { data?: unknown } | null | undefined)?.data ?? null }
+    : { ...extra },
+});
 export const initMessage = (p: { lang: string; save?: AdventureState['save']; milestones?: string[] }) =>
   hostMessage('init', { lang: p.lang, dir: p.lang === 'ar' ? 'rtl' : 'ltr', save: p.save ?? null, milestones: p.milestones ?? [] });
 export const pauseMessage = (reason: string) => hostMessage('pause', { reason: (PAUSE_REASONS as readonly string[]).includes(reason) ? reason : 'parent' });

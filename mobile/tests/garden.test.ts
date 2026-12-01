@@ -182,13 +182,31 @@ test('aventure : messages de l\'application (init, pause) et pont natif', () => 
   const win = { dispatchEvent: (e: { data: string }) => { got = JSON.parse(e.data); } };
   class MessageEvent { data: string; constructor(_t: string, o: { data: string }) { this.data = o.data; } }
   new Function('window', 'MessageEvent', toGameScript(hostMessage('saved')))(win, MessageEvent);
-  assert.deepEqual(got, { mejliss: 1, type: 'saved' });
+  assert.deepEqual(got, { mejliss: 1, type: 'saved', source: 'mejliss-tv', protocol: 1, payload: {} });
   // Le pont poste un objet ou une chaîne vers l'application.
   const posted: string[] = [];
   const w2: Record<string, unknown> = { ReactNativeWebView: { postMessage: (s: string) => posted.push(s) } };
   new Function('window', BRIDGE_JS)(w2);
   (w2.MejlissHost as { postMessage: (m: unknown) => void }).postMessage({ mejliss: 1, type: 'ready' });
   assert.deepEqual(JSON.parse(posted[0]), { mejliss: 1, type: 'ready' });
+});
+
+test('aventure : compatibilité avec le jeu Unity Canaan (même cas que le site)', () => {
+  const unity = (type: string, payload: unknown) => ({ source: 'mejliss-grand-aventure', protocol: 1, type, payload });
+  assert.deepEqual(parseGameMessage(unity('ready', { engine: 'unity', zone: 'canaan', schema_version: 1 })), { type: 'ready' });
+  const sv = parseGameMessage(unity('save', { schema_version: 1, zone: 'canaan', found: { dream: true }, canaanNotes: { 'canaan-field-vista': true } })) as { type: string; version: number; data: Record<string, unknown> };
+  assert.equal(sv.type, 'save'); assert.equal(sv.version, 1); assert.equal(sv.data.zone, 'canaan');
+  assert.equal((parseGameMessage(JSON.stringify(unity('save', { schema_version: 3 }))) as { version: number }).version, 3);
+  assert.equal((parseGameMessage(unity('save', { found: {} })) as { version: number }).version, 1);
+  assert.equal(parseGameMessage(unity('milestone', { id: 'x1' })), null);
+  assert.equal(parseGameMessage(unity('exit', {})), null);
+  assert.equal(parseGameMessage({ source: 'autre', protocol: 1, type: 'ready' }), null);
+  assert.equal(parseGameMessage(unity('save', { x: 'a'.repeat(300 * 1024) })), null);
+  const i = initMessage({ lang: 'ar', save: { version: 1, data: { found: { a: true } } }, milestones: ['m1'] }) as Record<string, any>;
+  assert.equal(i.source, 'mejliss-tv'); assert.equal(i.protocol, 1); assert.equal(i.save.data.found.a, true);
+  assert.equal(i.payload.save.found.a, true); assert.equal(i.payload.dir, 'rtl');
+  assert.equal((initMessage({ lang: 'fr' }) as Record<string, any>).payload.save, null);
+  assert.equal((pauseMessage('prayer') as Record<string, any>).payload.reason, 'prayer');
 });
 
 test('aventure : le jeu ne quitte jamais son dossier /aventure/ du site', () => {
