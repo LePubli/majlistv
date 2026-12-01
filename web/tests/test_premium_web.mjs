@@ -109,7 +109,7 @@ for (const c of ['v20-kids-topbar', 'v20-kids-logo', 'v20-kids-badge', 'v20-kids
 assert.match(kd, /call\('\/kids\/catalog'\)/, 'vraies rubriques et rangées Kids');
 assert.match(kd, /call\('\/kids\/exit'/, 'sortie par code parental conservée');
 assert.doesNotMatch(kd, /Yacine et Lina|12 épisodes|Série · \d|Les Prophètes en histoires|Petits Savants|Mon Coran illustré/, 'ni série ni affiche de démonstration');
-assert.match(read('components/Header.js'), /skin === 'premium' \? <PmKidHeader \/> : <KidHeader \/>/, 'en-tête enfant premium');
+assert.match(read('components/Header.js'), /if \(kid\) return <KidHeader \/>/, 'en-tête enfant : nouveau design, quel que soit le thème');
 const kh = read('components/KidsHome.js');
 assert.match(kh, /pm\s*\? <div className="v20-app pm-page pm-kids">/, 'accueil Kids premium sans menu latéral');
 assert.match(kh, /<PmKidsTop /);

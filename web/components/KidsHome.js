@@ -37,8 +37,9 @@ export function KidCard({ x, t }) {
 }
 
 export default function KidsHome() {
-  const { t, call, kid, feat, skin } = useApp();
-  const pm = skin === 'premium'; // thème Premium : écran Kids de la maquette V20 (haut de l'accueil) ; le reste garde ses fonctions
+  const { t, call, kid, feat } = useApp();
+  // Le nouveau design Kids (crème, menu du bas) remplace l'ancien haut d'accueil du thème Premium : il s'applique quel que soit le thème du site.
+  const pm = false;
   const tab0 = useSearchParams().get('tab');
   const [d, setD] = useState(null);
   const [sum, setSum] = useState(null);
