@@ -64,7 +64,7 @@ jobs:
           npm ci --prefix api
           npm ci --prefix worker
           mkdir -p /tmp/claude-0   # dossier de travail attendu par quelques tests (ex. test_notes.py)
-          pip install requests psycopg2-binary boto3 pillow "moto[server]"
+          pip install requests psycopg2-binary boto3 pillow numpy cryptography "moto[server]"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Vérifier la syntaxe de tout le code de l'API
