@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useApp } from './Providers';
 import { langName } from './Transcript';
 
-const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game'];
+const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage'];
 const STATES = [['pending', 'kvrStPending'], ['legacy', 'kvrStLegacy'], ['approved', 'kvrStApproved']];
 const when = (d, locale) => (d ? new Date(d).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' }) : '');
 const reasonKey = (r) => `kvrR_${r || 'new'}`;
@@ -77,6 +77,29 @@ function Content({ kind, id, c, t, locale }) {
       <Text label={t('kvrTqAdult')} value={c.adultHelp} /><Text label={t('kvrChCalendar')} value={c.calendar} />
       <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
       <p className="meta">{t('kvrChHelp')}</p>
+    </>);
+  }
+  if (kind === 'voyage') {
+    const src = (x) => Object.entries(x || {}).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k} : ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ');
+    return (<>
+      <p className="meta">{t('kvrQuizLang').replace('{l}', langName(c.lang, locale))} · {c.story} · {t('kvyStep').replace('{n}', c.step)} · {c.bands.map((b) => t('kvrYears').replace('{b}', b)).join(', ')}</p>
+      <Text label={t('kvrFTitle')} value={c.title} /><Text label="" value={c.subtitle} /><Text label={t('kvrGmDuration')} value={c.duration} />
+      <Text label={t('kvrVyOpen')} value={c.opening} /><Text label={t('kvrVyAccount')} value={c.account} />
+      {c.byAge.map((a) => (
+        <div className="kr-field" key={a.band}><span>{t('kvrVyAge').replace('{b}', a.band)}</span>
+          <p dir="auto" lang={c.lang}>{a.lecture}</p>
+          {(a.questions || []).length > 0 && <ul>{a.questions.map((x, i) => <li key={i} dir="auto" lang={c.lang}>{x}</li>)}</ul>}
+          <p dir="auto" lang={c.lang}>{a.activite}</p></div>))}
+      <div className="kr-field"><span>{t('kvrVyTasks')}</span><ul>{c.tasks.map((x, i) => <li key={i} dir="auto" lang={c.lang}>{x.task} <em>{x.mode}</em> <small>{src(x.source)}</small></li>)}</ul></div>
+      <div className="kr-field"><span>{t('kvrVyQuestions')}</span>
+        <ol className="kr-quiz">{c.questions.map((q) => (
+          <li key={q.key} dir="auto" lang={c.lang}><strong>{q.question}</strong>
+            <ul>{q.choices.map((x, i) => <li key={i}>{i === q.correct ? '✓ ' : ''}{x}</li>)}</ul>
+            <p>{q.explanation}</p><p className="meta">{src(q.source)}</p></li>))}</ol></div>
+      <Text label={t('kvrVyClose')} value={c.closing} /><Text label={t('kvrVyGeo')} value={c.geography} />
+      <Text label={t('kvrVyCites')} value={c.citations.map((x) => `${x.sourate}:${x.verset} — ${x.texte_arabe || '(texte arabe non livré)'} — ${x.traduction_fr_exacte || '(traduction non livrée)'} — ${x.statut || ''}`).join('\n')} />
+      <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
+      <p className="meta">{t('kvrVyHelp')}</p>
     </>);
   }
   if (kind === 'game') {
@@ -204,7 +227,7 @@ function TQuizImport({ onDone }) {
     try { body = JSON.parse(await f.text()); } catch { setBusy(false); setMsg({ err: t('kvrTqBadJson') }); return; }
     // Le type de contenu se lit dans le fichier : « rubrique » du lot ou du premier élément.
     const rub = body?.rubrique || body?.elements?.[0]?.rubrique || body?.elements?.[0]?.questions?.[0]?.rubrique || '';
-    const path = rub === 'defis_du_mois' ? '/admin/kids/challenges/import' : rub === 'jeux_en_famille' ? '/admin/kids/games/import' : '/admin/kids/tquizzes/import';
+    const path = rub === 'defis_du_mois' ? '/admin/kids/challenges/import' : rub === 'jeux_en_famille' ? '/admin/kids/games/import' : rub === 'grand_voyage' ? '/admin/kids/voyage/import' : '/admin/kids/tquizzes/import';
     const r = await call(path, { method: 'POST', body: JSON.stringify(body) });
     setBusy(false);
     if (!r.ok) { setMsg({ err: r.data?.error || t('kvrTqErr') }); return; }

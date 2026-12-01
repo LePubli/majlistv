@@ -600,3 +600,51 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 - Jeu invisible : tranche d'âge, langue non validée, ou une carte sans texte dans cette langue (`kid_game_langs` ne la liste pas).
 
 **Tests.** `python3 api/tests/test_kids_games.py` ; `cd mobile && npm run check`.
+
+## Mejliss Kids, étape 10 : Le Grand Voyage, lecture (site, téléphone, télé) (01/12)
+
+**Description.**
+- **Une histoire du Coran, étape par étape, avec Jeddi** : Youssouf d'abord, puis Adam (les autres ensuite, par ordre alphabétique). Chaque étape = ouverture de Jeddi → récit en mots simples + lecture adaptée à **l'âge de l'enfant** → « à faire ensemble » (observations, activité, questions à discuter) → quelques questions à choix → clôture de Jeddi → **« J'ai fini cette étape »**.
+- **Trois natures de texte, toujours séparées à l'écran** : ce que Jeddi raconte est balisé « imaginé » (bordure en pointillés) ; le récit est balisé « en mots simples, ce n'est pas une traduction » ; le **texte coranique** n'apparaît (page « Dans le Coran : sourate 12, verset 4 ») **que s'il a été livré** (texte arabe et traduction) puis validé. Aucun verset n'est inventé : tant que ChatGPT n'a pas livré les citations exactes, aucune page « citations » n'existe.
+- **Les bonnes réponses restent sur le serveur** : l'enfant choisit, le serveur répond « juste » ou « presque » avec l'explication, puis recalcule la note à la fin.
+- **Jardin** : arriver au bout d'une étape = **3 points, une seule fois par étape** (plafond 10 points par jour). L'enfant ne voit jamais de chiffre : « Bravo, tu es arrivé ! » et la coche « Arrivé » dans la liste.
+- **Contenu** : le fichier JSON de ChatGPT (`grand-voyage-youssouf-etape-01.json`), **une étape par fichier** (ou plusieurs dans `elements`). L'histoire et le numéro viennent de l'identifiant (`mk-voyage-yusuf-etape-01`). Import par Administration → Kids & familles → Validation → « Importer des quiz (fichier JSON) » (le site choisit la route avec `rubrique: grand_voyage`). La faute `adaptions_par_age` du lot 0 est acceptée (rangée sous `adaptations_par_age`).
+- **Verrou de validation** (type « Étape du Grand Voyage ») langue par langue : l'écran de relecture montre TOUT (ouverture, récit, la lecture de chaque tranche d'âge, observations, questions avec bonne réponse en vert, clôture, contexte géographique, citations, sources). Une langue n'est proposée que si elle est complète (titre, ouverture, récit, clôture, questions et une lecture pour chaque tranche d'âge de l'étape).
+- **Où** : site `/kids/voyage`, téléphone `/kids/voyage`, télé `/tv/kids/voyage` (Jardin → Activités → « Le Grand Voyage »). FR / EN / AR (RTL).
+- **Serveur** : migration `148_kid_voyage.sql` (tables `kid_voyage_steps`, `kid_voyage_arrivals`, verrou kind `voyage`, déclencheur du Jardin). Routes : `POST /admin/kids/voyage/import`, `GET /kids/voyage`, `GET /kids/voyage/:id`, `POST /kids/voyage/:id/answer`, `POST /kids/voyage/:id/arrive`.
+
+**Limites.**
+- **Le fond religieux n'est pas validé par Claude** : c'est le rôle d'Epok (références, édition du Coran, droits de la traduction Hamidullah, frontière texte / pédagogie / fiction). L'étape 1 de Youssouf reste invisible tant qu'elle n'est pas validée.
+- **Seule l'étape 1 de Youssouf existe** (français uniquement, quatre tranches d'âge). Adam : aucun parcours (le lot 0 ne contient qu'un synopsis). Les étapes suivantes et les versions EN / AR sont à demander à ChatGPT.
+- **Citations coraniques non livrées** (`texte_arabe` et `traduction_fr_exacte` vides, « conditions de reproduction à vérifier ») : l'application n'affiche donc aucun verset.
+- Les images liées (`images_liees`) ne sont pas affichées : le fichier ne contient que des chemins, pas d'illustrations livrées.
+- Le script audio (`script_audio`) est du texte seulement, aucun enregistrement : il n'est pas lu ni montré à l'enfant.
+- Les questions orales par âge (« Parlons-en ») s'affichent pour les enfants ; l'activité (cartes, classement) suppose un adulte : aucun matériel n'est fourni.
+- Choix à confirmer (pris par moi) : 3 points par étape terminée, une fois ; pas de verrou d'ordre (l'enfant peut lire une étape avant la précédente).
+- Essais : fichier réel du lot 0 + captures du site (390 et 1440 px, FR et AR, sans débordement ni erreur JS). Téléphone et télé : tests de code seulement, pas d'appareil réel. Pas de test avec une vraie validation d'Epok.
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `148_kid_voyage.sql`.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migration), puis `majlistv-web`. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (`mobile/`).
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Utilisation (administrateur).**
+1. Administration → Kids & familles → Validation → « Importer des quiz (fichier JSON) » → `grand-voyage-youssouf-etape-01.json`.
+2. Filtre « Étape du Grand Voyage » : relire, **contrôler les références coraniques**, puis « Valider » (une langue à la fois).
+3. L'enfant le trouve dans Jardin → Activités → « Le Grand Voyage ».
+
+**Debug.**
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select key, story, position, bands, kid_voyage_langs(id) as langues from kid_voyage_steps order by story, position"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select item_id, lang, status, reason from kid_reviews where kind = '"'"'voyage'"'"' order by changed_at desc"'
+```
+- Étape invisible : tranche d'âge hors de `bands`, langue non validée ou incomplète (`kid_voyage_langs` ne la liste pas), ou étape modifiée depuis la validation.
+- Import refusé (`bad_file`) : le message nomme le champ (bonne réponse hors des choix, identifiant, tranche d'âge inconnue…).
+
+**Tests.** `python3 api/tests/test_kids_voyage.py` ; `cd mobile && npm run check`.

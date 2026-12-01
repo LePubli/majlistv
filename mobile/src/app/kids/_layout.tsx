@@ -24,6 +24,7 @@ export default function KidsLayout() {
       <Stack.Screen name="quiz" />
       <Stack.Screen name="challenges" />
       <Stack.Screen name="games" />
+      <Stack.Screen name="voyage" />
       <Stack.Screen name="watch/[id]" />
       <Stack.Screen name="shorts" />
       <Stack.Screen name="stories" />

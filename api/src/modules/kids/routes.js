@@ -25,6 +25,7 @@ import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
 import { listForKid, playForKid, answerForKid, finishForKid, TQ_LANGS } from '../../kidTQuiz.js';
 import { challengesForKid, claimChallenge } from '../../kidChallenges.js';
 import { gamesForKid, gameForKid, playedGame } from '../../kidGames.js';
+import { voyageForKid, stepForKid, answerStep, arriveStep } from '../../kidVoyage.js';
 import { starsOf, starTotal, awardBadges, recordKidAttempt, KID_BADGES, KID_QUESTIONS } from '../../kidsLearning.js';
 
 export const BANDS = ['3-5', '6-8', '9-12', '13-15'];
@@ -270,6 +271,36 @@ export default async function kidsRoutes(app) {
     const { id } = idSchema.parse(req.params);
     const b = z.object({ lang: z.enum(TQ_LANGS).optional() }).parse(req.body ?? {});
     return (await playedGame(c.profile, id, b.lang || 'fr')) ? { ok: true } : reply.code(404).send({ error: 'Jeu introuvable', code: 'no_game' });
+  });
+
+  // ------------------------------------------------------------------ Le Grand Voyage (étape Kids 10)
+  app.get('/kids/voyage', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    return { stories: await voyageForKid(c.profile, lang || 'fr') };
+  });
+  app.get('/kids/voyage/:id', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    const s = await stepForKid(c.profile, id, lang || 'fr');
+    return s || reply.code(404).send({ error: 'Étape introuvable', code: 'no_step' });
+  });
+  app.post('/kids/voyage/:id/answer', { ...kidAuth, config: { kidOk: true, rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ lang: z.enum(TQ_LANGS).optional(), questionId: z.string().min(3).max(90), i: z.number().int().min(0).max(3) }).parse(req.body ?? {});
+    const r = await answerStep(c.profile, id, b.lang || 'fr', b.questionId, b.i);
+    return r || reply.code(404).send({ error: 'Question introuvable', code: 'no_step' });
+  });
+  app.post('/kids/voyage/:id/arrive', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ lang: z.enum(TQ_LANGS).optional(), answers: z.array(z.object({ questionId: z.string().min(3).max(90), i: z.number().int().min(0).max(3) })).min(1).max(20) }).parse(req.body ?? {});
+    const r = await arriveStep(c.profile, id, b.lang || 'fr', b.answers);
+    if (!r) return reply.code(404).send({ error: 'Étape introuvable', code: 'no_step' });
+    if (r.error) return reply.code(400).send({ error: 'Il manque des réponses', code: 'incomplete' });
+    return r;
   });
 
   app.get('/kids/me', kidAuth, async (req, reply) => {

@@ -128,3 +128,27 @@ test('jeux : écrans branchés (téléphone, télé, jardin)', () => {
   assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/games/);
   assert.match(read('src/app/kids/_layout.tsx'), /name="games"/);
 });
+
+// Le Grand Voyage (étape 10)
+import { pagesOf, splitTag, type VoyageStep } from '../src/lib/voyage';
+
+test('voyage : la balise de nature devient un bandeau, le texte reste intact', () => {
+  assert.deepEqual(splitTag('[FICTION PÉDAGOGIQUE] Dans le jardin, Jeddi ouvre un livre.'), { kind: 'fiction', body: 'Dans le jardin, Jeddi ouvre un livre.' });
+  assert.equal(splitTag('[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf raconte.').kind, 'paraphrase');
+  assert.deepEqual(splitTag('Sans balise'), { kind: '', body: 'Sans balise' });
+  assert.equal(splitTag('[AUTRE] x').kind, '');
+});
+
+test('voyage : pages d\'une étape — pas de page « citations » tant que le texte coranique n\'est pas livré', () => {
+  const base: VoyageStep = { id: 'a', n: 1, lang: 'fr', fallback: false, story: 'S', title: 'T', subtitle: '', duration: '', opening: 'o', account: 'a', reading: 'r', talk: [], activity: '', tasks: [], geography: '', closing: 'c', citations: [{ surah: 12, verse: 4, arabic: '', translation: '' }], questions: [{ id: 'q1', question: '?', choices: [{ i: 0, text: 'x' }] }, { id: 'q2', question: '?', choices: [{ i: 0, text: 'x' }] }] };
+  assert.deepEqual(pagesOf(base).map((p) => p.k), ['open', 'account', 'q', 'q', 'close']);
+  const full = { ...base, tasks: ['Observe'], citations: [{ surah: 12, verse: 4, arabic: 'x', translation: '' }] };
+  assert.deepEqual(pagesOf(full).map((p) => p.k), ['open', 'account', 'cites', 'together', 'q', 'q', 'close']);
+});
+
+test('voyage : écrans branchés (téléphone, télé, jardin)', () => {
+  assert.match(read('src/lib/tvRules.ts'), /'voyage'/);
+  assert.match(read('src/app/kids/garden.tsx'), /\/kids\/voyage/);
+  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/voyage/);
+  assert.match(read('src/app/kids/_layout.tsx'), /name="voyage"/);
+});

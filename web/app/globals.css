@@ -4516,3 +4516,13 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kgm-card h2 { margin: 0 0 10px; }
 .kgm-card p { margin: 6px 0; }
 .kgm-back { margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgba(255,255,255,.3); }
+
+/* Le Grand Voyage de l'espace enfant (étape 10) */
+.kvy-story { margin: 18px 0; }
+.kvy-block { margin: 12px 0; padding: 16px 18px; border-radius: 22px; border: 2px solid rgba(255,255,255,.25); background: var(--kd-card, rgba(22,33,95,.7)); font-size: 1.15rem; line-height: 1.55; overflow-wrap: anywhere; }
+.kvy-block p { margin: 6px 0; }
+.kvy-fiction { border-style: dashed; }
+.kvy-paraphrase { border-color: var(--gold, #e4b34a); }
+.kvy-quran { border-color: var(--gold, #e4b34a); border-width: 3px; }
+.kvy-badge { display: inline-block; margin: 0 0 6px; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .85rem; font-weight: 800; }
+.kvy-ar { font-size: 1.7rem; line-height: 2; }

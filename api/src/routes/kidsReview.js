@@ -10,6 +10,7 @@ import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint,
 import { importBody, importQuizzes } from '../kidTQuiz.js';
 import { challengeImport, importChallenges } from '../kidChallenges.js';
 import { gameImport, importGames } from '../kidGames.js';
+import { voyageImport, importVoyage } from '../kidVoyage.js';
 import { pool } from '../db.js';
 import { managedSpeakers } from '../channelAccess.js';
 import { getSetting, isOn } from '../settings.js';
@@ -23,7 +24,7 @@ const listQuery = z.object({
 });
 const LABEL = {
   talk: 'vidéo', quiz: 'quiz', subs: 'sous-titres', story: 'histoire du soir', short: 'short', series: 'série',
-  collection: 'collection', universe: 'univers ou thème', tquiz: 'quiz thématique', challenge: 'défi du mois', game: 'jeu en famille',
+  collection: 'collection', universe: 'univers ou thème', tquiz: 'quiz thématique', challenge: 'défi du mois', game: 'jeu en famille', voyage: 'étape du Grand Voyage',
 };
 
 const sign = async (key) => (key ? presignGet(key).catch(() => null) : null);
@@ -73,6 +74,14 @@ export default async function kidsReviewRoutes(app) {
     if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
     const r = await importGames(b.data.elements);
     req.auditSummary = `Kids : import de jeux en famille (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
+    return r;
+  });
+  // Grand Voyage : une étape par fichier (ou plusieurs dans « elements »), validation par langue.
+  app.post('/admin/kids/voyage/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
+    const b = voyageImport.safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
+    const r = await importVoyage(b.data.elements);
+    req.auditSummary = `Kids : import du Grand Voyage (${r.created} créées, ${r.updated} modifiées, ${r.unchanged} inchangées)`;
     return r;
   });
   app.get('/admin/kids/tquizzes', adminOnly, async () => {

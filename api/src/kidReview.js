@@ -6,7 +6,7 @@ import { pool } from './db.js';
 import { visibleSql } from './visibility.js';
 import { kidQuizSql } from './kidQuizSql.js';
 
-export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game'];
+export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage'];
 
 /** Fiche vidéo d'un enfant : on retire le quiz et les langues de sous-titres qui ne sont pas validés. */
 export async function kidTalkFilter(talk, id, db = pool) {
@@ -67,7 +67,10 @@ const CANDIDATES = `
     FROM kid_challenges c CROSS JOIN LATERAL unnest(kid_ch_langs(c.id)) l(lang)
   UNION ALL
   SELECT 'game', g.id, l.lang, COALESCE(NULLIF(g.texts -> 'fr' ->> 'titre', ''), g.key), true
-    FROM kid_games g CROSS JOIN LATERAL unnest(kid_game_langs(g.id)) l(lang)`;
+    FROM kid_games g CROSS JOIN LATERAL unnest(kid_game_langs(g.id)) l(lang)
+  UNION ALL
+  SELECT 'voyage', v.id, l.lang, COALESCE(NULLIF(v.texts -> 'fr' ->> 'titre', ''), v.key), true
+    FROM kid_voyage_steps v CROSS JOIN LATERAL unnest(kid_voyage_langs(v.id)) l(lang)`;
 
 const JOINED = `SELECT c.kind, c.item_id AS id, c.lang, c.title, c.online,
     COALESCE(r.status, 'pending') AS state, COALESCE(r.reason, 'new') AS reason,
@@ -165,6 +168,16 @@ const LOADERS = {
     const cards = await many(db, 'SELECT key, group_key, texts, nature, source FROM kid_game_cards WHERE game_id = $1 ORDER BY position, created_at', [id]);
     return { lang, key: g.key, band: g.band, title: t.titre, players: t.nombre_joueurs || '', duration: t.duree_indicative || '', materials: t.materiel || [], rules: t.regles_completes, nature: g.nature, source: g.source,
       cards: cards.map((c) => ({ key: c.key, group: c.group_key, fields: c.texts[lang], nature: c.nature, source: c.source })) };
+  },
+  // Étape du Grand Voyage, dans UNE langue : TOUT le contenu (récit, lectures de chaque âge, questions avec réponses, citations, sources).
+  voyage: async (db, id, lang) => {
+    const v = await one(db, 'SELECT key, story, position, bands, texts, citations, nature, source FROM kid_voyage_steps WHERE id = $1', [id]);
+    if (!v || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_voyage_langs($1::uuid))', [id, lang]))) return null;
+    const t = v.texts[lang];
+    return { lang, key: v.key, story: v.story, step: v.position, bands: v.bands, title: t.titre, subtitle: t.sous_titre || '', duration: t.duree_indicative || '', opening: t.ouverture_jeddi, account: t.recit_source_paraphrase,
+      byAge: v.bands.map((b) => ({ band: b, ...(t.adaptations_par_age?.[b] || {}) })), tasks: (t.interactions || []).map((i) => ({ task: i.consigne, mode: i.mode, source: i.source })),
+      questions: t.questions.map((q) => ({ key: q.id, question: q.question, choices: q.choix, correct: q.bonne_reponse_index, explanation: q.explication || '', source: q.source })),
+      closing: t.cloture_jeddi, geography: t.contexte_geographique || '', citations: v.citations, nature: v.nature, source: v.source };
   },
   series: async (db, id) => {
     const s = await one(db, `SELECT title, description, speaker, poster_key, cover_key, audience, ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM series WHERE id = $1`, [id]);
