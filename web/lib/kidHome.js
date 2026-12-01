@@ -15,3 +15,8 @@ export function kidMenu(learning = true) {
     ...(learning !== false ? [['learn', 'kdMLearn', '/kids?tab=learn']] : []), ['act', 'kdMAct', '/kids?tab=act'],
   ];
 }
+
+/** Classe de style selon la tranche d'âge : 3–5 ans (très simple, très grand), 6–8 ans (par défaut), 9–15 ans (plus sobre, plus compact). */
+export function bandClass(band) {
+  return band === '3-5' ? 'k2-b35' : band === '9-12' || band === '13-15' ? 'k2-b915' : 'k2-b68';
+}

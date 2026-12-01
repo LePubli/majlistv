@@ -153,3 +153,23 @@ body.kd-theme:has(.k2-page) .kd-modal-box h2 { color: #14264A; background: none;
 body.kd-theme:has(.k2-page) .kd-modal-box input { min-height: 64px; border-radius: 24px; border: 3px solid #E8DCC0; background: #fff; color: #14264A; }
 body.kd-theme:has(.k2-page) .kd-modal-box .btn { min-height: 52px; }
 body.kd-theme:has(.k2-page) .kd-modal-box .btn.ghost { color: #14264A; border-color: #14264A; }
+
+/* ---- Variantes d'âge (maquettes 18 et 16) ---- */
+/* 3–5 ans : très peu de choses à l'écran, énormes cartes, gros bouton, menu à icônes plus grandes */
+.k2-b35 .kd-progress, .k2-b35 .ka-home, .k2-b35 .kd-hero, .k2-b35 .kd-ramadan, .k2-b35 .kd-band, .k2-b35 .kd-timeleft { display: none; }
+.k2-b35 .kh-text p { display: none; }
+.k2-b35 .kh-cta .btn { min-height: 76px; font-size: 1.5rem; border-radius: 38px; }
+.k2-b35 .kh-today ul { grid-template-columns: 1fr; gap: 16px; }
+.k2-b35 .kh-card { border-radius: 36px; }
+.k2-b35 .kh-card img { aspect-ratio: 16 / 9; }
+.k2-b35 .kh-card b { font-size: 1.6rem; text-align: center; padding: 14px; }
+@media (max-width: 900px) { .k2-b35 .kd-tab-ico { width: 64px; height: 40px; } .k2-b35 .kd-side nav a { font-size: .85rem; white-space: nowrap; } }
+/* 9–15 ans : plus sobre et plus compact, cartes du jour en lignes */
+.k2-b915 .kh-hero picture { height: clamp(150px, 22vw, 240px); border-radius: 22px; }
+.k2-b915 .kh-text h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.k2-b915 .kh-cta .btn { min-height: 52px; font-size: 1.1rem; border-radius: 16px; }
+.k2-b915 .kh-today ul { grid-template-columns: 1fr; gap: 10px; }
+.k2-b915 .kh-card { width: 100%; box-sizing: border-box; flex-direction: row; align-items: center; border-radius: 18px; box-shadow: 0 2px 0 #E8DCC0; }
+.k2-b915 .kh-card img { width: 88px; height: 64px; aspect-ratio: auto; border-radius: 14px; margin: 8px; }
+.k2-b915 .kh-card b { padding: 0 14px 0 4px; font-size: 1.05rem; }
+.k2-b915 .kd-pcard, .k2-b915 .kg-card, .k2-b915 .kqt-card, .k2-b915 .kcd-card { border-radius: 18px; }

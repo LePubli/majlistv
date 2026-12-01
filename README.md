@@ -792,6 +792,10 @@ Cette étape pose la base : feuille de style `web/app/kids2.css`, menu `KidTabs`
 **Testé / non testé.** Testé : tests web (`node --test web/tests/test_kids_design_step1.mjs`), compilation du site, captures réelles à 390 px et 1280 px (accueil, jardin, actions). Non testé : appareil réel, arabe en capture, TV, thème Premium (inchangé).
 **Reste (étapes suivantes).** Pages Badges, Pause, Sortie, « Qui joue ? », lecteur d'histoire, vidéos ; variantes 3–5 / 9–15 ans ; application téléphone et TV. (Ancienne liste : Pages Histoires, Quiz, Défis, Jeux, Grand Voyage, Aventure, Badges, Pause, Sortie, « Qui joue ? » ; variantes 3–5 / 9–15 ans ; application téléphone et TV.
 
+**Étape design 4 (même jour) : variantes d'âge.** Le style suit la tranche d'âge du profil (`kid.band`, classe `k2-b35` / `k2-b68` / `k2-b915` posée par `bandClass`) :
+3–5 ans = une seule idée par ligne en énormes cartes, gros bouton, aucun bloc dense ; 6–8 ans = le design de base ; 9–15 ans = plus sobre (bandeau bas, idées du jour en lignes, coins moins ronds, images « réalistes » déjà fournies).
+Déploiement : `majlistv-web` seul. Testé : tests web, compilation, captures 390 px des profils 3–5 ans et 9–12 ans. Non testé : 13–15 ans, arabe, appareil réel.
+
 **Étape design 3 (même jour) : sortie par code et temps de jeu terminé.** La fenêtre du code parental devient une boîte crème avec un gros champ et le bouton « Rester dans le jardin » (fr / en / ar) ;
 l'écran « temps de jeu terminé » est un écran calme bleu nuit et or (icône de lune en trait, plus d'emoji). Déploiement : `majlistv-web` seul. Testé : tests web, compilation, capture 390 px de la sortie. Non testé : l'écran de temps terminé en capture, arabe, appareil réel.
 

@@ -16,6 +16,7 @@ import { PmKidsTop } from './premium/PmKids';
 import KidGarden from './KidGarden';
 import KidTabs from './KidTabs';
 import KidHomeHero from './KidHomeHero';
+import { bandClass } from '../lib/kidHome';
 
 const mins = (s) => (s ? `${Math.max(1, Math.round(s / 60))} min` : '');
 
@@ -76,7 +77,7 @@ export default function KidsHome() {
   );
   const shell = (inner) => (pm
     ? <div className="v20-app pm-page pm-kids"><div className="v20-kids-page v20-faithful-kids v20-kids-v8">{tab === 'home' && <PmKidsTop d={d} hero={hero} art={featuredHero ? featuredHero.posterUrl : null} />}{inner}</div></div>
-    : <div className="kd-shell k2-page">{inner}</div>);
+    : <div className={`kd-shell k2-page ${bandClass(kid.band)}`}>{inner}</div>);
   return shell(
     <>
       {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab} label={t('kdMenu')} note={t('kdMNote')} />}

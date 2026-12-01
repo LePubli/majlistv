@@ -76,3 +76,17 @@ test('étape 3 : sortie par code et temps terminé dans le nouveau design, en tr
   assert.match(k, /if \(time\?\.timeUp\) return \(\s*<div className="k2-page">/);
   assert.match(read('app/kids2.css'), /\.kd-modal-box \{ background: #FFF7E6/);
 });
+
+test('étape 4 : style selon la tranche d’âge (3–5 très simple, 9–15 sobre)', async () => {
+  const { bandClass } = await import('../lib/kidHome.js');
+  assert.equal(bandClass('3-5'), 'k2-b35');
+  assert.equal(bandClass('6-8'), 'k2-b68');
+  assert.equal(bandClass('9-12'), 'k2-b915');
+  assert.equal(bandClass('13-15'), 'k2-b915');
+  assert.equal(bandClass(undefined), 'k2-b68');
+  assert.match(read('components/KidsHome.js'), /bandClass\(kid\.band\)/);
+  assert.match(read('components/KidPage.js'), /bandClass\(kid\?\.band\)/);
+  const css = read('app/kids2.css');
+  assert.match(css, /\.k2-b35 \.kh-cta \.btn \{ min-height: 76px/);
+  assert.match(css, /\.k2-b915 \.kh-card \{ flex-direction: row/);
+});
