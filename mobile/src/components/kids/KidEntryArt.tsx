@@ -11,3 +11,10 @@ export function KidEntryArt({ art, name, height = 160 }: { art: string; name: En
   if (art !== 'enfantin' && art !== 'realiste') return null;
   return <Image source={{ uri: entryArtUrl(SITE_URL, art, name) }} accessible={false} resizeMode="cover" style={{ width: '100%', maxWidth: 640, height, borderRadius: 20 }} />;
 }
+
+/** Image d'un quiz (couverture ou réponse) : chemin relatif sûr renvoyé par le serveur, sous /kids/img/. */
+export const quizImageUrl = (site: string, rel: string) => `${site.replace(/\/+$/, '')}/kids/img/${rel}`;
+export function KidQuizImage({ rel, size, round = 16 }: { rel?: string | null; size: number; round?: number }) {
+  if (!rel || !/^[a-z0-9_-]+\/[a-z0-9_-]+\.webp$/.test(rel)) return null;
+  return <Image source={{ uri: quizImageUrl(SITE_URL, rel) }} accessible={false} resizeMode="cover" style={{ width: size, height: size, borderRadius: round }} />;
+}

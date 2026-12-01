@@ -5,7 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
-import { KidEntryArt } from '@/components/kids/KidEntryArt';
+import { KidEntryArt, KidQuizImage } from '@/components/kids/KidEntryArt';
 import { KC, isTimeUp } from '@/lib/kids';
 import { themeLangQuery, themeStars, type ThemeAnswer, type ThemeFinish, type ThemeQuizItem, type ThemeQuizPlay } from '@/lib/themeQuiz';
 import { KButton, KScreen, KTxt, starsText } from '@/components/kids/KidUi';
@@ -74,6 +74,7 @@ function Play({ id, onClose }: { id: string; onClose: () => void }) {
         return (
           <Pressable key={o.i} accessibilityRole="button" accessibilityState={{ selected: chosen, disabled: !!fb }} disabled={!!fb || busy} onPress={() => void pick(o.i)}
             style={{ minHeight: 60, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12, borderRadius: 22, backgroundColor: chosen ? KC.accent : KC.surface, borderWidth: 2, borderColor: good ? KC.ok : chosen ? KC.accent : KC.line }}>
+            {o.image ? <View style={{ alignItems: 'center', marginBottom: 6 }}><KidQuizImage rel={o.image} size={120} /></View> : null}
             <KTxt weight="extrabold" size={17} color={chosen ? KC.onAccent : KC.text}>{good ? '✓ ' : ''}{o.text}</KTxt>
           </Pressable>
         );
@@ -114,6 +115,7 @@ export default function KidsThemeQuiz() {
           {items === null ? <KTxt color={KC.text2}>…</KTxt> : items.length === 0 ? <KTxt>{t('kqtEmpty' as never)}</KTxt> : items.map((x) => (
             <Pressable key={x.id} accessibilityRole="button" onPress={() => setPlay(x.id)}
               style={{ minHeight: 84, padding: 16, gap: 4, borderRadius: 20, backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
+              {x.cover ? <KidQuizImage rel={x.cover} size={96} /> : null}
               <KTxt weight="extrabold" size={18}>{x.title}</KTxt>
               {x.intro ? <KTxt size={14} color={KC.text2}>{x.intro}</KTxt> : null}
               <KTxt size={13} weight="bold" color={KC.accent}>{x.perfect ? `⭐ ${t('kqtPerfect' as never)}` : x.done ? `✓ ${t('kqtDone' as never)}` : t('kqtQuestions' as never, { n: x.count })}</KTxt>

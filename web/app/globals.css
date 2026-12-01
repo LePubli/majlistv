@@ -4546,3 +4546,7 @@ tr[hidden] { display: none !important; }
 /* Illustration d'entrée d'une rubrique Kids (quiz, défis, jeux, Grand Voyage) : bandeau arrondi, jamais plus haut que 220 px, sans déformation. */
 .kd-entry { display: block; width: 100%; max-width: 640px; max-height: 220px; object-fit: cover; border-radius: 22px; margin: 8px 0 14px; }
 @media (max-width: 480px) { .kd-entry { max-height: 160px; border-radius: 18px; } }
+
+/* Quiz thématiques : couverture du thème et images de réponses (3-5 ans, enfants non lecteurs). */
+.kqt-cover { display: block; width: 100%; max-height: 140px; object-fit: cover; border-radius: 16px; margin-bottom: 8px; }
+.kqt-img { display: block; width: 100%; max-width: 220px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; margin: 0 auto 8px; }

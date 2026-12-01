@@ -30,6 +30,18 @@ ok(len(rows) == 2 and all(x[0] == ["9-12", "13-15"] and x[1] == "9-12" for x in 
 r = post("tquizzes", {"id": "lot", "elements": [flat(1, f"Valeurs {s}"), flat(2, f"Valeurs {s}"), flat(3, f"Récits {s}")]})
 ok(r.json()["unchanged"] == 2 and r.json()["created"] == 0, "réimport identique : rien ne change (la validation d'Epok est conservée)")
 
+# 1b. Images liées : couverture du quiz et images de réponses (chemins sûrs seulement)
+qi = {"id": f"mk-quiz-img-{s}", "version": "1.1.0", "ordre": 1, "tranches_age": ["3-5"], "nature": "n", "source": SRC,
+      "images_liees": ["illustrations/webp/enfantin/quiz-theme-bienveillance.webp"],
+      "fr": {"titre": "Bienveillance", "questions": [{"id": f"mk-qi-{s}-1", "ordre": 1, "fr": {"question": "Q ?", "choix": ["a", "b", "c"], "bonne_reponse_index": 2},
+            "images_liees": ["illustrations/webp/enfantin/quiz-theme-bienveillance.webp", "illustrations/webp/quiz-reponses-3-5/01-ami_dos.webp", "illustrations/webp/quiz-reponses-3-5/02-ami_prend_jeu.webp", "../../etc/passwd.webp"]}]}, "en": {}, "ar": {}}
+r = post("tquizzes", {"id": "lot", "elements": [qi]})
+ok(r.status_code == 200, "quiz avec images accepté")
+cur.execute("select texts->'_img'->>'cover' from kid_tquizzes where key = %s", (qi["id"],))
+ok(cur.fetchone()[0] == "enfantin/quiz-theme-bienveillance.webp", "couverture enregistrée (style + nom)")
+cur.execute("select texts->'_img' from kid_tquestions where key = %s", (f"mk-qi-{s}-1",))
+ok(cur.fetchone()[0] == ["quiz-3-5/01-ami_dos.webp", "quiz-3-5/02-ami_prend_jeu.webp"], "images de réponses gardées, chemin piégé ignoré")
+
 # 2. Défis « mois / theme / consigne »
 d = lambda n: {"id": f"mk-defi-gpt-{s}-{n}", "version": "1.2.0", "ordre": n, "mois": 1, "tranches_age": ["3-5"], "nature": "activite", "source": SRC,
     "fr": {"mois": 1, "theme": "Le mois des mercis", "consigne": "Avec un adulte : dire merci."}, "en": {"mois": 1, "theme": "Thanks month", "consigne": "With an adult: say thanks."}, "ar": {}}

@@ -74,6 +74,7 @@ function Play({ id, onClose }) {
           return (
             <button key={o.i} type="button" lang={q.lang} dir="auto" disabled={!!fb || busy} aria-pressed={!!chosen}
               className={`kd-option${chosen ? ' on' : ''}${good ? ' kqt-good' : ''}`} onClick={() => pick(o)}>
+              {o.image && <img className="kqt-img" src={`/kids/img/${o.image}`} alt="" loading="lazy" decoding="async" />}
               {good ? '✓ ' : ''}{o.text}
             </button>);
         })}
@@ -110,6 +111,7 @@ export default function KidThemeQuiz() {
             {d.items.map((x) => (
               <li key={x.id}>
                 <button type="button" className="kqt-card" onClick={() => setPlay(x.id)} lang={x.lang} dir="auto">
+                  {x.cover && <img className="kqt-cover" src={`/kids/img/${x.cover}`} alt="" loading="lazy" decoding="async" />}
                   <b>{x.title}</b>
                   {x.intro && <span>{x.intro}</span>}
                   <em>{x.perfect ? `⭐ ${t('kqtPerfect')}` : x.done ? `✓ ${t('kqtDone')}` : t('kqtQuestions').replace('{n}', x.count)}</em>

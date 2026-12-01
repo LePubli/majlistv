@@ -5,7 +5,7 @@ import { BackHandler, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
-import { KidEntryArt } from '@/components/kids/KidEntryArt';
+import { KidEntryArt, KidQuizImage } from '@/components/kids/KidEntryArt';
 import { KC, isTimeUp } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { themeLangQuery, themeStars, type ThemeAnswer, type ThemeFinish, type ThemeQuizItem, type ThemeQuizPlay } from '@/lib/themeQuiz';
@@ -107,7 +107,10 @@ export default function TvKidsQuiz() {
     <Txt weight="extrabold" size={u(46)} color={KC.text} style={{ lineHeight: u(60) }}>{cur.question}</Txt>
     <View style={{ gap: u(16), alignItems: 'flex-start' }}>
       {cur.options.map((o, n) => (
-        <TvButton key={o.i} first={n === 0 && !fb} big disabled={!!fb} label={`${fb?.correctIndex === o.i ? '✓ ' : ''}${o.text}`} onPress={() => void pick(o.i)} {...acc} />))}
+        <View key={o.i} style={{ flexDirection: 'row', alignItems: 'center', gap: u(16) }}>
+          {o.image ? <KidQuizImage rel={o.image} size={u(120)} /> : null}
+          <TvButton first={n === 0 && !fb} big disabled={!!fb} label={`${fb?.correctIndex === o.i ? '✓ ' : ''}${o.text}`} onPress={() => void pick(o.i)} {...acc} />
+        </View>))}
     </View>
     {fb ? (
       <View style={{ gap: u(8), maxWidth: u(1400) }}>

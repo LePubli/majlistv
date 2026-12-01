@@ -37,10 +37,16 @@ const clean = (o) => JSON.parse(JSON.stringify(o ?? {}));
 // PostgreSQL range les clés d'un jsonb dans son propre ordre : on compare donc de façon canonique.
 const canon = (v) => (Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
 const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+// Images liées (livraison ChatGPT) : couverture du quiz et images de réponses pour les 3-5 ans. On ne garde que des chemins sûrs, relatifs à /kids/img/.
+const COVER_RE = /(?:^|\/)(enfantin|realiste)\/(quiz-theme-[a-z0-9_-]+\.webp)$/;
+const ANSWER_RE = /(?:^|\/)quiz-reponses-3-5\/(\d\d-[a-z0-9_]+\.webp)$/;
+export const coverOf = (l) => { for (const p of Array.isArray(l) ? l : []) { const m = typeof p === 'string' && COVER_RE.exec(p); if (m) return `${m[1]}/${m[2]}`; } return null; };
+export const answersOf = (l) => (Array.isArray(l) ? l : []).map((p) => (typeof p === 'string' ? ANSWER_RE.exec(p) : null)).filter(Boolean).map((m) => `quiz-3-5/${m[1]}`);
 const quizTexts = (q) => {
   const { questions, ...fr } = q.fr;
   const side = (x) => { if (!x) return {}; const { questions: _q, ...r } = x; return r; };
-  return { fr, en: side(q.en), ar: side(q.ar) };
+  const cover = coverOf(q.images_liees);
+  return { fr, en: side(q.en), ar: side(q.ar), ...(cover ? { _img: { cover } } : {}) };
 };
 
 /** Importe (ou met à jour) des quiz. Un quiz inchangé n'est pas touché : sa validation reste. */
@@ -67,7 +73,8 @@ export async function importQuizzes(elements) {
       }
       const keep = [];
       for (const [i, x] of q.fr.questions.entries()) {
-        const qt = clean({ fr: x.fr, en: x.en ?? {}, ar: x.ar ?? {} });
+        const ans = answersOf(x.images_liees);
+        const qt = clean({ fr: x.fr, en: x.en ?? {}, ar: x.ar ?? {}, ...(ans.length ? { _img: ans } : {}) });
         const qr = { position: x.ordre ?? i + 1, texts: qt, nature: x.nature ?? '', source: clean(x.source), version: x.version ?? '1.0.0' };
         keep.push(x.id);
         const e = (await c.query('SELECT id, quiz_id, position, texts, nature, source, version FROM kid_tquestions WHERE key = $1 FOR UPDATE', [x.id])).rows[0];
@@ -110,7 +117,7 @@ export async function listForKid(profile, wanted) {
     const lang = await tqLang(z.id, wanted);
     if (!lang) continue;
     const t = z.texts[lang] || {};
-    out.push({ id: z.id, lang, fallback: lang !== wanted, title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '', count: z.count, done: z.best != null, perfect: z.best === 1 });
+    out.push({ id: z.id, lang, fallback: lang !== wanted, title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '', count: z.count, done: z.best != null, perfect: z.best === 1, cover: z.texts._img?.cover ?? null });
   }
   return out;
 }
@@ -131,7 +138,7 @@ export async function playForKid(profile, id, wanted) {
   const t = r.z.texts[r.lang] || {};
   return {
     id, lang: r.lang, fallback: r.lang !== wanted, title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '',
-    questions: r.qs.map((q) => ({ id: q.id, question: q.texts[r.lang].question, options: shuffle(q.texts[r.lang].choix.map((text, i) => ({ i, text }))) })),
+    questions: r.qs.map((q) => ({ id: q.id, question: q.texts[r.lang].question, options: shuffle(q.texts[r.lang].choix.map((text, i) => ({ i, text, ...(Array.isArray(q.texts._img) && q.texts._img.length === q.texts[r.lang].choix.length ? { image: q.texts._img[i] } : {}) }))) })),
   };
 }
 
