@@ -730,3 +730,21 @@ bash /root/verify-deploy.sh
 
 ### Images des rubriques Kids (suite du 01/12)
 Les illustrations d'entrée de ChatGPT (`web/public/kids/img/enfantin|realiste/entree-*.webp`, plus les 4 couvertures de quiz et les 18 images de réponses 3-5 ans copiées dans `quiz-3-5/`) sont servies par le site. Les listes Quiz, Défis, Jeux et Grand Voyage affichent le bandeau d'entrée sur le site, le téléphone et la télé ; le style (enfantin pour 3-8 ans, réaliste pour 9-15 ans) est choisi par le serveur (`art`). Les images sont décoratives (pas de texte à lire dedans). Test : `node web/tests/test_kids_entry_art.mjs`. Couvertures de quiz et images de réponses 3-5 ans (3 par question, dans l'ordre des choix) affichées sur le site, le téléphone et la télé (couverture en liste : site et téléphone). Plantes assoiffées non copiées (franges de couleur signalées par ChatGPT).
+
+### Mejliss Kids : import et validation en lot
+
+**Ce que c'est.** Dans Admin → Kids & familles → Validation : importer plusieurs fichiers JSON d'un coup, cocher des contenus et les valider, masquer ou supprimer en une fois, ou valider tout ce que filtre l'écran.
+
+**Prérequis.** Rôle administrateur. Aucune migration : déploiement de `majlistv-api` puis `majlistv-web` (DockPanel → Git Deploy → Redeploy), puis les commandes VPS habituelles.
+
+**Utilisation.**
+1. Bouton d'import : sélectionnez plusieurs fichiers (`content/kids/…`) en une fois. Un message résume les créés / modifiés / inchangés ; un fichier refusé est cité par son nom sans arrêter les autres.
+2. Les contenus arrivent dans « À valider ». Choisissez l'état et le type, cochez les lignes (ou « Tout sélectionner (cette page) »).
+3. « Valider la sélection », « Masquer la sélection » ou « Supprimer la sélection » : une confirmation s'affiche toujours. « Valider tout ce filtre (n) » valide toutes les lignes de l'état et du type choisis (2 000 au plus par action).
+4. La validation reste **langue par langue** : chaque ligne est une langue d'un contenu. Un contenu modifié entre-temps n'est pas validé et reste à relire.
+
+**Limites.** La suppression ne concerne que les quiz, défis, jeux et étapes importés (avec les progressions des enfants qui s'y rattachent). Pas d'éditeur de texte à l'écran : pour corriger, réimportez le fichier corrigé (le contenu est mis à jour et repasse « à valider »).
+
+**Debug.** `POST /admin/kids/review/batch` renvoie `{ approved | hidden | deleted, changed, missing, total, counts }`. Chaque action en lot est écrite dans le journal d'audit.
+
+**Tests.** `api/tests/test_kids_review_batch.py`, `web/tests/test_kids_review_batch.mjs`.

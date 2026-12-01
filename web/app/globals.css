@@ -4405,6 +4405,12 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kr-video, .kr-short { width: min(100%, 320px); aspect-ratio: 9 / 16; background: #000; border-radius: 12px; } .kr-short iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
 .kr-actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; background: var(--bg); }
 .kr-actions .btn.danger.danger { background: var(--danger-bg) !important; border-color: transparent !important; color: #fff; }
+/* Actions en lot : case à cocher à côté de chaque ligne, barre d'actions au-dessus de la liste. */
+.kr-row { display: flex; gap: 10px; align-items: stretch; }
+.kr-row > button { flex: 1 1 auto; min-width: 0; width: auto; }
+.kr-check { flex: 0 0 auto; width: 22px; height: 22px; align-self: center; accent-color: var(--accent); cursor: pointer; }
+.kr-all { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.kr-batch { padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); }
 @media (max-width: 600px) { .kr-actions .btn { flex: 1 1 100%; } .kr-bar .btn { flex: 1 1 auto; } }
 /* Mejliss Kids : message « en attente de validation » du Studio, avertissement avant copie ; flèche de retour en arabe */
 .kdw { border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; margin: 16px 16px 0; background: var(--surface); color: var(--text); }

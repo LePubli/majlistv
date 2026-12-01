@@ -207,6 +207,15 @@ function Detail({ target, onBack, onDone }) {
       <button type="button" className="btn ghost" onClick={onBack}><span className="kr-arrow" aria-hidden="true">←</span> {t('kvrBack')}</button>
       <h2>{t(`kvrK_${target.kind}`)}{target.lang ? ` · ${langName(target.lang, locale)}` : ''}</h2>
       {msg && <p className="error" role="alert">{t(msg)}</p>}
+      {d?.items?.length > 0 && (
+        <div className="kr-bar kr-batch" role="group" aria-label={t('kvrBatchBar')}>
+          <label className="kr-all"><input type="checkbox" checked={allOnPage} onChange={toggleAll} disabled={working} /> {t('kvrSelAll')}</label>
+          <span className="meta" aria-live="polite">{t('kvrSelCount').replace('{n}', sel.size)}</span>
+          {state !== 'approved' && <button type="button" className="btn" disabled={working || !sel.size} onClick={() => runBatch('approve', false)}>{t('kvrBatchApprove')}</button>}
+          {state !== 'pending' && <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('hide', false)}>{t('kvrBatchHide')}</button>}
+          <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('delete', false)}>{t('kvrBatchDelete')}</button>
+          {state !== 'approved' && d.total > 1 && <button type="button" className="btn ghost" disabled={working} onClick={() => runBatch('approve', true)}>{t('kvrBatchApproveAll').replace('{n}', d.total)}</button>}
+        </div>)}
       {!d ? <p className="meta">{t('kvrLoading')}</p> : d.error ? <p className="error">{t(d.error)}</p> : (<>
         <p><span className={`kr-state kr-${tone}`}>{label}</span></p>
         {!it.online && <p className="meta">{t('kvrOffline')}</p>}
@@ -249,29 +258,34 @@ function TQuizImport({ onDone }) {
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
   const pick = async (e) => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if (!f) return;
+    const files = [...(e.target.files || [])]; e.target.value = '';
+    if (!files.length) return;
     setBusy(true); setMsg(null);
-    let body;
-    try { body = JSON.parse(await f.text()); } catch { setBusy(false); setMsg({ err: t('kvrTqBadJson') }); return; }
-    // Le type de contenu se lit dans le fichier : « rubrique » du lot ou du premier élément.
-    const rub = body?.rubrique || body?.elements?.[0]?.rubrique || body?.elements?.[0]?.questions?.[0]?.rubrique || '';
-    const path = rub === 'defis_du_mois' ? '/admin/kids/challenges/import' : rub === 'jeux_en_famille' ? '/admin/kids/games/import' : rub === 'grand_voyage' ? '/admin/kids/voyage/import' : '/admin/kids/tquizzes/import';
-    const r = await call(path, { method: 'POST', body: JSON.stringify(body) });
+    const tot = { c: 0, u: 0, n: 0 }; const errs = [];
+    // Un fichier après l'autre : un fichier refusé n'empêche pas les suivants.
+    for (const f of files) {
+      let body;
+      try { body = JSON.parse(await f.text()); } catch { errs.push(`${f.name} : ${t('kvrTqBadJson')}`); continue; }
+      // Le type de contenu se lit dans le fichier : « rubrique » du lot ou du premier élément.
+      const rub = body?.rubrique || body?.elements?.[0]?.rubrique || body?.elements?.[0]?.questions?.[0]?.rubrique || '';
+      const path = rub === 'defis_du_mois' ? '/admin/kids/challenges/import' : rub === 'jeux_en_famille' ? '/admin/kids/games/import' : rub === 'grand_voyage' ? '/admin/kids/voyage/import' : '/admin/kids/tquizzes/import';
+      const r = await call(path, { method: 'POST', body: JSON.stringify(body) });
+      if (!r.ok) { errs.push(`${f.name} : ${r.data?.error || t('kvrTqErr')}`); continue; }
+      tot.c += r.data.created; tot.u += r.data.updated; tot.n += r.data.unchanged;
+    }
     setBusy(false);
-    if (!r.ok) { setMsg({ err: r.data?.error || t('kvrTqErr') }); return; }
-    setMsg({ ok: t('kvrTqDone').replace('{c}', r.data.created).replace('{u}', r.data.updated).replace('{n}', r.data.unchanged) });
+    setMsg({ ok: files.length > errs.length ? t('kvrTqDone').replace('{c}', tot.c).replace('{u}', tot.u).replace('{n}', tot.n) : '', errs });
     onDone?.();
   };
   return (
     <div className="kr-import">
       <label className="btn ghost">
         {busy ? t('kvrLoading') : t('kvrTqImport')}
-        <input type="file" accept="application/json,.json" onChange={pick} disabled={busy} hidden />
+        <input type="file" accept="application/json,.json" multiple onChange={pick} disabled={busy} hidden />
       </label>
       <span className="meta">{t('kvrTqImportHelp')}</span>
       {msg?.ok && <p className="kr-done" role="status">{msg.ok}</p>}
-      {msg?.err && <p className="error" role="alert">{msg.err}</p>}
+      {msg?.errs?.length > 0 && <ul className="error" role="alert">{msg.errs.map((m) => <li key={m} dir="auto">{m}</li>)}</ul>}
     </div>
   );
 }
@@ -284,6 +298,8 @@ export default function KidsReview({ onCounts }) {
   const [d, setD] = useState(null);
   const [open, setOpen] = useState(null);
   const [done, setDone] = useState('');
+  const [sel, setSel] = useState(() => new Set());
+  const [working, setWorking] = useState(false);
 
   const load = useCallback(async () => {
     const r = await call(`/admin/kids/review?state=${state}&page=${page}${kind ? `&kind=${kind}` : ''}`);
@@ -295,8 +311,27 @@ export default function KidsReview({ onCounts }) {
   }, [call, state, kind, page, onCounts]);
   useEffect(() => { load(); }, [load]);
 
+  const keyOf = (it) => `${it.kind}:${it.id}:${it.lang}`;
+  const toggle = (it) => setSel((cur) => { const n = new Set(cur); const k = keyOf(it); if (n.has(k)) n.delete(k); else n.add(k); return n; });
+  const allOnPage = !!d?.items?.length && d.items.every((it) => sel.has(keyOf(it)));
+  const toggleAll = () => setSel(allOnPage ? new Set() : new Set(d.items.map(keyOf)));
+  // Action en lot : sur la sélection, ou sur tout ce que filtre l'écran. Toujours une confirmation avant d'agir.
+  const runBatch = async (action, whole) => {
+    const n = whole ? d.total : sel.size;
+    if (!n || !window.confirm(t(`kvrBatchAsk_${action}`).replace('{n}', n))) return;
+    const body = whole ? { action, filter: { state, ...(kind ? { kind } : {}) } } : { action, items: d.items.filter((it) => sel.has(keyOf(it))).map(({ kind: k, id, lang }) => ({ kind: k, id, lang })) };
+    setWorking(true); setDone('');
+    const r = await call('/admin/kids/review/batch', { method: 'POST', body: JSON.stringify(body) });
+    setWorking(false); setSel(new Set());
+    if (!r.ok) { setDone('kvrActErr'); load(); return; }
+    const x = r.data;
+    setDone({ key: `kvrBatchDone_${action}`, n: x.approved ?? x.hidden ?? x.deleted ?? 0, total: x.total, changed: x.changed || 0 });
+    load();
+  };
+  const doneText = typeof done === 'object' && done ? t(done.key).replace('{n}', done.n).replace('{t}', done.total) + (done.changed ? ` ${t('kvrBatchChanged').replace('{c}', done.changed)}` : '') : done ? t(done) : '';
+
   if (open) return <Detail target={open} onBack={() => { setOpen(null); load(); }} onDone={(m) => { setDone(m); setOpen(null); load(); }} />;
-  const pick = (fn) => (v) => { fn(v); setPage(1); setD(null); setDone(''); };
+  const pick = (fn) => (v) => { fn(v); setPage(1); setD(null); setDone(''); setSel(new Set()); };
   const pages = d?.pageSize ? Math.ceil(d.total / d.pageSize) : 1;
   return (
     <div>
@@ -313,11 +348,12 @@ export default function KidsReview({ onCounts }) {
           {KINDS.map((id) => <option key={id} value={id}>{t(`kvrK_${id}`)}</option>)}
         </select>
       </div>
-      {done && <p className="kr-done" role="status">{t(done)}</p>}
+      {doneText && <p className="kr-done" role="status">{doneText}</p>}
       {!d ? <p className="meta">{t('kvrLoading')}</p> : d.error ? <p className="error">{t(d.error)}</p> : d.items.length === 0 ? <p className="meta">{t('kvrEmpty')}</p> : (
         <ul className="kr-list">
           {d.items.map((it) => (
-            <li key={`${it.kind}:${it.id}:${it.lang}`}>
+            <li key={`${it.kind}:${it.id}:${it.lang}`} className="kr-row">
+              <input type="checkbox" className="kr-check" checked={sel.has(keyOf(it))} onChange={() => toggle(it)} disabled={working} aria-label={`${t('kvrSelect')} : ${it.title}`} />
               <button type="button" onClick={() => { setDone(''); setOpen(it); }}>
                 <strong dir="auto">{it.title}</strong>
                 <span>

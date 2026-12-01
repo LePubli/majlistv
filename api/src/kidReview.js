@@ -223,3 +223,56 @@ export async function withdraw({ kind, id, lang = '' }) {
      ON CONFLICT (kind, item_id, lang) DO UPDATE SET status = 'pending', reason = 'withdrawn', changed_at = now()`, [kind, id, lang]);
   return 'ok';
 }
+
+// ------------------------------------------------------------------ Actions en lot (Administration → Kids → Validation)
+export const BATCH_MAX = 2000;
+// Contenus importés par fichier : seuls ceux-là peuvent être supprimés en lot (les vidéos, séries… se gèrent dans le Studio).
+export const DELETABLE = { tquiz: 'kid_tquizzes', challenge: 'kid_challenges', game: 'kid_games', voyage: 'kid_voyage_steps' };
+
+/** Les lignes visées par un lot : une sélection explicite, ou tout ce que filtre l'écran (état + type), plafonné à BATCH_MAX. */
+export async function batchTargets({ items = null, filter = null }, db = pool) {
+  if (items) return items;
+  const { rows } = await db.query(
+    `SELECT x.kind, x.id, x.lang FROM (${JOINED}) x WHERE x.state = $1 AND ($2::text IS NULL OR x.kind = $2)
+      ORDER BY x.kind, lower(x.title), x.id, x.lang LIMIT $3`, [filter.state, filter.kind ?? null, BATCH_MAX]);
+  return rows;
+}
+
+/**
+ * Valide en lot, chaque contenu tel qu'il est AU MOMENT de la validation (l'administrateur a choisi le lot).
+ * Un contenu modifié entre-temps par quelqu'un d'autre n'est pas validé : il est compté « changed » et reste à relire.
+ */
+export async function approveBatch(targets, userId) {
+  const out = { approved: 0, changed: 0, missing: 0 };
+  for (const t of targets) {
+    const content = await loadContent(t.kind, t.id, t.lang ?? '');
+    if (!content) { out.missing += 1; continue; }
+    const r = await approve({ kind: t.kind, id: t.id, lang: t.lang ?? '', seen: fingerprint(content), userId });
+    if (r === 'ok') out.approved += 1; else if (r === 'changed') out.changed += 1; else out.missing += 1;
+  }
+  return out;
+}
+
+export async function withdrawBatch(targets) {
+  const out = { hidden: 0, missing: 0 };
+  for (const t of targets) { if ((await withdraw({ kind: t.kind, id: t.id, lang: t.lang ?? '' })) === 'ok') out.hidden += 1; else out.missing += 1; }
+  return out;
+}
+
+/** Supprime des contenus importés (tous leurs langues) et leurs lignes de validation. Les progressions des enfants partent avec (ON DELETE CASCADE). */
+export async function deleteBatch(targets, db = pool) {
+  const ids = new Map();
+  for (const t of targets) { if (DELETABLE[t.kind]) (ids.get(t.kind) ?? ids.set(t.kind, new Set()).get(t.kind)).add(t.id); }
+  let deleted = 0;
+  const c = await db.connect();
+  try {
+    await c.query('BEGIN');
+    for (const [kind, set] of ids) {
+      const list = [...set];
+      deleted += (await c.query(`DELETE FROM ${DELETABLE[kind]} WHERE id = ANY($1::uuid[])`, [list])).rowCount;
+      await c.query('DELETE FROM kid_reviews WHERE kind = $1 AND item_id = ANY($2::uuid[])', [kind, list]);
+    }
+    await c.query('COMMIT');
+  } catch (err) { await c.query('ROLLBACK').catch(() => {}); throw err; } finally { c.release(); }
+  return { deleted, skipped: targets.filter((t) => !DELETABLE[t.kind]).length };
+}

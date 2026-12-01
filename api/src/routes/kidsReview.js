@@ -3,10 +3,11 @@
 //   GET  /admin/kids/review/:kind/:id?lang=                              contenu complet + empreinte
 //   POST /admin/kids/review/:kind/:id/approve  { lang, fingerprint }     visible des enfants
 //   POST /admin/kids/review/:kind/:id/hide     { lang }                  masqué aux enfants
+//   POST /admin/kids/review/batch  { action: approve|hide|delete, items:[{kind,id,lang}] | filter:{state,kind} }   actions en lot
 //   GET  /studio/kids/waiting?id=             Studio : MES contenus en attente de validation (organisateur, administrateur)
 import { z } from 'zod';
 import { presignGet } from '../storage.js';
-import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint, approve, withdraw, waitingFor } from '../kidReview.js';
+import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint, approve, withdraw, waitingFor, batchTargets, approveBatch, withdrawBatch, deleteBatch, BATCH_MAX } from '../kidReview.js';
 import { importBody, importQuizzes } from '../kidTQuiz.js';
 import { challengeImport, importChallenges } from '../kidChallenges.js';
 import { gameImport, importGames } from '../kidGames.js';
@@ -127,6 +128,25 @@ export default async function kidsReviewRoutes(app) {
     if (r === 'changed') return reply.code(409).send({ error: 'Ce contenu a changé depuis son affichage : relisez-le avant de le valider.', code: 'changed' });
     req.auditSummary = `Kids : ${LABEL[p.kind]} ${p.id}${b.lang ? ` (${b.lang})` : ''} validé pour les enfants`;
     return { item: await reviewState(p.kind, p.id, b.lang), counts: await reviewCounts() };
+  });
+
+
+  // Actions en lot : sur une sélection ({ items }) ou sur tout ce que filtre l'écran ({ filter }). Suppression : contenus importés seulement.
+  const batchBody = z.object({
+    action: z.enum(['approve', 'hide', 'delete']),
+    items: z.array(z.object({ kind: z.enum(KINDS), id: z.guid(), lang })).min(1).max(BATCH_MAX).optional(),
+    filter: z.object({ state: z.enum(['pending', 'legacy', 'approved']), kind: z.enum(KINDS).optional() }).optional(),
+  }).refine((b) => Boolean(b.items) !== Boolean(b.filter), { message: 'Donnez une sélection (items) OU un filtre (filter).' });
+  app.post('/admin/kids/review/batch', { ...adminOnly, bodyLimit: 512 * 1024 }, async (req, reply) => {
+    const b = batchBody.parse(req.body ?? {});
+    const targets = await batchTargets(b);
+    let result;
+    if (b.action === 'approve') result = await approveBatch(targets, req.user.sub);
+    else if (b.action === 'hide') result = await withdrawBatch(targets);
+    else result = await deleteBatch(targets);
+    const n = result.approved ?? result.hidden ?? result.deleted ?? 0;
+    req.auditSummary = `Kids : ${b.action === 'approve' ? 'validation' : b.action === 'hide' ? 'masquage' : 'suppression'} en lot (${n} sur ${targets.length})`;
+    return { ...result, total: targets.length, counts: await reviewCounts() };
   });
 
   app.post('/admin/kids/review/:kind/:id/hide', adminOnly, async (req, reply) => {
