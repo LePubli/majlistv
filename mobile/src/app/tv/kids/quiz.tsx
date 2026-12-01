@@ -5,6 +5,7 @@ import { BackHandler, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC, isTimeUp } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { themeLangQuery, themeStars, type ThemeAnswer, type ThemeFinish, type ThemeQuizItem, type ThemeQuizPlay } from '@/lib/themeQuiz';
@@ -21,6 +22,7 @@ export default function TvKidsQuiz() {
   const { kid, kidApi, epoch } = useKid();
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
   const [items, setItems] = useState<ThemeQuizItem[] | null>(null);
+  const [art, setArt] = useState('');
   const [q, setQ] = useState<ThemeQuizPlay | null | undefined>(null); // null : liste ; undefined : chargement ; objet : en jeu
   const [bad, setBad] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
@@ -31,7 +33,7 @@ export default function TvKidsQuiz() {
   const [busy, setBusy] = useState(false);
 
   const list = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: ThemeQuizItem[] }>(`/kids/quizzes?lang=${themeLangQuery(locale)}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: ThemeQuizItem[]; art?: string }>(`/kids/quizzes?lang=${themeLangQuery(locale)}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void list(); }, [list, kid, epoch]);
   const open = async (id: string) => {
@@ -55,6 +57,7 @@ export default function TvKidsQuiz() {
   if (!playing) {
     return frame(<>
       <Txt weight="extrabold" size={u(56)} color={KC.text}>{t('kgA_tquiz' as never)}</Txt>
+      <KidEntryArt art={art} name="quiz" height={u(220)} />
       <Txt size={u(26)} color={KC.text2}>{t('kqtIntro' as never)}</Txt>
       {items === null ? <Txt size={u(26)} color={KC.text2}>…</Txt> : items.length === 0 ? <Txt size={u(30)} color={KC.text}>{t('kqtEmpty' as never)}</Txt> : (
         <View style={{ gap: u(16), alignItems: 'flex-start' }}>

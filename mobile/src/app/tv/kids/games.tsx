@@ -4,6 +4,7 @@ import { BackHandler, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { buildDeck, type GameFull, type GameHead } from '@/lib/games';
@@ -20,13 +21,14 @@ export default function TvKidsGames() {
   const { kid, kidApi, epoch } = useKid();
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
   const [items, setItems] = useState<GameHead[] | null>(null);
+  const [art, setArt] = useState('');
   const [g, setG] = useState<GameFull | null>(null);
   const [i, setI] = useState(-1);
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(false);
   const lq = themeLangQuery(locale);
   const load = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: GameHead[] }>(`/kids/games?lang=${lq}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: GameHead[]; art?: string }>(`/kids/games?lang=${lq}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, lq]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   const deck = useMemo(() => (g ? buildDeck(g.cards) : []), [g]);
@@ -52,6 +54,7 @@ export default function TvKidsGames() {
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(22), flexGrow: 1 }}>
       {!g ? (<>
         <Txt weight="extrabold" size={u(56)} color={KC.text}>🎲 {t('kgmTitle' as never)}</Txt>
+        <KidEntryArt art={art} name="jeux_en_famille" height={u(220)} />
         {items === null ? <Txt size={u(26)} color={KC.text2}>…</Txt> : items.length === 0 ? <Txt size={u(32)} color={KC.text}>{t('kgmEmpty' as never)}</Txt> : (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: u(16) }}>
             {items.map((x, n) => <TvButton key={x.id} first={n === 0} label={`${x.played ? '✓ ' : ''}${x.title}`} icon="grid" onPress={() => void open(x.id)} {...acc} />)}

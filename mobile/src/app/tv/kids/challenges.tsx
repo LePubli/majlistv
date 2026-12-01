@@ -4,6 +4,7 @@ import { BackHandler, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { challengeStateKey, type Challenge } from '@/lib/challenges';
@@ -20,10 +21,11 @@ export default function TvKidsChallenges() {
   const { kid, kidApi, epoch } = useKid();
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
   const [items, setItems] = useState<Challenge[] | null>(null);
+  const [art, setArt] = useState('');
   const [n, setN] = useState(0);
   const [busy, setBusy] = useState(false);
   const load = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: Challenge[] }>(`/kids/challenges?lang=${themeLangQuery(locale)}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: Challenge[]; art?: string }>(`/kids/challenges?lang=${themeLangQuery(locale)}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   useEffect(() => {
@@ -41,6 +43,7 @@ export default function TvKidsChallenges() {
   return (
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(24), flexGrow: 1 }}>
       <Txt weight="extrabold" size={u(56)} color={KC.text}>{t('kchTitle' as never)}</Txt>
+      <KidEntryArt art={art} name="defis_du_mois" height={u(220)} />
       {items === null ? <Txt size={u(26)} color={KC.text2}>…</Txt> : !x ? <Txt size={u(32)} color={KC.text}>{t('kchEmpty' as never)}</Txt> : (<>
         <Txt weight="extrabold" size={u(42)} color={KC.accent}>{x.title}</Txt>
         <Txt size={u(30)} color={KC.text} style={{ lineHeight: u(42), maxWidth: u(1500) }}>{x.instruction}</Txt>

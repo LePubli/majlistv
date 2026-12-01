@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidEntryArt from './KidEntryArt';
 import { Stars } from '../lib/kids';
 
 const short = (l) => String(l || 'fr').slice(0, 2);
@@ -102,6 +103,7 @@ export default function KidThemeQuiz() {
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
       {play ? <Play id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
         <h1>🧩 {t('kgA_tquiz')}</h1>
+        {d && <KidEntryArt art={d.art} name="quiz" />}
         <p className="meta">{t('kqtIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kqtEmpty')}</p> : (
           <ul className="kqt-list">

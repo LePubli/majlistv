@@ -4,6 +4,7 @@ import { BackHandler, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { pagesOf, splitTag, type VoyageStep, type VoyageStory } from '@/lib/voyage';
@@ -21,6 +22,7 @@ export default function TvKidsVoyage() {
   const { kid, kidApi, epoch } = useKid();
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
   const [stories, setStories] = useState<VoyageStory[] | null>(null);
+  const [art, setArt] = useState('');
   const [s, setS] = useState<VoyageStep | null>(null);
   const [n, setN] = useState(0);
   const [picks, setPicks] = useState<Record<string, number>>({});
@@ -29,7 +31,7 @@ export default function TvKidsVoyage() {
   const [busy, setBusy] = useState(false);
   const lq = themeLangQuery(locale);
   const load = useCallback(async () => {
-    try { setStories((await kidApi.get<{ stories: VoyageStory[] }>(`/kids/voyage?lang=${lq}`)).stories); } catch { setStories([]); }
+    try { { const r = await kidApi.get<{ stories: VoyageStory[]; art?: string }>(`/kids/voyage?lang=${lq}`); setStories(r.stories); setArt(r.art ?? ''); }; } catch { setStories([]); }
   }, [kidApi, lq]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   useEffect(() => {
@@ -67,6 +69,7 @@ export default function TvKidsVoyage() {
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(22), flexGrow: 1 }}>
       {!s ? (<>
         <Txt weight="extrabold" size={u(56)} color={KC.text}>🧭 {t('kvyTitle' as never)}</Txt>
+        <KidEntryArt art={art} name="grand_voyage" height={u(220)} />
         {stories === null ? <Txt size={u(26)} color={KC.text2}>…</Txt> : stories.length === 0 ? <Txt size={u(32)} color={KC.text}>{t('kvyEmpty' as never)}</Txt> : stories.map((st, a) => (
           <View key={st.story} style={{ gap: u(12) }}>
             <Txt weight="extrabold" size={u(38)} color={KC.accent}>{st.title}</Txt>

@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { buildDeck, type GameFull, type GameHead } from '@/lib/games';
 import { themeLangQuery } from '@/lib/themeQuiz';
@@ -17,13 +18,14 @@ export default function KidsGames() {
   const t = tt as unknown as T;
   const { kid, kidApi, epoch } = useKid();
   const [items, setItems] = useState<GameHead[] | null>(null);
+  const [art, setArt] = useState('');
   const [g, setG] = useState<GameFull | null>(null);
   const [i, setI] = useState(-1);
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(false);
   const lq = themeLangQuery(locale);
   const load = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: GameHead[] }>(`/kids/games?lang=${lq}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: GameHead[]; art?: string }>(`/kids/games?lang=${lq}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, lq]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   const deck = useMemo(() => (g ? buildDeck(g.cards) : []), [g]);
@@ -44,6 +46,7 @@ export default function KidsGames() {
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {!g ? (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">🎲 {t('kgmTitle' as never)}</KTxt>
+          <KidEntryArt art={art} name="jeux_en_famille" height={150} />
           <KTxt color={KC.text2}>{t('kgmIntro' as never)}</KTxt>
           {items === null ? <KTxt color={KC.text2}>…</KTxt> : items.length === 0 ? <KTxt>{t('kgmEmpty' as never)}</KTxt> : items.map((x) => (
             <View key={x.id} style={{ padding: 16, gap: 6, borderRadius: 22, backgroundColor: KC.surface, borderWidth: 2, borderColor: x.played ? KC.ok : KC.line }}>

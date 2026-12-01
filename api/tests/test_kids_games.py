@@ -55,6 +55,7 @@ ok(requests.post(B + "/admin/kids/games/import", headers=A, json=LOT).json()["un
 cur.execute("select key, id from kid_games where key like %s", (f"mk-jeu-test-{sfx}-%",)); ID = {k.rsplit("-", 1)[1]: str(i) for k, i in cur.fetchall()}
 
 ok(requests.get(B + "/kids/games", headers=K1).json()["items"] == [], "jeu non validé : invisible")
+ok(requests.get(B + "/kids/games", headers=K1).json().get("art") in ("enfantin", "realiste"), "le serveur indique le style d'illustration de l'âge")
 d = requests.get(f"{B}/admin/kids/review/game/{ID['1']}?lang=fr", headers=A).json()
 ok(len(d["content"]["cards"]) == 3 and d["content"]["cards"][0]["fields"]["reponse"] == "vrai" and d["content"]["cards"][0]["source"]["reference"] == "test", "l'administrateur voit règles, cartes, réponses et sources")
 for n, i in ID.items():

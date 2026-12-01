@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { challengeStateKey, type Challenge } from '@/lib/challenges';
 import { themeLangQuery } from '@/lib/themeQuiz';
@@ -17,9 +18,10 @@ export default function KidsChallenges() {
   const t = tt as unknown as T;
   const { kid, kidApi, epoch } = useKid();
   const [items, setItems] = useState<Challenge[] | null>(null);
+  const [art, setArt] = useState('');
   const [busy, setBusy] = useState('');
   const load = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: Challenge[] }>(`/kids/challenges?lang=${themeLangQuery(locale)}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: Challenge[]; art?: string }>(`/kids/challenges?lang=${themeLangQuery(locale)}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   if (!kid) return <Redirect href="/kids" />;
@@ -32,6 +34,7 @@ export default function KidsChallenges() {
     <KScreen>
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         <KTxt weight="extrabold" size={26} accessibilityRole="header">{t('kchTitle' as never)}</KTxt>
+        <KidEntryArt art={art} name="defis_du_mois" height={150} />
         <KTxt color={KC.text2}>{t('kcIntro' as never)}</KTxt>
         {items === null ? <KTxt color={KC.text2}>…</KTxt> : items.length === 0 ? <KTxt>{t('kchEmpty' as never)}</KTxt> : items.map((x) => {
           const sk = challengeStateKey(x.state);

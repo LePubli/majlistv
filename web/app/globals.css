@@ -4542,3 +4542,7 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .pg-num { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 .pg-size select { min-height: 34px; border-radius: 8px; border: 1px solid var(--border2, #274e69); background: transparent; color: inherit; padding: 0 8px; }
 tr[hidden] { display: none !important; }
+
+/* Illustration d'entrée d'une rubrique Kids (quiz, défis, jeux, Grand Voyage) : bandeau arrondi, jamais plus haut que 220 px, sans déformation. */
+.kd-entry { display: block; width: 100%; max-width: 640px; max-height: 220px; object-fit: cover; border-radius: 22px; margin: 8px 0 14px; }
+@media (max-width: 480px) { .kd-entry { max-height: 160px; border-radius: 18px; } }

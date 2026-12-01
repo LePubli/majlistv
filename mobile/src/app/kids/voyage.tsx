@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC } from '@/lib/kids';
 import { pagesOf, splitTag, type VoyageStep, type VoyageStory } from '@/lib/voyage';
 import { themeLangQuery } from '@/lib/themeQuiz';
@@ -18,6 +19,7 @@ export default function KidsVoyage() {
   const t = tt as unknown as T;
   const { kid, kidApi, epoch } = useKid();
   const [stories, setStories] = useState<VoyageStory[] | null>(null);
+  const [art, setArt] = useState('');
   const [s, setS] = useState<VoyageStep | null>(null);
   const [n, setN] = useState(0);
   const [picks, setPicks] = useState<Record<string, number>>({});
@@ -26,7 +28,7 @@ export default function KidsVoyage() {
   const [busy, setBusy] = useState(false);
   const lq = themeLangQuery(locale);
   const load = useCallback(async () => {
-    try { setStories((await kidApi.get<{ stories: VoyageStory[] }>(`/kids/voyage?lang=${lq}`)).stories); } catch { setStories([]); }
+    try { { const r = await kidApi.get<{ stories: VoyageStory[]; art?: string }>(`/kids/voyage?lang=${lq}`); setStories(r.stories); setArt(r.art ?? ''); }; } catch { setStories([]); }
   }, [kidApi, lq]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   const pages = useMemo(() => (s ? pagesOf(s) : []), [s]);
@@ -65,6 +67,7 @@ export default function KidsVoyage() {
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {!s ? (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">🧭 {t('kvyTitle' as never)}</KTxt>
+          <KidEntryArt art={art} name="grand_voyage" height={150} />
           <KTxt color={KC.text2}>{t('kvyIntro' as never)}</KTxt>
           {stories === null ? <KTxt color={KC.text2}>…</KTxt> : stories.length === 0 ? <KTxt>{t('kvyEmpty' as never)}</KTxt> : stories.map((st) => (
             <View key={st.story} style={{ gap: 10 }}>

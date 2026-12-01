@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidEntryArt from './KidEntryArt';
 import { buildDeck } from '../lib/games';
 
 const short = (l) => String(l || 'fr').slice(0, 2);
@@ -65,6 +66,7 @@ export default function KidGames() {
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
       {play ? <Game id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
         <h1>🎲 {t('kgmTitle')}</h1>
+        {d && <KidEntryArt art={d.art} name="jeux_en_famille" />}
         <p className="meta">{t('kgmIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kgmEmpty')}</p> : (
           <ul className="kqt-list">

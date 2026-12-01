@@ -20,7 +20,7 @@ import { bandOkSql } from '../../taxonomy.js';
 import { catalogSql, timeState, addPing, kidReport, MIN_LIMIT, MAX_LIMIT } from '../../kidsControl.js';
 import { sendReportNow } from '../../kidsReportMailer.js';
 import { pendingFor } from './pending.js';
-import { gardenFor, gardenForParent } from '../../kidGarden.js';
+import { gardenFor, gardenForParent, gardenStyle } from '../../kidGarden.js';
 import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
 import { listForKid, playForKid, answerForKid, finishForKid, TQ_LANGS } from '../../kidTQuiz.js';
 import { challengesForKid, claimChallenge } from '../../kidChallenges.js';
@@ -208,7 +208,7 @@ export default async function kidsRoutes(app) {
   app.get('/kids/quizzes', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { lang } = tqLangQ.parse(req.query ?? {});
-    return { items: await listForKid(c.profile, lang || 'fr') };
+    return { items: await listForKid(c.profile, lang || 'fr'), art: gardenStyle(c.profile.band) };
   });
   app.get('/kids/quizzes/:id', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
@@ -242,7 +242,7 @@ export default async function kidsRoutes(app) {
   app.get('/kids/challenges', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { lang } = tqLangQ.parse(req.query ?? {});
-    return { items: await challengesForKid(c.profile, lang || 'fr') };
+    return { items: await challengesForKid(c.profile, lang || 'fr'), art: gardenStyle(c.profile.band) };
   });
   app.post('/kids/challenges/:id/claim', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
@@ -258,7 +258,7 @@ export default async function kidsRoutes(app) {
   app.get('/kids/games', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { lang } = tqLangQ.parse(req.query ?? {});
-    return { items: await gamesForKid(c.profile, lang || 'fr') };
+    return { items: await gamesForKid(c.profile, lang || 'fr'), art: gardenStyle(c.profile.band) };
   });
   app.get('/kids/games/:id', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
@@ -278,7 +278,7 @@ export default async function kidsRoutes(app) {
   app.get('/kids/voyage', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;
     const { lang } = tqLangQ.parse(req.query ?? {});
-    return { stories: await voyageForKid(c.profile, lang || 'fr') };
+    return { stories: await voyageForKid(c.profile, lang || 'fr'), art: gardenStyle(c.profile.band) };
   });
   app.get('/kids/voyage/:id', kidAuth, async (req, reply) => {
     const c = await ctx(req, reply); if (!c) return;

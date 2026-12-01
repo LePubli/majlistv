@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { KidEntryArt } from '@/components/kids/KidEntryArt';
 import { KC, isTimeUp } from '@/lib/kids';
 import { themeLangQuery, themeStars, type ThemeAnswer, type ThemeFinish, type ThemeQuizItem, type ThemeQuizPlay } from '@/lib/themeQuiz';
 import { KButton, KScreen, KTxt, starsText } from '@/components/kids/KidUi';
@@ -95,9 +96,10 @@ export default function KidsThemeQuiz() {
   const t = tt as unknown as T;
   const { kid, kidApi, epoch } = useKid();
   const [items, setItems] = useState<ThemeQuizItem[] | null>(null);
+  const [art, setArt] = useState('');
   const [play, setPlay] = useState<string | null>(null);
   const load = useCallback(async () => {
-    try { setItems((await kidApi.get<{ items: ThemeQuizItem[] }>(`/kids/quizzes?lang=${themeLangQuery(locale)}`)).items); } catch { setItems([]); }
+    try { { const r = await kidApi.get<{ items: ThemeQuizItem[]; art?: string }>(`/kids/quizzes?lang=${themeLangQuery(locale)}`); setItems(r.items); setArt(r.art ?? ''); }; } catch { setItems([]); }
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   if (!kid) return <Redirect href="/kids" />;
@@ -107,6 +109,7 @@ export default function KidsThemeQuiz() {
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {play ? <Play id={play} onClose={() => { setPlay(null); void load(); }} /> : (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">{t('kgA_tquiz' as never)}</KTxt>
+          <KidEntryArt art={art} name="quiz" height={150} />
           <KTxt color={KC.text2}>{t('kqtIntro' as never)}</KTxt>
           {items === null ? <KTxt color={KC.text2}>…</KTxt> : items.length === 0 ? <KTxt>{t('kqtEmpty' as never)}</KTxt> : items.map((x) => (
             <Pressable key={x.id} accessibilityRole="button" onPress={() => setPlay(x.id)}

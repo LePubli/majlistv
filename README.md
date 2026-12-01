@@ -726,4 +726,7 @@ bash /root/verify-deploy.sh
 
 **Exemple.** Les 30 questions de quiz donnent 5 quiz (par thème), chacun pour 9-12 et 13-15 ans. Rien n'apparaît chez les enfants tant que tu n'as pas validé, langue par langue.
 
-**Limites.** Les images ne sont pas encore affichées. Non importés : Unity V4, maquette hijab V10, plantes assoiffées, inventaire des programmes sans vidéo (jugés non prêts par ChatGPT).
+**Limites.** Bandeaux d'entrée affichés (site, téléphone, télé) ; couvertures de quiz et images de réponses 3-5 ans à brancher. Non importés : Unity V4, maquette hijab V10, plantes assoiffées, inventaire des programmes sans vidéo (jugés non prêts par ChatGPT).
+
+### Images des rubriques Kids (suite du 01/12)
+Les illustrations d'entrée de ChatGPT (`web/public/kids/img/enfantin|realiste/entree-*.webp`, plus les 4 couvertures de quiz et les 18 images de réponses 3-5 ans copiées dans `quiz-3-5/`) sont servies par le site. Les listes Quiz, Défis, Jeux et Grand Voyage affichent le bandeau d'entrée sur le site, le téléphone et la télé ; le style (enfantin pour 3-8 ans, réaliste pour 9-15 ans) est choisi par le serveur (`art`). Les images sont décoratives (pas de texte à lire dedans). Test : `node web/tests/test_kids_entry_art.mjs`. Pas encore affichés : couvertures de quiz par thème et images de réponses 3-5 ans (fichiers présents, écrans à brancher). Plantes assoiffées non copiées (franges de couleur signalées par ChatGPT).
