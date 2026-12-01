@@ -811,4 +811,8 @@ Non testé : l'écran de question de quiz et les cartes de jeu en capture, arabe
 ## Mejliss Kids : nouveau design — étape 5 (écrans restants du site)
 
 Lecteur vidéo (`/kids/watch/[id]`, sans menu), histoire du soir, page série, page univers et « Qui joue ? » passent dans le cadre commun `KidPage` (fond crème, menu du bas sauf lecteur et « Qui joue ? »). Aucun changement d'API : il suffit de redéployer `majlistv-web`, puis les commandes VPS habituelles.
-Non fait : il n'existe pas d'écran « pause prière » dans le code actuel (il n'était que dans la maquette) ; à décider avant de le coder.
+La pause prière a été ajoutée juste après (voir ci-dessous).
+
+### Pause prière (étape 5 bis)
+
+Bouton rond « 🕌 » (avec libellé sur grand écran) disponible sur toutes les pages de l'espace enfant sauf l'aventure (qui a déjà sa propre pause) : il met en pause toute vidéo/audio de la page et affiche un écran « C'est l'heure de la prière — On fait une petite pause. Ton jardin t'attend » avec « Je reviens après » (ou Échap). Composant `web/components/KidPrayerPause.js`, textes `kpz*` (fr/en/ar), tests `web/tests/test_kids_prayer_pause.mjs`. Pas d'heures de prière automatiques : c'est l'enfant ou le parent qui l'ouvre. Textes à valider par Epok. Le bouton « Demander à un parent » de la maquette n'est pas codé (pas de fonction de demande côté parent).

@@ -74,7 +74,7 @@ export default function KidAdventure() {
 
   if (!kid) return null;
   return (
-    <KidPage className="kva-page" tabs={!a?.available}>
+    <KidPage className="kva-page" prayer={false} tabs={!a?.available}>
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { e.preventDefault(); leave(); }}>← {t('kvaExit')}</Link></p>
       <h1>{t('kvaTitle')}</h1>
       {a === undefined && <p className="meta">{t('kvaLoading')}</p>}

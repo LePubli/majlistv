@@ -4,15 +4,17 @@
 import { useEffect, useState } from 'react';
 import { useApp } from './Providers';
 import KidTabs from './KidTabs';
+import KidPrayerPause from './KidPrayerPause';
 import { kidMenu, bandClass } from '../lib/kidHome';
 
-export default function KidPage({ className = '', tab = null, tabs = true, children, ...rest }) {
+export default function KidPage({ className = '', tab = null, tabs = true, prayer = true, children, ...rest }) {
   const { t, call, kid } = useApp();
   const [learning, setLearning] = useState(true);
   useEffect(() => { if (kid) call('/kids/summary').then((r) => r.ok && setLearning(r.data.learning !== false)); }, [call, kid]);
   return (
     <div className={`kd-shell k2-page ${bandClass(kid?.band)}${tabs ? '' : ' k2-bare'}`}>
       {tabs && <KidTabs items={kidMenu(learning).map(([k, label, href]) => [k, t(label), href])} tab={tab} label={t('kdMenu')} note={t('kdMNote')} />}
+      {prayer && kid && <KidPrayerPause />}
       <main className={`page kd-page ${className}`} {...rest}>{children}</main>
     </div>
   );
