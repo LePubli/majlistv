@@ -21,6 +21,7 @@ export default function KidsLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="garden" options={{ gestureEnabled: false }} />
       <Stack.Screen name="home" />
+      <Stack.Screen name="menu" />
       <Stack.Screen name="quiz" />
       <Stack.Screen name="challenges" />
       <Stack.Screen name="games" />

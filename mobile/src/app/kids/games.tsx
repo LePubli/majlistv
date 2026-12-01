@@ -42,7 +42,7 @@ export default function KidsGames() {
   const lab = (k: string) => { const key = `kgmF_${k}`; const v = t(key as never); return v === key ? '' : v; };
   const u = i >= 0 ? deck[i] : null;
   return (
-    <KScreen>
+    <KScreen bar="act">
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {!g ? (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">🎲 {t('kgmTitle' as never)}</KTxt>

@@ -10,18 +10,21 @@ import { minutesLabel } from '@/lib/media';
 import type { KidCard } from '@/lib/types';
 import { Poster } from '@/components/TalkCard';
 import { Txt } from '@/components/ui';
+import { KidBar } from '@/components/kids/KidBar';
+import type { BarKey } from '@/lib/kidNav';
 
 export function KTxt(p: React.ComponentProps<typeof Txt>) {
   return <Txt color={KC.text} {...p} />;
 }
 
-/** Écran de l'espace enfant : dégradé bleu nuit, zone sûre. */
-export function KScreen({ children, edges }: { children: React.ReactNode; edges?: ('top' | 'bottom')[] }) {
+/** Écran de l'espace enfant : dégradé bleu nuit, zone sûre ; `bar` ajoute la barre du bas (entrée active). */
+export function KScreen({ children, edges, bar }: { children: React.ReactNode; edges?: ('top' | 'bottom')[]; bar?: BarKey }) {
   const { dirStyle } = useSession();
   return (
     <View style={[{ flex: 1, backgroundColor: KC.bg }, dirStyle]}>
       <LinearGradient colors={[KC.bgTop, KC.bg, KC.bgBottom]} style={{ position: 'absolute', inset: 0 }} />
-      <SafeAreaView style={{ flex: 1 }} edges={edges ?? ['top', 'bottom']}>{children}</SafeAreaView>
+      <SafeAreaView style={{ flex: 1 }} edges={bar ? ['top'] : (edges ?? ['top', 'bottom'])}>{children}</SafeAreaView>
+      {bar ? <KidBar active={bar} /> : null}
     </View>
   );
 }

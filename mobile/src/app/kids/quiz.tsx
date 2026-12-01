@@ -106,7 +106,7 @@ export default function KidsThemeQuiz() {
   if (!kid) return <Redirect href="/kids" />;
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/kids/garden'));
   return (
-    <KScreen>
+    <KScreen bar="learn">
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {play ? <Play id={play} onClose={() => { setPlay(null); void load(); }} /> : (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">{t('kgA_tquiz' as never)}</KTxt>

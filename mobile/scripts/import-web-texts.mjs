@@ -18,7 +18,9 @@ const PREFIXES = ['pn', 'lic', 'hero', 'row', 'cit', 'fm', 'kdBand', 'rev', 'qp'
   // Étape M6 : premiers pas, visite guidée, parrainage, cartes cadeaux.
   'ob', 'tour', 'ref', 'gf', 'rd',
   // Étape Kids 6 : Jardin de la foi (clés construites, ex. t(`kgSt${n}`)).
-  'kg', 'kqt', 'kgm', 'kvy', 'kva'];
+  'kg', 'kqt', 'kgm', 'kvy', 'kva',
+  // Refonte Kids du 01/12 : pause prière, barre du bas et menu.
+  'kpz'];
 // Clés isolées.
 const EXACT = ['home', 'library', 'navCatalogue', 'navExplorer', 'pmSelection', 'pmExploreCollection', 'prWho', 'prManage', 'prDone', 'prAdd', 'prEdit', 'prName', 'prAvatar', 'prSave', 'prCancel', 'prDelete', 'prDeleteConfirm', 'prKids', 'prOwner', 'prDuplicate', 'prSwitch', 'prKidMode', 'prKidsManage', 'exTitle', 'exSub', 'navLearn', 'seriesNav', 'colNav', 'minutes', 'login', 'register', 'email', 'password', 'submit', 'free', 'premium', 'mixed',
   'noTalks', 'summary', 'chapters', 'transcript', 'dSpeaker', 'dCategory', 'dLang', 'dDuration', 'dAccess', 'dSubs', 'lvLabel', 'pricing', 'subscribe', 'logout', 'account',
@@ -28,7 +30,7 @@ const EXACT = ['home', 'library', 'navCatalogue', 'navExplorer', 'pmSelection', 
   // Clés construites (t(`atCat_${c}`)) : non détectées automatiquement.
   'atCat_morning', 'atCat_evening', 'atCat_after_prayer', 'atCat_sleep', 'atCat_general', 'msBilan', 'save', 'saving',
   // Amélioration 4.1 : messages d'erreur choisis selon le code de l'API (corrections.ts).
-  'corErr', 'corErrSame', 'corErrEmpty', 'corErrLong', 'corErrLink', 'corErrDaily', 'corErrPending'];
+  'awkNav', 'kacTitle', 'corErr', 'corErrSame', 'corErrEmpty', 'corErrLong', 'corErrLink', 'corErrDaily', 'corErrPending'];
 const keep = (k) => EXACT.includes(k) || PREFIXES.some((p) => k.startsWith(p) && /^[A-Z0-9]/.test(k.slice(p.length) || 'A') || k === p);
 
 // Toute clé utilisée dans le code (t('clé')) et présente sur le site est aussi importée : plus besoin de la lister à la main.

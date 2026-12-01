@@ -80,7 +80,7 @@ test('quiz thématiques : écrans téléphone et télé branchés sur l’API, l
   }
   assert.match(read('src/lib/tvRules.ts'), /'quiz'/);
   assert.match(read('src/app/kids/garden.tsx'), /\/kids\/quiz/);
-  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/quiz/);
+  assert.match(read('src/lib/kidNav.ts'), /\/kids\/quiz/); assert.match(read('src/app/tv/kids/garden.tsx'), /TvKidRail/); assert.match(read('src/components/tv/TvKidRail.tsx'), /\/tv\/kids/); // télé : menu de gauche
 });
 
 test('défis du mois : écrans branchés sur l’API, état d’attente du parent, routes télé', async () => {
@@ -94,7 +94,7 @@ test('défis du mois : écrans branchés sur l’API, état d’attente du paren
   }
   assert.match(read('src/lib/tvRules.ts'), /'challenges'/);
   assert.match(read('src/app/kids/garden.tsx'), /\/kids\/challenges/);
-  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/challenges/);
+  assert.match(read('src/lib/kidNav.ts'), /\/kids\/challenges/); assert.match(read('src/app/tv/kids/garden.tsx'), /TvKidRail/); assert.match(read('src/components/tv/TvKidRail.tsx'), /\/tv\/kids/); // télé : menu de gauche
 });
 
 // Jeux en famille (étape 9)
@@ -125,7 +125,7 @@ test('jeux : le mélange est stable et complet', () => {
 test('jeux : écrans branchés (téléphone, télé, jardin)', () => {
   assert.match(read('src/lib/tvRules.ts'), /'games'/);
   assert.match(read('src/app/kids/garden.tsx'), /\/kids\/games/);
-  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/games/);
+  assert.match(read('src/lib/kidNav.ts'), /\/kids\/games/); assert.match(read('src/app/tv/kids/garden.tsx'), /TvKidRail/); assert.match(read('src/components/tv/TvKidRail.tsx'), /\/tv\/kids/); // télé : menu de gauche
   assert.match(read('src/app/kids/_layout.tsx'), /name="games"/);
 });
 
@@ -151,7 +151,7 @@ test('voyage : pages d\'une étape — pas de page « citations » tant que le t
 test('voyage : écrans branchés (téléphone, télé, jardin)', () => {
   assert.match(read('src/lib/tvRules.ts'), /'voyage'/);
   assert.match(read('src/app/kids/garden.tsx'), /\/kids\/voyage/);
-  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/voyage/);
+  assert.match(read('src/lib/kidNav.ts'), /\/kids\/voyage/); assert.match(read('src/app/tv/kids/garden.tsx'), /TvKidRail/); assert.match(read('src/components/tv/TvKidRail.tsx'), /\/tv\/kids/); // télé : menu de gauche
   assert.match(read('src/app/kids/_layout.tsx'), /name="voyage"/);
 });
 
@@ -222,7 +222,7 @@ test('aventure : le jeu ne quitte jamais son dossier /aventure/ du site', () => 
 test('aventure : écrans branchés (téléphone, télé, Apple TV, jardin)', () => {
   assert.match(read('src/lib/tvRules.ts'), /'adventure'/);
   assert.match(read('src/app/kids/garden.tsx'), /\/kids\/adventure/);
-  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/adventure/);
+  assert.match(read('src/lib/kidNav.ts'), /\/kids\/adventure/); assert.match(read('src/app/tv/kids/garden.tsx'), /TvKidRail/); assert.match(read('src/components/tv/TvKidRail.tsx'), /\/tv\/kids/); // télé : menu de gauche
   assert.match(read('src/app/kids/_layout.tsx'), /name="adventure"/);
   assert.match(read('src/app/tv/kids/adventure.tsx'), /appleTv/);
   assert.match(read('src/components/kids/AdventureHost.tsx'), /domStorageEnabled=\{false\}/);

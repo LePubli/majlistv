@@ -3,7 +3,7 @@
 // Tout se commande à la télécommande ; « Retour » ne quitte pas l'espace (sortie : code parental). Aucun chiffre de points.
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Image, View, useWindowDimensions } from 'react-native';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
 import { useAsync } from '@/lib/useAsync';
@@ -13,6 +13,7 @@ import { useTv } from '@/lib/tvTheme';
 import { STAGES, bgUrl, gardenLayout, gardenMessage, plantUrl, soilUrl, type Garden } from '@/lib/garden';
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
+import { TvKidRail, TV_RAIL_W } from '@/components/tv/TvKidRail';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 
@@ -29,9 +30,13 @@ export default function TvKidsGarden() {
   const { t: tt, feat, dirStyle, isRTL } = useSession();
   const t = tt as unknown as T;
   const { u } = useTv();
-  const { width, height } = useWindowDimensions();
+  const win = useWindowDimensions();
+  const height = win.height;
+  const width = win.width - u(TV_RAIL_W); // largeur du contenu, à droite du menu
   const { kid, kidApi, epoch } = useKid();
-  const [view, setView] = useState<'mine' | 'family'>('mine');
+  const params = useLocalSearchParams<{ view?: string }>();
+  const [view, setView] = useState<'mine' | 'family'>(params.view === 'family' ? 'family' : 'mine');
+  useEffect(() => { setView(params.view === 'family' ? 'family' : 'mine'); }, [params.view]);
   const [page, setPage] = useState(0);
   const g = useAsync(() => kidApi.get<Garden>('/kids/garden'), [kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -44,7 +49,9 @@ export default function TvKidsGarden() {
   const d = g.data;
   const pad = u(64);
   return (
-    <View style={[{ flex: 1, backgroundColor: KC.bg }, dirStyle]}>
+    <View style={[{ flex: 1, flexDirection: 'row', backgroundColor: KC.bg }, dirStyle]}>
+      <TvKidRail active={view === 'family' ? 'family' : 'garden'} />
+      <View style={{ flex: 1 }}>
       {d ? <Image source={{ uri: bgUrl(SITE_URL, d.style, false) }} style={{ position: 'absolute', width, height }} resizeMode="cover" /> : null}
       <View style={{ position: 'absolute', top: 0, start: 0, end: 0, height: u(200), backgroundColor: 'rgba(10,16,56,0.55)' }} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: u(16), paddingHorizontal: pad, paddingTop: u(40) }}>
@@ -52,16 +59,6 @@ export default function TvKidsGarden() {
           <Txt weight="extrabold" size={u(24)} color={KC.accent}>{t('kgSpace' as never)}</Txt>
           <Txt weight="extrabold" size={u(52)} color={KC.text}>{t((view === 'family' ? 'kgFamTitle' : 'kgTitle') as never)}</Txt>
         </View>
-        <TvButton first={view === 'mine'} label={t('kgTMine' as never)} icon="sun" onPress={() => setView('mine')} {...acc} />
-        <TvButton label={t('kgTFamily' as never)} icon="users" onPress={() => { setView('family'); setPage(0); }} {...acc} />
-        <TvButton label={t('kgA_tquiz' as never)} icon="help-circle" onPress={() => router.push('/tv/kids/quiz')} {...acc} />
-        <TvButton label={t('kgA_defi' as never)} icon="target" onPress={() => router.push('/tv/kids/challenges')} {...acc} />
-        <TvButton label={t('kgA_jeu' as never)} icon="grid" onPress={() => router.push('/tv/kids/games')} {...acc} />
-        <TvButton label={t('kgA_voyage' as never)} icon="compass" onPress={() => router.push('/tv/kids/voyage')} {...acc} />
-        <TvButton label={t('kgA_aventure' as never)} icon="globe" onPress={() => router.push('/tv/kids/adventure')} {...acc} />
-        <TvButton label={t('kdMWatch' as never)} icon="play" onPress={() => router.push('/tv/kids/home')} {...acc} />
-        {feat('audyn') ? <TvButton label={t('kgTStories' as never)} icon="moon" onPress={() => router.push('/tv/kids/stories')} {...acc} /> : null}
-        <TvButton label={t('kdLeave' as never)} icon="lock" onPress={() => router.push('/tv/kids/exit')} {...acc} />
       </View>
       {g.loading && !d ? <Txt size={u(28)} color={KC.text2} style={{ paddingHorizontal: pad }}>…</Txt> : null}
       {g.error && !d ? <View style={{ paddingHorizontal: pad, flexDirection: 'row' }}><TvButton first label={t('common.retry' as never)} icon="refresh-cw" onPress={g.reload} {...acc} /></View> : null}
@@ -113,6 +110,7 @@ export default function TvKidsGarden() {
           </>
         );
       })() : null}
+      </View>
     </View>
   );
 }

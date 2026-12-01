@@ -47,7 +47,7 @@ function Feed() {
       <KTxt size={56} style={{ lineHeight: 68 }}>🌙</KTxt><KTxt weight="extrabold" size={24} style={{ textAlign: 'center' }}>{t('kdTimeUpTitle')}</KTxt><KTxt style={{ textAlign: 'center' }} color={KC.text2}>{t('kdTimeUpText')}</KTxt></View></KScreen>;
   }
   return (
-    <KScreen>
+    <KScreen bar="watch">
       {top}
       <View style={{ flex: 1 }} onLayout={(e) => setH(Math.round(e.nativeEvent.layout.height))}>
         {list.loading && !list.data ? <KTxt style={{ padding: 20 }} color={KC.text2}>…</KTxt> : null}

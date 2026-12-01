@@ -31,7 +31,7 @@ export default function KidsChallenges() {
     setBusy(''); void load();
   };
   return (
-    <KScreen>
+    <KScreen bar="act">
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         <KTxt weight="extrabold" size={26} accessibilityRole="header">{t('kchTitle' as never)}</KTxt>
         <KidEntryArt art={art} name="defis_du_mois" height={150} />

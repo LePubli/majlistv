@@ -1,9 +1,9 @@
 // Mejliss Kids, étape 6 : le Jardin de la foi, accueil de l'espace enfant sur le téléphone (maquettes validées par Epok le 30/11).
 // Quatre onglets en bas : Mon jardin, Activités, Histoires (écran existant), Famille. Aucun chiffre de points n'est montré.
 // Le décor n'est jamais retourné en arabe ; les textes et la place des plantes s'inversent.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
@@ -12,6 +12,9 @@ import { SITE_URL } from '@/lib/config';
 import { KC, avatarEmoji } from '@/lib/kids';
 import { STAGES, bgUrl, gardenLayout, gardenMessage, plantUrl, soilUrl, type Garden } from '@/lib/garden';
 import { KButton, KScreen, KTxt } from '@/components/kids/KidUi';
+import { KidPrayerPause } from '@/components/kids/KidPrayerPause';
+import { barActive, bandScale } from '@/lib/kidNav';
+import type { KidSummary } from '@/lib/types';
 
 type Tab = 'mine' | 'acts' | 'family';
 type T = (k: never, v?: Record<string, string | number>) => string;
@@ -31,7 +34,13 @@ export default function KidsGarden() {
   const t = tt as unknown as T;
   const { kid, kidApi, epoch } = useKid();
   const { width, height } = useWindowDimensions();
-  const [tab, setTab] = useState<Tab>('mine');
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<Tab>(params.tab === 'acts' || params.tab === 'family' ? params.tab : 'mine');
+  const [pause, setPause] = useState(false);
+  // Les entrées de la barre et du menu rouvrent l'écran avec un autre onglet (Agir, Famille) : on suit le paramètre.
+  useEffect(() => { setTab(params.tab === 'acts' || params.tab === 'family' ? params.tab : 'mine'); }, [params.tab]);
+  const sum = useAsync(() => kidApi.get<KidSummary>('/kids/summary').catch(() => null), [kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sc = bandScale(kid?.profile.band ?? '');
   const [sel, setSel] = useState<number | null>(null);
   const [page, setPage] = useState(0);
   const g = useAsync(() => kidApi.get<Garden>('/kids/garden'), [kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -51,26 +60,53 @@ export default function KidsGarden() {
   const mine = () => {
     const d = g.data!;
     const msg = gardenMessage(d);
-    const size = Math.round(sceneH * 0.8);
+    const heroH = Math.round(Math.min(height * 0.46, sceneW * (portrait ? 1.1 : 0.5)));
+    const size = Math.round(heroH * 0.72);
+    const today: [string, string, string, () => void][] = [
+      ...(feat('audyn') ? [['kdTodayStory', '🌙', 'stories', () => router.push('/kids/stories')] as [string, string, string, () => void]] : []),
+      ['kdTodayQuiz', '🧠', 'quiz', () => router.push('/kids/quiz')],
+      ['kdTodayAct', '🌱', 'acts', () => router.replace({ pathname: '/kids/garden', params: { tab: 'acts' } } as never)],
+    ];
     return (
       <>
-        {scene(<View style={{ position: 'absolute', left: (sceneW - size) / 2, top: sceneH * 0.94 - size * 0.9 }}>
-          <Plant style={d.style} stage={d.stage} thirsty={d.thirsty} size={size} label={t('kgAlt' as never, { s: st(d.stage) })} />
-        </View>)}
+        {/* Accueil immersif : le décor du jardin en grand, le bonjour et le bouton doré par-dessus. */}
+        <View style={{ marginHorizontal: 12, height: heroH, borderRadius: 28, overflow: 'hidden', borderWidth: 2, borderColor: KC.line, backgroundColor: KC.bg }}>
+          <Image source={{ uri: bgUrl(SITE_URL, d.style, portrait) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" />
+          <View style={{ position: 'absolute', left: (sceneW - size) / 2, top: heroH * 0.9 - size * 0.9 }}>
+            <Plant style={d.style} stage={d.stage} thirsty={d.thirsty} size={size} label={t('kgAlt' as never, { s: st(d.stage) })} />
+          </View>
+          <View style={{ position: 'absolute', top: 0, start: 0, end: 0, padding: 16, backgroundColor: 'rgba(10,16,56,0.55)' }}>
+            <KTxt weight="extrabold" size={Math.round(24 * sc.text)} accessibilityRole="header" numberOfLines={2}>{t('kdHello' as never, { name: kid!.profile.name })}</KTxt>
+            <KTxt size={14} color={KC.text2} accessibilityLiveRegion="polite">{t(msg as never)}{msg === 'kgGrow' ? ` ${t('kgNext' as never, { s: st(d.stage + 1) })}` : ''}</KTxt>
+          </View>
+          <View style={{ position: 'absolute', bottom: 14, start: 14, end: 14 }}>
+            <KButton label={t('kdHeroCta' as never)} icon={<Feather name="droplet" size={20} color={KC.onAccent} />} onPress={() => router.replace({ pathname: '/kids/garden', params: { tab: 'acts' } } as never)} />
+          </View>
+        </View>
+        <View style={{ paddingHorizontal: 12, gap: 10 }}>
+          <KTxt weight="extrabold" size={Math.round(20 * sc.text)} accessibilityRole="header">{t('kdToday' as never)}</KTxt>
+          <View style={{ flexDirection: sc.compact ? 'column' : 'row', gap: 10 }}>
+            {today.map(([k, emoji, , go]) => (
+              <Pressable key={k} accessibilityRole="button" onPress={go}
+                style={{ flex: 1, minHeight: sc.tile, borderRadius: 22, padding: 12, flexDirection: sc.compact ? 'row' : 'column', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
+                <KTxt size={Math.round(34 * sc.text)} style={{ lineHeight: Math.round(44 * sc.text) }}>{emoji}</KTxt>
+                <KTxt weight="extrabold" size={Math.round(15 * sc.text)} style={{ textAlign: 'center' }}>{t(k as never)}</KTxt>
+              </Pressable>
+            ))}
+          </View>
+        </View>
         <View style={{ marginHorizontal: 12, padding: 16, gap: 12, borderRadius: 22, backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 6 }}>
-            <KTxt weight="extrabold" size={20} accessibilityRole="header">{st(d.stage)}</KTxt>
+            <KTxt weight="extrabold" size={18}>{st(d.stage)}</KTxt>
             <KTxt size={14} color={KC.text2}>{t('kgOf' as never, { n: d.stage })}</KTxt>
           </View>
           <View style={{ flexDirection: 'row', gap: 6 }} accessibilityLabel={t('kgSteps' as never)}>
             {Array.from({ length: STAGES }, (_, i) => (
-              <View key={i} style={{ flex: 1, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: i + 1 === d.stage ? KC.surface2 : 'rgba(10,16,56,0.6)', borderWidth: i + 1 === d.stage ? 3 : 2, borderColor: i + 1 === d.stage ? KC.accent : KC.line, opacity: i + 1 <= d.stage ? 1 : 0.45 }}>
+              <View key={i} style={{ flex: 1, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: i + 1 === d.stage ? KC.surface2 : 'rgba(10,16,56,0.5)' }}>
                 <Image source={{ uri: plantUrl(SITE_URL, d.style, i + 1) }} style={{ width: 40, height: 40 }} accessibilityLabel={st(i + 1)} />
               </View>
             ))}
           </View>
-          <KTxt size={15} accessibilityLiveRegion="polite">{t(msg as never)}{msg === 'kgGrow' ? ` ${t('kgNext' as never, { s: st(d.stage + 1) })}` : ''}</KTxt>
-          <KButton label={t('kgCta' as never)} onPress={() => setTab('acts')} />
         </View>
       </>
     );
@@ -144,17 +180,21 @@ export default function KidsGarden() {
     );
   };
 
-  const TABS: [Tab | 'stories', string, keyof typeof Feather.glyphMap][] = [['mine', 'kgTMine', 'sun'], ['acts', 'kgTActs', 'play-circle'], ...(feat('audyn') ? [['stories', 'kgTStories', 'book-open'] as [Tab | 'stories', string, keyof typeof Feather.glyphMap]] : []), ['family', 'kgTFamily', 'users']];
   return (
-    <KScreen>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 6 }}>
+    <KScreen bar={barActive('garden', tab)}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 6 }}>
         <View style={{ flex: 1 }}>
           <KTxt size={13} weight="extrabold" color={KC.accent}>{t('kgSpace' as never)}</KTxt>
           <KTxt size={24} weight="extrabold" accessibilityRole="header">{t((tab === 'family' ? 'kgFamTitle' : tab === 'acts' ? 'kgActTitle' : 'kgTitle') as never)}</KTxt>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('kdLeave' as never)} hitSlop={8} onPress={() => router.push('/kids/exit')}
+        {sum.data ? (
+          <View accessibilityLabel={t('kdStarsTotal' as never, { n: sum.data.stars })} style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: KC.surface2, borderWidth: 2, borderColor: KC.accent }}>
+            <KTxt weight="extrabold" size={15} color={KC.accent}>⭐ {sum.data.stars}</KTxt>
+          </View>
+        ) : null}
+        <Pressable accessibilityRole="button" accessibilityLabel={t('kpzBtn' as never)} hitSlop={8} onPress={() => setPause(true)}
           style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
-          <Feather name="lock" size={20} color={KC.text2} />
+          <Feather name="moon" size={20} color={KC.text2} />
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ gap: 14, paddingBottom: 24 }}>
@@ -162,18 +202,7 @@ export default function KidsGarden() {
         {g.error && !g.data ? <View style={{ paddingHorizontal: 16, gap: 12 }}><KTxt color={KC.text2}>{t('common.error' as never)}</KTxt><KButton label={t('common.retry' as never)} variant="soft" onPress={g.reload} /></View> : null}
         {g.data ? (tab === 'mine' ? mine() : tab === 'acts' ? acts() : family()) : null}
       </ScrollView>
-      <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: 4, padding: 6, borderTopWidth: 2, borderColor: KC.line, backgroundColor: KC.bg }}>
-        {TABS.map(([k, label, icon]) => {
-          const on = tab === k;
-          return (
-            <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => (k === 'stories' ? router.push('/kids/stories') : setTab(k))}
-              style={{ flex: 1, minHeight: 60, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: on ? KC.surface2 : 'transparent' }}>
-              <Feather name={icon} size={22} color={on ? KC.accent : KC.text2} />
-              <KTxt size={12} weight="extrabold" color={on ? KC.accent : KC.text2} numberOfLines={1}>{t(label as never)}</KTxt>
-            </Pressable>
-          );
-        })}
-      </View>
+      <KidPrayerPause visible={pause} onClose={() => setPause(false)} />
     </KScreen>
   );
 }

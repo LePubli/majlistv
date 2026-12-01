@@ -77,7 +77,7 @@ export default function KidsHome() {
   }
 
   return (
-    <KScreen>
+    <KScreen bar="watch">
       <ScrollView contentContainerStyle={{ gap: 18, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 8 }}>
           <View style={{ width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>

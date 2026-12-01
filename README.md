@@ -854,3 +854,18 @@ bash /root/verify-deploy.sh
 **Exemples.** `/kids` (accueil), `/kids?tab=garden`, `/kids?tab=garden&view=family`, `/kids/quiz`, `/kids/defis`, `/kids/jeux`, `/kids/voyage`, `/kids/aventure`, `/kids/histoires`.
 **Testé :** 109+ tests web, compilation, captures 1440 et 390 px (accueil 3–5, 6–8, 9–15, jardin, activités, quiz, badges, lecteur vidéo, « Qui joue ? », espace parents, réglages), accueil et activités en arabe (1440 px).
 **Non testé :** appareil réel, site déployé, lecteur d'histoire en capture (pas d'histoire dans la base de test), vidéo réellement lue (YouTube bloqué dans l'environnement de test), arabe sur les pages 3–5 et 9–15 et sur l'espace parents, réglages enfant dans les trois langues.
+
+## Mejliss Kids : refonte téléphone et télévision (01/12)
+
+**Description.** L'application (Expo) reprend les maquettes validées : sur téléphone, une barre bleu nuit en bas (Accueil, Regarder, Apprendre, Agir, Menu) sur tous les écrans de l'espace enfant (sauf lecteurs, sortie, code parental), un accueil immersif (décor du jardin en grand, bonjour, bouton doré « Arroser mon jardin », cartes « Pour toi aujourd'hui »), un menu plein écran (profil, étoiles, rubriques, Pause prière, Quitter l'espace). Les tranches d'âge changent la taille (3–5 ans plus grand, 9–15 ans plus compact). Sur la télé, le menu de gauche bleu nuit remplace la rangée de boutons (accueil et jardin).
+
+**Fichiers.** `mobile/src/lib/kidNav.ts` (logique testée), `components/kids/KidBar.tsx`, `KidPrayerPause.tsx`, `app/kids/menu.tsx`, `app/kids/garden.tsx`, `components/tv/TvKidRail.tsx`, `app/tv/kids/{garden,home}.tsx`. Nouveau texte : `krMenu` (web/lib/i18n.js, puis `node scripts/import-web-texts.mjs`).
+
+**Prérequis / déploiement.** Aucun changement serveur : pas de redéploiement API. Il faut publier une nouvelle version de l'application (`node scripts/publish-update.mjs` pour la mise à jour à distance, ou nouvelle compilation). Le site, lui, se redéploie via DockPanel (`majlistv-web`) à cause de `krMenu`.
+
+**Vérification.** `cd mobile && npx tsc --noEmit && npm test` (343 réussis).
+
+**Debug.** Barre absente : l'écran doit utiliser `<KScreen bar="…">`. Menu sans « Histoires du soir » : fonction `audyn` coupée dans Admin → Fonctions.
+
+**Honnêteté.** Typage et tests passent ; rien n'a été essayé sur un vrai téléphone ni une vraie télé (pas d'appareil ici). Lint non lancé (pas de configuration ESLint dans le dossier, il veut en installer une). Les autres écrans télé (quiz, défis, jeux, voyage, aventure, histoires) n'ont pas encore le menu de gauche ; « Apprendre » reste visible même pour une formule sans apprentissage ; pas de style 3–5/9–15 propre à la télé.
+

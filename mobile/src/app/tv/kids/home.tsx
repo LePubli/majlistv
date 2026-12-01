@@ -16,6 +16,7 @@ import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
 import { TvBackdrop } from '@/components/tv/TvBackdrop';
 import { TvKidCard } from '@/components/tv/TvKidCard';
+import { TvKidRail } from '@/components/tv/TvKidRail';
 
 export default function TvKidsHome() {
   const { t, locale, feat, dirStyle } = useSession();
@@ -35,7 +36,7 @@ export default function TvKidsHome() {
   if (!kid) return <Redirect href="/tv/kids" />;
   const tm = d?.time ?? time;
   const left = leftMin(tm);
-  const pad = u(96);
+  const pad = u(64);
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
   const stories = (first = false) => feat('audyn') ? <TvButton first={first} label={t('aud.kTitle')} icon="moon" onPress={() => router.push('/tv/kids/stories')} {...acc} /> : null;
   const exit = (first = false) => <TvButton first={first} label={t('kdLeave')} icon="lock" onPress={() => router.push('/tv/kids/exit')} {...acc} />;
@@ -55,7 +56,9 @@ export default function TvKidsHome() {
   const heroUri = hero ? thumbOf({ posterUrl: hero.posterUrl, source: hero.source as 'upload', video_ref: undefined }) : null;
   const w = u(360);
   return (
-    <View style={[{ flex: 1, backgroundColor: KC.bg }, dirStyle]}>
+    <View style={[{ flex: 1, flexDirection: 'row', backgroundColor: KC.bg }, dirStyle]}>
+      <TvKidRail active="videos" focusFirst={!hero} />
+      <View style={{ flex: 1 }}>
       {heroUri ? <TvBackdrop uri={heroUri} bg={KC.bg} side={0.55} style={{ top: 0, end: 0, width: u(1300), height: u(680) }} /> : null}
       <ScrollView contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), gap: u(36) }} showsVerticalScrollIndicator={false}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: u(18), paddingHorizontal: pad }}>
@@ -69,8 +72,6 @@ export default function TvKidsHome() {
               <Txt weight="bold" size={u(22)} color={left <= 5 ? KC.accent : KC.text}>{left <= 5 ? t('kdTimeLow', { n: left }) : t('kdTimeLeft', { n: left })}</Txt>
             </View>
           ) : null}
-          {stories()}
-          {exit(!hero && !cat.error)}
         </View>
         {hero ? (
           <View style={{ paddingHorizontal: pad, paddingTop: u(60), paddingBottom: u(40), gap: u(20), maxWidth: u(1000) }}>
@@ -93,6 +94,7 @@ export default function TvKidsHome() {
           </View>
         )) : null}
       </ScrollView>
+      </View>
     </View>
   );
 }

@@ -18,7 +18,7 @@ export default function KidsAdventure() {
   if (!kid) return <Redirect href="/kids" />;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/kids/garden'));
   return (
-    <KScreen>
+    <KScreen bar="act">
       <View style={{ flex: 1, padding: 16, gap: 10 }}>
         <KTxt weight="extrabold" size={22} accessibilityRole="header">🌍 {t('kvaTitle' as never)}</KTxt>
         <AdventureHost onLeave={back}>

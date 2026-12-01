@@ -63,7 +63,7 @@ export default function KidsVoyage() {
     setBusy(false);
   };
   return (
-    <KScreen>
+    <KScreen bar="act">
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>
         {!s ? (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">🧭 {t('kvyTitle' as never)}</KTxt>

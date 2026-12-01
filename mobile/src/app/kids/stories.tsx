@@ -17,7 +17,7 @@ export default function KidsStories() {
   const d = useAsync(() => kidApi.get<{ items: AudynItem[] }>('/kids/stories'), [kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!kid) return <Redirect href="/kids" />;
   return (
-    <KScreen>
+    <KScreen bar="watch">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 8 }}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('aud.kBack')} hitSlop={8} onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/home'))}
           style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
