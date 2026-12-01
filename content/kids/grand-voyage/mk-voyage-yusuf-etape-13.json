@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-13",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 13,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — La vérité, le pardon et la tunique envoyée",
+  "reference_pedagogique": "Sourate Yûsuf 12:88-98",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères se présentent à nouveau devant le responsable des réserves. Ils évoquent les difficultés qui touchent leur famille et demandent une mesure généreuse. Youssouf leur pose alors une question qu’eux seuls peuvent comprendre : se souviennent-ils de ce qu’ils ont fait à Youssouf et à son frère lorsqu’ils étaient ignorants ? Cette parole renverse soudain la scène. Les frères réalisent que l’homme qui les reçoit est Youssouf. Il confirme son identité et rappelle qu’Allah a accordé Ses bienfaits à celui qui fait preuve de patience et de piété.\n\nLes frères reconnaissent leur faute. Youssouf choisit de ne pas les accabler et demande à Allah de leur pardonner. Le texte présente un pardon remarquable après de grandes épreuves. Cela ne signifie pas qu’un enfant victime d’un tort réel doit retourner sans protection auprès de la personne qui l’a blessé : ici, nous racontons un événement précis de la sourate, pas une règle qui supprimerait la sécurité des personnes.\n\nYoussouf remet ensuite sa tunique aux frères pour qu’ils la portent à son père. Le récit rapporte que Yaʿqoub perçoit l’odeur de Youssouf avant même leur arrivée. Quand la tunique est posée sur son visage, sa vue revient par la permission d’Allah. Les frères demandent alors à leur père de solliciter le pardon pour leurs fautes. Yaʿqoub leur répond qu’il demandera le pardon de son Seigneur. L’objet jadis associé à un mensonge revient ainsi au cœur d’une nouvelle heureuse et véridique.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères reviennent demander de l’aide au responsable égyptien. Cette fois, Youssouf leur parle de ce qu’ils ont fait autrefois à Youssouf et à son frère. Ils comprennent soudain : le responsable devant eux est Youssouf !",
+    "questions": [
+     "Comment les frères reconnaissent-ils Youssouf ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères reviennent demander de l’aide au responsable égyptien. Cette fois, Youssouf leur parle de ce qu’ils ont fait autrefois à Youssouf et à son frère. Ils comprennent soudain : le responsable devant eux est Youssouf !\n\nIls reconnaissent leur faute. Youssouf ne cherche pas à se venger : il leur pardonne et demande à Allah de leur pardonner. Puis il leur confie sa tunique pour qu’ils la rapportent à Yaʿqoub.\n\nLa tunique est posée sur le visage de son père et, selon le récit coranique, sa vue lui revient. Ses fils demandent aussi son pardon. Après tant de séparations, la famille peut enfin envisager de se réunir.",
+    "questions": [
+     "Comment les frères reconnaissent-ils Youssouf ?",
+     "Que Youssouf envoie-t-il à son père ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères se présentent à nouveau devant le responsable des réserves. Ils évoquent les difficultés qui touchent leur famille et demandent une mesure généreuse. Youssouf leur pose alors une question qu’eux seuls peuvent comprendre : se souviennent-ils de ce qu’ils ont fait à Youssouf et à son frère lorsqu’ils étaient ignorants ? Cette parole renverse soudain la scène. Les frères réalisent que l’homme qui les reçoit est Youssouf. Il confirme son identité et rappelle qu’Allah a accordé Ses bienfaits à celui qui fait preuve de patience et de piété.\n\nLes frères reconnaissent leur faute. Youssouf choisit de ne pas les accabler et demande à Allah de leur pardonner. Le texte présente un pardon remarquable après de grandes épreuves. Cela ne signifie pas qu’un enfant victime d’un tort réel doit retourner sans protection auprès de la personne qui l’a blessé : ici, nous racontons un événement précis de la sourate, pas une règle qui supprimerait la sécurité des personnes.\n\nYoussouf remet ensuite sa tunique aux frères pour qu’ils la portent à son père. Le récit rapporte que Yaʿqoub perçoit l’odeur de Youssouf avant même leur arrivée. Quand la tunique est posée sur son visage, sa vue revient par la permission d’Allah. Les frères demandent alors à leur père de solliciter le pardon pour leurs fautes. Yaʿqoub leur répond qu’il demandera le pardon de son Seigneur. L’objet jadis associé à un mensonge revient ainsi au cœur d’une nouvelle heureuse et véridique.",
+    "questions": [
+     "Comment les frères reconnaissent-ils Youssouf ?",
+     "Que Youssouf envoie-t-il à son père ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères se présentent à nouveau devant le responsable des réserves. Ils évoquent les difficultés qui touchent leur famille et demandent une mesure généreuse. Youssouf leur pose alors une question qu’eux seuls peuvent comprendre : se souviennent-ils de ce qu’ils ont fait à Youssouf et à son frère lorsqu’ils étaient ignorants ? Cette parole renverse soudain la scène. Les frères réalisent que l’homme qui les reçoit est Youssouf. Il confirme son identité et rappelle qu’Allah a accordé Ses bienfaits à celui qui fait preuve de patience et de piété.\n\nLes frères reconnaissent leur faute. Youssouf choisit de ne pas les accabler et demande à Allah de leur pardonner. Le texte présente un pardon remarquable après de grandes épreuves. Cela ne signifie pas qu’un enfant victime d’un tort réel doit retourner sans protection auprès de la personne qui l’a blessé : ici, nous racontons un événement précis de la sourate, pas une règle qui supprimerait la sécurité des personnes.\n\nYoussouf remet ensuite sa tunique aux frères pour qu’ils la portent à son père. Le récit rapporte que Yaʿqoub perçoit l’odeur de Youssouf avant même leur arrivée. Quand la tunique est posée sur son visage, sa vue revient par la permission d’Allah. Les frères demandent alors à leur père de solliciter le pardon pour leurs fautes. Yaʿqoub leur répond qu’il demandera le pardon de son Seigneur. L’objet jadis associé à un mensonge revient ainsi au cœur d’une nouvelle heureuse et véridique.",
+    "questions": [
+     "Comment les frères reconnaissent-ils Youssouf ?",
+     "Que Youssouf envoie-t-il à son père ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-13-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Comment les frères reconnaissent-ils Youssouf ?",
+     "choix": [
+      "Le roi leur montre son enfance",
+      "Il les interroge sur ce qu’ils lui ont fait autrefois",
+      "Ils trouvent une lettre dans un sac"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Youssouf évoque leur conduite passée en 12:89, avant la reconnaissance."
+    },
+    "en": {
+     "question": "How do the brothers recognise Yusuf?",
+     "choix": [
+      "The king shows them his childhood",
+      "He asks them what they once did to him",
+      "They find a letter in a bag"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Yusuf mentions their past conduct in 12:89, before the recognition."
+    },
+    "ar": {
+     "question": "كيف يتعرّف الإخوة على يوسف؟",
+     "choix": [
+      "يُريهم الملك طفولته",
+      "يسألهم عمّا فعلوه به قديمًا",
+      "يجدون رسالة في كيس"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يذكر يوسف عليه السلام سلوكهم السابق في الآية 89 من سورة يوسف، قبل أن يُعرَف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:88-98",
+     "sourate": 12,
+     "versets": "88-98",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/88-98",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-13-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que Youssouf envoie-t-il à son père ?",
+     "choix": [
+      "Une couronne",
+      "Un bateau",
+      "Sa tunique"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "La tunique est confiée aux frères en 12:93."
+    },
+    "en": {
+     "question": "What does Yusuf send to his father?",
+     "choix": [
+      "A crown",
+      "A boat",
+      "His tunic"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The tunic is entrusted to the brothers in 12:93."
+    },
+    "ar": {
+     "question": "ماذا يرسل يوسف عليه السلام إلى أبيه؟",
+     "choix": [
+      "تاج",
+      "قارب",
+      "قميصه"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يُسلَّم القميص إلى الإخوة في الآية 93 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:88-98",
+     "sourate": 12,
+     "versets": "88-98",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/88-98",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pourquoi la vérité est-elle nécessaire pour commencer à réparer une relation abîmée ?",
+  "indices": [
+   {
+    "terme": "Pardon",
+    "explication": "Renoncement à accabler une personne pour une faute, sans nier le tort subi ni supprimer la nécessité de protéger les victimes."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "reunion",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Qui révèle finalement la véritable identité de Youssouf ? Que devient la tunique dans cet épisode ?"
+ },
+ "en": {
+  "titre": "Yusuf — The truth, forgiveness and the tunic sent",
+  "reference_pedagogique": "Sourate Yûsuf 12:88-98",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers appear again before the man in charge of the reserves. They mention the hardships affecting their family and ask for a generous measure. Yusuf then asks them a question that only they can understand: do they remember what they did to Yusuf and his brother when they were ignorant? This remark suddenly turns the scene around. The brothers realise that the man receiving them is Yusuf. He confirms his identity and recalls that Allah has granted His blessings to the one who shows patience and piety.\n\nThe brothers acknowledge their fault. Yusuf chooses not to overwhelm them and asks Allah to forgive them. The text presents a remarkable forgiveness after great trials. This does not mean that a child who has suffered a real wrong must go back without protection to the person who hurt them: here, we are telling a specific event from the surah, not a rule that would remove people's safety.\n\nYusuf then hands his tunic to the brothers to take to his father. The account reports that Ya‘qub perceives Yusuf's scent even before they arrive. When the tunic is placed on his face, his sight returns by Allah's permission. The brothers then ask their father to seek forgiveness for their faults. Ya‘qub answers that he will ask his Lord for forgiveness. The object once linked to a lie thus returns at the heart of happy and truthful news.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers come back to ask the Egyptian official for help. This time, Yusuf speaks to them about what they once did to Yusuf and his brother. They suddenly understand: the official before them is Yusuf!",
+    "questions": [
+     "How do the brothers recognise Yusuf?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers come back to ask the Egyptian official for help. This time, Yusuf speaks to them about what they once did to Yusuf and his brother. They suddenly understand: the official before them is Yusuf!\n\nThey acknowledge their fault. Yusuf does not seek revenge: he forgives them and asks Allah to forgive them. Then he entrusts them with his tunic to bring to Ya‘qub.\n\nThe tunic is placed on his father's face and, according to the Quranic account, his sight returns. His sons also ask for his forgiveness. After so many separations, the family can finally think of coming together.",
+    "questions": [
+     "How do the brothers recognise Yusuf?",
+     "What does Yusuf send to his father?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers appear again before the man in charge of the reserves. They mention the hardships affecting their family and ask for a generous measure. Yusuf then asks them a question that only they can understand: do they remember what they did to Yusuf and his brother when they were ignorant? This remark suddenly turns the scene around. The brothers realise that the man receiving them is Yusuf. He confirms his identity and recalls that Allah has granted His blessings to the one who shows patience and piety.\n\nThe brothers acknowledge their fault. Yusuf chooses not to overwhelm them and asks Allah to forgive them. The text presents a remarkable forgiveness after great trials. This does not mean that a child who has suffered a real wrong must go back without protection to the person who hurt them: here, we are telling a specific event from the surah, not a rule that would remove people's safety.\n\nYusuf then hands his tunic to the brothers to take to his father. The account reports that Ya‘qub perceives Yusuf's scent even before they arrive. When the tunic is placed on his face, his sight returns by Allah's permission. The brothers then ask their father to seek forgiveness for their faults. Ya‘qub answers that he will ask his Lord for forgiveness. The object once linked to a lie thus returns at the heart of happy and truthful news.",
+    "questions": [
+     "How do the brothers recognise Yusuf?",
+     "What does Yusuf send to his father?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers appear again before the man in charge of the reserves. They mention the hardships affecting their family and ask for a generous measure. Yusuf then asks them a question that only they can understand: do they remember what they did to Yusuf and his brother when they were ignorant? This remark suddenly turns the scene around. The brothers realise that the man receiving them is Yusuf. He confirms his identity and recalls that Allah has granted His blessings to the one who shows patience and piety.\n\nThe brothers acknowledge their fault. Yusuf chooses not to overwhelm them and asks Allah to forgive them. The text presents a remarkable forgiveness after great trials. This does not mean that a child who has suffered a real wrong must go back without protection to the person who hurt them: here, we are telling a specific event from the surah, not a rule that would remove people's safety.\n\nYusuf then hands his tunic to the brothers to take to his father. The account reports that Ya‘qub perceives Yusuf's scent even before they arrive. When the tunic is placed on his face, his sight returns by Allah's permission. The brothers then ask their father to seek forgiveness for their faults. Ya‘qub answers that he will ask his Lord for forgiveness. The object once linked to a lie thus returns at the heart of happy and truthful news.",
+    "questions": [
+     "How do the brothers recognise Yusuf?",
+     "What does Yusuf send to his father?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Why is truth necessary to begin repairing a damaged relationship?",
+  "indices": [
+   {
+    "terme": "Forgiveness",
+    "explication": "Giving up overwhelming a person for a fault, without denying the harm suffered or removing the need to protect victims."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Who finally reveals Yusuf's true identity? What becomes of the tunic in this episode?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — الحقيقة والعفو والقميص المُرسَل",
+  "reference_pedagogique": "Sourate يوسف 12:88-98",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] يمثل الإخوة من جديد أمام المسؤول عن الخزائن. فيذكرون الشدائد التي أصابت أسرتهم ويطلبون كيلًا سخيًّا. فيسألهم يوسف عليه السلام سؤالًا لا يفهمه إلا هم: هل يتذكّرون ما فعلوه بيوسف وأخيه إذ كانوا جاهلين؟ فتنقلب هذه الكلمة المشهد فجأة. ويدرك الإخوة أن الرجل الذي يستقبلهم هو يوسف. فيؤكد هويته ويذكّر بأن الله أنعم على من يتّقي ويصبر.\n\nيعترف الإخوة بخطئهم. فيختار يوسف عليه السلام ألّا يثقل عليهم، ويسأل الله أن يغفر لهم. ويعرض النص عفوًا عظيمًا بعد ابتلاءات كبيرة. وهذا لا يعني أن الطفل الذي وقع عليه ظلم حقيقي يجب أن يعود دون حماية إلى من آذاه؛ فنحن هنا نروي حدثًا محدّدًا من السورة، لا قاعدةً تُسقط سلامة الأشخاص.\n\nثم يعطي يوسف عليه السلام قميصه للإخوة ليحملوه إلى أبيهم. وتذكر القصة أن يعقوب عليه السلام يجد ريح يوسف قبل وصولهم. فلما أُلقي القميص على وجهه ارتدّ بصيرًا بإذن الله. فيطلب الإخوة من أبيهم أن يستغفر لذنوبهم. فيجيبهم يعقوب بأنه سيستغفر لهم ربّه. فيعود الشيء الذي ارتبط يومًا بكذبة ليكون في قلب خبر سعيد صادق.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يرجع الإخوة ليطلبوا العون من المسؤول المصري. وهذه المرة يحدّثهم يوسف عمّا فعلوه قديمًا بيوسف وأخيه. فيفهمون فجأة: إن المسؤول الذي أمامهم هو يوسف!",
+    "questions": [
+     "كيف يتعرّف الإخوة على يوسف؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يرجع الإخوة ليطلبوا العون من المسؤول المصري. وهذه المرة يحدّثهم يوسف عمّا فعلوه قديمًا بيوسف وأخيه. فيفهمون فجأة: إن المسؤول الذي أمامهم هو يوسف!\n\nيعترفون بخطئهم. ولا يسعى يوسف عليه السلام إلى الانتقام: بل يعفو عنهم ويسأل الله أن يغفر لهم. ثم يعطيهم قميصه ليحملوه إلى يعقوب عليه السلام.\n\nيُلقى القميص على وجه أبيه، وبحسب القصة القرآنية يرتدّ إليه بصره. ويطلب أبناؤه أيضًا عفوه. وبعد فراقٍ طويل، يمكن للعائلة أخيرًا أن تفكّر في اجتماع الشمل.",
+    "questions": [
+     "كيف يتعرّف الإخوة على يوسف؟",
+     "ماذا يرسل يوسف عليه السلام إلى أبيه؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يمثل الإخوة من جديد أمام المسؤول عن الخزائن. فيذكرون الشدائد التي أصابت أسرتهم ويطلبون كيلًا سخيًّا. فيسألهم يوسف عليه السلام سؤالًا لا يفهمه إلا هم: هل يتذكّرون ما فعلوه بيوسف وأخيه إذ كانوا جاهلين؟ فتنقلب هذه الكلمة المشهد فجأة. ويدرك الإخوة أن الرجل الذي يستقبلهم هو يوسف. فيؤكد هويته ويذكّر بأن الله أنعم على من يتّقي ويصبر.\n\nيعترف الإخوة بخطئهم. فيختار يوسف عليه السلام ألّا يثقل عليهم، ويسأل الله أن يغفر لهم. ويعرض النص عفوًا عظيمًا بعد ابتلاءات كبيرة. وهذا لا يعني أن الطفل الذي وقع عليه ظلم حقيقي يجب أن يعود دون حماية إلى من آذاه؛ فنحن هنا نروي حدثًا محدّدًا من السورة، لا قاعدةً تُسقط سلامة الأشخاص.\n\nثم يعطي يوسف عليه السلام قميصه للإخوة ليحملوه إلى أبيهم. وتذكر القصة أن يعقوب عليه السلام يجد ريح يوسف قبل وصولهم. فلما أُلقي القميص على وجهه ارتدّ بصيرًا بإذن الله. فيطلب الإخوة من أبيهم أن يستغفر لذنوبهم. فيجيبهم يعقوب بأنه سيستغفر لهم ربّه. فيعود الشيء الذي ارتبط يومًا بكذبة ليكون في قلب خبر سعيد صادق.",
+    "questions": [
+     "كيف يتعرّف الإخوة على يوسف؟",
+     "ماذا يرسل يوسف عليه السلام إلى أبيه؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يمثل الإخوة من جديد أمام المسؤول عن الخزائن. فيذكرون الشدائد التي أصابت أسرتهم ويطلبون كيلًا سخيًّا. فيسألهم يوسف عليه السلام سؤالًا لا يفهمه إلا هم: هل يتذكّرون ما فعلوه بيوسف وأخيه إذ كانوا جاهلين؟ فتنقلب هذه الكلمة المشهد فجأة. ويدرك الإخوة أن الرجل الذي يستقبلهم هو يوسف. فيؤكد هويته ويذكّر بأن الله أنعم على من يتّقي ويصبر.\n\nيعترف الإخوة بخطئهم. فيختار يوسف عليه السلام ألّا يثقل عليهم، ويسأل الله أن يغفر لهم. ويعرض النص عفوًا عظيمًا بعد ابتلاءات كبيرة. وهذا لا يعني أن الطفل الذي وقع عليه ظلم حقيقي يجب أن يعود دون حماية إلى من آذاه؛ فنحن هنا نروي حدثًا محدّدًا من السورة، لا قاعدةً تُسقط سلامة الأشخاص.\n\nثم يعطي يوسف عليه السلام قميصه للإخوة ليحملوه إلى أبيهم. وتذكر القصة أن يعقوب عليه السلام يجد ريح يوسف قبل وصولهم. فلما أُلقي القميص على وجهه ارتدّ بصيرًا بإذن الله. فيطلب الإخوة من أبيهم أن يستغفر لذنوبهم. فيجيبهم يعقوب بأنه سيستغفر لهم ربّه. فيعود الشيء الذي ارتبط يومًا بكذبة ليكون في قلب خبر سعيد صادق.",
+    "questions": [
+     "كيف يتعرّف الإخوة على يوسف؟",
+     "ماذا يرسل يوسف عليه السلام إلى أبيه؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "لماذا تلزم الحقيقة لبدء إصلاح علاقة تضرّرت؟",
+  "indices": [
+   {
+    "terme": "المغفرة",
+    "explication": "التخلّي عن إثقال شخص بخطئه، دون إنكار الضرر الذي وقع ولا إسقاط الحاجة إلى حماية الضحايا."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "مَن يكشف أخيرًا هوية يوسف الحقيقية؟ وما مصير القميص في هذه الحلقة؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:88-98",
+  "sourate": 12,
+  "versets": "88-98",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/88-98",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

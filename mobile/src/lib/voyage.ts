@@ -16,7 +16,7 @@ export function splitTag(text: string): { kind: 'fiction' | 'paraphrase' | ''; b
   const m = /^\[([^\]]{2,80})\]\s*/.exec(s);
   if (!m) return { kind: '', body: s };
   const tag = m[1].toUpperCase();
-  return { kind: tag.includes('FICTION') ? 'fiction' : tag.includes('PARAPHRASE') ? 'paraphrase' : '', body: s.slice(m[0].length) };
+  return { kind: tag.includes('FICTION') || tag.includes('خيال') ? 'fiction' : tag.includes('PARAPHRASE') || tag.includes('شرح') ? 'paraphrase' : '', body: s.slice(m[0].length) };
 }
 
 /** Les « pages » d'une étape : ouverture, récit + lecture, citations livrées, à faire ensemble, une page par question, clôture. */

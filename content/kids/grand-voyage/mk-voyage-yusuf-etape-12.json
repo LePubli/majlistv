@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-12",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 12,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — La longue attente de Yaʿqoub",
+  "reference_pedagogique": "Sourate Yûsuf 12:80-87",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après l’affaire de la coupe, les frères se concertent. L’aîné leur rappelle la promesse faite au père et le tort ancien commis envers Youssouf. Il décide de rester sur place jusqu’à ce que son père l’autorise à revenir ou qu’Allah décide autrement. Les autres rentrent et doivent annoncer que leur jeune frère n’est plus avec eux. Leur père entend une histoire qu’il ne peut pas entièrement vérifier depuis chez lui.\n\nYaʿqoub est profondément éprouvé par une seconde séparation. Sa tristesse pour Youssouf revient avec force. Le Coran décrit sa peine et le changement de ses yeux à cause des larmes et du chagrin. Ses fils lui reprochent de continuer à penser à Youssouf. Il répond qu’il confie sa tristesse et sa plainte à Allah et qu’il sait d’Allah ce qu’eux ne savent pas. Ce n’est pas une leçon disant qu’il faut cacher ses larmes : le récit montre un père qui pleure tout en gardant confiance.\n\nYaʿqoub donne finalement un ordre important : retourner rechercher des nouvelles de Youssouf et de son frère, et ne pas désespérer de la miséricorde d’Allah. La quête reprend donc une troisième fois. Le lecteur comprend que les frères ne se dirigent pas seulement vers des provisions : ils se rapprochent d’une vérité familiale longtemps dissimulée. L’attente touche à son terme, mais personne ne le sait encore complètement.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères ne savent plus quoi faire. L’aîné décide de rester en arrière ; les autres repartent annoncer à leur père que le plus jeune n’est pas revenu. Ils racontent l’affaire de la coupe.",
+    "questions": [
+     "Que fait l’aîné des frères ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères ne savent plus quoi faire. L’aîné décide de rester en arrière ; les autres repartent annoncer à leur père que le plus jeune n’est pas revenu. Ils racontent l’affaire de la coupe.\n\nYaʿqoub est profondément triste. Il pense toujours à Youssouf et pleure sa séparation. Le Coran dit que ses yeux blanchissent de chagrin. Pourtant, il ne perd pas son espérance en Allah.\n\nAu lieu d’abandonner, il demande à ses fils de repartir chercher des nouvelles de Youssouf et de son frère. L’histoire semble impossible à résoudre, mais son père continue d’espérer.",
+    "questions": [
+     "Que fait l’aîné des frères ?",
+     "Que demande finalement Yaʿqoub ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après l’affaire de la coupe, les frères se concertent. L’aîné leur rappelle la promesse faite au père et le tort ancien commis envers Youssouf. Il décide de rester sur place jusqu’à ce que son père l’autorise à revenir ou qu’Allah décide autrement. Les autres rentrent et doivent annoncer que leur jeune frère n’est plus avec eux. Leur père entend une histoire qu’il ne peut pas entièrement vérifier depuis chez lui.\n\nYaʿqoub est profondément éprouvé par une seconde séparation. Sa tristesse pour Youssouf revient avec force. Le Coran décrit sa peine et le changement de ses yeux à cause des larmes et du chagrin. Ses fils lui reprochent de continuer à penser à Youssouf. Il répond qu’il confie sa tristesse et sa plainte à Allah et qu’il sait d’Allah ce qu’eux ne savent pas. Ce n’est pas une leçon disant qu’il faut cacher ses larmes : le récit montre un père qui pleure tout en gardant confiance.\n\nYaʿqoub donne finalement un ordre important : retourner rechercher des nouvelles de Youssouf et de son frère, et ne pas désespérer de la miséricorde d’Allah. La quête reprend donc une troisième fois. Le lecteur comprend que les frères ne se dirigent pas seulement vers des provisions : ils se rapprochent d’une vérité familiale longtemps dissimulée. L’attente touche à son terme, mais personne ne le sait encore complètement.",
+    "questions": [
+     "Que fait l’aîné des frères ?",
+     "Que demande finalement Yaʿqoub ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après l’affaire de la coupe, les frères se concertent. L’aîné leur rappelle la promesse faite au père et le tort ancien commis envers Youssouf. Il décide de rester sur place jusqu’à ce que son père l’autorise à revenir ou qu’Allah décide autrement. Les autres rentrent et doivent annoncer que leur jeune frère n’est plus avec eux. Leur père entend une histoire qu’il ne peut pas entièrement vérifier depuis chez lui.\n\nYaʿqoub est profondément éprouvé par une seconde séparation. Sa tristesse pour Youssouf revient avec force. Le Coran décrit sa peine et le changement de ses yeux à cause des larmes et du chagrin. Ses fils lui reprochent de continuer à penser à Youssouf. Il répond qu’il confie sa tristesse et sa plainte à Allah et qu’il sait d’Allah ce qu’eux ne savent pas. Ce n’est pas une leçon disant qu’il faut cacher ses larmes : le récit montre un père qui pleure tout en gardant confiance.\n\nYaʿqoub donne finalement un ordre important : retourner rechercher des nouvelles de Youssouf et de son frère, et ne pas désespérer de la miséricorde d’Allah. La quête reprend donc une troisième fois. Le lecteur comprend que les frères ne se dirigent pas seulement vers des provisions : ils se rapprochent d’une vérité familiale longtemps dissimulée. L’attente touche à son terme, mais personne ne le sait encore complètement.",
+    "questions": [
+     "Que fait l’aîné des frères ?",
+     "Que demande finalement Yaʿqoub ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-12-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que fait l’aîné des frères ?",
+     "choix": [
+      "Il décide de rester sur place",
+      "Il devient roi",
+      "Il part seul vers la mer"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "L’aîné annonce son intention de rester en 12:80."
+    },
+    "en": {
+     "question": "What does the eldest of the brothers do?",
+     "choix": [
+      "He decides to stay where he is",
+      "He becomes king",
+      "He sets off alone towards the sea"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The eldest announces his intention to stay in 12:80."
+    },
+    "ar": {
+     "question": "ماذا يفعل أكبر الإخوة؟",
+     "choix": [
+      "يقرّر أن يبقى في مكانه",
+      "يصبح ملكًا",
+      "ينطلق وحده نحو البحر"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يعلن الأكبر عزمه على البقاء في الآية 80 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:80-87",
+     "sourate": 12,
+     "versets": "80-87",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/80-87",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-12-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que demande finalement Yaʿqoub ?",
+     "choix": [
+      "Vendre la maison",
+      "Chercher des nouvelles de Youssouf et de son frère",
+      "Abandonner toute recherche"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Il leur demande de rechercher les deux frères en 12:87."
+    },
+    "en": {
+     "question": "What does Ya‘qub finally ask for?",
+     "choix": [
+      "Selling the house",
+      "Looking for news of Yusuf and his brother",
+      "Giving up the search"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "He asks them to look for the two brothers in 12:87."
+    },
+    "ar": {
+     "question": "ماذا يطلب يعقوب عليه السلام في النهاية؟",
+     "choix": [
+      "بيع البيت",
+      "البحث عن أخبار يوسف وأخيه",
+      "التخلّي عن البحث"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يطلب منهم أن يبحثوا عن الأخوين في الآية 87 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:80-87",
+     "sourate": 12,
+     "versets": "80-87",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/80-87",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Comment peut-on accompagner quelqu’un de triste sans lui dire d’arrêter de pleurer ?",
+  "indices": [
+   {
+    "terme": "Espérance",
+    "explication": "Attente confiante d’un bien possible, même au milieu d’une peine réelle."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "wind",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Pourquoi l’aîné choisit-il de rester ? Quelle nouvelle mission Yaʿqoub confie-t-il aux autres frères ?"
+ },
+ "en": {
+  "titre": "Yusuf — Ya‘qub's long wait",
+  "reference_pedagogique": "Sourate Yûsuf 12:80-87",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the affair of the cup, the brothers confer. The eldest reminds them of the promise made to their father and of the old wrong done to Yusuf. He decides to stay where he is until his father allows him to return or Allah decides otherwise. The others go home and must announce that their young brother is no longer with them. Their father hears a story he cannot fully verify from where he is.\n\nYa‘qub is deeply tried by a second separation. His sorrow for Yusuf returns strongly. The Quran describes his grief and the change in his eyes because of tears and sorrow. His sons reproach him for continuing to think of Yusuf. He answers that he entrusts his sadness and complaint to Allah and that he knows from Allah what they do not know. This is not a lesson saying that one must hide one's tears: the account shows a father who weeps while keeping his trust.\n\nYa‘qub finally gives an important instruction: go back and look for news of Yusuf and his brother, and do not despair of Allah's mercy. The quest therefore begins a third time. The reader understands that the brothers are not only heading towards provisions: they are drawing closer to a family truth long hidden. The wait is nearing its end, but nobody yet fully knows it.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers no longer know what to do. The eldest decides to stay behind; the others go back to tell their father that the youngest has not returned. They tell of the affair of the cup.",
+    "questions": [
+     "What does the eldest of the brothers do?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers no longer know what to do. The eldest decides to stay behind; the others go back to tell their father that the youngest has not returned. They tell of the affair of the cup.\n\nYa‘qub is deeply sad. He still thinks of Yusuf and weeps over their separation. The Quran says his eyes turn white with grief. Yet he does not lose his hope in Allah.\n\nInstead of giving up, he asks his sons to go back and look for news of Yusuf and his brother. The story seems impossible to resolve, but their father keeps hoping.",
+    "questions": [
+     "What does the eldest of the brothers do?",
+     "What does Ya‘qub finally ask for?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the affair of the cup, the brothers confer. The eldest reminds them of the promise made to their father and of the old wrong done to Yusuf. He decides to stay where he is until his father allows him to return or Allah decides otherwise. The others go home and must announce that their young brother is no longer with them. Their father hears a story he cannot fully verify from where he is.\n\nYa‘qub is deeply tried by a second separation. His sorrow for Yusuf returns strongly. The Quran describes his grief and the change in his eyes because of tears and sorrow. His sons reproach him for continuing to think of Yusuf. He answers that he entrusts his sadness and complaint to Allah and that he knows from Allah what they do not know. This is not a lesson saying that one must hide one's tears: the account shows a father who weeps while keeping his trust.\n\nYa‘qub finally gives an important instruction: go back and look for news of Yusuf and his brother, and do not despair of Allah's mercy. The quest therefore begins a third time. The reader understands that the brothers are not only heading towards provisions: they are drawing closer to a family truth long hidden. The wait is nearing its end, but nobody yet fully knows it.",
+    "questions": [
+     "What does the eldest of the brothers do?",
+     "What does Ya‘qub finally ask for?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the affair of the cup, the brothers confer. The eldest reminds them of the promise made to their father and of the old wrong done to Yusuf. He decides to stay where he is until his father allows him to return or Allah decides otherwise. The others go home and must announce that their young brother is no longer with them. Their father hears a story he cannot fully verify from where he is.\n\nYa‘qub is deeply tried by a second separation. His sorrow for Yusuf returns strongly. The Quran describes his grief and the change in his eyes because of tears and sorrow. His sons reproach him for continuing to think of Yusuf. He answers that he entrusts his sadness and complaint to Allah and that he knows from Allah what they do not know. This is not a lesson saying that one must hide one's tears: the account shows a father who weeps while keeping his trust.\n\nYa‘qub finally gives an important instruction: go back and look for news of Yusuf and his brother, and do not despair of Allah's mercy. The quest therefore begins a third time. The reader understands that the brothers are not only heading towards provisions: they are drawing closer to a family truth long hidden. The wait is nearing its end, but nobody yet fully knows it.",
+    "questions": [
+     "What does the eldest of the brothers do?",
+     "What does Ya‘qub finally ask for?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "How can you stay with someone who is sad without telling them to stop crying?",
+  "indices": [
+   {
+    "terme": "Hope",
+    "explication": "A confident expectation of a possible good, even in the midst of real sorrow."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Why does the eldest choose to stay? What new mission does Ya‘qub give the other brothers?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — انتظار يعقوب الطويل",
+  "reference_pedagogique": "Sourate يوسف 12:80-87",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] بعد قضية الصُّواع، يتشاور الإخوة. يذكّرهم الأكبر بالعهد الذي قطعوه لأبيهم وبالظلم القديم الذي وقع على يوسف. فيقرّر البقاء في مكانه حتى يأذن له أبوه بالعودة أو يحكم الله بغير ذلك. أما الآخرون فيعودون وعليهم أن يخبروا بأن أخاهم الصغير لم يعد معهم. فيسمع أبوهم خبرًا لا يستطيع أن يتحقق منه تمامًا وهو في بيته.\n\nيُبتلى يعقوب عليه السلام ابتلاءً شديدًا بفراقٍ ثانٍ. فيعود حزنه على يوسف بقوة. ويصف القرآن ألمه وتغيّر عينيه من البكاء والحزن. ويلومه أبناؤه على استمراره في التفكير في يوسف. فيجيب بأنه يشكو بثّه وحزنه إلى الله، وأنه يعلم من الله ما لا يعلمون. وليس هذا درسًا يقول إنه يجب إخفاء الدموع: فالقصة تُظهر أبًا يبكي وهو يحتفظ بثقته.\n\nيعطي يعقوب عليه السلام أخيرًا أمرًا مهمًّا: أن يرجعوا ويتحسّسوا من يوسف وأخيه، وألّا ييأسوا من رَوح الله. فتُستأنف الرحلة للمرة الثالثة. ويفهم القارئ أن الإخوة لا يتجهون نحو المؤن فحسب، بل يقتربون من حقيقة عائلية أُخفيت طويلًا. فالانتظار يقترب من نهايته، لكن لا أحد يعلم ذلك تمامًا بعد.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لا يعرف الإخوة ماذا يفعلون. فيقرّر الأكبر أن يبقى؛ ويرجع الآخرون ليخبروا أباهم أن الأصغر لم يعد. ويروون له قضية الصُّواع.",
+    "questions": [
+     "ماذا يفعل أكبر الإخوة؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لا يعرف الإخوة ماذا يفعلون. فيقرّر الأكبر أن يبقى؛ ويرجع الآخرون ليخبروا أباهم أن الأصغر لم يعد. ويروون له قضية الصُّواع.\n\nيعقوب عليه السلام حزين حزنًا عميقًا. ما زال يفكّر في يوسف ويبكي فراقه. ويقول القرآن إن عينيه ابيضّتا من الحزن. ومع ذلك لا يفقد رجاءه في الله.\n\nوبدلًا من أن يستسلم، يطلب من أبنائه أن يعودوا ويبحثوا عن أخبار يوسف وأخيه. تبدو القصة بلا حلّ، لكن أباهم يواصل الأمل.",
+    "questions": [
+     "ماذا يفعل أكبر الإخوة؟",
+     "ماذا يطلب يعقوب عليه السلام في النهاية؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد قضية الصُّواع، يتشاور الإخوة. يذكّرهم الأكبر بالعهد الذي قطعوه لأبيهم وبالظلم القديم الذي وقع على يوسف. فيقرّر البقاء في مكانه حتى يأذن له أبوه بالعودة أو يحكم الله بغير ذلك. أما الآخرون فيعودون وعليهم أن يخبروا بأن أخاهم الصغير لم يعد معهم. فيسمع أبوهم خبرًا لا يستطيع أن يتحقق منه تمامًا وهو في بيته.\n\nيُبتلى يعقوب عليه السلام ابتلاءً شديدًا بفراقٍ ثانٍ. فيعود حزنه على يوسف بقوة. ويصف القرآن ألمه وتغيّر عينيه من البكاء والحزن. ويلومه أبناؤه على استمراره في التفكير في يوسف. فيجيب بأنه يشكو بثّه وحزنه إلى الله، وأنه يعلم من الله ما لا يعلمون. وليس هذا درسًا يقول إنه يجب إخفاء الدموع: فالقصة تُظهر أبًا يبكي وهو يحتفظ بثقته.\n\nيعطي يعقوب عليه السلام أخيرًا أمرًا مهمًّا: أن يرجعوا ويتحسّسوا من يوسف وأخيه، وألّا ييأسوا من رَوح الله. فتُستأنف الرحلة للمرة الثالثة. ويفهم القارئ أن الإخوة لا يتجهون نحو المؤن فحسب، بل يقتربون من حقيقة عائلية أُخفيت طويلًا. فالانتظار يقترب من نهايته، لكن لا أحد يعلم ذلك تمامًا بعد.",
+    "questions": [
+     "ماذا يفعل أكبر الإخوة؟",
+     "ماذا يطلب يعقوب عليه السلام في النهاية؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد قضية الصُّواع، يتشاور الإخوة. يذكّرهم الأكبر بالعهد الذي قطعوه لأبيهم وبالظلم القديم الذي وقع على يوسف. فيقرّر البقاء في مكانه حتى يأذن له أبوه بالعودة أو يحكم الله بغير ذلك. أما الآخرون فيعودون وعليهم أن يخبروا بأن أخاهم الصغير لم يعد معهم. فيسمع أبوهم خبرًا لا يستطيع أن يتحقق منه تمامًا وهو في بيته.\n\nيُبتلى يعقوب عليه السلام ابتلاءً شديدًا بفراقٍ ثانٍ. فيعود حزنه على يوسف بقوة. ويصف القرآن ألمه وتغيّر عينيه من البكاء والحزن. ويلومه أبناؤه على استمراره في التفكير في يوسف. فيجيب بأنه يشكو بثّه وحزنه إلى الله، وأنه يعلم من الله ما لا يعلمون. وليس هذا درسًا يقول إنه يجب إخفاء الدموع: فالقصة تُظهر أبًا يبكي وهو يحتفظ بثقته.\n\nيعطي يعقوب عليه السلام أخيرًا أمرًا مهمًّا: أن يرجعوا ويتحسّسوا من يوسف وأخيه، وألّا ييأسوا من رَوح الله. فتُستأنف الرحلة للمرة الثالثة. ويفهم القارئ أن الإخوة لا يتجهون نحو المؤن فحسب، بل يقتربون من حقيقة عائلية أُخفيت طويلًا. فالانتظار يقترب من نهايته، لكن لا أحد يعلم ذلك تمامًا بعد.",
+    "questions": [
+     "ماذا يفعل أكبر الإخوة؟",
+     "ماذا يطلب يعقوب عليه السلام في النهاية؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "كيف ترافق شخصًا حزينًا دون أن تطلب منه أن يتوقف عن البكاء؟",
+  "indices": [
+   {
+    "terme": "أمل",
+    "explication": "انتظارٌ واثق لخيرٍ ممكن، حتى في وسط حزنٍ حقيقي."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "لماذا يختار الأكبر أن يبقى؟ وأي مهمة جديدة يكلّف بها يعقوب عليه السلام بقية الإخوة؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:80-87",
+  "sourate": 12,
+  "versets": "80-87",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/80-87",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

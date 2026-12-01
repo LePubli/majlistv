@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-07",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 7,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Deux rêves derrière les barreaux",
+  "reference_pedagogique": "Sourate Yûsuf 12:36-42",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La prison fait entrer deux nouveaux personnages dans l’histoire. L’un des prisonniers raconte un rêve où il presse du raisin ; le second rapporte qu’il transporte du pain sur sa tête et que des oiseaux en mangent. Ils s’adressent à Youssouf parce qu’ils le considèrent comme une personne bienfaisante. Les objets de ces rêves — raisin, pain et oiseaux — sont donnés dans le Coran ; aucune signification supplémentaire n’a besoin d’être imaginée.\n\nYoussouf ne se contente pas d’une réponse rapide. Il leur parle d’abord de la connaissance qu’Allah lui a accordée, puis de l’adoration du Dieu unique. Il explique ensuite que l’un retrouvera sa fonction au service de son maître, tandis que l’autre connaîtra une fin très dure. La sourate présente cette interprétation comme une connaissance accordée à Youssouf, pas comme une technique que le jeu permettrait d’utiliser pour prédire les rêves des enfants.\n\nÀ celui qui doit sortir, Youssouf demande de le rappeler au souvenir de son maître. Mais cette démarche n’aboutit pas tout de suite : il est oublié et reste en prison plusieurs années. Le récit ajoute ainsi une nouvelle attente. Note bien un détail : la personne qui connaît la fin des rêves est toujours derrière les barreaux. Il faudra un événement extérieur, un autre rêve, pour que son savoir soit enfin demandé.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] En prison, deux jeunes hommes racontent chacun un rêve à Youssouf. L’un s’est vu presser du raisin pour faire une boisson ; l’autre porte du pain sur sa tête et des oiseaux viennent en manger.",
+    "questions": [
+     "Combien d’hommes parlent de leurs rêves à Youssouf ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] En prison, deux jeunes hommes racontent chacun un rêve à Youssouf. L’un s’est vu presser du raisin pour faire une boisson ; l’autre porte du pain sur sa tête et des oiseaux viennent en manger.\n\nAvant de répondre, Youssouf leur parle d’Allah et du fait qu’il faut L’adorer, Lui seul. Il explique ensuite ce que signifient leurs rêves. Les deux hommes ne connaîtront pas le même destin.\n\nYoussouf demande à celui qui doit sortir de parler de lui à son maître. Mais cette demande est oubliée, et Youssouf demeure en prison plusieurs années encore.",
+    "questions": [
+     "Combien d’hommes parlent de leurs rêves à Youssouf ?",
+     "Pourquoi Youssouf n’est-il pas libéré aussitôt ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La prison fait entrer deux nouveaux personnages dans l’histoire. L’un des prisonniers raconte un rêve où il presse du raisin ; le second rapporte qu’il transporte du pain sur sa tête et que des oiseaux en mangent. Ils s’adressent à Youssouf parce qu’ils le considèrent comme une personne bienfaisante. Les objets de ces rêves — raisin, pain et oiseaux — sont donnés dans le Coran ; aucune signification supplémentaire n’a besoin d’être imaginée.\n\nYoussouf ne se contente pas d’une réponse rapide. Il leur parle d’abord de la connaissance qu’Allah lui a accordée, puis de l’adoration du Dieu unique. Il explique ensuite que l’un retrouvera sa fonction au service de son maître, tandis que l’autre connaîtra une fin très dure. La sourate présente cette interprétation comme une connaissance accordée à Youssouf, pas comme une technique que le jeu permettrait d’utiliser pour prédire les rêves des enfants.\n\nÀ celui qui doit sortir, Youssouf demande de le rappeler au souvenir de son maître. Mais cette démarche n’aboutit pas tout de suite : il est oublié et reste en prison plusieurs années. Le récit ajoute ainsi une nouvelle attente. Note bien un détail : la personne qui connaît la fin des rêves est toujours derrière les barreaux. Il faudra un événement extérieur, un autre rêve, pour que son savoir soit enfin demandé.",
+    "questions": [
+     "Combien d’hommes parlent de leurs rêves à Youssouf ?",
+     "Pourquoi Youssouf n’est-il pas libéré aussitôt ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La prison fait entrer deux nouveaux personnages dans l’histoire. L’un des prisonniers raconte un rêve où il presse du raisin ; le second rapporte qu’il transporte du pain sur sa tête et que des oiseaux en mangent. Ils s’adressent à Youssouf parce qu’ils le considèrent comme une personne bienfaisante. Les objets de ces rêves — raisin, pain et oiseaux — sont donnés dans le Coran ; aucune signification supplémentaire n’a besoin d’être imaginée.\n\nYoussouf ne se contente pas d’une réponse rapide. Il leur parle d’abord de la connaissance qu’Allah lui a accordée, puis de l’adoration du Dieu unique. Il explique ensuite que l’un retrouvera sa fonction au service de son maître, tandis que l’autre connaîtra une fin très dure. La sourate présente cette interprétation comme une connaissance accordée à Youssouf, pas comme une technique que le jeu permettrait d’utiliser pour prédire les rêves des enfants.\n\nÀ celui qui doit sortir, Youssouf demande de le rappeler au souvenir de son maître. Mais cette démarche n’aboutit pas tout de suite : il est oublié et reste en prison plusieurs années. Le récit ajoute ainsi une nouvelle attente. Note bien un détail : la personne qui connaît la fin des rêves est toujours derrière les barreaux. Il faudra un événement extérieur, un autre rêve, pour que son savoir soit enfin demandé.",
+    "questions": [
+     "Combien d’hommes parlent de leurs rêves à Youssouf ?",
+     "Pourquoi Youssouf n’est-il pas libéré aussitôt ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-07-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Combien d’hommes parlent de leurs rêves à Youssouf ?",
+     "choix": [
+      "Sept",
+      "Deux",
+      "Quatre"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Deux prisonniers rapportent chacun un rêve en 12:36."
+    },
+    "en": {
+     "question": "How many men tell Yusuf their dreams?",
+     "choix": [
+      "Seven",
+      "Two",
+      "Four"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Two prisoners each report a dream in 12:36."
+    },
+    "ar": {
+     "question": "كم رجلًا يحكي ليوسف رؤياه؟",
+     "choix": [
+      "سبعة",
+      "اثنان",
+      "أربعة"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يروي سجينان رؤيا كلٍّ منهما في الآية 36 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:36-42",
+     "sourate": 12,
+     "versets": "36-42",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/36-42",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-07-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Pourquoi Youssouf n’est-il pas libéré aussitôt ?",
+     "choix": [
+      "Il refuse de parler aux gardes",
+      "Il part dans un autre pays",
+      "Sa demande de souvenir est oubliée"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "L’oubli et les années supplémentaires en prison sont évoqués en 12:42."
+    },
+    "en": {
+     "question": "Why is Yusuf not freed right away?",
+     "choix": [
+      "He refuses to speak to the guards",
+      "He goes to another country",
+      "His request to be remembered is forgotten"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The forgetting and the extra years in prison are mentioned in 12:42."
+    },
+    "ar": {
+     "question": "لماذا لا يُطلق سراح يوسف عليه السلام فورًا؟",
+     "choix": [
+      "يرفض أن يكلّم الحرّاس",
+      "يذهب إلى بلد آخر",
+      "يُنسى طلبه بأن يُذكر"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يُذكر النسيان والسنوات الإضافية في السجن في الآية 42 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:36-42",
+     "sourate": 12,
+     "versets": "36-42",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/36-42",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Quelle différence fais-tu entre demander conseil à quelqu’un et lui demander de prédire ton avenir ?",
+  "indices": [
+   {
+    "terme": "Interprétation",
+    "explication": "Explication du sens d’un événement ou d’un symbole dans un contexte donné."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "prison",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Relève les trois objets vus par les prisonniers. Quel événement explique que Youssouf reste enfermé après leur départ ?"
+ },
+ "en": {
+  "titre": "Yusuf — Two dreams behind bars",
+  "reference_pedagogique": "Sourate Yûsuf 12:36-42",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The prison brings two new characters into the story. One of the prisoners tells a dream in which he presses grapes; the second reports that he carries bread on his head and that birds eat from it. They speak to Yusuf because they consider him a kind person. The objects in these dreams — grapes, bread and birds — are given in the Quran; no extra meaning needs to be imagined.\n\nYusuf is not content with a quick answer. He first speaks to them of the knowledge Allah has granted him, then of the worship of the one God. He then explains that one will regain his post in his master's service, while the other will meet a very hard end. The surah presents this interpretation as knowledge granted to Yusuf, not as a technique that the game would let you use to predict children's dreams.\n\nYusuf asks the one who is about to leave to bring him back to his master's memory. But this effort does not succeed right away: he is forgotten and stays in prison for several years. The account thus adds a new wait. Note one detail carefully: the person who knows the outcome of dreams is still behind bars. It will take an outside event, another dream, for his knowledge to finally be asked for.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In prison, two young men each tell Yusuf a dream. One saw himself pressing grapes to make a drink; the other carries bread on his head and birds come to eat from it.",
+    "questions": [
+     "How many men tell Yusuf their dreams?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In prison, two young men each tell Yusuf a dream. One saw himself pressing grapes to make a drink; the other carries bread on his head and birds come to eat from it.\n\nBefore answering, Yusuf speaks to them about Allah and about the need to worship Him alone. He then explains what their dreams mean. The two men will not share the same fate.\n\nYusuf asks the one who is about to leave to mention him to his master. But this request is forgotten, and Yusuf stays in prison for several more years.",
+    "questions": [
+     "How many men tell Yusuf their dreams?",
+     "Why is Yusuf not freed right away?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The prison brings two new characters into the story. One of the prisoners tells a dream in which he presses grapes; the second reports that he carries bread on his head and that birds eat from it. They speak to Yusuf because they consider him a kind person. The objects in these dreams — grapes, bread and birds — are given in the Quran; no extra meaning needs to be imagined.\n\nYusuf is not content with a quick answer. He first speaks to them of the knowledge Allah has granted him, then of the worship of the one God. He then explains that one will regain his post in his master's service, while the other will meet a very hard end. The surah presents this interpretation as knowledge granted to Yusuf, not as a technique that the game would let you use to predict children's dreams.\n\nYusuf asks the one who is about to leave to bring him back to his master's memory. But this effort does not succeed right away: he is forgotten and stays in prison for several years. The account thus adds a new wait. Note one detail carefully: the person who knows the outcome of dreams is still behind bars. It will take an outside event, another dream, for his knowledge to finally be asked for.",
+    "questions": [
+     "How many men tell Yusuf their dreams?",
+     "Why is Yusuf not freed right away?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The prison brings two new characters into the story. One of the prisoners tells a dream in which he presses grapes; the second reports that he carries bread on his head and that birds eat from it. They speak to Yusuf because they consider him a kind person. The objects in these dreams — grapes, bread and birds — are given in the Quran; no extra meaning needs to be imagined.\n\nYusuf is not content with a quick answer. He first speaks to them of the knowledge Allah has granted him, then of the worship of the one God. He then explains that one will regain his post in his master's service, while the other will meet a very hard end. The surah presents this interpretation as knowledge granted to Yusuf, not as a technique that the game would let you use to predict children's dreams.\n\nYusuf asks the one who is about to leave to bring him back to his master's memory. But this effort does not succeed right away: he is forgotten and stays in prison for several years. The account thus adds a new wait. Note one detail carefully: the person who knows the outcome of dreams is still behind bars. It will take an outside event, another dream, for his knowledge to finally be asked for.",
+    "questions": [
+     "How many men tell Yusuf their dreams?",
+     "Why is Yusuf not freed right away?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "What difference do you see between asking someone for advice and asking them to predict your future?",
+  "indices": [
+   {
+    "terme": "Interpretation",
+    "explication": "Explanation of the meaning of an event or a symbol in a given context."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Pick out the three objects seen by the prisoners. What event explains why Yusuf stays locked up after they leave?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — رؤيان خلف القضبان",
+  "reference_pedagogique": "Sourate يوسف 12:36-42",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] يُدخل السجن شخصيتين جديدتين إلى القصة. يروي أحد السجينين رؤيا يعصر فيها عنبًا؛ ويذكر الثاني أنه يحمل خبزًا فوق رأسه وأن الطير تأكل منه. ويخاطبان يوسف عليه السلام لأنهما يرونه من المحسنين. والأشياء في هاتين الرؤيين — العنب والخبز والطير — مذكورة في القرآن؛ ولا حاجة إلى تخيّل معنى إضافي.\n\nلا يكتفي يوسف عليه السلام بجواب سريع. فيحدّثهما أولًا عن العلم الذي آتاه الله إياه، ثم عن عبادة الإله الواحد. ثم يشرح أن أحدهما سيعود إلى وظيفته في خدمة سيّده، بينما يلقى الآخر نهاية قاسية جدًّا. وتعرض السورة هذا التأويل على أنه علم أُوتيه يوسف، لا على أنه تقنية تتيح لك اللعبة استعمالها لتنبّؤ أحلام الأطفال.\n\nيطلب يوسف عليه السلام ممن سيخرج أن يذكره عند سيّده. لكن هذه المحاولة لا تنجح فورًا: فيُنسى ويبقى في السجن عدّة سنين. وهكذا تضيف القصة انتظارًا جديدًا. فلاحظ تفصيلًا: إن من يعرف تأويل الأحلام لا يزال خلف القضبان. وسيلزم حدث خارجي، ورؤيا أخرى، حتى يُطلب علمه أخيرًا.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في السجن، يحكي فتيان ليوسف عليه السلام كلٌّ رؤياه. أحدهما رأى نفسه يعصر عنبًا ليصنع شرابًا؛ والآخر يحمل خبزًا فوق رأسه فتأتي الطير وتأكل منه.",
+    "questions": [
+     "كم رجلًا يحكي ليوسف رؤياه؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في السجن، يحكي فتيان ليوسف عليه السلام كلٌّ رؤياه. أحدهما رأى نفسه يعصر عنبًا ليصنع شرابًا؛ والآخر يحمل خبزًا فوق رأسه فتأتي الطير وتأكل منه.\n\nقبل أن يجيب، يحدّثهما يوسف عليه السلام عن الله وعن ضرورة عبادته وحده. ثم يشرح لهما ما تعنيه رؤياهما. ولن يكون مصير الرجلين واحدًا.\n\nيطلب يوسف عليه السلام ممن سيخرج أن يذكره عند سيّده. لكن هذا الطلب يُنسى، ويبقى يوسف في السجن عدّة سنين أخرى.",
+    "questions": [
+     "كم رجلًا يحكي ليوسف رؤياه؟",
+     "لماذا لا يُطلق سراح يوسف عليه السلام فورًا؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يُدخل السجن شخصيتين جديدتين إلى القصة. يروي أحد السجينين رؤيا يعصر فيها عنبًا؛ ويذكر الثاني أنه يحمل خبزًا فوق رأسه وأن الطير تأكل منه. ويخاطبان يوسف عليه السلام لأنهما يرونه من المحسنين. والأشياء في هاتين الرؤيين — العنب والخبز والطير — مذكورة في القرآن؛ ولا حاجة إلى تخيّل معنى إضافي.\n\nلا يكتفي يوسف عليه السلام بجواب سريع. فيحدّثهما أولًا عن العلم الذي آتاه الله إياه، ثم عن عبادة الإله الواحد. ثم يشرح أن أحدهما سيعود إلى وظيفته في خدمة سيّده، بينما يلقى الآخر نهاية قاسية جدًّا. وتعرض السورة هذا التأويل على أنه علم أُوتيه يوسف، لا على أنه تقنية تتيح لك اللعبة استعمالها لتنبّؤ أحلام الأطفال.\n\nيطلب يوسف عليه السلام ممن سيخرج أن يذكره عند سيّده. لكن هذه المحاولة لا تنجح فورًا: فيُنسى ويبقى في السجن عدّة سنين. وهكذا تضيف القصة انتظارًا جديدًا. فلاحظ تفصيلًا: إن من يعرف تأويل الأحلام لا يزال خلف القضبان. وسيلزم حدث خارجي، ورؤيا أخرى، حتى يُطلب علمه أخيرًا.",
+    "questions": [
+     "كم رجلًا يحكي ليوسف رؤياه؟",
+     "لماذا لا يُطلق سراح يوسف عليه السلام فورًا؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يُدخل السجن شخصيتين جديدتين إلى القصة. يروي أحد السجينين رؤيا يعصر فيها عنبًا؛ ويذكر الثاني أنه يحمل خبزًا فوق رأسه وأن الطير تأكل منه. ويخاطبان يوسف عليه السلام لأنهما يرونه من المحسنين. والأشياء في هاتين الرؤيين — العنب والخبز والطير — مذكورة في القرآن؛ ولا حاجة إلى تخيّل معنى إضافي.\n\nلا يكتفي يوسف عليه السلام بجواب سريع. فيحدّثهما أولًا عن العلم الذي آتاه الله إياه، ثم عن عبادة الإله الواحد. ثم يشرح أن أحدهما سيعود إلى وظيفته في خدمة سيّده، بينما يلقى الآخر نهاية قاسية جدًّا. وتعرض السورة هذا التأويل على أنه علم أُوتيه يوسف، لا على أنه تقنية تتيح لك اللعبة استعمالها لتنبّؤ أحلام الأطفال.\n\nيطلب يوسف عليه السلام ممن سيخرج أن يذكره عند سيّده. لكن هذه المحاولة لا تنجح فورًا: فيُنسى ويبقى في السجن عدّة سنين. وهكذا تضيف القصة انتظارًا جديدًا. فلاحظ تفصيلًا: إن من يعرف تأويل الأحلام لا يزال خلف القضبان. وسيلزم حدث خارجي، ورؤيا أخرى، حتى يُطلب علمه أخيرًا.",
+    "questions": [
+     "كم رجلًا يحكي ليوسف رؤياه؟",
+     "لماذا لا يُطلق سراح يوسف عليه السلام فورًا؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "ما الفرق في رأيك بين أن تطلب النصيحة من شخص وأن تطلب منه أن يتنبأ بمستقبلك؟",
+  "indices": [
+   {
+    "terme": "تفسير",
+    "explication": "شرح معنى حدث أو رمز في سياق معيّن."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "استخرج الأشياء الثلاثة التي رآها السجينان. أي حدث يفسّر بقاء يوسف عليه السلام محبوسًا بعد رحيلهما؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:36-42",
+  "sourate": 12,
+  "versets": "36-42",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/36-42",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

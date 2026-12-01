@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-01",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 1,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Papi, qui nous a créés ?",
+  "reference_pedagogique": "Al-Baqara 2:30–33",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans une scène familiale imaginaire, un enfant demande à Jeddi d’où viennent les êtres humains. Cette discussion sert de cadre au voyage, mais elle ne fait pas partie de l’histoire religieuse. Le grand-père répond à partir du Coran : Allah a créé Adam et lui a accordé une place particulière dans le récit du commencement de l’humanité. La sourate Al-Baqara rapporte l’annonce faite aux anges et l’enseignement des noms.\n\nUne règle va guider tout le parcours. Lorsqu’un fait apparaît clairement dans le Coran, nous le présenterons comme un fait du récit. Lorsqu’un commentaire ancien fournit un détail supplémentaire, nous l’indiquerons comme une interprétation ou un récit transmis, à vérifier. Et lorsque nous créons un paysage, un objet ou une conversation pour rendre l’expérience agréable, nous préciserons qu’il s’agit de fiction pédagogique.\n\nCe cadre permet de vivre une aventure sans transformer les prophètes en personnages que l’on contrôlerait. Tu diriges seulement ton propre explorateur et tu peux discuter avec Jeddi, le conteur. Ton but est de suivre les événements, de comprendre les enseignements et de retrouver les passages qui les racontent. Commençons par la création d’Adam.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Ce soir, tu es tranquillement installé près de ton grand-père. Tu observes le monde autour de toi : les arbres, la lumière et les personnes que tu aimes. Une question te vient : d’où vient l’humanité ? Jeddi t’écoute. Il te propose de découvrir le récit d’Adam, le premier être humain, à travers ce qu’Allah nous a appris dans le Coran.",
+    "questions": [
+     "Quelle est la nature de la conversation avec Jeddi ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Ce soir, tu es tranquillement installé près de ton grand-père. Tu observes le monde autour de toi : les arbres, la lumière et les personnes que tu aimes. Une question te vient : d’où vient l’humanité ? Jeddi t’écoute. Il te propose de découvrir le récit d’Adam, le premier être humain, à travers ce qu’Allah nous a appris dans le Coran.\n\nJeddi t’explique que nous devons distinguer ce que la révélation nous dit de ce que nous pouvons seulement imaginer. Le Coran rapporte qu’Allah annonce aux anges la création d’un être humain et qu’Il accorde à Adam un savoir particulier. Nous n’allons pas représenter Allah ni inventer des scènes que le texte ne décrit pas.\n\nDans cette aventure, tu vas écouter Jeddi, lui poser tes propres questions et ouvrir un carnet de découvertes. Tu pourras revenir en arrière quand tu voudras. La première étape commence avec une grande question : qu’Allah nous enseigne-t-Il au sujet d’Adam ?",
+    "questions": [
+     "Quelle est la nature de la conversation avec Jeddi ?",
+     "Quelle source guide le récit d’Adam ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans une scène familiale imaginaire, un enfant demande à Jeddi d’où viennent les êtres humains. Cette discussion sert de cadre au voyage, mais elle ne fait pas partie de l’histoire religieuse. Le grand-père répond à partir du Coran : Allah a créé Adam et lui a accordé une place particulière dans le récit du commencement de l’humanité. La sourate Al-Baqara rapporte l’annonce faite aux anges et l’enseignement des noms.\n\nUne règle va guider tout le parcours. Lorsqu’un fait apparaît clairement dans le Coran, nous le présenterons comme un fait du récit. Lorsqu’un commentaire ancien fournit un détail supplémentaire, nous l’indiquerons comme une interprétation ou un récit transmis, à vérifier. Et lorsque nous créons un paysage, un objet ou une conversation pour rendre l’expérience agréable, nous préciserons qu’il s’agit de fiction pédagogique.\n\nCe cadre permet de vivre une aventure sans transformer les prophètes en personnages que l’on contrôlerait. Tu diriges seulement ton propre explorateur et tu peux discuter avec Jeddi, le conteur. Ton but est de suivre les événements, de comprendre les enseignements et de retrouver les passages qui les racontent. Commençons par la création d’Adam.",
+    "questions": [
+     "Quelle est la nature de la conversation avec Jeddi ?",
+     "Quelle source guide le récit d’Adam ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans une scène familiale imaginaire, un enfant demande à Jeddi d’où viennent les êtres humains. Cette discussion sert de cadre au voyage, mais elle ne fait pas partie de l’histoire religieuse. Le grand-père répond à partir du Coran : Allah a créé Adam et lui a accordé une place particulière dans le récit du commencement de l’humanité. La sourate Al-Baqara rapporte l’annonce faite aux anges et l’enseignement des noms.\n\nUne règle va guider tout le parcours. Lorsqu’un fait apparaît clairement dans le Coran, nous le présenterons comme un fait du récit. Lorsqu’un commentaire ancien fournit un détail supplémentaire, nous l’indiquerons comme une interprétation ou un récit transmis, à vérifier. Et lorsque nous créons un paysage, un objet ou une conversation pour rendre l’expérience agréable, nous préciserons qu’il s’agit de fiction pédagogique.\n\nCe cadre permet de vivre une aventure sans transformer les prophètes en personnages que l’on contrôlerait. Tu diriges seulement ton propre explorateur et tu peux discuter avec Jeddi, le conteur. Ton but est de suivre les événements, de comprendre les enseignements et de retrouver les passages qui les racontent. Commençons par la création d’Adam.",
+    "questions": [
+     "Quelle est la nature de la conversation avec Jeddi ?",
+     "Quelle source guide le récit d’Adam ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-01-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle est la nature de la conversation avec Jeddi ?",
+     "choix": [
+      "Un événement daté de l’Antiquité",
+      "Une scène fictive d’introduction",
+      "Un dialogue transmis mot pour mot dans le Coran"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Jeddi et l’enfant sont des personnages contemporains imaginés pour accompagner l’apprentissage."
+    },
+    "en": {
+     "question": "What is the nature of the conversation with Jeddi?",
+     "choix": [
+      "An event dated to antiquity",
+      "A fictional introductory scene",
+      "A dialogue passed on word for word in the Quran"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Jeddi and the child are contemporary characters imagined to accompany learning."
+    },
+    "ar": {
+     "question": "ما طبيعة المحادثة مع جدّي؟",
+     "choix": [
+      "حدث مؤرَّخ في العصور القديمة",
+      "مشهد تمهيدي خيالي",
+      "حوار منقول حرفيًّا في القرآن"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "جدّي والطفل شخصيتان معاصرتان متخيَّلتان لمرافقة التعلّم."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:30–33",
+     "sourate": 2,
+     "versets": "30–33",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/30-33",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-01-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle source guide le récit d’Adam ?",
+     "choix": [
+      "Une légende inventée",
+      "Une carte moderne",
+      "Le Coran"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "La sourate Al-Baqara présente plusieurs événements de l’histoire d’Adam."
+    },
+    "en": {
+     "question": "Which source guides the account of Adam?",
+     "choix": [
+      "An invented legend",
+      "A modern map",
+      "The Quran"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Surah Al-Baqara presents several events in the story of Adam."
+    },
+    "ar": {
+     "question": "أي مصدر يهدي قصة آدم عليه السلام؟",
+     "choix": [
+      "أسطورة مخترعة",
+      "خريطة حديثة",
+      "القرآن"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تعرض سورة البقرة عدّة أحداث من قصة آدم عليه السلام."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:30–33",
+     "sourate": 2,
+     "versets": "30–33",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/30-33",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pourquoi commençons-nous l’histoire avec Jeddi ? Pour apprendre à distinguer le récit attesté de la mise en scène pédagogique. Est-ce que le salon apparaît dans le Coran ? Non. C’est le cadre fictif de notre aventure.",
+  "indices": [
+   {
+    "terme": "La maison",
+    "explication": "Jeddi et l’enfant sont des personnages fictifs du présent. Leur foyer n’est pas un lieu de l’histoire d’Adam."
+   },
+   {
+    "terme": "Le carnet",
+    "explication": "Chaque découverte peut être relue. Les dialogues du jeu ne sont pas des citations coraniques."
+   },
+   {
+    "terme": "La source",
+    "explication": "Le Coran rapporte l’annonce de la création d’Adam et l’enseignement des noms dans Al-Baqara 2:30–33."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Scène familiale contemporaine fictive. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "home",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, avant nous, il y avait qui ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Tu veux connaître le commencement de l’histoire des êtres humains ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Oui ! Qui a créé le premier homme ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "C’est Allah qui a créé Adam. Écoute bien : le Coran nous raconte un récit extraordinaire, et nous allons le découvrir ensemble.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Scène familiale contemporaine fictive"
+ },
+ "en": {
+  "titre": "Adam — Grandpa, who created us?",
+  "reference_pedagogique": "Al-Baqara 2:30–33",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In an imaginary family scene, a child asks Jeddi where human beings come from. This discussion serves as a frame for the journey, but it is not part of the religious story. The grandfather answers from the Quran: Allah created Adam and gave him a special place in the account of the beginning of humanity. Surah Al-Baqara reports the announcement made to the angels and the teaching of the names.\n\nOne rule will guide the whole journey. When a fact appears clearly in the Quran, we will present it as a fact of the account. When an ancient commentary provides an extra detail, we will indicate it as an interpretation or a transmitted account, to be checked. And when we create a landscape, an object or a conversation to make the experience enjoyable, we will make clear that it is educational fiction.\n\nThis frame lets you live an adventure without turning the prophets into characters you would control. You only direct your own explorer, and you can talk with Jeddi, the storyteller. Your goal is to follow the events, understand the lessons and find the passages that tell them. Let's begin with the creation of Adam.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] This evening, you are sitting quietly next to your grandfather. You look at the world around you: the trees, the light and the people you love. A question comes to you: where does humanity come from? Jeddi listens to you. He suggests you discover the account of Adam, the first human being, through what Allah taught us in the Quran.",
+    "questions": [
+     "What is the nature of the conversation with Jeddi?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] This evening, you are sitting quietly next to your grandfather. You look at the world around you: the trees, the light and the people you love. A question comes to you: where does humanity come from? Jeddi listens to you. He suggests you discover the account of Adam, the first human being, through what Allah taught us in the Quran.\n\nJeddi explains that we must distinguish what revelation tells us from what we can only imagine. The Quran reports that Allah announces to the angels the creation of a human being and that He gives Adam a particular knowledge. We are not going to depict Allah or invent scenes that the text does not describe.\n\nIn this adventure, you will listen to Jeddi, ask him your own questions and open a notebook of discoveries. You can go back whenever you like. The first step begins with a big question: what does Allah teach us about Adam?",
+    "questions": [
+     "What is the nature of the conversation with Jeddi?",
+     "Which source guides the account of Adam?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In an imaginary family scene, a child asks Jeddi where human beings come from. This discussion serves as a frame for the journey, but it is not part of the religious story. The grandfather answers from the Quran: Allah created Adam and gave him a special place in the account of the beginning of humanity. Surah Al-Baqara reports the announcement made to the angels and the teaching of the names.\n\nOne rule will guide the whole journey. When a fact appears clearly in the Quran, we will present it as a fact of the account. When an ancient commentary provides an extra detail, we will indicate it as an interpretation or a transmitted account, to be checked. And when we create a landscape, an object or a conversation to make the experience enjoyable, we will make clear that it is educational fiction.\n\nThis frame lets you live an adventure without turning the prophets into characters you would control. You only direct your own explorer, and you can talk with Jeddi, the storyteller. Your goal is to follow the events, understand the lessons and find the passages that tell them. Let's begin with the creation of Adam.",
+    "questions": [
+     "What is the nature of the conversation with Jeddi?",
+     "Which source guides the account of Adam?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In an imaginary family scene, a child asks Jeddi where human beings come from. This discussion serves as a frame for the journey, but it is not part of the religious story. The grandfather answers from the Quran: Allah created Adam and gave him a special place in the account of the beginning of humanity. Surah Al-Baqara reports the announcement made to the angels and the teaching of the names.\n\nOne rule will guide the whole journey. When a fact appears clearly in the Quran, we will present it as a fact of the account. When an ancient commentary provides an extra detail, we will indicate it as an interpretation or a transmitted account, to be checked. And when we create a landscape, an object or a conversation to make the experience enjoyable, we will make clear that it is educational fiction.\n\nThis frame lets you live an adventure without turning the prophets into characters you would control. You only direct your own explorer, and you can talk with Jeddi, the storyteller. Your goal is to follow the events, understand the lessons and find the passages that tell them. Let's begin with the creation of Adam.",
+    "questions": [
+     "What is the nature of the conversation with Jeddi?",
+     "Which source guides the account of Adam?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Why do we begin the story with Jeddi? To learn to tell the attested account apart from the educational staging. Does the living room appear in the Quran? No. It is the fictional frame of our adventure.",
+  "indices": [
+   {
+    "terme": "The house",
+    "explication": "Jeddi and the child are fictional characters of the present day. Their home is not a place in the story of Adam."
+   },
+   {
+    "terme": "The notebook",
+    "explication": "Each discovery can be read again. The game's dialogues are not Quranic quotations."
+   },
+   {
+    "terme": "The source",
+    "explication": "The Quran reports the announcement of the creation of Adam and the teaching of the names in Al-Baqara 2:30–33."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Fictional contemporary family scene. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, who was there before us?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Do you want to know the beginning of the story of human beings?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Yes! Who created the first man?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "It is Allah who created Adam. Listen carefully: the Quran tells us an extraordinary account, and we are going to discover it together.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Fictional contemporary family scene"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — يا جدّي، مَن خلقنا؟",
+  "reference_pedagogique": "البقرة 2:30–33",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] في مشهد عائلي متخيَّل، يسأل طفلٌ جدّي من أين جاء البشر. يُستعمل هذا الحوار إطارًا للرحلة، لكنه ليس جزءًا من القصة الدينية. يجيب الجدّ انطلاقًا من القرآن: لقد خلق الله آدم عليه السلام وخصّه بمكانة مميزة في قصة بداية البشرية. وتذكر سورة البقرة ما أُعلن للملائكة وتعليم الأسماء.\n\nستهدينا قاعدة واحدة في الرحلة كلها. فحين تظهر واقعة بوضوح في القرآن سنعرضها على أنها واقعة من القصة. وحين يقدّم تفسير قديم تفصيلًا إضافيًّا سنشير إليه على أنه تفسير أو رواية منقولة تحتاج إلى تحقق. وحين نصنع منظرًا أو شيئًا أو حوارًا لجعل التجربة ممتعة سنوضّح أنه خيال تربوي.\n\nيتيح هذا الإطار أن تعيش مغامرة دون أن نحوّل الأنبياء إلى شخصيات تتحكّم بها. أنت توجّه مستكشفك أنت فقط، ويمكنك أن تتحدث مع جدّي الحكّاء. هدفك أن تتابع الأحداث، وأن تفهم العِبَر، وأن تجد المقاطع التي تحكيها. فلنبدأ بخلق آدم عليه السلام.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] هذا المساء تجلس هادئًا إلى جانب جدّك. تنظر إلى العالم من حولك: الأشجار والنور والأشخاص الذين تحبّهم. يخطر لك سؤال: من أين جاءت البشرية؟ يُصغي إليك جدّي. ويقترح عليك أن تتعرّف على قصة آدم عليه السلام، أول إنسان، من خلال ما علّمنا الله في القرآن.",
+    "questions": [
+     "ما طبيعة المحادثة مع جدّي؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] هذا المساء تجلس هادئًا إلى جانب جدّك. تنظر إلى العالم من حولك: الأشجار والنور والأشخاص الذين تحبّهم. يخطر لك سؤال: من أين جاءت البشرية؟ يُصغي إليك جدّي. ويقترح عليك أن تتعرّف على قصة آدم عليه السلام، أول إنسان، من خلال ما علّمنا الله في القرآن.\n\nيشرح لك جدّي أنه يجب أن نميّز بين ما يخبرنا به الوحي وما لا نستطيع إلا أن نتخيّله. يذكر القرآن أن الله أعلن للملائكة خلق إنسان وأنه منح آدم علمًا خاصًّا. ولن نصوّر الله ولن نخترع مشاهد لا يصفها النص.\n\nفي هذه المغامرة ستستمع إلى جدّي، وتطرح عليه أسئلتك، وتفتح دفترًا للاكتشافات. يمكنك أن ترجع إلى الوراء متى شئت. تبدأ المرحلة الأولى بسؤال كبير: ماذا يعلّمنا الله عن آدم عليه السلام؟",
+    "questions": [
+     "ما طبيعة المحادثة مع جدّي؟",
+     "أي مصدر يهدي قصة آدم عليه السلام؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في مشهد عائلي متخيَّل، يسأل طفلٌ جدّي من أين جاء البشر. يُستعمل هذا الحوار إطارًا للرحلة، لكنه ليس جزءًا من القصة الدينية. يجيب الجدّ انطلاقًا من القرآن: لقد خلق الله آدم عليه السلام وخصّه بمكانة مميزة في قصة بداية البشرية. وتذكر سورة البقرة ما أُعلن للملائكة وتعليم الأسماء.\n\nستهدينا قاعدة واحدة في الرحلة كلها. فحين تظهر واقعة بوضوح في القرآن سنعرضها على أنها واقعة من القصة. وحين يقدّم تفسير قديم تفصيلًا إضافيًّا سنشير إليه على أنه تفسير أو رواية منقولة تحتاج إلى تحقق. وحين نصنع منظرًا أو شيئًا أو حوارًا لجعل التجربة ممتعة سنوضّح أنه خيال تربوي.\n\nيتيح هذا الإطار أن تعيش مغامرة دون أن نحوّل الأنبياء إلى شخصيات تتحكّم بها. أنت توجّه مستكشفك أنت فقط، ويمكنك أن تتحدث مع جدّي الحكّاء. هدفك أن تتابع الأحداث، وأن تفهم العِبَر، وأن تجد المقاطع التي تحكيها. فلنبدأ بخلق آدم عليه السلام.",
+    "questions": [
+     "ما طبيعة المحادثة مع جدّي؟",
+     "أي مصدر يهدي قصة آدم عليه السلام؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في مشهد عائلي متخيَّل، يسأل طفلٌ جدّي من أين جاء البشر. يُستعمل هذا الحوار إطارًا للرحلة، لكنه ليس جزءًا من القصة الدينية. يجيب الجدّ انطلاقًا من القرآن: لقد خلق الله آدم عليه السلام وخصّه بمكانة مميزة في قصة بداية البشرية. وتذكر سورة البقرة ما أُعلن للملائكة وتعليم الأسماء.\n\nستهدينا قاعدة واحدة في الرحلة كلها. فحين تظهر واقعة بوضوح في القرآن سنعرضها على أنها واقعة من القصة. وحين يقدّم تفسير قديم تفصيلًا إضافيًّا سنشير إليه على أنه تفسير أو رواية منقولة تحتاج إلى تحقق. وحين نصنع منظرًا أو شيئًا أو حوارًا لجعل التجربة ممتعة سنوضّح أنه خيال تربوي.\n\nيتيح هذا الإطار أن تعيش مغامرة دون أن نحوّل الأنبياء إلى شخصيات تتحكّم بها. أنت توجّه مستكشفك أنت فقط، ويمكنك أن تتحدث مع جدّي الحكّاء. هدفك أن تتابع الأحداث، وأن تفهم العِبَر، وأن تجد المقاطع التي تحكيها. فلنبدأ بخلق آدم عليه السلام.",
+    "questions": [
+     "ما طبيعة المحادثة مع جدّي؟",
+     "أي مصدر يهدي قصة آدم عليه السلام؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "لماذا نبدأ القصة مع جدّي؟ لنتعلّم التمييز بين القصة الثابتة والإخراج التربوي. هل يظهر الصالون في القرآن؟ لا. إنه الإطار الخيالي لمغامرتنا.",
+  "indices": [
+   {
+    "terme": "البيت",
+    "explication": "جدّي والطفل شخصيتان خياليتان من زماننا. وبيتهما ليس مكانًا في قصة آدم عليه السلام."
+   },
+   {
+    "terme": "الدفتر",
+    "explication": "يمكن إعادة قراءة كل اكتشاف. وحوارات اللعبة ليست اقتباسات قرآنية."
+   },
+   {
+    "terme": "المصدر",
+    "explication": "يذكر القرآن إعلان خلق آدم عليه السلام وتعليم الأسماء في الآيات 30–33 من سورة البقرة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "مشهد عائلي معاصر خيالي. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، مَن كان قبلنا؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "هل تريد أن تعرف بداية قصة البشر؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "نعم! مَن خلق أول إنسان؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "الله هو الذي خلق آدم. أصغِ جيدًا: يروي لنا القرآن قصة عجيبة، وسنكتشفها معًا.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "مشهد عائلي معاصر خيالي"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Baqara 2:30–33",
+  "sourate": 2,
+  "versets": "30–33",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/la-vache/30-33",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

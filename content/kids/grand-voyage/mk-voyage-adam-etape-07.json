@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-07",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 7,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Adam demande pardon à Allah",
+  "reference_pedagogique": "Al-Aʿrâf 7:23 et Al-Baqara 2:37",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Aʿrâf 7:23 contient la demande de pardon d’Adam et de son épouse. Ils reconnaissent l’injustice qu’ils ont commise envers eux-mêmes et implorent la miséricorde d’Allah. Al-Baqara 2:37 rapporte qu’Adam reçut des paroles de son Seigneur et qu’Allah accepta son repentir. Cette articulation entre reconnaissance de la faute et miséricorde est essentielle au récit.\n\nL’expérience interactive n’invente pas une nouvelle invocation ni une procédure rituelle. L’enfant peut consulter le passage coranique, comparer sa signification avec l’explication de Jeddi et organiser les événements dans leur ordre. La partie familiale pose une question concrète : comment présenter des excuses sincères lorsqu’on a fait du mal à quelqu’un ?\n\nJeddi rappelle enfin qu’aucun enfant ne doit être obligé d’accepter une situation dangereuse sous prétexte de pardon. La discussion porte sur la sincérité, l’espoir et la responsabilité, sans confondre le récit d’Adam avec des règles inventées par le jeu. La prochaine étape revient au devenir de l’humanité sur Terre.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après l’épreuve, Adam et son épouse se tournent vers Allah. Le Coran nous rapporte qu’ils reconnaissent leur faute et demandent pardon et miséricorde. Jeddi te propose de t’arrêter sur ce moment, car il est très important pour comprendre la suite.",
+    "questions": [
+     "Que font Adam et son épouse après leur faute ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après l’épreuve, Adam et son épouse se tournent vers Allah. Le Coran nous rapporte qu’ils reconnaissent leur faute et demandent pardon et miséricorde. Jeddi te propose de t’arrêter sur ce moment, car il est très important pour comprendre la suite.\n\nUn autre verset nous apprend qu’Allah a accepté le repentir d’Adam. L’histoire ne nous invite donc pas seulement à retenir une désobéissance. Elle nous enseigne aussi qu’il est possible de reconnaître ses erreurs avec sincérité et de revenir vers le bien.\n\nDans le carnet, tu peux retrouver les trois idées : reconnaître son tort, demander pardon et essayer de mieux agir. Ces mots sont une reformulation pédagogique, pas une formule religieuse inventée. Si tu souhaites apprendre les paroles rapportées dans le Coran, un lien vers la sourate est disponible.",
+    "questions": [
+     "Que font Adam et son épouse après leur faute ?",
+     "Que nous apprend Al-Baqara 2:37 ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Aʿrâf 7:23 contient la demande de pardon d’Adam et de son épouse. Ils reconnaissent l’injustice qu’ils ont commise envers eux-mêmes et implorent la miséricorde d’Allah. Al-Baqara 2:37 rapporte qu’Adam reçut des paroles de son Seigneur et qu’Allah accepta son repentir. Cette articulation entre reconnaissance de la faute et miséricorde est essentielle au récit.\n\nL’expérience interactive n’invente pas une nouvelle invocation ni une procédure rituelle. L’enfant peut consulter le passage coranique, comparer sa signification avec l’explication de Jeddi et organiser les événements dans leur ordre. La partie familiale pose une question concrète : comment présenter des excuses sincères lorsqu’on a fait du mal à quelqu’un ?\n\nJeddi rappelle enfin qu’aucun enfant ne doit être obligé d’accepter une situation dangereuse sous prétexte de pardon. La discussion porte sur la sincérité, l’espoir et la responsabilité, sans confondre le récit d’Adam avec des règles inventées par le jeu. La prochaine étape revient au devenir de l’humanité sur Terre.",
+    "questions": [
+     "Que font Adam et son épouse après leur faute ?",
+     "Que nous apprend Al-Baqara 2:37 ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Aʿrâf 7:23 contient la demande de pardon d’Adam et de son épouse. Ils reconnaissent l’injustice qu’ils ont commise envers eux-mêmes et implorent la miséricorde d’Allah. Al-Baqara 2:37 rapporte qu’Adam reçut des paroles de son Seigneur et qu’Allah accepta son repentir. Cette articulation entre reconnaissance de la faute et miséricorde est essentielle au récit.\n\nL’expérience interactive n’invente pas une nouvelle invocation ni une procédure rituelle. L’enfant peut consulter le passage coranique, comparer sa signification avec l’explication de Jeddi et organiser les événements dans leur ordre. La partie familiale pose une question concrète : comment présenter des excuses sincères lorsqu’on a fait du mal à quelqu’un ?\n\nJeddi rappelle enfin qu’aucun enfant ne doit être obligé d’accepter une situation dangereuse sous prétexte de pardon. La discussion porte sur la sincérité, l’espoir et la responsabilité, sans confondre le récit d’Adam avec des règles inventées par le jeu. La prochaine étape revient au devenir de l’humanité sur Terre.",
+    "questions": [
+     "Que font Adam et son épouse après leur faute ?",
+     "Que nous apprend Al-Baqara 2:37 ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-07-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que font Adam et son épouse après leur faute ?",
+     "choix": [
+      "Ils construisent un bateau",
+      "Ils demandent pardon à Allah",
+      "Ils deviennent des marchands"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Al-Aʿrâf 7:23 rapporte leur demande de pardon."
+    },
+    "en": {
+     "question": "What do Adam and his wife do after their fault?",
+     "choix": [
+      "They build a boat",
+      "They ask Allah for forgiveness",
+      "They become merchants"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Al-A‘raf 7:23 reports their request for forgiveness."
+    },
+    "ar": {
+     "question": "ماذا يفعل آدم وزوجه بعد خطئهما؟",
+     "choix": [
+      "يبنون قاربًا",
+      "يطلبان المغفرة من الله",
+      "يصبحون تجّارًا"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "تذكر الآية 23 من سورة الأعراف طلبهما المغفرة."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:23 et Al-Baqara 2:37",
+     "sourate": 7,
+     "versets": "23",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/23",
+     "verification": "plusieurs_passages_a_controler_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-07-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que nous apprend Al-Baqara 2:37 ?",
+     "choix": [
+      "Le nom du lieu de sa descente",
+      "La date exacte de sa création",
+      "Allah a accepté le repentir d’Adam"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Le verset mentionne l’acceptation de son repentir."
+    },
+    "en": {
+     "question": "What does Al-Baqara 2:37 teach us?",
+     "choix": [
+      "The name of the place where he came down",
+      "The exact date of his creation",
+      "Allah accepted Adam's repentance"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The verse mentions the acceptance of his repentance."
+    },
+    "ar": {
+     "question": "ماذا تعلّمنا الآية 37 من سورة البقرة؟",
+     "choix": [
+      "اسم المكان الذي نزل فيه",
+      "التاريخ الدقيق لخلقه",
+      "الله قبل توبة آدم"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تذكر الآية قبول توبته."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:23 et Al-Baqara 2:37",
+     "sourate": 7,
+     "versets": "23",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/23",
+     "verification": "plusieurs_passages_a_controler_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Existe-t-il des paroles dans le Coran ? Oui. Tu peux consulter Al-Aʿrâf 7:23 pour lire les paroles rapportées dans le texte. Le jeu peut-il inventer une invocation ? Non. Les paroles religieuses attribuées à Adam doivent être vérifiées et correctement référencées.",
+  "indices": [
+   {
+    "terme": "Reconnaître",
+    "explication": "Adam et son épouse reconnaissent leur tort dans leur invocation."
+   },
+   {
+    "terme": "Demander pardon",
+    "explication": "Le passage rapporte leur demande à Allah."
+   },
+   {
+    "terme": "Espérer",
+    "explication": "Al-Baqara 2:37 rapporte l’acceptation du repentir d’Adam."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Enseignement du récit, non géolocalisé. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "reunion",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, après une erreur, est-ce qu’on peut demander pardon ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Oui. Adam et son épouse ont reconnu leur tort et ont demandé la miséricorde d’Allah. Le Coran rapporte cet appel.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Et Allah leur a pardonné ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "La sourate Al-Baqara nous apprend qu’Allah a accepté le repentir d’Adam. C’est une magnifique leçon d’espérance.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Enseignement du récit, non géolocalisé"
+ },
+ "en": {
+  "titre": "Adam — Adam asks Allah for forgiveness",
+  "reference_pedagogique": "Al-Aʿrâf 7:23 et Al-Baqara 2:37",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-A‘raf 7:23 contains the request for forgiveness of Adam and his wife. They acknowledge the wrong they did to themselves and implore Allah's mercy. Al-Baqara 2:37 reports that Adam received words from his Lord and that Allah accepted his repentance. This link between acknowledging a fault and mercy is essential to the account.\n\nThe interactive experience does not invent a new prayer or a ritual procedure. The child can look at the Quranic passage, compare its meaning with Jeddi's explanation and put the events in their order. The family part asks a concrete question: how do you offer a sincere apology when you have hurt someone?\n\nFinally, Jeddi reminds us that no child should be forced to accept a dangerous situation under the pretext of forgiveness. The discussion focuses on sincerity, hope and responsibility, without confusing the story of Adam with rules invented by the game. The next step returns to the future of humanity on Earth.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the trial, Adam and his wife turn to Allah. The Quran tells us that they acknowledge their fault and ask for forgiveness and mercy. Jeddi suggests you pause on this moment, because it is very important for understanding what follows.",
+    "questions": [
+     "What do Adam and his wife do after their fault?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the trial, Adam and his wife turn to Allah. The Quran tells us that they acknowledge their fault and ask for forgiveness and mercy. Jeddi suggests you pause on this moment, because it is very important for understanding what follows.\n\nAnother verse teaches us that Allah accepted Adam's repentance. The story does not therefore invite us only to remember a disobedience. It also teaches us that it is possible to acknowledge our mistakes sincerely and return to what is good.\n\nIn the notebook, you can find the three ideas: acknowledging one's wrong, asking for forgiveness and trying to act better. These words are an educational rewording, not an invented religious formula. If you wish to learn the words reported in the Quran, a link to the surah is available.",
+    "questions": [
+     "What do Adam and his wife do after their fault?",
+     "What does Al-Baqara 2:37 teach us?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-A‘raf 7:23 contains the request for forgiveness of Adam and his wife. They acknowledge the wrong they did to themselves and implore Allah's mercy. Al-Baqara 2:37 reports that Adam received words from his Lord and that Allah accepted his repentance. This link between acknowledging a fault and mercy is essential to the account.\n\nThe interactive experience does not invent a new prayer or a ritual procedure. The child can look at the Quranic passage, compare its meaning with Jeddi's explanation and put the events in their order. The family part asks a concrete question: how do you offer a sincere apology when you have hurt someone?\n\nFinally, Jeddi reminds us that no child should be forced to accept a dangerous situation under the pretext of forgiveness. The discussion focuses on sincerity, hope and responsibility, without confusing the story of Adam with rules invented by the game. The next step returns to the future of humanity on Earth.",
+    "questions": [
+     "What do Adam and his wife do after their fault?",
+     "What does Al-Baqara 2:37 teach us?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-A‘raf 7:23 contains the request for forgiveness of Adam and his wife. They acknowledge the wrong they did to themselves and implore Allah's mercy. Al-Baqara 2:37 reports that Adam received words from his Lord and that Allah accepted his repentance. This link between acknowledging a fault and mercy is essential to the account.\n\nThe interactive experience does not invent a new prayer or a ritual procedure. The child can look at the Quranic passage, compare its meaning with Jeddi's explanation and put the events in their order. The family part asks a concrete question: how do you offer a sincere apology when you have hurt someone?\n\nFinally, Jeddi reminds us that no child should be forced to accept a dangerous situation under the pretext of forgiveness. The discussion focuses on sincerity, hope and responsibility, without confusing the story of Adam with rules invented by the game. The next step returns to the future of humanity on Earth.",
+    "questions": [
+     "What do Adam and his wife do after their fault?",
+     "What does Al-Baqara 2:37 teach us?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Are there words in the Quran? Yes. You can look at Al-A‘raf 7:23 to read the words reported in the text. Can the game invent a prayer? No. Religious words attributed to Adam must be checked and properly referenced.",
+  "indices": [
+   {
+    "terme": "Recognising",
+    "explication": "Adam and his wife acknowledge their wrong in their prayer."
+   },
+   {
+    "terme": "Asking for forgiveness",
+    "explication": "The passage reports their request to Allah."
+   },
+   {
+    "terme": "To hope",
+    "explication": "Al-Baqara 2:37 reports the acceptance of Adam's repentance."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Teaching from the account, not geolocated. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, after a mistake, can we ask for forgiveness?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Yes. Adam and his wife acknowledged their wrong and asked for Allah's mercy. The Quran reports this call.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "And did Allah forgive them?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Surah Al-Baqara teaches us that Allah accepted Adam's repentance. It is a wonderful lesson of hope.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Teaching from the account, not geolocated"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — آدم يطلب المغفرة من الله",
+  "reference_pedagogique": "الأعراف 7:23 et البقرة 2:37",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تتضمّن الآية 23 من سورة الأعراف طلب المغفرة من آدم وزوجه؛ فهما يعترفان بالظلم الذي وقع منهما في حقّ أنفسهما ويرجوان رحمة الله. وتذكر الآية 37 من سورة البقرة أن آدم تلقّى من ربّه كلمات وأن الله قبل توبته. وهذا الربط بين الاعتراف بالخطأ والرحمة أساسيّ في القصة.\n\nلا تخترع التجربة التفاعلية دعاءً جديدًا ولا إجراءً تعبّديًّا. يمكن للطفل أن يرجع إلى المقطع القرآني، ويقارن معناه بشرح جدّي، ويرتّب الأحداث بحسب تسلسلها. ويطرح الجزء العائلي سؤالًا ملموسًا: كيف تقدّم اعتذارًا صادقًا حين تؤذي أحدًا؟\n\nوأخيرًا يذكّر جدّي بأنه لا ينبغي إجبار أي طفل على قبول موقف خطير بحجة العفو. ويدور النقاش حول الصدق والأمل والمسؤولية، دون الخلط بين قصة آدم عليه السلام وقواعد اخترعتها اللعبة. وتعود المرحلة القادمة إلى مستقبل البشرية على الأرض.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد الابتلاء، يتوجّه آدم وزوجه إلى الله. ويروي لنا القرآن أنهما يعترفان بخطئهما ويطلبان المغفرة والرحمة. يقترح عليك جدّي أن تتوقف عند هذه اللحظة، لأنها مهمة جدًّا لفهم ما يأتي بعدها.",
+    "questions": [
+     "ماذا يفعل آدم وزوجه بعد خطئهما؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد الابتلاء، يتوجّه آدم وزوجه إلى الله. ويروي لنا القرآن أنهما يعترفان بخطئهما ويطلبان المغفرة والرحمة. يقترح عليك جدّي أن تتوقف عند هذه اللحظة، لأنها مهمة جدًّا لفهم ما يأتي بعدها.\n\nتعلّمنا آية أخرى أن الله قبل توبة آدم عليه السلام. فالقصة لا تدعونا إلى تذكّر معصية فحسب، بل تعلّمنا أيضًا أنه يمكن الاعتراف بأخطائنا بصدق والرجوع إلى الخير.\n\nفي الدفتر يمكنك أن تجد الأفكار الثلاث: الاعتراف بالخطأ، وطلب المغفرة، ومحاولة التصرف بشكل أفضل. وهذه الكلمات إعادة صياغة تربوية، وليست صيغة دينية مخترعة. وإن أردت أن تتعلّم الكلمات المنقولة في القرآن فهناك رابط إلى السورة.",
+    "questions": [
+     "ماذا يفعل آدم وزوجه بعد خطئهما؟",
+     "ماذا تعلّمنا الآية 37 من سورة البقرة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتضمّن الآية 23 من سورة الأعراف طلب المغفرة من آدم وزوجه؛ فهما يعترفان بالظلم الذي وقع منهما في حقّ أنفسهما ويرجوان رحمة الله. وتذكر الآية 37 من سورة البقرة أن آدم تلقّى من ربّه كلمات وأن الله قبل توبته. وهذا الربط بين الاعتراف بالخطأ والرحمة أساسيّ في القصة.\n\nلا تخترع التجربة التفاعلية دعاءً جديدًا ولا إجراءً تعبّديًّا. يمكن للطفل أن يرجع إلى المقطع القرآني، ويقارن معناه بشرح جدّي، ويرتّب الأحداث بحسب تسلسلها. ويطرح الجزء العائلي سؤالًا ملموسًا: كيف تقدّم اعتذارًا صادقًا حين تؤذي أحدًا؟\n\nوأخيرًا يذكّر جدّي بأنه لا ينبغي إجبار أي طفل على قبول موقف خطير بحجة العفو. ويدور النقاش حول الصدق والأمل والمسؤولية، دون الخلط بين قصة آدم عليه السلام وقواعد اخترعتها اللعبة. وتعود المرحلة القادمة إلى مستقبل البشرية على الأرض.",
+    "questions": [
+     "ماذا يفعل آدم وزوجه بعد خطئهما؟",
+     "ماذا تعلّمنا الآية 37 من سورة البقرة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتضمّن الآية 23 من سورة الأعراف طلب المغفرة من آدم وزوجه؛ فهما يعترفان بالظلم الذي وقع منهما في حقّ أنفسهما ويرجوان رحمة الله. وتذكر الآية 37 من سورة البقرة أن آدم تلقّى من ربّه كلمات وأن الله قبل توبته. وهذا الربط بين الاعتراف بالخطأ والرحمة أساسيّ في القصة.\n\nلا تخترع التجربة التفاعلية دعاءً جديدًا ولا إجراءً تعبّديًّا. يمكن للطفل أن يرجع إلى المقطع القرآني، ويقارن معناه بشرح جدّي، ويرتّب الأحداث بحسب تسلسلها. ويطرح الجزء العائلي سؤالًا ملموسًا: كيف تقدّم اعتذارًا صادقًا حين تؤذي أحدًا؟\n\nوأخيرًا يذكّر جدّي بأنه لا ينبغي إجبار أي طفل على قبول موقف خطير بحجة العفو. ويدور النقاش حول الصدق والأمل والمسؤولية، دون الخلط بين قصة آدم عليه السلام وقواعد اخترعتها اللعبة. وتعود المرحلة القادمة إلى مستقبل البشرية على الأرض.",
+    "questions": [
+     "ماذا يفعل آدم وزوجه بعد خطئهما؟",
+     "ماذا تعلّمنا الآية 37 من سورة البقرة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل توجد كلمات في القرآن؟ نعم. يمكنك الرجوع إلى الآية 23 من سورة الأعراف لتقرأ الكلمات المنقولة في النص. هل يمكن للعبة أن تخترع دعاءً؟ لا. فالكلمات الدينية المنسوبة إلى آدم عليه السلام يجب أن يُتحقّق منها وأن تُوثَّق بمراجعها.",
+  "indices": [
+   {
+    "terme": "التعرّف",
+    "explication": "يعترف آدم وزوجه بخطئهما في دعائهما."
+   },
+   {
+    "terme": "طلب المغفرة",
+    "explication": "يذكر المقطع دعاءهما إلى الله."
+   },
+   {
+    "terme": "أن نأمل",
+    "explication": "تذكر الآية 37 من سورة البقرة قبول توبة آدم."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "عِبرة من القصة، دون تحديد موقع جغرافي. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، بعد الخطأ، هل يمكننا أن نطلب المغفرة؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "نعم. لقد اعترف آدم وزوجه بخطئهما وسألا الله رحمته. ويذكر القرآن هذا الدعاء.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "وهل غفر الله لهما؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "تعلّمنا سورة البقرة أن الله قبل توبة آدم عليه السلام. وهذا درس رائع في الأمل.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "عِبرة من القصة، دون تحديد موقع جغرافي"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Aʿrâf 7:23 et Al-Baqara 2:37",
+  "sourate": 7,
+  "versets": "23",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/al-araf/23",
+  "verification": "plusieurs_passages_a_controler_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

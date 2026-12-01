@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-09",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 9,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — La vérité éclate et Youssouf reçoit une mission",
+  "reference_pedagogique": "Sourate Yûsuf 12:50-57",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Lorsque le roi entend la réponse au rêve, il ordonne qu’on fasse venir Youssouf. Un messager se présente donc à la prison. Pourtant, Youssouf ne se précipite pas pour accepter une liberté qui laisserait son honneur entaché. Il demande au messager de retourner interroger le roi sur l’affaire des femmes qui s’étaient blessées les mains. Il veut que les faits soient examinés et que l’injustice ne soit pas simplement oubliée.\n\nLe roi pose alors des questions aux femmes. Elles reconnaissent ne connaître aucun mal commis par Youssouf. La femme de la maison finit par reconnaître qu’elle-même avait tenté de le séduire et que Youssouf avait dit la vérité. C’est un retournement important : des années après l’accusation, les faits sont enfin exposés. Youssouf est appelé à rejoindre le roi, qui lui offre une position estimée et digne de confiance.\n\nYoussouf demande à être placé à la tête des réserves du territoire, en précisant qu’il sait les garder et possède les connaissances nécessaires. Cette demande relie directement son interprétation du rêve à une mission utile : préparer les années de disette. Le garçon abandonné au puits devient ainsi responsable d’un domaine essentiel pour la vie des habitants. Le récit ne donne pas les détails techniques de cette administration, mais il nomme sa fonction et sa compétence.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Le roi demande que Youssouf soit amené auprès de lui. Mais Youssouf ne veut pas sortir de prison en laissant l’ancienne accusation sans réponse. Il demande que l’on vérifie ce qui s’est réellement passé.",
+    "questions": [
+     "Que demande Youssouf avant de quitter la prison ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Le roi demande que Youssouf soit amené auprès de lui. Mais Youssouf ne veut pas sortir de prison en laissant l’ancienne accusation sans réponse. Il demande que l’on vérifie ce qui s’est réellement passé.\n\nLes femmes sont interrogées. La femme qui l’avait accusé reconnaît la vérité : Youssouf n’avait pas commis ce dont on l’accusait. Son innocence est enfin reconnue.\n\nLe roi lui accorde une place de confiance. Youssouf demande à gérer les réserves du pays, car il sait en prendre soin. Après le puits et la prison, une nouvelle responsabilité commence pour lui.",
+    "questions": [
+     "Que demande Youssouf avant de quitter la prison ?",
+     "Quelle responsabilité Youssouf souhaite-t-il exercer ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Lorsque le roi entend la réponse au rêve, il ordonne qu’on fasse venir Youssouf. Un messager se présente donc à la prison. Pourtant, Youssouf ne se précipite pas pour accepter une liberté qui laisserait son honneur entaché. Il demande au messager de retourner interroger le roi sur l’affaire des femmes qui s’étaient blessées les mains. Il veut que les faits soient examinés et que l’injustice ne soit pas simplement oubliée.\n\nLe roi pose alors des questions aux femmes. Elles reconnaissent ne connaître aucun mal commis par Youssouf. La femme de la maison finit par reconnaître qu’elle-même avait tenté de le séduire et que Youssouf avait dit la vérité. C’est un retournement important : des années après l’accusation, les faits sont enfin exposés. Youssouf est appelé à rejoindre le roi, qui lui offre une position estimée et digne de confiance.\n\nYoussouf demande à être placé à la tête des réserves du territoire, en précisant qu’il sait les garder et possède les connaissances nécessaires. Cette demande relie directement son interprétation du rêve à une mission utile : préparer les années de disette. Le garçon abandonné au puits devient ainsi responsable d’un domaine essentiel pour la vie des habitants. Le récit ne donne pas les détails techniques de cette administration, mais il nomme sa fonction et sa compétence.",
+    "questions": [
+     "Que demande Youssouf avant de quitter la prison ?",
+     "Quelle responsabilité Youssouf souhaite-t-il exercer ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Lorsque le roi entend la réponse au rêve, il ordonne qu’on fasse venir Youssouf. Un messager se présente donc à la prison. Pourtant, Youssouf ne se précipite pas pour accepter une liberté qui laisserait son honneur entaché. Il demande au messager de retourner interroger le roi sur l’affaire des femmes qui s’étaient blessées les mains. Il veut que les faits soient examinés et que l’injustice ne soit pas simplement oubliée.\n\nLe roi pose alors des questions aux femmes. Elles reconnaissent ne connaître aucun mal commis par Youssouf. La femme de la maison finit par reconnaître qu’elle-même avait tenté de le séduire et que Youssouf avait dit la vérité. C’est un retournement important : des années après l’accusation, les faits sont enfin exposés. Youssouf est appelé à rejoindre le roi, qui lui offre une position estimée et digne de confiance.\n\nYoussouf demande à être placé à la tête des réserves du territoire, en précisant qu’il sait les garder et possède les connaissances nécessaires. Cette demande relie directement son interprétation du rêve à une mission utile : préparer les années de disette. Le garçon abandonné au puits devient ainsi responsable d’un domaine essentiel pour la vie des habitants. Le récit ne donne pas les détails techniques de cette administration, mais il nomme sa fonction et sa compétence.",
+    "questions": [
+     "Que demande Youssouf avant de quitter la prison ?",
+     "Quelle responsabilité Youssouf souhaite-t-il exercer ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-09-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que demande Youssouf avant de quitter la prison ?",
+     "choix": [
+      "Que l’ancienne affaire soit éclaircie",
+      "Que ses frères soient punis immédiatement",
+      "Qu’on lui donne un navire"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "La demande d’enquête figure en 12:50."
+    },
+    "en": {
+     "question": "What does Yusuf ask for before leaving prison?",
+     "choix": [
+      "That the old matter be cleared up",
+      "That his brothers be punished immediately",
+      "That he be given a ship"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The request for an investigation appears in 12:50."
+    },
+    "ar": {
+     "question": "ماذا يطلب يوسف عليه السلام قبل أن يغادر السجن؟",
+     "choix": [
+      "أن تتضح القضية القديمة",
+      "أن يُعاقَب إخوته فورًا",
+      "أن يُعطى سفينة"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يظهر طلب التحقيق في الآية 50 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:50-57",
+     "sourate": 12,
+     "versets": "50-57",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/50-57",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-09-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle responsabilité Youssouf souhaite-t-il exercer ?",
+     "choix": [
+      "Diriger une course",
+      "Gérer les réserves du pays",
+      "Construire une flotte"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Il se propose pour les réserves du territoire en 12:55."
+    },
+    "en": {
+     "question": "What responsibility does Yusuf wish to take on?",
+     "choix": [
+      "Leading a race",
+      "Managing the country's reserves",
+      "Building a fleet"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "He offers himself for the country's reserves in 12:55."
+    },
+    "ar": {
+     "question": "أي مسؤولية يرغب يوسف عليه السلام في تولّيها؟",
+     "choix": [
+      "قيادة سباق",
+      "إدارة مخزونات البلاد",
+      "بناء أسطول"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يعرض نفسه لخزائن الأرض في الآية 55 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:50-57",
+     "sourate": 12,
+     "versets": "50-57",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/50-57",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Quelles qualités faudrait-il à quelqu’un qui doit gérer des réserves pour toute une ville ?",
+  "indices": [
+   {
+    "terme": "Réhabilitation",
+    "explication": "Reconnaissance publique qu’une personne injustement accusée doit retrouver ses droits ou son honneur."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "palace",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Pourquoi Youssouf demande-t-il une enquête avant de rejoindre le roi ? Quel travail souhaite-t-il ensuite accomplir ?"
+ },
+ "en": {
+  "titre": "Yusuf — The truth comes out and Yusuf receives a mission",
+  "reference_pedagogique": "Sourate Yûsuf 12:50-57",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] When the king hears the answer to the dream, he orders that Yusuf be brought. A messenger therefore comes to the prison. Yet Yusuf does not rush to accept a freedom that would leave his honour stained. He asks the messenger to go back and question the king about the matter of the women who had hurt their hands. He wants the facts to be examined and the injustice not simply forgotten.\n\nThe king then questions the women. They admit they know of no wrong done by Yusuf. The woman of the house finally admits that she herself had tried to seduce him and that Yusuf had told the truth. This is an important reversal: years after the accusation, the facts are finally set out. Yusuf is called to join the king, who offers him an esteemed and trusted position.\n\nYusuf asks to be put in charge of the country's reserves, stating that he knows how to guard them and has the necessary knowledge. This request directly links his interpretation of the dream to a useful mission: preparing for the years of famine. The boy abandoned in the well thus becomes responsible for a domain essential to the lives of the inhabitants. The account does not give the technical details of this administration, but it names its function and his competence.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The king asks for Yusuf to be brought to him. But Yusuf does not want to leave prison with the old accusation still unanswered. He asks for what really happened to be checked.",
+    "questions": [
+     "What does Yusuf ask for before leaving prison?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The king asks for Yusuf to be brought to him. But Yusuf does not want to leave prison with the old accusation still unanswered. He asks for what really happened to be checked.\n\nThe women are questioned. The woman who had accused him acknowledges the truth: Yusuf had not done what he was accused of. His innocence is finally recognised.\n\nThe king grants him a place of trust. Yusuf asks to manage the country's reserves, because he knows how to look after them. After the well and the prison, a new responsibility begins for him.",
+    "questions": [
+     "What does Yusuf ask for before leaving prison?",
+     "What responsibility does Yusuf wish to take on?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] When the king hears the answer to the dream, he orders that Yusuf be brought. A messenger therefore comes to the prison. Yet Yusuf does not rush to accept a freedom that would leave his honour stained. He asks the messenger to go back and question the king about the matter of the women who had hurt their hands. He wants the facts to be examined and the injustice not simply forgotten.\n\nThe king then questions the women. They admit they know of no wrong done by Yusuf. The woman of the house finally admits that she herself had tried to seduce him and that Yusuf had told the truth. This is an important reversal: years after the accusation, the facts are finally set out. Yusuf is called to join the king, who offers him an esteemed and trusted position.\n\nYusuf asks to be put in charge of the country's reserves, stating that he knows how to guard them and has the necessary knowledge. This request directly links his interpretation of the dream to a useful mission: preparing for the years of famine. The boy abandoned in the well thus becomes responsible for a domain essential to the lives of the inhabitants. The account does not give the technical details of this administration, but it names its function and his competence.",
+    "questions": [
+     "What does Yusuf ask for before leaving prison?",
+     "What responsibility does Yusuf wish to take on?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] When the king hears the answer to the dream, he orders that Yusuf be brought. A messenger therefore comes to the prison. Yet Yusuf does not rush to accept a freedom that would leave his honour stained. He asks the messenger to go back and question the king about the matter of the women who had hurt their hands. He wants the facts to be examined and the injustice not simply forgotten.\n\nThe king then questions the women. They admit they know of no wrong done by Yusuf. The woman of the house finally admits that she herself had tried to seduce him and that Yusuf had told the truth. This is an important reversal: years after the accusation, the facts are finally set out. Yusuf is called to join the king, who offers him an esteemed and trusted position.\n\nYusuf asks to be put in charge of the country's reserves, stating that he knows how to guard them and has the necessary knowledge. This request directly links his interpretation of the dream to a useful mission: preparing for the years of famine. The boy abandoned in the well thus becomes responsible for a domain essential to the lives of the inhabitants. The account does not give the technical details of this administration, but it names its function and his competence.",
+    "questions": [
+     "What does Yusuf ask for before leaving prison?",
+     "What responsibility does Yusuf wish to take on?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "What qualities would someone need who has to manage reserves for a whole city?",
+  "indices": [
+   {
+    "terme": "Rehabilitation",
+    "explication": "Public acknowledgement that a person unjustly accused should have their rights or honour restored."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Why does Yusuf ask for an inquiry before joining the king? What work does he want to do afterwards?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — تظهر الحقيقة ويتلقّى يوسف مهمة",
+  "reference_pedagogique": "Sourate يوسف 12:50-57",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] لمّا سمع الملك تأويل الرؤيا أمر بأن يؤتى بيوسف عليه السلام. فجاء رسول إلى السجن. غير أن يوسف لم يُسرع إلى قبول حرّية تُبقي شرفه ملطّخًا. فطلب من الرسول أن يرجع ويسأل الملك عن شأن النسوة اللاتي قطّعن أيديهنّ. فهو يريد أن تُفحص الوقائع وألّا يُنسى الظلم ببساطة.\n\nثم يسأل الملك النسوة. فيعترفن بأنهن لا يعلمن على يوسف عليه السلام سوءًا. وتعترف امرأة البيت أخيرًا بأنها هي التي حاولت أن تفتنه وأن يوسف قال الصدق. وهذا انقلاب مهم: فبعد سنوات من الاتهام تُعرض الوقائع أخيرًا. ويُدعى يوسف للانضمام إلى الملك الذي يمنحه مكانة رفيعة موثوقة.\n\nيطلب يوسف عليه السلام أن يُجعل على خزائن الأرض، مبيّنًا أنه حفيظ عليم. ويربط هذا الطلب مباشرةً تأويله للرؤيا بمهمة نافعة: الإعداد لسنوات القحط. وهكذا يصبح الفتى الذي ألقي في البئر مسؤولًا عن مجال أساسي لحياة الناس. ولا تذكر القصة التفاصيل التقنية لهذه الإدارة، لكنها تسمّي وظيفته وكفاءته.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يطلب الملك أن يؤتى بيوسف عليه السلام إليه. لكن يوسف لا يريد أن يخرج من السجن والاتهام القديم دون جواب. فيطلب أن يُتحقَّق مما جرى فعلًا.",
+    "questions": [
+     "ماذا يطلب يوسف عليه السلام قبل أن يغادر السجن؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يطلب الملك أن يؤتى بيوسف عليه السلام إليه. لكن يوسف لا يريد أن يخرج من السجن والاتهام القديم دون جواب. فيطلب أن يُتحقَّق مما جرى فعلًا.\n\nتُسأل النسوة. فتعترف المرأة التي اتهمته بالحق: لم يفعل يوسف ما اتُّهم به. وتُعرف براءته أخيرًا.\n\nيمنحه الملك مكانة ثقة. ويطلب يوسف عليه السلام أن يتولّى خزائن البلاد لأنه يحسن حفظها. وبعد البئر والسجن، تبدأ مسؤولية جديدة في حياته.",
+    "questions": [
+     "ماذا يطلب يوسف عليه السلام قبل أن يغادر السجن؟",
+     "أي مسؤولية يرغب يوسف عليه السلام في تولّيها؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لمّا سمع الملك تأويل الرؤيا أمر بأن يؤتى بيوسف عليه السلام. فجاء رسول إلى السجن. غير أن يوسف لم يُسرع إلى قبول حرّية تُبقي شرفه ملطّخًا. فطلب من الرسول أن يرجع ويسأل الملك عن شأن النسوة اللاتي قطّعن أيديهنّ. فهو يريد أن تُفحص الوقائع وألّا يُنسى الظلم ببساطة.\n\nثم يسأل الملك النسوة. فيعترفن بأنهن لا يعلمن على يوسف عليه السلام سوءًا. وتعترف امرأة البيت أخيرًا بأنها هي التي حاولت أن تفتنه وأن يوسف قال الصدق. وهذا انقلاب مهم: فبعد سنوات من الاتهام تُعرض الوقائع أخيرًا. ويُدعى يوسف للانضمام إلى الملك الذي يمنحه مكانة رفيعة موثوقة.\n\nيطلب يوسف عليه السلام أن يُجعل على خزائن الأرض، مبيّنًا أنه حفيظ عليم. ويربط هذا الطلب مباشرةً تأويله للرؤيا بمهمة نافعة: الإعداد لسنوات القحط. وهكذا يصبح الفتى الذي ألقي في البئر مسؤولًا عن مجال أساسي لحياة الناس. ولا تذكر القصة التفاصيل التقنية لهذه الإدارة، لكنها تسمّي وظيفته وكفاءته.",
+    "questions": [
+     "ماذا يطلب يوسف عليه السلام قبل أن يغادر السجن؟",
+     "أي مسؤولية يرغب يوسف عليه السلام في تولّيها؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لمّا سمع الملك تأويل الرؤيا أمر بأن يؤتى بيوسف عليه السلام. فجاء رسول إلى السجن. غير أن يوسف لم يُسرع إلى قبول حرّية تُبقي شرفه ملطّخًا. فطلب من الرسول أن يرجع ويسأل الملك عن شأن النسوة اللاتي قطّعن أيديهنّ. فهو يريد أن تُفحص الوقائع وألّا يُنسى الظلم ببساطة.\n\nثم يسأل الملك النسوة. فيعترفن بأنهن لا يعلمن على يوسف عليه السلام سوءًا. وتعترف امرأة البيت أخيرًا بأنها هي التي حاولت أن تفتنه وأن يوسف قال الصدق. وهذا انقلاب مهم: فبعد سنوات من الاتهام تُعرض الوقائع أخيرًا. ويُدعى يوسف للانضمام إلى الملك الذي يمنحه مكانة رفيعة موثوقة.\n\nيطلب يوسف عليه السلام أن يُجعل على خزائن الأرض، مبيّنًا أنه حفيظ عليم. ويربط هذا الطلب مباشرةً تأويله للرؤيا بمهمة نافعة: الإعداد لسنوات القحط. وهكذا يصبح الفتى الذي ألقي في البئر مسؤولًا عن مجال أساسي لحياة الناس. ولا تذكر القصة التفاصيل التقنية لهذه الإدارة، لكنها تسمّي وظيفته وكفاءته.",
+    "questions": [
+     "ماذا يطلب يوسف عليه السلام قبل أن يغادر السجن؟",
+     "أي مسؤولية يرغب يوسف عليه السلام في تولّيها؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "ما الصفات التي يحتاجها من يتولّى إدارة المخزونات لمدينة كاملة؟",
+  "indices": [
+   {
+    "terme": "ردّ الاعتبار",
+    "explication": "اعتراف علني بأن الشخص الذي اتُّهم ظلمًا يجب أن تُردّ إليه حقوقه أو كرامته."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "لماذا يطلب يوسف عليه السلام تحقيقًا قبل أن يلتحق بالملك؟ وأي عمل يريد أن يؤدّيه بعد ذلك؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:50-57",
+  "sourate": 12,
+  "versets": "50-57",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/50-57",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-02",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 2,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Adam et la création à partir d’argile",
+  "reference_pedagogique": "Al-Hijr 15:26–29",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans la sourate Al-Hijr, Allah mentionne la création de l’homme à partir d’une argile issue d’une boue transformée. La formulation du passage est importante : il ne s’agit pas d’une expérience que l’enfant pourrait refaire, ni d’un processus dont nous posséderions un reportage. Le récit religieux expose un fait de la révélation et nous demande de nous arrêter aux informations transmises.\n\nPour construire une expérience visuelle sans prétendre représenter l’invisible, nous choisissons une composition symbolique : des matières naturelles, la texture du sol et une fiche de source. Aucun corps, visage ou geste divin n’est représenté. Les effets sonores ne doivent pas laisser penser qu’ils reproduisent le moment exact de la création. Jeddi explique cette limite dans ses propres mots.\n\nCette étape montre aussi pourquoi un jeu éducatif doit savoir dire « nous ne savons pas ». Les détails non établis seront toujours distingués des références coraniques. Le carnet conserve l’information attestée, pas une histoire supplémentaire inventée pour combler les silences du texte.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Jeddi t’invite à regarder une illustration symbolique d’argile et de terre. Ce n’est ni Adam ni le moment réel de sa création. C’est un moyen de se souvenir d’une information importante : dans la sourate Al-Hijr, Allah nous apprend qu’Il a créé l’être humain à partir d’argile.",
+    "questions": [
+     "Quelle matière est mentionnée dans le récit de la création d’Adam ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Jeddi t’invite à regarder une illustration symbolique d’argile et de terre. Ce n’est ni Adam ni le moment réel de sa création. C’est un moyen de se souvenir d’une information importante : dans la sourate Al-Hijr, Allah nous apprend qu’Il a créé l’être humain à partir d’argile.\n\nLe récit nous dit qu’Allah a formé Adam. Nous ne pouvons pas regarder cette scène comme si quelqu’un l’avait filmée. Personne ne peut inventer l’apparence exacte d’Adam ou la manière détaillée dont s’est déroulée cette création. Le jeu doit donc rester respectueux et montrer seulement des symboles.\n\nJeddi te propose de garder une trace dans ton carnet : « Adam a été créé par Allah. Le Coran mentionne l’argile. » Ce premier repère nous aidera à comprendre pourquoi l’histoire de l’être humain commence par la reconnaissance du Créateur.",
+    "questions": [
+     "Quelle matière est mentionnée dans le récit de la création d’Adam ?",
+     "Cette illustration représente-t-elle réellement l’acte de création ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans la sourate Al-Hijr, Allah mentionne la création de l’homme à partir d’une argile issue d’une boue transformée. La formulation du passage est importante : il ne s’agit pas d’une expérience que l’enfant pourrait refaire, ni d’un processus dont nous posséderions un reportage. Le récit religieux expose un fait de la révélation et nous demande de nous arrêter aux informations transmises.\n\nPour construire une expérience visuelle sans prétendre représenter l’invisible, nous choisissons une composition symbolique : des matières naturelles, la texture du sol et une fiche de source. Aucun corps, visage ou geste divin n’est représenté. Les effets sonores ne doivent pas laisser penser qu’ils reproduisent le moment exact de la création. Jeddi explique cette limite dans ses propres mots.\n\nCette étape montre aussi pourquoi un jeu éducatif doit savoir dire « nous ne savons pas ». Les détails non établis seront toujours distingués des références coraniques. Le carnet conserve l’information attestée, pas une histoire supplémentaire inventée pour combler les silences du texte.",
+    "questions": [
+     "Quelle matière est mentionnée dans le récit de la création d’Adam ?",
+     "Cette illustration représente-t-elle réellement l’acte de création ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans la sourate Al-Hijr, Allah mentionne la création de l’homme à partir d’une argile issue d’une boue transformée. La formulation du passage est importante : il ne s’agit pas d’une expérience que l’enfant pourrait refaire, ni d’un processus dont nous posséderions un reportage. Le récit religieux expose un fait de la révélation et nous demande de nous arrêter aux informations transmises.\n\nPour construire une expérience visuelle sans prétendre représenter l’invisible, nous choisissons une composition symbolique : des matières naturelles, la texture du sol et une fiche de source. Aucun corps, visage ou geste divin n’est représenté. Les effets sonores ne doivent pas laisser penser qu’ils reproduisent le moment exact de la création. Jeddi explique cette limite dans ses propres mots.\n\nCette étape montre aussi pourquoi un jeu éducatif doit savoir dire « nous ne savons pas ». Les détails non établis seront toujours distingués des références coraniques. Le carnet conserve l’information attestée, pas une histoire supplémentaire inventée pour combler les silences du texte.",
+    "questions": [
+     "Quelle matière est mentionnée dans le récit de la création d’Adam ?",
+     "Cette illustration représente-t-elle réellement l’acte de création ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-02-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle matière est mentionnée dans le récit de la création d’Adam ?",
+     "choix": [
+      "Du verre",
+      "Du cuivre",
+      "De l’argile"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Al-Hijr évoque une argile dans le passage sur la création."
+    },
+    "en": {
+     "question": "What material is mentioned in the account of Adam's creation?",
+     "choix": [
+      "Glass",
+      "Copper",
+      "Clay"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Al-Hijr mentions clay in the passage about creation."
+    },
+    "ar": {
+     "question": "أي مادة مذكورة في قصة خلق آدم عليه السلام؟",
+     "choix": [
+      "زجاج",
+      "نحاس",
+      "الطين"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تذكر سورة الحجر الطين في المقطع عن الخلق."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Hijr 15:26–29",
+     "sourate": 15,
+     "versets": "26–29",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-hijr/26-29",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-02-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Cette illustration représente-t-elle réellement l’acte de création ?",
+     "choix": [
+      "Non, c’est une illustration symbolique",
+      "C’est une photographie",
+      "Oui, exactement"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "La scène est pédagogique et ne prétend pas montrer l’invisible."
+    },
+    "en": {
+     "question": "Does this illustration really show the act of creation?",
+     "choix": [
+      "No, it is a symbolic illustration",
+      "It is a photograph",
+      "Yes, exactly"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The scene is educational and does not claim to show the unseen."
+    },
+    "ar": {
+     "question": "هل تُظهر هذه الصورة فعلًا فعلَ الخلق؟",
+     "choix": [
+      "لا، إنها صورة رمزية",
+      "إنها صورة فوتوغرافية",
+      "نعم، تمامًا"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "المشهد تربوي ولا يدّعي أنه يُظهر الغيب."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Hijr 15:26–29",
+     "sourate": 15,
+     "versets": "26–29",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-hijr/26-29",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Peut-on dessiner Adam ? Notre parcours choisit de ne pas représenter les prophètes. Nous utilisons des objets et paysages symboliques. Peut-on savoir l’endroit précis ? Les versets cités ne donnent pas une position géographique à placer sur une carte.",
+  "indices": [
+   {
+    "terme": "La terre",
+    "explication": "Une matière naturelle sert de rappel visuel. Ce n’est pas une représentation de l’acte de création."
+   },
+   {
+    "terme": "Le passage",
+    "explication": "Al-Hijr 15:26–29 évoque l’argile et la création de l’être humain."
+   },
+   {
+    "terme": "Le point d’interrogation",
+    "explication": "L’apparence exacte d’Adam et le détail du déroulement ne sont pas à inventer pour le jeu."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Scène symbolique, pas un lieu à situer. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "wind",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, est-ce vrai qu’Adam a été créé à partir de terre ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le Coran parle de la création d’Adam à partir d’argile. Nous pouvons apprendre ce fait sans prétendre voir comment Allah l’a créé.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Mais on ne connaît pas tous les détails ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Exactement. Nous nous arrêtons là où s’arrêtent les informations sûres du récit.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Scène symbolique, pas un lieu à situer"
+ },
+ "en": {
+  "titre": "Adam — Adam and the creation from clay",
+  "reference_pedagogique": "Al-Hijr 15:26–29",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Surah Al-Hijr, Allah mentions the creation of man from clay taken from transformed mud. The wording of the passage matters: this is not an experiment the child could repeat, nor a process we have a report of. The religious account sets out a fact of revelation and asks us to stay with the information that has been passed on.\n\nTo build a visual experience without claiming to depict the unseen, we choose a symbolic composition: natural materials, the texture of the ground and a source card. No body, face or divine gesture is shown. Sound effects must not suggest that they reproduce the exact moment of creation. Jeddi explains this limit in his own words.\n\nThis step also shows why an educational game must be able to say “we don't know”. Details that are not established will always be kept apart from Quranic references. The notebook keeps the attested information, not an extra story invented to fill the silences of the text.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Jeddi invites you to look at a symbolic illustration of clay and earth. It is neither Adam nor the actual moment of his creation. It is a way of remembering an important piece of information: in Surah Al-Hijr, Allah teaches us that He created the human being from clay.",
+    "questions": [
+     "What material is mentioned in the account of Adam's creation?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Jeddi invites you to look at a symbolic illustration of clay and earth. It is neither Adam nor the actual moment of his creation. It is a way of remembering an important piece of information: in Surah Al-Hijr, Allah teaches us that He created the human being from clay.\n\nThe account tells us that Allah formed Adam. We cannot look at this scene as if someone had filmed it. Nobody can invent Adam's exact appearance or the detailed way this creation took place. The game must therefore remain respectful and show only symbols.\n\nJeddi suggests you keep a note in your notebook: “Adam was created by Allah. The Quran mentions clay.” This first landmark will help us understand why the story of human beings begins with the recognition of the Creator.",
+    "questions": [
+     "What material is mentioned in the account of Adam's creation?",
+     "Does this illustration really show the act of creation?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Surah Al-Hijr, Allah mentions the creation of man from clay taken from transformed mud. The wording of the passage matters: this is not an experiment the child could repeat, nor a process we have a report of. The religious account sets out a fact of revelation and asks us to stay with the information that has been passed on.\n\nTo build a visual experience without claiming to depict the unseen, we choose a symbolic composition: natural materials, the texture of the ground and a source card. No body, face or divine gesture is shown. Sound effects must not suggest that they reproduce the exact moment of creation. Jeddi explains this limit in his own words.\n\nThis step also shows why an educational game must be able to say “we don't know”. Details that are not established will always be kept apart from Quranic references. The notebook keeps the attested information, not an extra story invented to fill the silences of the text.",
+    "questions": [
+     "What material is mentioned in the account of Adam's creation?",
+     "Does this illustration really show the act of creation?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Surah Al-Hijr, Allah mentions the creation of man from clay taken from transformed mud. The wording of the passage matters: this is not an experiment the child could repeat, nor a process we have a report of. The religious account sets out a fact of revelation and asks us to stay with the information that has been passed on.\n\nTo build a visual experience without claiming to depict the unseen, we choose a symbolic composition: natural materials, the texture of the ground and a source card. No body, face or divine gesture is shown. Sound effects must not suggest that they reproduce the exact moment of creation. Jeddi explains this limit in his own words.\n\nThis step also shows why an educational game must be able to say “we don't know”. Details that are not established will always be kept apart from Quranic references. The notebook keeps the attested information, not an extra story invented to fill the silences of the text.",
+    "questions": [
+     "What material is mentioned in the account of Adam's creation?",
+     "Does this illustration really show the act of creation?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Can we draw Adam? Our journey chooses not to depict the prophets. We use symbolic objects and landscapes. Can we know the precise place? The verses cited do not give a geographical position that could be placed on a map.",
+  "indices": [
+   {
+    "terme": "The earth",
+    "explication": "A natural material serves as a visual reminder. It is not a depiction of the act of creation."
+   },
+   {
+    "terme": "The passage",
+    "explication": "Al-Hijr 15:26–29 mentions clay and the creation of the human being."
+   },
+   {
+    "terme": "The question mark",
+    "explication": "Adam's exact appearance and the detail of how it unfolded are not to be invented for the game."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Symbolic scene, not a place to locate. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, is it true that Adam was created from earth?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The Quran speaks of the creation of Adam from clay. We can learn this fact without pretending to see how Allah created him.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "But we do not know all the details?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Exactly. We stop where the reliable information in the account stops.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Symbolic scene, not a place to locate"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — آدم والخلق من طين",
+  "reference_pedagogique": "الحجر 15:26–29",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] في سورة الحجر، يذكر الله خلق الإنسان من صلصال من حمإٍ مسنون. وصياغة المقطع مهمة: فهذه ليست تجربة يستطيع الطفل أن يكررها، ولا عملية لدينا تقرير عنها. يعرض النص الديني حقيقةً من الوحي ويطلب منا أن نقف عند المعلومات المنقولة.\n\nلبناء تجربة بصرية دون ادّعاء تصوير الغيب نختار تركيبة رمزية: مواد طبيعية، وملمس الأرض، وبطاقة مصدر. ولا يُعرض أي جسد أو وجه أو فعل إلهي. ويجب ألّا توحي المؤثرات الصوتية بأنها تعيد اللحظة الدقيقة للخلق. ويشرح جدّي هذا الحدّ بكلماته.\n\nوتُظهر هذه المرحلة أيضًا لماذا يجب على اللعبة التعليمية أن تعرف كيف تقول «لا نعلم». ستُميَّز التفاصيل غير الثابتة دائمًا عن المراجع القرآنية. فالدفتر يحفظ المعلومة الثابتة، لا قصةً إضافية اخترعناها لملء صمت النص.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يدعوك جدّي إلى النظر في صورة رمزية للطين والتراب. وهي ليست آدم ولا اللحظة الفعلية لخلقه. إنها وسيلة لتذكّر معلومة مهمة: ففي سورة الحجر يعلّمنا الله أنه خلق الإنسان من طين.",
+    "questions": [
+     "أي مادة مذكورة في قصة خلق آدم عليه السلام؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يدعوك جدّي إلى النظر في صورة رمزية للطين والتراب. وهي ليست آدم ولا اللحظة الفعلية لخلقه. إنها وسيلة لتذكّر معلومة مهمة: ففي سورة الحجر يعلّمنا الله أنه خلق الإنسان من طين.\n\nتخبرنا القصة أن الله صوّر آدم عليه السلام. ولا يمكننا أن ننظر إلى هذا المشهد كأن أحدًا صوّره بالكاميرا. ولا يستطيع أحد أن يخترع هيئة آدم الدقيقة ولا الكيفية المفصّلة التي تمّ بها هذا الخلق. فيجب أن تبقى اللعبة محترمة وألّا تُظهر إلا رموزًا.\n\nيقترح عليك جدّي أن تدوّن في دفترك: «خلق الله آدم. يذكر القرآن الطين.» وهذا المَعْلَم الأول سيساعدنا على فهم لماذا تبدأ قصة الإنسان بالإقرار بالخالق.",
+    "questions": [
+     "أي مادة مذكورة في قصة خلق آدم عليه السلام؟",
+     "هل تُظهر هذه الصورة فعلًا فعلَ الخلق؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في سورة الحجر، يذكر الله خلق الإنسان من صلصال من حمإٍ مسنون. وصياغة المقطع مهمة: فهذه ليست تجربة يستطيع الطفل أن يكررها، ولا عملية لدينا تقرير عنها. يعرض النص الديني حقيقةً من الوحي ويطلب منا أن نقف عند المعلومات المنقولة.\n\nلبناء تجربة بصرية دون ادّعاء تصوير الغيب نختار تركيبة رمزية: مواد طبيعية، وملمس الأرض، وبطاقة مصدر. ولا يُعرض أي جسد أو وجه أو فعل إلهي. ويجب ألّا توحي المؤثرات الصوتية بأنها تعيد اللحظة الدقيقة للخلق. ويشرح جدّي هذا الحدّ بكلماته.\n\nوتُظهر هذه المرحلة أيضًا لماذا يجب على اللعبة التعليمية أن تعرف كيف تقول «لا نعلم». ستُميَّز التفاصيل غير الثابتة دائمًا عن المراجع القرآنية. فالدفتر يحفظ المعلومة الثابتة، لا قصةً إضافية اخترعناها لملء صمت النص.",
+    "questions": [
+     "أي مادة مذكورة في قصة خلق آدم عليه السلام؟",
+     "هل تُظهر هذه الصورة فعلًا فعلَ الخلق؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في سورة الحجر، يذكر الله خلق الإنسان من صلصال من حمإٍ مسنون. وصياغة المقطع مهمة: فهذه ليست تجربة يستطيع الطفل أن يكررها، ولا عملية لدينا تقرير عنها. يعرض النص الديني حقيقةً من الوحي ويطلب منا أن نقف عند المعلومات المنقولة.\n\nلبناء تجربة بصرية دون ادّعاء تصوير الغيب نختار تركيبة رمزية: مواد طبيعية، وملمس الأرض، وبطاقة مصدر. ولا يُعرض أي جسد أو وجه أو فعل إلهي. ويجب ألّا توحي المؤثرات الصوتية بأنها تعيد اللحظة الدقيقة للخلق. ويشرح جدّي هذا الحدّ بكلماته.\n\nوتُظهر هذه المرحلة أيضًا لماذا يجب على اللعبة التعليمية أن تعرف كيف تقول «لا نعلم». ستُميَّز التفاصيل غير الثابتة دائمًا عن المراجع القرآنية. فالدفتر يحفظ المعلومة الثابتة، لا قصةً إضافية اخترعناها لملء صمت النص.",
+    "questions": [
+     "أي مادة مذكورة في قصة خلق آدم عليه السلام؟",
+     "هل تُظهر هذه الصورة فعلًا فعلَ الخلق؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل يمكن أن نرسم آدم عليه السلام؟ تختار رحلتنا ألّا تصوّر الأنبياء. فنستعمل أشياء ومناظر رمزية. وهل يمكن معرفة المكان الدقيق؟ الآيات المذكورة لا تعطي موضعًا جغرافيًّا يمكن وضعه على خريطة.",
+  "indices": [
+   {
+    "terme": "التراب",
+    "explication": "مادة طبيعية تُستعمل تذكيرًا بصريًّا. وهي ليست تصويرًا لفعل الخلق."
+   },
+   {
+    "terme": "المقطع",
+    "explication": "تذكر الآيات 26–29 من سورة الحجر الطين وخلق الإنسان."
+   },
+   {
+    "terme": "علامة الاستفهام",
+    "explication": "لا ينبغي اختراع هيئة آدم عليه السلام الدقيقة ولا تفاصيل ما جرى من أجل اللعبة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "مشهد رمزي، لا مكان يُحدَّد موقعه. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، هل صحيح أن آدم خُلق من تراب؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يتحدث القرآن عن خلق آدم عليه السلام من طين. ويمكننا أن نتعلّم هذه الحقيقة دون أن ندّعي رؤية كيف خلقه الله.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "لكننا لا نعرف كل التفاصيل؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "تمامًا. نتوقف حيث تتوقف المعلومات الموثوقة في القصة.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "مشهد رمزي، لا مكان يُحدَّد موقعه"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Hijr 15:26–29",
+  "sourate": 15,
+  "versets": "26–29",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/al-hijr/26-29",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

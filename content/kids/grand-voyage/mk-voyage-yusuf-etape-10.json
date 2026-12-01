@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-10",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 10,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Des visiteurs qui ne le reconnaissent pas",
+  "reference_pedagogique": "Sourate Yûsuf 12:58-68",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les difficultés d’approvisionnement poussent les frères de Youssouf à venir chercher des provisions en Égypte. Ils arrivent auprès du responsable des réserves : c’est Youssouf lui-même. La sourate précise une différence décisive entre eux : Youssouf les reconnaît, mais ses frères ne le reconnaissent pas. Imagine le bouleversement du récit pour le lecteur, qui se souvient parfaitement du puits. Les visiteurs voient seulement un haut responsable égyptien.\n\nAprès leur avoir fourni des provisions, Youssouf leur demande de revenir avec un autre frère, celui qui est resté auprès de leur père. Pour les encourager à retourner en Égypte, il fait replacer dans leurs sacs les biens qu’ils avaient utilisés pour payer. Quand les frères découvrent ces biens de retour chez leur père, ils y voient un argument de plus pour repartir. Pourtant, Yaʿqoub n’a pas oublié ce qui s’est passé avec Youssouf.\n\nLe père finit par demander un engagement solennel qu’ils ramèneront le jeune frère, sauf impossibilité réelle. Il leur conseille aussi d’entrer par différentes portes lors de leur prochain voyage. Le texte évoque la prudence sans la présenter comme un pouvoir qui changerait le décret d’Allah. Nous ne savons pas quel itinéraire exact la famille suit, mais nous pouvons distinguer la première visite, le retour au père et le nouveau départ.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les années passent et les frères de Youssouf arrivent en Égypte pour demander des provisions. Ils se présentent devant celui qui gère les réserves. Youssouf les reconnaît, mais eux ne reconnaissent pas le frère qu’ils avaient laissé dans un puits.",
+    "questions": [
+     "Au moment de la première visite, qui reconnaît les autres ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les années passent et les frères de Youssouf arrivent en Égypte pour demander des provisions. Ils se présentent devant celui qui gère les réserves. Youssouf les reconnaît, mais eux ne reconnaissent pas le frère qu’ils avaient laissé dans un puits.\n\nYoussouf leur remet des provisions et demande qu’ils reviennent avec leur frère né du même père. Il fait replacer dans leurs bagages la marchandise qu’ils avaient apportée en paiement.\n\nDe retour chez Yaʿqoub, les frères demandent la permission d’emmener leur plus jeune frère. Le père exige une promesse solennelle. Il leur donne aussi un conseil de prudence pour leur prochaine entrée dans la ville.",
+    "questions": [
+     "Au moment de la première visite, qui reconnaît les autres ?",
+     "Qui Youssouf demande-t-il d’amener lors d’une prochaine visite ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les difficultés d’approvisionnement poussent les frères de Youssouf à venir chercher des provisions en Égypte. Ils arrivent auprès du responsable des réserves : c’est Youssouf lui-même. La sourate précise une différence décisive entre eux : Youssouf les reconnaît, mais ses frères ne le reconnaissent pas. Imagine le bouleversement du récit pour le lecteur, qui se souvient parfaitement du puits. Les visiteurs voient seulement un haut responsable égyptien.\n\nAprès leur avoir fourni des provisions, Youssouf leur demande de revenir avec un autre frère, celui qui est resté auprès de leur père. Pour les encourager à retourner en Égypte, il fait replacer dans leurs sacs les biens qu’ils avaient utilisés pour payer. Quand les frères découvrent ces biens de retour chez leur père, ils y voient un argument de plus pour repartir. Pourtant, Yaʿqoub n’a pas oublié ce qui s’est passé avec Youssouf.\n\nLe père finit par demander un engagement solennel qu’ils ramèneront le jeune frère, sauf impossibilité réelle. Il leur conseille aussi d’entrer par différentes portes lors de leur prochain voyage. Le texte évoque la prudence sans la présenter comme un pouvoir qui changerait le décret d’Allah. Nous ne savons pas quel itinéraire exact la famille suit, mais nous pouvons distinguer la première visite, le retour au père et le nouveau départ.",
+    "questions": [
+     "Au moment de la première visite, qui reconnaît les autres ?",
+     "Qui Youssouf demande-t-il d’amener lors d’une prochaine visite ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les difficultés d’approvisionnement poussent les frères de Youssouf à venir chercher des provisions en Égypte. Ils arrivent auprès du responsable des réserves : c’est Youssouf lui-même. La sourate précise une différence décisive entre eux : Youssouf les reconnaît, mais ses frères ne le reconnaissent pas. Imagine le bouleversement du récit pour le lecteur, qui se souvient parfaitement du puits. Les visiteurs voient seulement un haut responsable égyptien.\n\nAprès leur avoir fourni des provisions, Youssouf leur demande de revenir avec un autre frère, celui qui est resté auprès de leur père. Pour les encourager à retourner en Égypte, il fait replacer dans leurs sacs les biens qu’ils avaient utilisés pour payer. Quand les frères découvrent ces biens de retour chez leur père, ils y voient un argument de plus pour repartir. Pourtant, Yaʿqoub n’a pas oublié ce qui s’est passé avec Youssouf.\n\nLe père finit par demander un engagement solennel qu’ils ramèneront le jeune frère, sauf impossibilité réelle. Il leur conseille aussi d’entrer par différentes portes lors de leur prochain voyage. Le texte évoque la prudence sans la présenter comme un pouvoir qui changerait le décret d’Allah. Nous ne savons pas quel itinéraire exact la famille suit, mais nous pouvons distinguer la première visite, le retour au père et le nouveau départ.",
+    "questions": [
+     "Au moment de la première visite, qui reconnaît les autres ?",
+     "Qui Youssouf demande-t-il d’amener lors d’une prochaine visite ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-10-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Au moment de la première visite, qui reconnaît les autres ?",
+     "choix": [
+      "Yaʿqoub est présent",
+      "Youssouf reconnaît ses frères",
+      "Les frères reconnaissent tout de suite Youssouf"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "La différence entre leurs connaissances est explicite en 12:58."
+    },
+    "en": {
+     "question": "During the first visit, who recognises the others?",
+     "choix": [
+      "Ya‘qub is present",
+      "Yusuf recognises his brothers",
+      "The brothers recognise Yusuf right away"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The difference between what they know is explicit in 12:58."
+    },
+    "ar": {
+     "question": "في الزيارة الأولى، مَن الذي يعرف الآخرين؟",
+     "choix": [
+      "يعقوب عليه السلام حاضر",
+      "يتعرّف يوسف على إخوته",
+      "يتعرّف الإخوة على يوسف فورًا"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "الفرق بين معرفة كلٍّ منهم صريح في الآية 58 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:58-68",
+     "sourate": 12,
+     "versets": "58-68",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/58-68",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-10-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Qui Youssouf demande-t-il d’amener lors d’une prochaine visite ?",
+     "choix": [
+      "Le roi",
+      "Un général",
+      "Leur frère"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Il demande la venue d’un frère du même père en 12:59."
+    },
+    "en": {
+     "question": "Whom does Yusuf ask to be brought on a next visit?",
+     "choix": [
+      "The king",
+      "A general",
+      "Their brother"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "He asks for a brother from the same father to come in 12:59."
+    },
+    "ar": {
+     "question": "مَن يطلب يوسف عليه السلام أن يُؤتى به في الزيارة القادمة؟",
+     "choix": [
+      "الملك",
+      "قائد",
+      "أخوهم"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يطلب مجيء أخٍ من الأب نفسه في الآية 59 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:58-68",
+     "sourate": 12,
+     "versets": "58-68",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/58-68",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Comment retrouver la confiance après une promesse qui a déjà été trahie ?",
+  "indices": [
+   {
+    "terme": "Provision",
+    "explication": "Réserve de nourriture ou de biens préparée pour les besoins à venir."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "granary",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Qui reconnaît qui lors de la première visite ? Pourquoi Yaʿqoub est-il prudent quand on lui demande de confier un autre fils ?"
+ },
+ "en": {
+  "titre": "Yusuf — Visitors who do not recognise him",
+  "reference_pedagogique": "Sourate Yûsuf 12:58-68",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Supply difficulties push Yusuf's brothers to come to Egypt for provisions. They arrive before the man in charge of the reserves: it is Yusuf himself. The surah specifies a decisive difference between them: Yusuf recognises them, but his brothers do not recognise him. Imagine the shock of the account for the reader, who remembers the well perfectly. The visitors see only a high Egyptian official.\n\nAfter giving them provisions, Yusuf asks them to come back with another brother, the one who stayed with their father. To encourage them to return to Egypt, he has the goods they had used to pay put back in their bags. When the brothers find these goods back at their father's, they see one more reason to go again. Yet Ya‘qub has not forgotten what happened with Yusuf.\n\nThe father finally asks for a solemn promise that they will bring the young brother back, unless it is truly impossible. He also advises them to enter by different gates on their next journey. The text mentions caution without presenting it as a power that would change Allah's decree. We do not know exactly what route the family takes, but we can tell the first visit, the return to the father and the new departure apart.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Years pass and Yusuf's brothers arrive in Egypt to ask for provisions. They appear before the one who manages the reserves. Yusuf recognises them, but they do not recognise the brother they had left in a well.",
+    "questions": [
+     "During the first visit, who recognises the others?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Years pass and Yusuf's brothers arrive in Egypt to ask for provisions. They appear before the one who manages the reserves. Yusuf recognises them, but they do not recognise the brother they had left in a well.\n\nYusuf gives them provisions and asks them to come back with their brother born of the same father. He has the merchandise they had brought as payment put back in their bags.\n\nBack at Ya‘qub's, the brothers ask permission to take their youngest brother. The father demands a solemn promise. He also gives them a piece of advice for caution for their next entry into the city.",
+    "questions": [
+     "During the first visit, who recognises the others?",
+     "Whom does Yusuf ask to be brought on a next visit?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Supply difficulties push Yusuf's brothers to come to Egypt for provisions. They arrive before the man in charge of the reserves: it is Yusuf himself. The surah specifies a decisive difference between them: Yusuf recognises them, but his brothers do not recognise him. Imagine the shock of the account for the reader, who remembers the well perfectly. The visitors see only a high Egyptian official.\n\nAfter giving them provisions, Yusuf asks them to come back with another brother, the one who stayed with their father. To encourage them to return to Egypt, he has the goods they had used to pay put back in their bags. When the brothers find these goods back at their father's, they see one more reason to go again. Yet Ya‘qub has not forgotten what happened with Yusuf.\n\nThe father finally asks for a solemn promise that they will bring the young brother back, unless it is truly impossible. He also advises them to enter by different gates on their next journey. The text mentions caution without presenting it as a power that would change Allah's decree. We do not know exactly what route the family takes, but we can tell the first visit, the return to the father and the new departure apart.",
+    "questions": [
+     "During the first visit, who recognises the others?",
+     "Whom does Yusuf ask to be brought on a next visit?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Supply difficulties push Yusuf's brothers to come to Egypt for provisions. They arrive before the man in charge of the reserves: it is Yusuf himself. The surah specifies a decisive difference between them: Yusuf recognises them, but his brothers do not recognise him. Imagine the shock of the account for the reader, who remembers the well perfectly. The visitors see only a high Egyptian official.\n\nAfter giving them provisions, Yusuf asks them to come back with another brother, the one who stayed with their father. To encourage them to return to Egypt, he has the goods they had used to pay put back in their bags. When the brothers find these goods back at their father's, they see one more reason to go again. Yet Ya‘qub has not forgotten what happened with Yusuf.\n\nThe father finally asks for a solemn promise that they will bring the young brother back, unless it is truly impossible. He also advises them to enter by different gates on their next journey. The text mentions caution without presenting it as a power that would change Allah's decree. We do not know exactly what route the family takes, but we can tell the first visit, the return to the father and the new departure apart.",
+    "questions": [
+     "During the first visit, who recognises the others?",
+     "Whom does Yusuf ask to be brought on a next visit?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "How can you regain trust after a promise has already been betrayed?",
+  "indices": [
+   {
+    "terme": "Provisions",
+    "explication": "A reserve of food or goods prepared for future needs."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Who recognises whom during the first visit? Why is Ya‘qub cautious when asked to entrust another son?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — زوّار لا يعرفونه",
+  "reference_pedagogique": "Sourate يوسف 12:58-68",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تدفع صعوبات التموين إخوة يوسف عليه السلام إلى المجيء إلى مصر طلبًا للمؤن. فيصلون إلى المسؤول عن الخزائن: إنه يوسف نفسه. وتبيّن السورة فرقًا حاسمًا بينهم: فيوسف يعرفهم، أما إخوته فلا يعرفونه. تخيّل وقع هذه القصة على القارئ الذي يتذكّر البئر جيدًا. أما الزائرون فلا يرون إلا مسؤولًا مصريًّا رفيعًا.\n\nبعد أن زوّدهم يوسف عليه السلام بالمؤن، طلب منهم أن يعودوا ومعهم أخٌ آخر، هو الذي بقي عند أبيهم. ولتشجيعهم على العودة إلى مصر، أمر بأن تُعاد إلى أمتعتهم البضاعة التي دفعوها ثمنًا. فلما وجد الإخوة هذه البضاعة عند أبيهم رأوا فيها سببًا آخر للعودة. غير أن يعقوب عليه السلام لم ينسَ ما جرى مع يوسف.\n\nيطلب الأب في النهاية عهدًا مؤكّدًا بأن يعيدوا الأخ الصغير، إلا أن يكون ذلك مستحيلًا حقًّا. وينصحهم أيضًا بأن يدخلوا من أبواب متفرقة في رحلتهم القادمة. ويذكر النص الحذر دون أن يعرضه على أنه قدرة تغيّر قضاء الله. ولا نعرف أي طريق بالضبط تسلكه العائلة، لكن يمكننا أن نميّز بين الزيارة الأولى والعودة إلى الأب والانطلاق من جديد.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تمرّ السنون ويصل إخوة يوسف عليه السلام إلى مصر ليطلبوا المؤن. فيمثلون أمام من يتولّى الخزائن. ويعرفهم يوسف، لكنهم لا يعرفون الأخ الذي تركوه في بئر.",
+    "questions": [
+     "في الزيارة الأولى، مَن الذي يعرف الآخرين؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تمرّ السنون ويصل إخوة يوسف عليه السلام إلى مصر ليطلبوا المؤن. فيمثلون أمام من يتولّى الخزائن. ويعرفهم يوسف، لكنهم لا يعرفون الأخ الذي تركوه في بئر.\n\nيزوّدهم يوسف عليه السلام بالمؤن ويطلب منهم أن يعودوا ومعهم أخوهم من أبيهم. ويأمر بأن تُعاد إلى أمتعتهم البضاعة التي جاؤوا بها ثمنًا.\n\nعند عودتهم إلى يعقوب عليه السلام، يطلب الإخوة الإذن بأخذ أخيهم الأصغر. فيطلب الأب عهدًا مؤكّدًا، ويعطيهم أيضًا نصيحة بالحذر عند دخولهم المدينة في المرة القادمة.",
+    "questions": [
+     "في الزيارة الأولى، مَن الذي يعرف الآخرين؟",
+     "مَن يطلب يوسف عليه السلام أن يُؤتى به في الزيارة القادمة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تدفع صعوبات التموين إخوة يوسف عليه السلام إلى المجيء إلى مصر طلبًا للمؤن. فيصلون إلى المسؤول عن الخزائن: إنه يوسف نفسه. وتبيّن السورة فرقًا حاسمًا بينهم: فيوسف يعرفهم، أما إخوته فلا يعرفونه. تخيّل وقع هذه القصة على القارئ الذي يتذكّر البئر جيدًا. أما الزائرون فلا يرون إلا مسؤولًا مصريًّا رفيعًا.\n\nبعد أن زوّدهم يوسف عليه السلام بالمؤن، طلب منهم أن يعودوا ومعهم أخٌ آخر، هو الذي بقي عند أبيهم. ولتشجيعهم على العودة إلى مصر، أمر بأن تُعاد إلى أمتعتهم البضاعة التي دفعوها ثمنًا. فلما وجد الإخوة هذه البضاعة عند أبيهم رأوا فيها سببًا آخر للعودة. غير أن يعقوب عليه السلام لم ينسَ ما جرى مع يوسف.\n\nيطلب الأب في النهاية عهدًا مؤكّدًا بأن يعيدوا الأخ الصغير، إلا أن يكون ذلك مستحيلًا حقًّا. وينصحهم أيضًا بأن يدخلوا من أبواب متفرقة في رحلتهم القادمة. ويذكر النص الحذر دون أن يعرضه على أنه قدرة تغيّر قضاء الله. ولا نعرف أي طريق بالضبط تسلكه العائلة، لكن يمكننا أن نميّز بين الزيارة الأولى والعودة إلى الأب والانطلاق من جديد.",
+    "questions": [
+     "في الزيارة الأولى، مَن الذي يعرف الآخرين؟",
+     "مَن يطلب يوسف عليه السلام أن يُؤتى به في الزيارة القادمة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تدفع صعوبات التموين إخوة يوسف عليه السلام إلى المجيء إلى مصر طلبًا للمؤن. فيصلون إلى المسؤول عن الخزائن: إنه يوسف نفسه. وتبيّن السورة فرقًا حاسمًا بينهم: فيوسف يعرفهم، أما إخوته فلا يعرفونه. تخيّل وقع هذه القصة على القارئ الذي يتذكّر البئر جيدًا. أما الزائرون فلا يرون إلا مسؤولًا مصريًّا رفيعًا.\n\nبعد أن زوّدهم يوسف عليه السلام بالمؤن، طلب منهم أن يعودوا ومعهم أخٌ آخر، هو الذي بقي عند أبيهم. ولتشجيعهم على العودة إلى مصر، أمر بأن تُعاد إلى أمتعتهم البضاعة التي دفعوها ثمنًا. فلما وجد الإخوة هذه البضاعة عند أبيهم رأوا فيها سببًا آخر للعودة. غير أن يعقوب عليه السلام لم ينسَ ما جرى مع يوسف.\n\nيطلب الأب في النهاية عهدًا مؤكّدًا بأن يعيدوا الأخ الصغير، إلا أن يكون ذلك مستحيلًا حقًّا. وينصحهم أيضًا بأن يدخلوا من أبواب متفرقة في رحلتهم القادمة. ويذكر النص الحذر دون أن يعرضه على أنه قدرة تغيّر قضاء الله. ولا نعرف أي طريق بالضبط تسلكه العائلة، لكن يمكننا أن نميّز بين الزيارة الأولى والعودة إلى الأب والانطلاق من جديد.",
+    "questions": [
+     "في الزيارة الأولى، مَن الذي يعرف الآخرين؟",
+     "مَن يطلب يوسف عليه السلام أن يُؤتى به في الزيارة القادمة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "كيف تستعيد الثقة بعد وعدٍ سبق أن خُذل؟",
+  "indices": [
+   {
+    "terme": "مؤن",
+    "explication": "مخزون من الطعام أو الأمتعة يُعدّ لحاجات قادمة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "مَن يعرف مَن في الزيارة الأولى؟ ولماذا يتحفّظ يعقوب عليه السلام حين يُطلب منه أن يأتمنهم على ابن آخر؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:58-68",
+  "sourate": 12,
+  "versets": "58-68",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/58-68",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

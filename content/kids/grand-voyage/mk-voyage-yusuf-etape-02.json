@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-02",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 2,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — La jalousie des frères",
+  "reference_pedagogique": "Sourate Yûsuf 12:7-10",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après le rêve, la sourate nous montre ce qui se passe entre les frères de Youssouf. Ils affirment que leur père aime davantage Youssouf et son frère qu’eux, alors qu’ils forment un groupe nombreux. Le texte présente leur sentiment d’injustice comme le point de départ d’une décision très dangereuse. Au lieu de parler loyalement avec leur père, ils commencent à envisager d’éloigner Youssouf.\n\nUne proposition évoque même de le tuer ou de l’abandonner dans un pays lointain. Un autre frère intervient : il leur demande de ne pas tuer Youssouf et suggère de le jeter au fond d’un puits afin que des voyageurs puissent le recueillir. Ce conseil évite la première proposition meurtrière, mais il reste une terrible injustice envers leur frère. On ne doit pas confondre « moins grave » et « juste ».\n\nDans ce passage, le lecteur sait désormais quelque chose que Youssouf ne sait pas encore : une partie de sa propre famille prépare sa disparition. Cette différence entre ce que sait le lecteur et ce que sait le personnage donne au récit une tension réelle. Mais ce n’est pas une mission où l’enfant doit imiter les frères ; c’est le moment d’observer comment une émotion non maîtrisée peut mener à une faute.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères de Youssouf se sentent moins aimés que lui et son frère. Cette jalousie grandit. Certains envisagent de faire disparaître Youssouf pour avoir toute l’attention de leur père.",
+    "questions": [
+     "Pourquoi les frères en veulent-ils à Youssouf ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères de Youssouf se sentent moins aimés que lui et son frère. Cette jalousie grandit. Certains envisagent de faire disparaître Youssouf pour avoir toute l’attention de leur père.\n\nIls discutent d’un projet très grave. L’un d’eux propose finalement de ne pas le tuer, mais de le laisser dans un puits, en espérant qu’un groupe de voyageurs l’y trouve.\n\nYoussouf n’a rien fait pour mériter cela. La jalousie des autres va pourtant bouleverser son enfance. Et leur plan n’est encore qu’au début.",
+    "questions": [
+     "Pourquoi les frères en veulent-ils à Youssouf ?",
+     "Que propose l’un des frères pour éviter de le tuer ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après le rêve, la sourate nous montre ce qui se passe entre les frères de Youssouf. Ils affirment que leur père aime davantage Youssouf et son frère qu’eux, alors qu’ils forment un groupe nombreux. Le texte présente leur sentiment d’injustice comme le point de départ d’une décision très dangereuse. Au lieu de parler loyalement avec leur père, ils commencent à envisager d’éloigner Youssouf.\n\nUne proposition évoque même de le tuer ou de l’abandonner dans un pays lointain. Un autre frère intervient : il leur demande de ne pas tuer Youssouf et suggère de le jeter au fond d’un puits afin que des voyageurs puissent le recueillir. Ce conseil évite la première proposition meurtrière, mais il reste une terrible injustice envers leur frère. On ne doit pas confondre « moins grave » et « juste ».\n\nDans ce passage, le lecteur sait désormais quelque chose que Youssouf ne sait pas encore : une partie de sa propre famille prépare sa disparition. Cette différence entre ce que sait le lecteur et ce que sait le personnage donne au récit une tension réelle. Mais ce n’est pas une mission où l’enfant doit imiter les frères ; c’est le moment d’observer comment une émotion non maîtrisée peut mener à une faute.",
+    "questions": [
+     "Pourquoi les frères en veulent-ils à Youssouf ?",
+     "Que propose l’un des frères pour éviter de le tuer ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après le rêve, la sourate nous montre ce qui se passe entre les frères de Youssouf. Ils affirment que leur père aime davantage Youssouf et son frère qu’eux, alors qu’ils forment un groupe nombreux. Le texte présente leur sentiment d’injustice comme le point de départ d’une décision très dangereuse. Au lieu de parler loyalement avec leur père, ils commencent à envisager d’éloigner Youssouf.\n\nUne proposition évoque même de le tuer ou de l’abandonner dans un pays lointain. Un autre frère intervient : il leur demande de ne pas tuer Youssouf et suggère de le jeter au fond d’un puits afin que des voyageurs puissent le recueillir. Ce conseil évite la première proposition meurtrière, mais il reste une terrible injustice envers leur frère. On ne doit pas confondre « moins grave » et « juste ».\n\nDans ce passage, le lecteur sait désormais quelque chose que Youssouf ne sait pas encore : une partie de sa propre famille prépare sa disparition. Cette différence entre ce que sait le lecteur et ce que sait le personnage donne au récit une tension réelle. Mais ce n’est pas une mission où l’enfant doit imiter les frères ; c’est le moment d’observer comment une émotion non maîtrisée peut mener à une faute.",
+    "questions": [
+     "Pourquoi les frères en veulent-ils à Youssouf ?",
+     "Que propose l’un des frères pour éviter de le tuer ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-02-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Pourquoi les frères en veulent-ils à Youssouf ?",
+     "choix": [
+      "Il refuse de partager une récolte",
+      "Il veut devenir marchand",
+      "Ils pensent que leur père le préfère"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Ils se comparent à Youssouf et à son frère en 12:8."
+    },
+    "en": {
+     "question": "Why do the brothers resent Yusuf?",
+     "choix": [
+      "He refuses to share a harvest",
+      "He wants to become a merchant",
+      "They think their father prefers him"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "They compare themselves to Yusuf and his brother in 12:8."
+    },
+    "ar": {
+     "question": "لماذا يحمل الإخوة الحقد على يوسف عليه السلام؟",
+     "choix": [
+      "يرفض أن يتقاسم محصولًا",
+      "يريد أن يصبح تاجرًا",
+      "يظنّون أن أباهم يفضّله عليهم"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يقارنون أنفسهم بيوسف وأخيه في الآية 8 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:7-10",
+     "sourate": 12,
+     "versets": "7-10",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/7-10",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-02-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que propose l’un des frères pour éviter de le tuer ?",
+     "choix": [
+      "Le laisser dans un puits",
+      "Le conduire au roi",
+      "L’envoyer à l’école"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Le puits est proposé au verset 12:10."
+    },
+    "en": {
+     "question": "What does one of the brothers suggest to avoid killing him?",
+     "choix": [
+      "Leaving him in a well",
+      "Taking him to the king",
+      "Sending him to school"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The well is suggested in verse 12:10."
+    },
+    "ar": {
+     "question": "ماذا يقترح أحد الإخوة لتجنّب قتله؟",
+     "choix": [
+      "تركه في بئر",
+      "أخذه إلى الملك",
+      "إرساله إلى المدرسة"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يُقترح البئر في الآية 10 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:7-10",
+     "sourate": 12,
+     "versets": "7-10",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/7-10",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Comment demander plus d’attention sans accuser ni blesser son frère ou sa sœur ?",
+  "indices": [
+   {
+    "terme": "Jalousie",
+    "explication": "Tristesse ou colère ressentie devant l’attention ou le bien reçu par quelqu’un d’autre."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "wind",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Repère les deux projets évoqués par les frères. Le second est-il juste sous prétexte qu’il est moins grave ?"
+ },
+ "en": {
+  "titre": "Yusuf — The brothers' jealousy",
+  "reference_pedagogique": "Sourate Yûsuf 12:7-10",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the dream, the surah shows us what happens between Yusuf's brothers. They say their father loves Yusuf and his brother more than them, even though they are a large group. The text presents their sense of injustice as the starting point of a very dangerous decision. Instead of speaking honestly with their father, they begin to think about sending Yusuf away.\n\nOne suggestion even mentions killing him or abandoning him in a faraway country. Another brother intervenes: he asks them not to kill Yusuf and suggests throwing him to the bottom of a well so that travellers can pick him up. This advice avoids the first murderous proposal, but it remains a terrible injustice against their brother. We must not confuse “less serious” with “fair”.\n\nIn this passage, the reader now knows something Yusuf does not yet know: part of his own family is planning his disappearance. This difference between what the reader knows and what the character knows gives the story real tension. But this is not a mission in which the child should imitate the brothers; it is a moment to observe how an unmastered emotion can lead to a wrong.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf's brothers feel less loved than he and his brother. This jealousy grows. Some consider making Yusuf disappear in order to have all of their father's attention.",
+    "questions": [
+     "Why do the brothers resent Yusuf?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf's brothers feel less loved than he and his brother. This jealousy grows. Some consider making Yusuf disappear in order to have all of their father's attention.\n\nThey discuss a very serious plan. One of them finally suggests not killing him, but leaving him in a well, hoping a group of travellers will find him there.\n\nYusuf has done nothing to deserve this. The others' jealousy will nevertheless upend his childhood. And their plan is still only at the beginning.",
+    "questions": [
+     "Why do the brothers resent Yusuf?",
+     "What does one of the brothers suggest to avoid killing him?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the dream, the surah shows us what happens between Yusuf's brothers. They say their father loves Yusuf and his brother more than them, even though they are a large group. The text presents their sense of injustice as the starting point of a very dangerous decision. Instead of speaking honestly with their father, they begin to think about sending Yusuf away.\n\nOne suggestion even mentions killing him or abandoning him in a faraway country. Another brother intervenes: he asks them not to kill Yusuf and suggests throwing him to the bottom of a well so that travellers can pick him up. This advice avoids the first murderous proposal, but it remains a terrible injustice against their brother. We must not confuse “less serious” with “fair”.\n\nIn this passage, the reader now knows something Yusuf does not yet know: part of his own family is planning his disappearance. This difference between what the reader knows and what the character knows gives the story real tension. But this is not a mission in which the child should imitate the brothers; it is a moment to observe how an unmastered emotion can lead to a wrong.",
+    "questions": [
+     "Why do the brothers resent Yusuf?",
+     "What does one of the brothers suggest to avoid killing him?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the dream, the surah shows us what happens between Yusuf's brothers. They say their father loves Yusuf and his brother more than them, even though they are a large group. The text presents their sense of injustice as the starting point of a very dangerous decision. Instead of speaking honestly with their father, they begin to think about sending Yusuf away.\n\nOne suggestion even mentions killing him or abandoning him in a faraway country. Another brother intervenes: he asks them not to kill Yusuf and suggests throwing him to the bottom of a well so that travellers can pick him up. This advice avoids the first murderous proposal, but it remains a terrible injustice against their brother. We must not confuse “less serious” with “fair”.\n\nIn this passage, the reader now knows something Yusuf does not yet know: part of his own family is planning his disappearance. This difference between what the reader knows and what the character knows gives the story real tension. But this is not a mission in which the child should imitate the brothers; it is a moment to observe how an unmastered emotion can lead to a wrong.",
+    "questions": [
+     "Why do the brothers resent Yusuf?",
+     "What does one of the brothers suggest to avoid killing him?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "How can you ask for more attention without accusing or hurting your brother or sister?",
+  "indices": [
+   {
+    "terme": "Jealousy",
+    "explication": "Sadness or anger felt at the attention or good received by someone else."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Pick out the two plans mentioned by the brothers. Is the second one fair just because it is less serious?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — غيرة الإخوة",
+  "reference_pedagogique": "Sourate يوسف 12:7-10",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] بعد الحلم، تُظهر لنا السورة ما جرى بين إخوة يوسف عليه السلام. فهم يقولون إن أباهم يحبّ يوسف وأخاه أكثر منهم، مع أنهم جماعة كثيرة. ويعرض النص شعورهم بالظلم بوصفه نقطة انطلاق قرار شديد الخطورة. فبدلًا من أن يتحدثوا إلى أبيهم بصدق، بدؤوا يفكّرون في إبعاد يوسف.\n\nوقد يذكر أحد الاقتراحات قتله أو تركه في أرض بعيدة. ثم يتدخّل أخ آخر: يطلب منهم ألّا يقتلوا يوسف ويقترح أن يُلقوه في قعر بئر ليلتقطه بعض المسافرين. يتجنّب هذا الرأي الاقتراح القاتل الأول، لكنه يبقى ظلمًا فظيعًا في حق أخيهم. فلا ينبغي أن نخلط بين «أقل خطورة» و«عادل».\n\nفي هذا المقطع، يعرف القارئ الآن شيئًا لا يعرفه يوسف بعد: أن جزءًا من عائلته نفسها يدبّر اختفاءه. وهذا الفرق بين ما يعرفه القارئ وما تعرفه الشخصية يمنح القصة توتّرًا حقيقيًا. لكن هذه ليست مهمة يُطلب فيها من الطفل أن يقلّد الإخوة؛ بل هي لحظة نلاحظ فيها كيف يمكن لانفعالٍ غير مضبوط أن يقود إلى خطأ.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يشعر إخوة يوسف عليه السلام بأنهم أقل حبًّا من يوسف وأخيه. وتكبر هذه الغيرة. فيفكّر بعضهم في إبعاد يوسف ليحظوا باهتمام أبيهم كله.",
+    "questions": [
+     "لماذا يحمل الإخوة الحقد على يوسف عليه السلام؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يشعر إخوة يوسف عليه السلام بأنهم أقل حبًّا من يوسف وأخيه. وتكبر هذه الغيرة. فيفكّر بعضهم في إبعاد يوسف ليحظوا باهتمام أبيهم كله.\n\nيتشاورون في أمر خطير جدًّا. وفي النهاية يقترح أحدهم ألّا يقتلوه، بل أن يتركوه في بئر، على أمل أن تجده جماعة من المسافرين.\n\nلم يفعل يوسف عليه السلام شيئًا يستحق هذا. ومع ذلك ستقلب غيرة الآخرين طفولته رأسًا على عقب. وخطتهم ما زالت في بدايتها.",
+    "questions": [
+     "لماذا يحمل الإخوة الحقد على يوسف عليه السلام؟",
+     "ماذا يقترح أحد الإخوة لتجنّب قتله؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد الحلم، تُظهر لنا السورة ما جرى بين إخوة يوسف عليه السلام. فهم يقولون إن أباهم يحبّ يوسف وأخاه أكثر منهم، مع أنهم جماعة كثيرة. ويعرض النص شعورهم بالظلم بوصفه نقطة انطلاق قرار شديد الخطورة. فبدلًا من أن يتحدثوا إلى أبيهم بصدق، بدؤوا يفكّرون في إبعاد يوسف.\n\nوقد يذكر أحد الاقتراحات قتله أو تركه في أرض بعيدة. ثم يتدخّل أخ آخر: يطلب منهم ألّا يقتلوا يوسف ويقترح أن يُلقوه في قعر بئر ليلتقطه بعض المسافرين. يتجنّب هذا الرأي الاقتراح القاتل الأول، لكنه يبقى ظلمًا فظيعًا في حق أخيهم. فلا ينبغي أن نخلط بين «أقل خطورة» و«عادل».\n\nفي هذا المقطع، يعرف القارئ الآن شيئًا لا يعرفه يوسف بعد: أن جزءًا من عائلته نفسها يدبّر اختفاءه. وهذا الفرق بين ما يعرفه القارئ وما تعرفه الشخصية يمنح القصة توتّرًا حقيقيًا. لكن هذه ليست مهمة يُطلب فيها من الطفل أن يقلّد الإخوة؛ بل هي لحظة نلاحظ فيها كيف يمكن لانفعالٍ غير مضبوط أن يقود إلى خطأ.",
+    "questions": [
+     "لماذا يحمل الإخوة الحقد على يوسف عليه السلام؟",
+     "ماذا يقترح أحد الإخوة لتجنّب قتله؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد الحلم، تُظهر لنا السورة ما جرى بين إخوة يوسف عليه السلام. فهم يقولون إن أباهم يحبّ يوسف وأخاه أكثر منهم، مع أنهم جماعة كثيرة. ويعرض النص شعورهم بالظلم بوصفه نقطة انطلاق قرار شديد الخطورة. فبدلًا من أن يتحدثوا إلى أبيهم بصدق، بدؤوا يفكّرون في إبعاد يوسف.\n\nوقد يذكر أحد الاقتراحات قتله أو تركه في أرض بعيدة. ثم يتدخّل أخ آخر: يطلب منهم ألّا يقتلوا يوسف ويقترح أن يُلقوه في قعر بئر ليلتقطه بعض المسافرين. يتجنّب هذا الرأي الاقتراح القاتل الأول، لكنه يبقى ظلمًا فظيعًا في حق أخيهم. فلا ينبغي أن نخلط بين «أقل خطورة» و«عادل».\n\nفي هذا المقطع، يعرف القارئ الآن شيئًا لا يعرفه يوسف بعد: أن جزءًا من عائلته نفسها يدبّر اختفاءه. وهذا الفرق بين ما يعرفه القارئ وما تعرفه الشخصية يمنح القصة توتّرًا حقيقيًا. لكن هذه ليست مهمة يُطلب فيها من الطفل أن يقلّد الإخوة؛ بل هي لحظة نلاحظ فيها كيف يمكن لانفعالٍ غير مضبوط أن يقود إلى خطأ.",
+    "questions": [
+     "لماذا يحمل الإخوة الحقد على يوسف عليه السلام؟",
+     "ماذا يقترح أحد الإخوة لتجنّب قتله؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "كيف تطلب مزيدًا من الاهتمام دون أن تتّهم أخاك أو أختك أو تؤذيهما؟",
+  "indices": [
+   {
+    "terme": "غيرة",
+    "explication": "حزن أو غضب يُشعر به أمام ما ينالُه شخصٌ آخر من اهتمام أو خير."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "استخرج الخطتين اللتين ذكرهما الإخوة. هل الثانية عادلة لمجرد أنها أقل خطورة؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:7-10",
+  "sourate": 12,
+  "versets": "7-10",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/7-10",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

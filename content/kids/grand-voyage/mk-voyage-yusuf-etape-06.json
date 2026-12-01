@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-06",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 6,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Le choix difficile et la prison",
+  "reference_pedagogique": "Sourate Yûsuf 12:30-35",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] L’affaire ne reste pas limitée à la maison. Des femmes de la ville parlent de la tentative de séduction de Youssouf par la femme de l’homme qui l’héberge. En apprenant leurs propos, celle-ci les invite et prépare un repas. Lorsque Youssouf paraît devant elles, elles sont tellement frappées par son apparence que le récit rapporte un incident avec les couteaux qu’elles tenaient. Le récit est sobrement résumé ici pour éviter toute image choquante.\n\nLa femme admet alors qu’elle avait tenté de séduire Youssouf, mais elle maintient sa pression : s’il ne cède pas, il sera emprisonné. Youssouf se tourne vers Allah, préfère la prison à la conduite qu’on veut lui imposer et demande d’être protégé contre les ruses qui l’entourent. Sa décision ne signifie pas que la prison serait un bien : elle montre combien il refuse un acte interdit malgré une forte contrainte.\n\nLa sourate indique qu’après avoir vu les signes de son innocence, des responsables décident pourtant de l’emprisonner pour un temps. C’est une nouvelle injustice. Souviens-toi du jeune enfant abandonné dans un puits, puis vendu, maintenant enfermé en prison malgré son refus de mal agir. Le récit ne se contente pas de dire que « tout ira bien tout de suite ». Il suit une patience difficile, dans laquelle la vérité finira par trouver une voie.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans la ville, on commence à parler de Youssouf et de la femme de la maison. Celle-ci invite plusieurs femmes. Elles sont très surprises lorsqu’elles le voient et l’incident devient public.",
+    "questions": [
+     "Quel choix fait Youssouf face aux pressions ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans la ville, on commence à parler de Youssouf et de la femme de la maison. Celle-ci invite plusieurs femmes. Elles sont très surprises lorsqu’elles le voient et l’incident devient public.\n\nLa femme reconnaît qu’elle a essayé de le séduire, mais elle le menace aussi de prison s’il refuse. Youssouf demande à Allah de le protéger de cette pression. Il préfère subir la prison plutôt que céder au mal.\n\nMalgré des signes montrant son innocence, des responsables décident de l’emprisonner pour un temps. Ce n’est pas la fin : c’est là que va commencer un nouvel épisode décisif.",
+    "questions": [
+     "Quel choix fait Youssouf face aux pressions ?",
+     "Pourquoi son emprisonnement est-il une injustice dans le récit ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] L’affaire ne reste pas limitée à la maison. Des femmes de la ville parlent de la tentative de séduction de Youssouf par la femme de l’homme qui l’héberge. En apprenant leurs propos, celle-ci les invite et prépare un repas. Lorsque Youssouf paraît devant elles, elles sont tellement frappées par son apparence que le récit rapporte un incident avec les couteaux qu’elles tenaient. Le récit est sobrement résumé ici pour éviter toute image choquante.\n\nLa femme admet alors qu’elle avait tenté de séduire Youssouf, mais elle maintient sa pression : s’il ne cède pas, il sera emprisonné. Youssouf se tourne vers Allah, préfère la prison à la conduite qu’on veut lui imposer et demande d’être protégé contre les ruses qui l’entourent. Sa décision ne signifie pas que la prison serait un bien : elle montre combien il refuse un acte interdit malgré une forte contrainte.\n\nLa sourate indique qu’après avoir vu les signes de son innocence, des responsables décident pourtant de l’emprisonner pour un temps. C’est une nouvelle injustice. Souviens-toi du jeune enfant abandonné dans un puits, puis vendu, maintenant enfermé en prison malgré son refus de mal agir. Le récit ne se contente pas de dire que « tout ira bien tout de suite ». Il suit une patience difficile, dans laquelle la vérité finira par trouver une voie.",
+    "questions": [
+     "Quel choix fait Youssouf face aux pressions ?",
+     "Pourquoi son emprisonnement est-il une injustice dans le récit ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] L’affaire ne reste pas limitée à la maison. Des femmes de la ville parlent de la tentative de séduction de Youssouf par la femme de l’homme qui l’héberge. En apprenant leurs propos, celle-ci les invite et prépare un repas. Lorsque Youssouf paraît devant elles, elles sont tellement frappées par son apparence que le récit rapporte un incident avec les couteaux qu’elles tenaient. Le récit est sobrement résumé ici pour éviter toute image choquante.\n\nLa femme admet alors qu’elle avait tenté de séduire Youssouf, mais elle maintient sa pression : s’il ne cède pas, il sera emprisonné. Youssouf se tourne vers Allah, préfère la prison à la conduite qu’on veut lui imposer et demande d’être protégé contre les ruses qui l’entourent. Sa décision ne signifie pas que la prison serait un bien : elle montre combien il refuse un acte interdit malgré une forte contrainte.\n\nLa sourate indique qu’après avoir vu les signes de son innocence, des responsables décident pourtant de l’emprisonner pour un temps. C’est une nouvelle injustice. Souviens-toi du jeune enfant abandonné dans un puits, puis vendu, maintenant enfermé en prison malgré son refus de mal agir. Le récit ne se contente pas de dire que « tout ira bien tout de suite ». Il suit une patience difficile, dans laquelle la vérité finira par trouver une voie.",
+    "questions": [
+     "Quel choix fait Youssouf face aux pressions ?",
+     "Pourquoi son emprisonnement est-il une injustice dans le récit ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-06-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quel choix fait Youssouf face aux pressions ?",
+     "choix": [
+      "Il demande l’aide d’Allah et refuse de céder",
+      "Il décide de tromper le roi",
+      "Il s’enfuit par la mer"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Youssouf demande la protection d’Allah et préfère la prison à la faute en 12:33."
+    },
+    "en": {
+     "question": "What choice does Yusuf make in the face of pressure?",
+     "choix": [
+      "He asks for Allah's help and refuses to give in",
+      "He decides to deceive the king",
+      "He flees by sea"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Yusuf asks for Allah's protection and prefers prison to wrongdoing in 12:33."
+    },
+    "ar": {
+     "question": "أي خيار يتخذه يوسف عليه السلام أمام الضغوط؟",
+     "choix": [
+      "يطلب عون الله ويرفض أن يستسلم",
+      "يقرّر أن يخدع الملك",
+      "يفرّ عبر البحر"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يطلب يوسف عليه السلام حماية الله ويفضّل السجن على المعصية في الآية 33 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:30-35",
+     "sourate": 12,
+     "versets": "30-35",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/30-35",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-06-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Pourquoi son emprisonnement est-il une injustice dans le récit ?",
+     "choix": [
+      "Il a demandé à devenir soldat",
+      "Les preuves de son innocence ont été vues",
+      "Il a perdu un concours"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Le verset 12:35 précise qu’ils avaient vu les signes avant de décider de l’enfermer."
+    },
+    "en": {
+     "question": "Why is his imprisonment an injustice in the account?",
+     "choix": [
+      "He asked to become a soldier",
+      "The proofs of his innocence were seen",
+      "He lost a competition"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Verse 12:35 specifies that they had seen the signs before deciding to imprison him."
+    },
+    "ar": {
+     "question": "لماذا يُعدّ سجنه ظلمًا في القصة؟",
+     "choix": [
+      "طلب أن يصبح جنديًّا",
+      "رُئيت دلائل براءته",
+      "خسر مسابقة"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "تبيّن الآية 35 من سورة يوسف أنهم رأوا الآيات قبل أن يقرّروا سجنه."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:30-35",
+     "sourate": 12,
+     "versets": "30-35",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/30-35",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Comment aider une personne accusée injustement, sans la laisser seule face au danger ?",
+  "indices": [
+   {
+    "terme": "Injustice",
+    "explication": "Situation dans laquelle une personne subit un traitement qui ne respecte pas ses droits."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "prison",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Pourquoi Youssouf se retrouve-t-il en prison alors que les signes de son innocence avaient été vus ?"
+ },
+ "en": {
+  "titre": "Yusuf — The hard choice and prison",
+  "reference_pedagogique": "Sourate Yûsuf 12:30-35",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The affair does not stay limited to the house. Women of the city talk about the attempt to seduce Yusuf by the wife of the man who hosts him. On learning of their talk, she invites them and prepares a meal. When Yusuf appears before them, they are so struck by his appearance that the account reports an incident with the knives they were holding. The account is summarised soberly here to avoid any shocking image.\n\nThe woman then admits that she had tried to seduce Yusuf, but she keeps up her pressure: if he does not give in, he will be imprisoned. Yusuf turns to Allah, prefers prison to the conduct they want to impose on him and asks to be protected from the schemes around him. His decision does not mean that prison would be a good thing: it shows how much he refuses a forbidden act despite strong pressure.\n\nThe surah says that after seeing the signs of his innocence, those in charge nevertheless decide to imprison him for a time. This is a new injustice. Remember the young child abandoned in a well, then sold, now locked in prison despite his refusal to do wrong. The account is not content to say that “everything will be fine right away”. It follows a difficult patience, in which the truth will eventually find a way.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In the city, people begin to talk about Yusuf and the woman of the house. She invites several women. They are very surprised when they see him, and the incident becomes public.",
+    "questions": [
+     "What choice does Yusuf make in the face of pressure?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In the city, people begin to talk about Yusuf and the woman of the house. She invites several women. They are very surprised when they see him, and the incident becomes public.\n\nThe woman admits that she tried to seduce him, but she also threatens him with prison if he refuses. Yusuf asks Allah to protect him from this pressure. He prefers to endure prison rather than give in to evil.\n\nDespite signs showing his innocence, those in charge decide to imprison him for a time. This is not the end: this is where a new decisive episode will begin.",
+    "questions": [
+     "What choice does Yusuf make in the face of pressure?",
+     "Why is his imprisonment an injustice in the account?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The affair does not stay limited to the house. Women of the city talk about the attempt to seduce Yusuf by the wife of the man who hosts him. On learning of their talk, she invites them and prepares a meal. When Yusuf appears before them, they are so struck by his appearance that the account reports an incident with the knives they were holding. The account is summarised soberly here to avoid any shocking image.\n\nThe woman then admits that she had tried to seduce Yusuf, but she keeps up her pressure: if he does not give in, he will be imprisoned. Yusuf turns to Allah, prefers prison to the conduct they want to impose on him and asks to be protected from the schemes around him. His decision does not mean that prison would be a good thing: it shows how much he refuses a forbidden act despite strong pressure.\n\nThe surah says that after seeing the signs of his innocence, those in charge nevertheless decide to imprison him for a time. This is a new injustice. Remember the young child abandoned in a well, then sold, now locked in prison despite his refusal to do wrong. The account is not content to say that “everything will be fine right away”. It follows a difficult patience, in which the truth will eventually find a way.",
+    "questions": [
+     "What choice does Yusuf make in the face of pressure?",
+     "Why is his imprisonment an injustice in the account?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The affair does not stay limited to the house. Women of the city talk about the attempt to seduce Yusuf by the wife of the man who hosts him. On learning of their talk, she invites them and prepares a meal. When Yusuf appears before them, they are so struck by his appearance that the account reports an incident with the knives they were holding. The account is summarised soberly here to avoid any shocking image.\n\nThe woman then admits that she had tried to seduce Yusuf, but she keeps up her pressure: if he does not give in, he will be imprisoned. Yusuf turns to Allah, prefers prison to the conduct they want to impose on him and asks to be protected from the schemes around him. His decision does not mean that prison would be a good thing: it shows how much he refuses a forbidden act despite strong pressure.\n\nThe surah says that after seeing the signs of his innocence, those in charge nevertheless decide to imprison him for a time. This is a new injustice. Remember the young child abandoned in a well, then sold, now locked in prison despite his refusal to do wrong. The account is not content to say that “everything will be fine right away”. It follows a difficult patience, in which the truth will eventually find a way.",
+    "questions": [
+     "What choice does Yusuf make in the face of pressure?",
+     "Why is his imprisonment an injustice in the account?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "How can you help a person who is unjustly accused, without leaving them alone in the face of danger?",
+  "indices": [
+   {
+    "terme": "Injustice",
+    "explication": "A situation in which a person is treated in a way that does not respect their rights."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Why does Yusuf end up in prison even though the signs of his innocence had been seen?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — الاختيار الصعب والسجن",
+  "reference_pedagogique": "Sourate يوسف 12:30-35",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] لا يبقى الأمر محصورًا في البيت. فنساء المدينة يتحدثن عن محاولة امرأة الرجل الذي يستضيف يوسف عليه السلام أن تفتنه. فلما بلغها كلامهنّ دعتهنّ وأعدّت لهنّ مأدبة. وعندما ظهر يوسف أمامهنّ دُهشن من هيئته إلى حدّ أن القصة تذكر حادثة مع السكاكين التي كنّ يحملنها. وتُلخَّص القصة هنا بوقار لتجنّب أي صورة مفزعة.\n\nتعترف المرأة حينئذ بأنها حاولت أن تفتن يوسف عليه السلام، لكنها تواصل ضغطها: فإن لم يستجب فسيُسجن. فيتوجّه يوسف إلى الله، ويفضّل السجن على السلوك الذي يريدون فرضه عليه، ويسأل أن يُحفظ من الكيد المحيط به. ولا يعني قراره أن السجن أمرٌ حسن، بل يُظهر مدى رفضه لفعلٍ محرَّم رغم الضغط الشديد.\n\nتذكر السورة أنه بعد أن رأى المسؤولون دلائل براءته قرّروا مع ذلك أن يسجنوه إلى حين. وهذا ظلم جديد. تذكّر الطفل الصغير الذي أُلقي في البئر، ثم بيع، وهو الآن محبوس في السجن رغم رفضه فعل الشر. ولا تكتفي القصة بالقول إن «كل شيء سيكون على ما يرام حالًا». بل تتتبّع صبرًا صعبًا، ستجد الحقيقة فيه سبيلها في النهاية.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في المدينة بدأ الناس يتحدثون عن يوسف عليه السلام وعن امرأة البيت. فدعت عدّة نساء، فاندهشن كثيرًا حين رأينه، وصار الأمر معروفًا للجميع.",
+    "questions": [
+     "أي خيار يتخذه يوسف عليه السلام أمام الضغوط؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في المدينة بدأ الناس يتحدثون عن يوسف عليه السلام وعن امرأة البيت. فدعت عدّة نساء، فاندهشن كثيرًا حين رأينه، وصار الأمر معروفًا للجميع.\n\nتعترف المرأة بأنها حاولت أن تفتنه، لكنها تهدّده أيضًا بالسجن إن رفض. فيسأل يوسف عليه السلام الله أن يحميه من هذا الضغط. ويفضّل أن يتحمّل السجن على أن يستسلم للشر.\n\nرغم دلائل براءته، يقرّر المسؤولون سجنه إلى حين. وهذه ليست النهاية: ففي ذلك يبدأ فصل حاسم جديد.",
+    "questions": [
+     "أي خيار يتخذه يوسف عليه السلام أمام الضغوط؟",
+     "لماذا يُعدّ سجنه ظلمًا في القصة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لا يبقى الأمر محصورًا في البيت. فنساء المدينة يتحدثن عن محاولة امرأة الرجل الذي يستضيف يوسف عليه السلام أن تفتنه. فلما بلغها كلامهنّ دعتهنّ وأعدّت لهنّ مأدبة. وعندما ظهر يوسف أمامهنّ دُهشن من هيئته إلى حدّ أن القصة تذكر حادثة مع السكاكين التي كنّ يحملنها. وتُلخَّص القصة هنا بوقار لتجنّب أي صورة مفزعة.\n\nتعترف المرأة حينئذ بأنها حاولت أن تفتن يوسف عليه السلام، لكنها تواصل ضغطها: فإن لم يستجب فسيُسجن. فيتوجّه يوسف إلى الله، ويفضّل السجن على السلوك الذي يريدون فرضه عليه، ويسأل أن يُحفظ من الكيد المحيط به. ولا يعني قراره أن السجن أمرٌ حسن، بل يُظهر مدى رفضه لفعلٍ محرَّم رغم الضغط الشديد.\n\nتذكر السورة أنه بعد أن رأى المسؤولون دلائل براءته قرّروا مع ذلك أن يسجنوه إلى حين. وهذا ظلم جديد. تذكّر الطفل الصغير الذي أُلقي في البئر، ثم بيع، وهو الآن محبوس في السجن رغم رفضه فعل الشر. ولا تكتفي القصة بالقول إن «كل شيء سيكون على ما يرام حالًا». بل تتتبّع صبرًا صعبًا، ستجد الحقيقة فيه سبيلها في النهاية.",
+    "questions": [
+     "أي خيار يتخذه يوسف عليه السلام أمام الضغوط؟",
+     "لماذا يُعدّ سجنه ظلمًا في القصة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لا يبقى الأمر محصورًا في البيت. فنساء المدينة يتحدثن عن محاولة امرأة الرجل الذي يستضيف يوسف عليه السلام أن تفتنه. فلما بلغها كلامهنّ دعتهنّ وأعدّت لهنّ مأدبة. وعندما ظهر يوسف أمامهنّ دُهشن من هيئته إلى حدّ أن القصة تذكر حادثة مع السكاكين التي كنّ يحملنها. وتُلخَّص القصة هنا بوقار لتجنّب أي صورة مفزعة.\n\nتعترف المرأة حينئذ بأنها حاولت أن تفتن يوسف عليه السلام، لكنها تواصل ضغطها: فإن لم يستجب فسيُسجن. فيتوجّه يوسف إلى الله، ويفضّل السجن على السلوك الذي يريدون فرضه عليه، ويسأل أن يُحفظ من الكيد المحيط به. ولا يعني قراره أن السجن أمرٌ حسن، بل يُظهر مدى رفضه لفعلٍ محرَّم رغم الضغط الشديد.\n\nتذكر السورة أنه بعد أن رأى المسؤولون دلائل براءته قرّروا مع ذلك أن يسجنوه إلى حين. وهذا ظلم جديد. تذكّر الطفل الصغير الذي أُلقي في البئر، ثم بيع، وهو الآن محبوس في السجن رغم رفضه فعل الشر. ولا تكتفي القصة بالقول إن «كل شيء سيكون على ما يرام حالًا». بل تتتبّع صبرًا صعبًا، ستجد الحقيقة فيه سبيلها في النهاية.",
+    "questions": [
+     "أي خيار يتخذه يوسف عليه السلام أمام الضغوط؟",
+     "لماذا يُعدّ سجنه ظلمًا في القصة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "كيف تساعد شخصًا اتُّهم ظلمًا دون أن تتركه وحيدًا أمام الخطر؟",
+  "indices": [
+   {
+    "terme": "ظلم",
+    "explication": "موقف يُعامَل فيه شخص معاملة لا تحترم حقوقه."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "لماذا ينتهي يوسف عليه السلام في السجن رغم أن دلائل براءته قد رُئيت؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:30-35",
+  "sourate": 12,
+  "versets": "30-35",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/30-35",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

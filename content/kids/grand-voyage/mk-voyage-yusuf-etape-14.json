@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-14",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 14,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Les retrouvailles et le sens du rêve",
+  "reference_pedagogique": "Sourate Yûsuf 12:99-111",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les membres de la famille arrivent enfin auprès de Youssouf en Égypte. Il accueille ses parents et leur donne une place d’honneur. La sourate raconte ensuite une scène de profond respect familial, dont elle relie explicitement le sens au rêve ancien. Les circonstances exactes de chaque déplacement ne sont pas détaillées, mais le moment est clair : le père qui avait pleuré son fils le retrouve, et le fils qui avait été arraché à sa famille peut recevoir les siens.\n\nYoussouf s’adresse à son père et explique que son rêve d’autrefois trouve maintenant son accomplissement. Souviens-toi de l’acte 1 : onze étoiles, le Soleil et la Lune. Ce n’était pas un détail décoratif placé au début. Le rêve annonçait un sens que le lecteur ne pouvait pas encore voir. Youssouf rappelle aussi la bonté d’Allah envers lui, notamment lorsqu’il fut délivré de prison et lorsque sa famille fut réunie après les tensions semées par le diable.\n\nLa sourate termine le récit en nous montrant Youssouf reconnaissant envers Allah, puis elle invite le lecteur à réfléchir aux enseignements des histoires révélées. La dernière leçon ne consiste donc pas à prétendre que les épreuves seraient légères. Elles ont été graves : jalousie, puits, vente, accusation, prison, séparation. Le dénouement réunit les fils du récit : la vérité s’est manifestée, les réserves ont permis d’aider des populations, les frères ont reconnu leur faute et la famille s’est retrouvée.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Yaʿqoub et les siens arrivent enfin auprès de Youssouf en Égypte. Après tant d’années, père et fils sont réunis. Youssouf accueille ses parents avec honneur et les installe près de lui.",
+    "questions": [
+     "Quel événement clôt la longue séparation ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Yaʿqoub et les siens arrivent enfin auprès de Youssouf en Égypte. Après tant d’années, père et fils sont réunis. Youssouf accueille ses parents avec honneur et les installe près de lui.\n\nAlors se réalise le sens du rêve de l’enfance : sa famille lui témoigne un profond respect. Youssouf rappelle à son père le rêve des onze étoiles, du Soleil et de la Lune. Le récit est revenu à son point de départ.\n\nYoussouf remercie Allah pour les bienfaits reçus, malgré le puits, la prison et les années de séparation. Toute l’histoire montre combien la vérité, la patience, la responsabilité et le pardon ont traversé son voyage.",
+    "questions": [
+     "Quel événement clôt la longue séparation ?",
+     "À quel épisode du début les retrouvailles sont-elles reliées ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les membres de la famille arrivent enfin auprès de Youssouf en Égypte. Il accueille ses parents et leur donne une place d’honneur. La sourate raconte ensuite une scène de profond respect familial, dont elle relie explicitement le sens au rêve ancien. Les circonstances exactes de chaque déplacement ne sont pas détaillées, mais le moment est clair : le père qui avait pleuré son fils le retrouve, et le fils qui avait été arraché à sa famille peut recevoir les siens.\n\nYoussouf s’adresse à son père et explique que son rêve d’autrefois trouve maintenant son accomplissement. Souviens-toi de l’acte 1 : onze étoiles, le Soleil et la Lune. Ce n’était pas un détail décoratif placé au début. Le rêve annonçait un sens que le lecteur ne pouvait pas encore voir. Youssouf rappelle aussi la bonté d’Allah envers lui, notamment lorsqu’il fut délivré de prison et lorsque sa famille fut réunie après les tensions semées par le diable.\n\nLa sourate termine le récit en nous montrant Youssouf reconnaissant envers Allah, puis elle invite le lecteur à réfléchir aux enseignements des histoires révélées. La dernière leçon ne consiste donc pas à prétendre que les épreuves seraient légères. Elles ont été graves : jalousie, puits, vente, accusation, prison, séparation. Le dénouement réunit les fils du récit : la vérité s’est manifestée, les réserves ont permis d’aider des populations, les frères ont reconnu leur faute et la famille s’est retrouvée.",
+    "questions": [
+     "Quel événement clôt la longue séparation ?",
+     "À quel épisode du début les retrouvailles sont-elles reliées ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les membres de la famille arrivent enfin auprès de Youssouf en Égypte. Il accueille ses parents et leur donne une place d’honneur. La sourate raconte ensuite une scène de profond respect familial, dont elle relie explicitement le sens au rêve ancien. Les circonstances exactes de chaque déplacement ne sont pas détaillées, mais le moment est clair : le père qui avait pleuré son fils le retrouve, et le fils qui avait été arraché à sa famille peut recevoir les siens.\n\nYoussouf s’adresse à son père et explique que son rêve d’autrefois trouve maintenant son accomplissement. Souviens-toi de l’acte 1 : onze étoiles, le Soleil et la Lune. Ce n’était pas un détail décoratif placé au début. Le rêve annonçait un sens que le lecteur ne pouvait pas encore voir. Youssouf rappelle aussi la bonté d’Allah envers lui, notamment lorsqu’il fut délivré de prison et lorsque sa famille fut réunie après les tensions semées par le diable.\n\nLa sourate termine le récit en nous montrant Youssouf reconnaissant envers Allah, puis elle invite le lecteur à réfléchir aux enseignements des histoires révélées. La dernière leçon ne consiste donc pas à prétendre que les épreuves seraient légères. Elles ont été graves : jalousie, puits, vente, accusation, prison, séparation. Le dénouement réunit les fils du récit : la vérité s’est manifestée, les réserves ont permis d’aider des populations, les frères ont reconnu leur faute et la famille s’est retrouvée.",
+    "questions": [
+     "Quel événement clôt la longue séparation ?",
+     "À quel épisode du début les retrouvailles sont-elles reliées ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-14-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quel événement clôt la longue séparation ?",
+     "choix": [
+      "La construction d’un navire",
+      "Un nouveau départ dans le puits",
+      "Les retrouvailles familiales"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Les derniers versets racontent l’arrivée de la famille auprès de Youssouf."
+    },
+    "en": {
+     "question": "What event closes the long separation?",
+     "choix": [
+      "The building of a ship",
+      "A new start in the well",
+      "The family reunion"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The last verses tell of the family's arrival at Yusuf's side."
+    },
+    "ar": {
+     "question": "أي حدث يُنهي الفراق الطويل؟",
+     "choix": [
+      "بناء سفينة",
+      "بداية جديدة في البئر",
+      "اجتماع شمل العائلة"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تروي الآيات الأخيرة وصول العائلة إلى يوسف عليه السلام."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:99-111",
+     "sourate": 12,
+     "versets": "99-111",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/99-111",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-14-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "À quel épisode du début les retrouvailles sont-elles reliées ?",
+     "choix": [
+      "Au rêve des onze étoiles",
+      "À la vente des provisions",
+      "À un voyage en mer"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Youssouf rappelle son ancien rêve en 12:100."
+    },
+    "en": {
+     "question": "Which episode from the beginning is the reunion linked to?",
+     "choix": [
+      "To the dream of the eleven stars",
+      "At the sale of the provisions",
+      "To a sea voyage"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Yusuf recalls his old dream in 12:100."
+    },
+    "ar": {
+     "question": "بأي حلقة من البداية يرتبط اللقاء؟",
+     "choix": [
+      "إلى حلم الأحد عشر كوكبًا",
+      "عند بيع المؤن",
+      "إلى رحلة بحرية"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يذكّر يوسف عليه السلام برؤياه القديمة في الآية 100 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:99-111",
+     "sourate": 12,
+     "versets": "99-111",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/99-111",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Quelle scène de la vie de Youssouf souhaiterais-tu raconter à une autre personne, en indiquant sa référence ?",
+  "indices": [
+   {
+    "terme": "Dénouement",
+    "explication": "Moment où les événements d’une histoire trouvent leur issue et deviennent plus clairs."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "reunion",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Reprends le rêve de l’acte 1. Pourquoi ne pouvait-on comprendre tout son sens qu’en connaissant les événements suivants ?"
+ },
+ "en": {
+  "titre": "Yusuf — The reunion and the meaning of the dream",
+  "reference_pedagogique": "Sourate Yûsuf 12:99-111",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The family members finally arrive at Yusuf's side in Egypt. He welcomes his parents and gives them a place of honour. The surah then tells of a scene of deep family respect, whose meaning it explicitly links to the old dream. The exact circumstances of each journey are not detailed, but the moment is clear: the father who had wept for his son finds him again, and the son who had been torn from his family can receive his own people.\n\nYusuf speaks to his father and explains that his dream of long ago now finds its fulfilment. Remember act 1: eleven stars, the Sun and the Moon. It was not a decorative detail placed at the beginning. The dream announced a meaning that the reader could not yet see. Yusuf also recalls Allah's kindness to him, notably when he was delivered from prison and when his family was brought together after the tensions sown by the devil.\n\nThe surah ends the account by showing Yusuf grateful to Allah, then invites the reader to reflect on the lessons of the revealed stories. The final lesson is therefore not to pretend that the trials were light. They were serious: jealousy, the well, the sale, the accusation, prison, separation. The resolution brings the threads of the account together: the truth came out, the reserves helped to support people, the brothers acknowledged their fault and the family was reunited.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Ya‘qub and his family finally arrive at Yusuf's side in Egypt. After so many years, father and son are reunited. Yusuf welcomes his parents with honour and settles them near him.",
+    "questions": [
+     "What event closes the long separation?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Ya‘qub and his family finally arrive at Yusuf's side in Egypt. After so many years, father and son are reunited. Yusuf welcomes his parents with honour and settles them near him.\n\nThen the meaning of the childhood dream comes true: his family shows him deep respect. Yusuf reminds his father of the dream of the eleven stars, the Sun and the Moon. The story has come full circle.\n\nYusuf thanks Allah for the blessings received, despite the well, the prison and the years of separation. The whole story shows how much truth, patience, responsibility and forgiveness ran through his journey.",
+    "questions": [
+     "What event closes the long separation?",
+     "Which episode from the beginning is the reunion linked to?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The family members finally arrive at Yusuf's side in Egypt. He welcomes his parents and gives them a place of honour. The surah then tells of a scene of deep family respect, whose meaning it explicitly links to the old dream. The exact circumstances of each journey are not detailed, but the moment is clear: the father who had wept for his son finds him again, and the son who had been torn from his family can receive his own people.\n\nYusuf speaks to his father and explains that his dream of long ago now finds its fulfilment. Remember act 1: eleven stars, the Sun and the Moon. It was not a decorative detail placed at the beginning. The dream announced a meaning that the reader could not yet see. Yusuf also recalls Allah's kindness to him, notably when he was delivered from prison and when his family was brought together after the tensions sown by the devil.\n\nThe surah ends the account by showing Yusuf grateful to Allah, then invites the reader to reflect on the lessons of the revealed stories. The final lesson is therefore not to pretend that the trials were light. They were serious: jealousy, the well, the sale, the accusation, prison, separation. The resolution brings the threads of the account together: the truth came out, the reserves helped to support people, the brothers acknowledged their fault and the family was reunited.",
+    "questions": [
+     "What event closes the long separation?",
+     "Which episode from the beginning is the reunion linked to?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The family members finally arrive at Yusuf's side in Egypt. He welcomes his parents and gives them a place of honour. The surah then tells of a scene of deep family respect, whose meaning it explicitly links to the old dream. The exact circumstances of each journey are not detailed, but the moment is clear: the father who had wept for his son finds him again, and the son who had been torn from his family can receive his own people.\n\nYusuf speaks to his father and explains that his dream of long ago now finds its fulfilment. Remember act 1: eleven stars, the Sun and the Moon. It was not a decorative detail placed at the beginning. The dream announced a meaning that the reader could not yet see. Yusuf also recalls Allah's kindness to him, notably when he was delivered from prison and when his family was brought together after the tensions sown by the devil.\n\nThe surah ends the account by showing Yusuf grateful to Allah, then invites the reader to reflect on the lessons of the revealed stories. The final lesson is therefore not to pretend that the trials were light. They were serious: jealousy, the well, the sale, the accusation, prison, separation. The resolution brings the threads of the account together: the truth came out, the reserves helped to support people, the brothers acknowledged their fault and the family was reunited.",
+    "questions": [
+     "What event closes the long separation?",
+     "Which episode from the beginning is the reunion linked to?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Which scene from Yusuf's life would you like to tell another person, giving its reference?",
+  "indices": [
+   {
+    "terme": "Resolution",
+    "explication": "The moment when the events of a story reach their outcome and become clearer."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Go back to the dream of act 1. Why could its whole meaning only be understood by knowing the events that follow?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — اللقاء ومعنى الرؤيا",
+  "reference_pedagogique": "Sourate يوسف 12:99-111",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تصل العائلة أخيرًا إلى يوسف عليه السلام في مصر. فيستقبل والديه ويُجلسهما مكان الإكرام. ثم تروي السورة مشهدًا من الاحترام العائلي العميق، وتربط معناه صراحةً بالرؤيا القديمة. ولا تُفصَّل الظروف الدقيقة لكل انتقال، لكن اللحظة واضحة: فالأب الذي بكى ابنه يجده من جديد، والابن الذي انتُزع من أسرته يستطيع أن يستقبل أهله.\n\nيخاطب يوسف عليه السلام أباه ويشرح أن رؤياه القديمة تجد الآن تحقّقها. تذكّر المشهد الأول: أحد عشر كوكبًا والشمس والقمر. لم يكن ذلك تفصيلًا زخرفيًّا في البداية. فقد كانت الرؤيا تُنبئ بمعنى لم يكن القارئ يراه بعد. ويذكر يوسف أيضًا لطف الله به، خصوصًا حين أُخرج من السجن وحين جُمع شمل أسرته بعد ما نزغ الشيطان بينهم.\n\nتختم السورة القصة بإظهار يوسف شاكرًا لله، ثم تدعو القارئ إلى التأمل في عِبَر القصص المنزَّلة. فليس الدرس الأخير أن نزعم أن الابتلاءات كانت خفيفة؛ لقد كانت جسيمة: الغيرة والبئر والبيع والاتهام والسجن والفراق. وتجمع الخاتمة خيوط القصة: ظهرت الحقيقة، وساعدت المخزونات في إعانة الناس، واعترف الإخوة بخطئهم، والتأم شمل العائلة.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يصل يعقوب عليه السلام وأهله أخيرًا إلى يوسف في مصر. وبعد سنين طويلة يجتمع الأب والابن. فيستقبل يوسف والديه بإكرام ويُنزلهما قربه.",
+    "questions": [
+     "أي حدث يُنهي الفراق الطويل؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يصل يعقوب عليه السلام وأهله أخيرًا إلى يوسف في مصر. وبعد سنين طويلة يجتمع الأب والابن. فيستقبل يوسف والديه بإكرام ويُنزلهما قربه.\n\nوهنا يتحقّق معنى حلم الطفولة: تُظهر له عائلته احترامًا عميقًا. ويذكّر يوسف عليه السلام أباه بحلم الأحد عشر كوكبًا والشمس والقمر. لقد عادت القصة إلى نقطة بدايتها.\n\nيشكر يوسف عليه السلام الله على النعم التي نالها، رغم البئر والسجن وسنوات الفراق. وتُظهر القصة كلها كم اجتمع في رحلته الصدق والصبر والمسؤولية والعفو.",
+    "questions": [
+     "أي حدث يُنهي الفراق الطويل؟",
+     "بأي حلقة من البداية يرتبط اللقاء؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تصل العائلة أخيرًا إلى يوسف عليه السلام في مصر. فيستقبل والديه ويُجلسهما مكان الإكرام. ثم تروي السورة مشهدًا من الاحترام العائلي العميق، وتربط معناه صراحةً بالرؤيا القديمة. ولا تُفصَّل الظروف الدقيقة لكل انتقال، لكن اللحظة واضحة: فالأب الذي بكى ابنه يجده من جديد، والابن الذي انتُزع من أسرته يستطيع أن يستقبل أهله.\n\nيخاطب يوسف عليه السلام أباه ويشرح أن رؤياه القديمة تجد الآن تحقّقها. تذكّر المشهد الأول: أحد عشر كوكبًا والشمس والقمر. لم يكن ذلك تفصيلًا زخرفيًّا في البداية. فقد كانت الرؤيا تُنبئ بمعنى لم يكن القارئ يراه بعد. ويذكر يوسف أيضًا لطف الله به، خصوصًا حين أُخرج من السجن وحين جُمع شمل أسرته بعد ما نزغ الشيطان بينهم.\n\nتختم السورة القصة بإظهار يوسف شاكرًا لله، ثم تدعو القارئ إلى التأمل في عِبَر القصص المنزَّلة. فليس الدرس الأخير أن نزعم أن الابتلاءات كانت خفيفة؛ لقد كانت جسيمة: الغيرة والبئر والبيع والاتهام والسجن والفراق. وتجمع الخاتمة خيوط القصة: ظهرت الحقيقة، وساعدت المخزونات في إعانة الناس، واعترف الإخوة بخطئهم، والتأم شمل العائلة.",
+    "questions": [
+     "أي حدث يُنهي الفراق الطويل؟",
+     "بأي حلقة من البداية يرتبط اللقاء؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تصل العائلة أخيرًا إلى يوسف عليه السلام في مصر. فيستقبل والديه ويُجلسهما مكان الإكرام. ثم تروي السورة مشهدًا من الاحترام العائلي العميق، وتربط معناه صراحةً بالرؤيا القديمة. ولا تُفصَّل الظروف الدقيقة لكل انتقال، لكن اللحظة واضحة: فالأب الذي بكى ابنه يجده من جديد، والابن الذي انتُزع من أسرته يستطيع أن يستقبل أهله.\n\nيخاطب يوسف عليه السلام أباه ويشرح أن رؤياه القديمة تجد الآن تحقّقها. تذكّر المشهد الأول: أحد عشر كوكبًا والشمس والقمر. لم يكن ذلك تفصيلًا زخرفيًّا في البداية. فقد كانت الرؤيا تُنبئ بمعنى لم يكن القارئ يراه بعد. ويذكر يوسف أيضًا لطف الله به، خصوصًا حين أُخرج من السجن وحين جُمع شمل أسرته بعد ما نزغ الشيطان بينهم.\n\nتختم السورة القصة بإظهار يوسف شاكرًا لله، ثم تدعو القارئ إلى التأمل في عِبَر القصص المنزَّلة. فليس الدرس الأخير أن نزعم أن الابتلاءات كانت خفيفة؛ لقد كانت جسيمة: الغيرة والبئر والبيع والاتهام والسجن والفراق. وتجمع الخاتمة خيوط القصة: ظهرت الحقيقة، وساعدت المخزونات في إعانة الناس، واعترف الإخوة بخطئهم، والتأم شمل العائلة.",
+    "questions": [
+     "أي حدث يُنهي الفراق الطويل؟",
+     "بأي حلقة من البداية يرتبط اللقاء؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "أي مشهد من حياة يوسف عليه السلام تود أن تحكيه لشخص آخر، مع ذكر مرجعه؟",
+  "indices": [
+   {
+    "terme": "الخاتمة",
+    "explication": "اللحظة التي تصل فيها أحداث القصة إلى نهايتها وتصبح أوضح."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "عُد إلى رؤيا المشهد الأول. لماذا لا يمكن فهم معناها كاملًا إلا بمعرفة الأحداث التالية؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:99-111",
+  "sourate": 12,
+  "versets": "99-111",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/99-111",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

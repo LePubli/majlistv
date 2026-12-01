@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-04",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 4,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Les anges obéissent, Iblis refuse",
+  "reference_pedagogique": "Al-Aʿrâf 7:11–18",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La sourate Al-Aʿrâf présente l’ordre adressé aux anges au sujet d’Adam. Les anges se prosternent conformément à l’ordre, tandis qu’Iblis refuse. Interrogé sur ce refus, Iblis exprime un raisonnement orgueilleux : il se considère supérieur en opposant la matière de sa création à celle d’Adam. Le texte ne donne aucune place à une justification de ce comportement.\n\nLa scène est religieusement importante et exige de la retenue visuelle. Nous ne proposons pas de faire cliquer l’enfant pour donner un ordre aux anges ni de lui faire « choisir » le comportement d’Iblis. L’activité consiste à retrouver les attitudes effectivement rapportées et à expliquer pourquoi l’orgueil a pu conduire à la désobéissance.\n\nJeddi ramène ensuite cette leçon à une situation accessible : se comparer aux autres peut conduire au mépris, mais reconnaître qu’on ignore quelque chose ou que l’on a eu tort demande du courage. Cette application morale contemporaine est bien distincte des paroles de la sourate. La prochaine étape se déroule dans le Jardin évoqué par le Coran.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Jeddi te raconte maintenant un événement important. Allah ordonne aux anges de se prosterner devant Adam. Les anges obéissent. Iblis, lui, refuse. Il pense être supérieur à Adam et se laisse guider par son orgueil.",
+    "questions": [
+     "Qui refuse l’ordre rapporté dans ce passage ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Jeddi te raconte maintenant un événement important. Allah ordonne aux anges de se prosterner devant Adam. Les anges obéissent. Iblis, lui, refuse. Il pense être supérieur à Adam et se laisse guider par son orgueil.\n\nLe Coran présente ce refus comme une désobéissance grave. Ce n’est pas une compétition entre Adam et Iblis. C’est une leçon sur l’orgueil : une personne peut se tromper lorsqu’elle se croit meilleure que les autres et refuse de reconnaître la vérité.\n\nNous ne jouons pas le rôle d’Iblis et nous ne rejouons pas cet événement sacré. Jeddi t’invite plutôt à distinguer deux informations : les anges obéissent, Iblis refuse. Tu peux ensuite discuter d’un exemple de la vie quotidienne où il est important de ne pas se croire supérieur aux autres.",
+    "questions": [
+     "Qui refuse l’ordre rapporté dans ce passage ?",
+     "Quelle attitude explique son refus ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La sourate Al-Aʿrâf présente l’ordre adressé aux anges au sujet d’Adam. Les anges se prosternent conformément à l’ordre, tandis qu’Iblis refuse. Interrogé sur ce refus, Iblis exprime un raisonnement orgueilleux : il se considère supérieur en opposant la matière de sa création à celle d’Adam. Le texte ne donne aucune place à une justification de ce comportement.\n\nLa scène est religieusement importante et exige de la retenue visuelle. Nous ne proposons pas de faire cliquer l’enfant pour donner un ordre aux anges ni de lui faire « choisir » le comportement d’Iblis. L’activité consiste à retrouver les attitudes effectivement rapportées et à expliquer pourquoi l’orgueil a pu conduire à la désobéissance.\n\nJeddi ramène ensuite cette leçon à une situation accessible : se comparer aux autres peut conduire au mépris, mais reconnaître qu’on ignore quelque chose ou que l’on a eu tort demande du courage. Cette application morale contemporaine est bien distincte des paroles de la sourate. La prochaine étape se déroule dans le Jardin évoqué par le Coran.",
+    "questions": [
+     "Qui refuse l’ordre rapporté dans ce passage ?",
+     "Quelle attitude explique son refus ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La sourate Al-Aʿrâf présente l’ordre adressé aux anges au sujet d’Adam. Les anges se prosternent conformément à l’ordre, tandis qu’Iblis refuse. Interrogé sur ce refus, Iblis exprime un raisonnement orgueilleux : il se considère supérieur en opposant la matière de sa création à celle d’Adam. Le texte ne donne aucune place à une justification de ce comportement.\n\nLa scène est religieusement importante et exige de la retenue visuelle. Nous ne proposons pas de faire cliquer l’enfant pour donner un ordre aux anges ni de lui faire « choisir » le comportement d’Iblis. L’activité consiste à retrouver les attitudes effectivement rapportées et à expliquer pourquoi l’orgueil a pu conduire à la désobéissance.\n\nJeddi ramène ensuite cette leçon à une situation accessible : se comparer aux autres peut conduire au mépris, mais reconnaître qu’on ignore quelque chose ou que l’on a eu tort demande du courage. Cette application morale contemporaine est bien distincte des paroles de la sourate. La prochaine étape se déroule dans le Jardin évoqué par le Coran.",
+    "questions": [
+     "Qui refuse l’ordre rapporté dans ce passage ?",
+     "Quelle attitude explique son refus ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-04-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Qui refuse l’ordre rapporté dans ce passage ?",
+     "choix": [
+      "Adam",
+      "Iblis",
+      "Les anges ensemble"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Iblis refuse, tandis que les anges obéissent à l’ordre."
+    },
+    "en": {
+     "question": "Who refuses the command reported in this passage?",
+     "choix": [
+      "Adam",
+      "Iblis",
+      "The angels together"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Iblis refuses, while the angels obey the command."
+    },
+    "ar": {
+     "question": "مَن يرفض الأمر المذكور في هذا المقطع؟",
+     "choix": [
+      "آدم",
+      "إبليس",
+      "الملائكة معًا"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يأبى إبليس، بينما تطيع الملائكة الأمر."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:11–18",
+     "sourate": 7,
+     "versets": "11–18",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/11-18",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-04-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle attitude explique son refus ?",
+     "choix": [
+      "L’oubli d’un voyage",
+      "La patience",
+      "L’orgueil"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Le passage met en évidence le sentiment de supériorité d’Iblis."
+    },
+    "en": {
+     "question": "What attitude explains his refusal?",
+     "choix": [
+      "Forgetting a journey",
+      "Patience",
+      "Pride"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The passage highlights Iblis's feeling of superiority."
+    },
+    "ar": {
+     "question": "أي موقف يفسّر رفضه؟",
+     "choix": [
+      "نسيان رحلة",
+      "الصبر",
+      "الكِبر"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يبرز المقطع شعور إبليس بالتفوّق."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:11–18",
+     "sourate": 7,
+     "versets": "11–18",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/11-18",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Iblis est-il présenté comme un ange ? Nous ne l’enseignons pas ainsi : le Coran précise ailleurs qu’Iblis était parmi les djinns (Al-Kahf 18:50). Pourquoi ne joue-t-on pas cette scène ? Parce que l’enfant explore la connaissance du récit, sans agir à la place des personnages sacrés.",
+  "indices": [
+   {
+    "terme": "Les anges",
+    "explication": "Ils exécutent l’ordre rapporté dans le récit."
+   },
+   {
+    "terme": "Iblis",
+    "explication": "Il refuse et se considère supérieur par orgueil."
+   },
+   {
+    "terme": "La leçon",
+    "explication": "Ne pas confondre un rang, une apparence ou une origine avec la véritable valeur d’une personne."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Épisode non représenté directement. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "wind",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, pourquoi Iblis a-t-il refusé ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le Coran rapporte son orgueil. Il s’est estimé supérieur à Adam.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Et les anges ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Ils ont obéi à l’ordre d’Allah. Retenons bien la différence entre les deux attitudes.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Épisode non représenté directement"
+ },
+ "en": {
+  "titre": "Adam — The angels obey, Iblis refuses",
+  "reference_pedagogique": "Al-Aʿrâf 7:11–18",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Surah Al-A‘raf presents the command addressed to the angels about Adam. The angels prostrate in accordance with the command, while Iblis refuses. Asked about this refusal, Iblis gives a proud line of reasoning: he considers himself superior by contrasting the matter of his creation with that of Adam. The text gives no place to any justification of this behaviour.\n\nThe scene is religiously important and requires visual restraint. We do not ask the child to click to give an order to the angels, nor to “choose” Iblis's behaviour. The activity consists of finding the attitudes actually reported and explaining why pride could lead to disobedience.\n\nJeddi then brings this lesson back to an accessible situation: comparing ourselves to others can lead to contempt, but admitting that we do not know something or that we were wrong takes courage. This contemporary moral application is clearly distinct from the words of the surah. The next step takes place in the Garden mentioned in the Quran.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Jeddi now tells you about an important event. Allah commands the angels to prostrate before Adam. The angels obey. Iblis, however, refuses. He thinks he is superior to Adam and lets himself be guided by his pride.",
+    "questions": [
+     "Who refuses the command reported in this passage?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Jeddi now tells you about an important event. Allah commands the angels to prostrate before Adam. The angels obey. Iblis, however, refuses. He thinks he is superior to Adam and lets himself be guided by his pride.\n\nThe Quran presents this refusal as a serious disobedience. It is not a competition between Adam and Iblis. It is a lesson about pride: a person can be wrong when they believe they are better than others and refuse to recognise the truth.\n\nWe do not play the role of Iblis and we do not replay this sacred event. Instead, Jeddi invites you to tell apart two pieces of information: the angels obey, Iblis refuses. You can then discuss an example from daily life where it is important not to think you are superior to others.",
+    "questions": [
+     "Who refuses the command reported in this passage?",
+     "What attitude explains his refusal?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Surah Al-A‘raf presents the command addressed to the angels about Adam. The angels prostrate in accordance with the command, while Iblis refuses. Asked about this refusal, Iblis gives a proud line of reasoning: he considers himself superior by contrasting the matter of his creation with that of Adam. The text gives no place to any justification of this behaviour.\n\nThe scene is religiously important and requires visual restraint. We do not ask the child to click to give an order to the angels, nor to “choose” Iblis's behaviour. The activity consists of finding the attitudes actually reported and explaining why pride could lead to disobedience.\n\nJeddi then brings this lesson back to an accessible situation: comparing ourselves to others can lead to contempt, but admitting that we do not know something or that we were wrong takes courage. This contemporary moral application is clearly distinct from the words of the surah. The next step takes place in the Garden mentioned in the Quran.",
+    "questions": [
+     "Who refuses the command reported in this passage?",
+     "What attitude explains his refusal?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Surah Al-A‘raf presents the command addressed to the angels about Adam. The angels prostrate in accordance with the command, while Iblis refuses. Asked about this refusal, Iblis gives a proud line of reasoning: he considers himself superior by contrasting the matter of his creation with that of Adam. The text gives no place to any justification of this behaviour.\n\nThe scene is religiously important and requires visual restraint. We do not ask the child to click to give an order to the angels, nor to “choose” Iblis's behaviour. The activity consists of finding the attitudes actually reported and explaining why pride could lead to disobedience.\n\nJeddi then brings this lesson back to an accessible situation: comparing ourselves to others can lead to contempt, but admitting that we do not know something or that we were wrong takes courage. This contemporary moral application is clearly distinct from the words of the surah. The next step takes place in the Garden mentioned in the Quran.",
+    "questions": [
+     "Who refuses the command reported in this passage?",
+     "What attitude explains his refusal?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Is Iblis presented as an angel? We do not teach it that way: the Quran specifies elsewhere that Iblis was among the jinn (Al-Kahf 18:50). Why don't we play this scene? Because the child explores knowledge of the account, without acting in the place of sacred figures.",
+  "indices": [
+   {
+    "terme": "The angels",
+    "explication": "They carry out the command reported in the account."
+   },
+   {
+    "terme": "Iblis",
+    "explication": "He refuses and considers himself superior out of pride."
+   },
+   {
+    "terme": "The lesson",
+    "explication": "Not to confuse a rank, an appearance or an origin with a person's true worth."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Episode not shown directly. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, why did Iblis refuse?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The Quran reports his pride. He considered himself superior to Adam.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "And the angels?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "They obeyed Allah's command. Let us remember the difference between the two attitudes.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Episode not shown directly"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — الملائكة تطيع وإبليس يأبى",
+  "reference_pedagogique": "الأعراف 7:11–18",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تعرض سورة الأعراف الأمر الموجَّه إلى الملائكة بشأن آدم. فتسجد الملائكة امتثالًا للأمر، بينما يأبى إبليس. وحين يُسأل عن إبائه يقدّم حجّة متكبّرة: فهو يرى نفسه أفضل، إذ يقابل بين مادة خلقه ومادة خلق آدم. ولا يترك النص مكانًا لتبرير هذا التصرف.\n\nالمشهد مهم دينيًّا ويقتضي ضبطًا في التصوير. فلا نطلب من الطفل أن ينقر ليعطي أمرًا للملائكة، ولا أن «يختار» تصرّف إبليس. ويتمثّل النشاط في استخراج المواقف المنقولة فعلًا وشرح كيف يمكن للكِبر أن يقود إلى العصيان.\n\nثم يعيد جدّي هذا الدرس إلى موقف قريب: فمقارنة أنفسنا بالآخرين قد تقود إلى الاحتقار، أما الاعتراف بأننا نجهل شيئًا أو بأننا أخطأنا فيحتاج إلى شجاعة. وهذا التطبيق الأخلاقي المعاصر متميّز بوضوح عن كلمات السورة. أما المرحلة التالية فتجري في الجنة التي يذكرها القرآن.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يحكي لك جدّي الآن حدثًا مهمًّا. أمر الله الملائكة أن تسجد لآدم. فأطاعت الملائكة. أما إبليس فأبى. فهو يظنّ أنه أفضل من آدم ويدع كِبره يقوده.",
+    "questions": [
+     "مَن يرفض الأمر المذكور في هذا المقطع؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يحكي لك جدّي الآن حدثًا مهمًّا. أمر الله الملائكة أن تسجد لآدم. فأطاعت الملائكة. أما إبليس فأبى. فهو يظنّ أنه أفضل من آدم ويدع كِبره يقوده.\n\nيعرض القرآن هذا الإباء على أنه معصية جسيمة. فليست هذه منافسة بين آدم وإبليس، بل هي درس في الكِبر: فقد يخطئ المرء حين يظنّ نفسه أفضل من غيره ويأبى الاعتراف بالحق.\n\nلا نؤدي دور إبليس ولا نعيد تمثيل هذا الحدث المقدّس. بل يدعوك جدّي إلى التمييز بين معلومتين: الملائكة تطيع، وإبليس يأبى. ويمكنك بعد ذلك أن تناقش مثالًا من الحياة اليومية يهمّ فيه ألّا نظنّ أننا أفضل من الآخرين.",
+    "questions": [
+     "مَن يرفض الأمر المذكور في هذا المقطع؟",
+     "أي موقف يفسّر رفضه؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تعرض سورة الأعراف الأمر الموجَّه إلى الملائكة بشأن آدم. فتسجد الملائكة امتثالًا للأمر، بينما يأبى إبليس. وحين يُسأل عن إبائه يقدّم حجّة متكبّرة: فهو يرى نفسه أفضل، إذ يقابل بين مادة خلقه ومادة خلق آدم. ولا يترك النص مكانًا لتبرير هذا التصرف.\n\nالمشهد مهم دينيًّا ويقتضي ضبطًا في التصوير. فلا نطلب من الطفل أن ينقر ليعطي أمرًا للملائكة، ولا أن «يختار» تصرّف إبليس. ويتمثّل النشاط في استخراج المواقف المنقولة فعلًا وشرح كيف يمكن للكِبر أن يقود إلى العصيان.\n\nثم يعيد جدّي هذا الدرس إلى موقف قريب: فمقارنة أنفسنا بالآخرين قد تقود إلى الاحتقار، أما الاعتراف بأننا نجهل شيئًا أو بأننا أخطأنا فيحتاج إلى شجاعة. وهذا التطبيق الأخلاقي المعاصر متميّز بوضوح عن كلمات السورة. أما المرحلة التالية فتجري في الجنة التي يذكرها القرآن.",
+    "questions": [
+     "مَن يرفض الأمر المذكور في هذا المقطع؟",
+     "أي موقف يفسّر رفضه؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تعرض سورة الأعراف الأمر الموجَّه إلى الملائكة بشأن آدم. فتسجد الملائكة امتثالًا للأمر، بينما يأبى إبليس. وحين يُسأل عن إبائه يقدّم حجّة متكبّرة: فهو يرى نفسه أفضل، إذ يقابل بين مادة خلقه ومادة خلق آدم. ولا يترك النص مكانًا لتبرير هذا التصرف.\n\nالمشهد مهم دينيًّا ويقتضي ضبطًا في التصوير. فلا نطلب من الطفل أن ينقر ليعطي أمرًا للملائكة، ولا أن «يختار» تصرّف إبليس. ويتمثّل النشاط في استخراج المواقف المنقولة فعلًا وشرح كيف يمكن للكِبر أن يقود إلى العصيان.\n\nثم يعيد جدّي هذا الدرس إلى موقف قريب: فمقارنة أنفسنا بالآخرين قد تقود إلى الاحتقار، أما الاعتراف بأننا نجهل شيئًا أو بأننا أخطأنا فيحتاج إلى شجاعة. وهذا التطبيق الأخلاقي المعاصر متميّز بوضوح عن كلمات السورة. أما المرحلة التالية فتجري في الجنة التي يذكرها القرآن.",
+    "questions": [
+     "مَن يرفض الأمر المذكور في هذا المقطع؟",
+     "أي موقف يفسّر رفضه؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل يُقدَّم إبليس على أنه ملَك؟ لا نعلّم ذلك: فالقرآن يبيّن في موضع آخر أن إبليس كان من الجنّ (الكهف 18:50). لماذا لا نمثّل هذا المشهد؟ لأن الطفل يستكشف معرفة القصة، دون أن يتصرّف مكان الشخصيات المقدسة.",
+  "indices": [
+   {
+    "terme": "الملائكة",
+    "explication": "ينفّذون الأمر المذكور في القصة."
+   },
+   {
+    "terme": "إبليس",
+    "explication": "يأبى ويرى نفسه أفضل كِبرًا."
+   },
+   {
+    "terme": "الدرس",
+    "explication": "ألّا نخلط بين المنصب أو المظهر أو الأصل وبين القيمة الحقيقية للإنسان."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "حلقة لا تُعرض مباشرةً. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، لماذا أبى إبليس؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يذكر القرآن كِبره. فقد عدّ نفسه أفضل من آدم.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "وماذا عن الملائكة؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "أطاعوا أمر الله. لنتذكّر جيدًا الفرق بين الموقفين.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "حلقة لا تُعرض مباشرةً"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Aʿrâf 7:11–18",
+  "sourate": 7,
+  "versets": "11–18",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/al-araf/11-18",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

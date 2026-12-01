@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-05",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 5,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Adam et son épouse dans le Jardin",
+  "reference_pedagogique": "Al-Baqara 2:35–36",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Baqara 2:35 rappelle qu’Adam et son épouse résident dans le Jardin, où ils disposent de bienfaits, avec une limite explicite concernant un arbre. Le passage identifie les personnes et la consigne, mais ne donne pas de description qui permettrait une reconstitution architecturale ou botanique détaillée. Cette distinction est essentielle pour notre atlas.\n\nLe joueur voit donc une zone symbolique de végétation et de lumière, non un paysage présenté comme le Jardin réel. Aucun point géographique terrestre n’est assigné à cette étape. De la même manière, le nom de l’arbre et la nature précise de son fruit ne seront pas inventés. Toute image d’un fruit particulier serait une convention visuelle non attestée par le passage.\n\nJeddi accompagne l’enfant dans une lecture attentive : quels éléments appartiennent directement au récit ? Adam et son épouse, le Jardin, une permission large et une interdiction précise. Qu’est-ce qui relève de la scénographie ? Les couleurs, les allées et les éléments de végétation affichés sur notre écran. Cette enquête constitue l’activité centrale du lieu.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] L’histoire se poursuit avec Adam et son épouse dans le Jardin. Le Coran raconte qu’ils pouvaient y vivre et profiter largement de ce qui leur était accordé. Une limite leur avait cependant été fixée : ne pas s’approcher d’un arbre particulier.",
+    "questions": [
+     "Quelle limite est mentionnée ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] L’histoire se poursuit avec Adam et son épouse dans le Jardin. Le Coran raconte qu’ils pouvaient y vivre et profiter largement de ce qui leur était accordé. Une limite leur avait cependant été fixée : ne pas s’approcher d’un arbre particulier.\n\nJeddi te montre un espace végétal symbolique. Il précise immédiatement que ce dessin n’est pas une photographie du Jardin et que personne ne doit prétendre connaître son apparence exacte à partir de notre jeu. Le Coran ne précise pas l’espèce de l’arbre : nous ne le présenterons donc pas comme un pommier.\n\nCette scène permet de réfléchir à ce qu’est une consigne. Pourquoi existe-t-il parfois des limites, même lorsqu’on a accès à de nombreuses bonnes choses ? Avant de poursuivre, vérifie ce que le texte nous dit vraiment, puis pose ta question à Jeddi.",
+    "questions": [
+     "Quelle limite est mentionnée ?",
+     "Sait-on quel fruit portait cet arbre ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Baqara 2:35 rappelle qu’Adam et son épouse résident dans le Jardin, où ils disposent de bienfaits, avec une limite explicite concernant un arbre. Le passage identifie les personnes et la consigne, mais ne donne pas de description qui permettrait une reconstitution architecturale ou botanique détaillée. Cette distinction est essentielle pour notre atlas.\n\nLe joueur voit donc une zone symbolique de végétation et de lumière, non un paysage présenté comme le Jardin réel. Aucun point géographique terrestre n’est assigné à cette étape. De la même manière, le nom de l’arbre et la nature précise de son fruit ne seront pas inventés. Toute image d’un fruit particulier serait une convention visuelle non attestée par le passage.\n\nJeddi accompagne l’enfant dans une lecture attentive : quels éléments appartiennent directement au récit ? Adam et son épouse, le Jardin, une permission large et une interdiction précise. Qu’est-ce qui relève de la scénographie ? Les couleurs, les allées et les éléments de végétation affichés sur notre écran. Cette enquête constitue l’activité centrale du lieu.",
+    "questions": [
+     "Quelle limite est mentionnée ?",
+     "Sait-on quel fruit portait cet arbre ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Al-Baqara 2:35 rappelle qu’Adam et son épouse résident dans le Jardin, où ils disposent de bienfaits, avec une limite explicite concernant un arbre. Le passage identifie les personnes et la consigne, mais ne donne pas de description qui permettrait une reconstitution architecturale ou botanique détaillée. Cette distinction est essentielle pour notre atlas.\n\nLe joueur voit donc une zone symbolique de végétation et de lumière, non un paysage présenté comme le Jardin réel. Aucun point géographique terrestre n’est assigné à cette étape. De la même manière, le nom de l’arbre et la nature précise de son fruit ne seront pas inventés. Toute image d’un fruit particulier serait une convention visuelle non attestée par le passage.\n\nJeddi accompagne l’enfant dans une lecture attentive : quels éléments appartiennent directement au récit ? Adam et son épouse, le Jardin, une permission large et une interdiction précise. Qu’est-ce qui relève de la scénographie ? Les couleurs, les allées et les éléments de végétation affichés sur notre écran. Cette enquête constitue l’activité centrale du lieu.",
+    "questions": [
+     "Quelle limite est mentionnée ?",
+     "Sait-on quel fruit portait cet arbre ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-05-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle limite est mentionnée ?",
+     "choix": [
+      "Ne pas écouter les oiseaux",
+      "Ne pas regarder le ciel",
+      "Ne pas s’approcher d’un arbre"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Le récit mentionne une interdiction concernant un arbre."
+    },
+    "en": {
+     "question": "What limit is mentioned?",
+     "choix": [
+      "Not to listen to the birds",
+      "Not to look at the sky",
+      "Not to go near a tree"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The account mentions a prohibition concerning a tree."
+    },
+    "ar": {
+     "question": "أي حدّ مذكور؟",
+     "choix": [
+      "ألّا يستمع إلى الطيور",
+      "ألّا ينظر إلى السماء",
+      "ألّا يقترب من شجرة"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تذكر القصة نهيًا يتعلق بشجرة."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:35–36",
+     "sourate": 2,
+     "versets": "35–36",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/35-36",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-05-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Sait-on quel fruit portait cet arbre ?",
+     "choix": [
+      "Le passage ne le précise pas",
+      "Oui, une pomme",
+      "Oui, une datte"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Aucune espèce de fruit n’est précisée dans ces versets."
+    },
+    "en": {
+     "question": "Do we know which fruit this tree bore?",
+     "choix": [
+      "The passage does not say",
+      "Yes, an apple",
+      "Yes, a date"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "No kind of fruit is specified in these verses."
+    },
+    "ar": {
+     "question": "هل نعرف أي ثمرة كانت تحملها هذه الشجرة؟",
+     "choix": [
+      "لا يذكر المقطع ذلك",
+      "نعم، تفاحة",
+      "نعم، تمرة"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "لا يُحدَّد نوع من الثمار في هذه الآيات."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:35–36",
+     "sourate": 2,
+     "versets": "35–36",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/35-36",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Est-ce que c’était un pommier ? Le Coran ne précise pas l’espèce de l’arbre. Nous ne devons pas lui donner un nom sans source. Peut-on le situer sur la carte ? Non, nous ne proposons aucun emplacement terrestre précis pour ce Jardin.",
+  "indices": [
+   {
+    "terme": "Le Jardin",
+    "explication": "Lieu mentionné dans le récit, non géolocalisé sur une carte moderne."
+   },
+   {
+    "terme": "L’arbre",
+    "explication": "Une limite est rapportée, sans identification de son espèce dans le Coran."
+   },
+   {
+    "terme": "La permission",
+    "explication": "Le récit parle aussi des bienfaits accessibles, et pas seulement de l’interdiction."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Non placé sur une carte terrestre. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "harvest",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "C’était où, ce Jardin, Jeddi ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le Coran nous parle du Jardin, mais nous n’allons pas lui inventer un emplacement sur notre carte de la Terre.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Qu’est-ce qui leur avait été demandé ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Ils pouvaient profiter des bienfaits du Jardin, mais il leur était interdit de s’approcher d’un arbre précis.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Non placé sur une carte terrestre"
+ },
+ "en": {
+  "titre": "Adam — Adam and his wife in the Garden",
+  "reference_pedagogique": "Al-Baqara 2:35–36",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-Baqara 2:35 recalls that Adam and his wife live in the Garden, where they have blessings, with one explicit limit concerning a tree. The passage identifies the people and the instruction, but gives no description that would allow a detailed architectural or botanical reconstruction. This distinction is essential for our atlas.\n\nThe player therefore sees a symbolic zone of vegetation and light, not a landscape presented as the real Garden. No earthly geographical point is assigned to this step. In the same way, the name of the tree and the exact nature of its fruit will not be invented. Any image of a particular fruit would be a visual convention not attested by the passage.\n\nJeddi guides the child through a careful reading: which elements belong directly to the account? Adam and his wife, the Garden, a broad permission and a specific prohibition. What belongs to the staging? The colours, the paths and the plants shown on our screen. This investigation is the central activity of the place.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The story continues with Adam and his wife in the Garden. The Quran tells that they could live there and enjoy widely what had been granted to them. A limit had nevertheless been set for them: not to go near one particular tree.",
+    "questions": [
+     "What limit is mentioned?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The story continues with Adam and his wife in the Garden. The Quran tells that they could live there and enjoy widely what had been granted to them. A limit had nevertheless been set for them: not to go near one particular tree.\n\nJeddi shows you a symbolic plant space. He immediately makes clear that this drawing is not a photograph of the Garden and that nobody should claim to know its exact appearance from our game. The Quran does not specify the species of the tree: so we will not present it as an apple tree.\n\nThis scene lets us think about what an instruction is. Why are there sometimes limits, even when we have access to many good things? Before going on, check what the text really tells us, then ask Jeddi your question.",
+    "questions": [
+     "What limit is mentioned?",
+     "Do we know which fruit this tree bore?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-Baqara 2:35 recalls that Adam and his wife live in the Garden, where they have blessings, with one explicit limit concerning a tree. The passage identifies the people and the instruction, but gives no description that would allow a detailed architectural or botanical reconstruction. This distinction is essential for our atlas.\n\nThe player therefore sees a symbolic zone of vegetation and light, not a landscape presented as the real Garden. No earthly geographical point is assigned to this step. In the same way, the name of the tree and the exact nature of its fruit will not be invented. Any image of a particular fruit would be a visual convention not attested by the passage.\n\nJeddi guides the child through a careful reading: which elements belong directly to the account? Adam and his wife, the Garden, a broad permission and a specific prohibition. What belongs to the staging? The colours, the paths and the plants shown on our screen. This investigation is the central activity of the place.",
+    "questions": [
+     "What limit is mentioned?",
+     "Do we know which fruit this tree bore?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Al-Baqara 2:35 recalls that Adam and his wife live in the Garden, where they have blessings, with one explicit limit concerning a tree. The passage identifies the people and the instruction, but gives no description that would allow a detailed architectural or botanical reconstruction. This distinction is essential for our atlas.\n\nThe player therefore sees a symbolic zone of vegetation and light, not a landscape presented as the real Garden. No earthly geographical point is assigned to this step. In the same way, the name of the tree and the exact nature of its fruit will not be invented. Any image of a particular fruit would be a visual convention not attested by the passage.\n\nJeddi guides the child through a careful reading: which elements belong directly to the account? Adam and his wife, the Garden, a broad permission and a specific prohibition. What belongs to the staging? The colours, the paths and the plants shown on our screen. This investigation is the central activity of the place.",
+    "questions": [
+     "What limit is mentioned?",
+     "Do we know which fruit this tree bore?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Was it an apple tree? The Quran does not specify the species of the tree. We must not give it a name without a source. Can it be placed on the map? No, we do not propose any precise earthly location for this Garden.",
+  "indices": [
+   {
+    "terme": "The Garden",
+    "explication": "A place mentioned in the account, not geolocated on a modern map."
+   },
+   {
+    "terme": "The tree",
+    "explication": "A limit is reported, with no identification of its species in the Quran."
+   },
+   {
+    "terme": "The permission",
+    "explication": "The account also speaks of the blessings that were available, not only of the prohibition."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Not placed on an earthly map. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Where was this Garden, Jeddi?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The Quran tells us about the Garden, but we are not going to invent a location for it on our map of the Earth.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "What had been asked of them?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "They could enjoy the blessings of the Garden, but they were forbidden to go near one particular tree.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Not placed on an earthly map"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — آدم وزوجه في الجنة",
+  "reference_pedagogique": "البقرة 2:35–36",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تذكّر الآية 35 من سورة البقرة بأن آدم وزوجه يسكنان الجنة وينعمان فيها، مع حدٍّ صريح يخصّ شجرة. يحدّد المقطع الشخصين والتوجيه، لكنه لا يعطي وصفًا يسمح بإعادة بناء معماري أو نباتي مفصّل. وهذا التمييز أساسيّ في أطلسنا.\n\nوهكذا يرى اللاعب منطقة رمزية من النبات والنور، لا منظرًا يُعرض على أنه الجنة الحقيقية. ولا يُسند إلى هذه المرحلة أي موضع جغرافي أرضي. وبالطريقة نفسها لن يُخترع اسم الشجرة ولا طبيعة ثمرتها بدقة. فأي صورة لثمرة بعينها ستكون اصطلاحًا بصريًّا لا يثبته المقطع.\n\nيرافق جدّي الطفل في قراءة متأنية: ما العناصر التي تنتمي مباشرة إلى القصة؟ آدم وزوجه، والجنة، وإباحة واسعة، ونهي محدّد. وما الذي يخصّ الإخراج؟ الألوان والممرات والنباتات المعروضة على شاشتنا. وهذا التحقيق هو النشاط الرئيسي في هذا المكان.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتواصل القصة مع آدم وزوجه في الجنة. يروي القرآن أنهما كانا يستطيعان أن يسكنا فيها ويتمتعا بما أُعطيا تمتّعًا واسعًا. غير أنه رُسم لهما حدّ: ألّا يقربا شجرة معيّنة.",
+    "questions": [
+     "أي حدّ مذكور؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتواصل القصة مع آدم وزوجه في الجنة. يروي القرآن أنهما كانا يستطيعان أن يسكنا فيها ويتمتعا بما أُعطيا تمتّعًا واسعًا. غير أنه رُسم لهما حدّ: ألّا يقربا شجرة معيّنة.\n\nيُريك جدّي فضاءً نباتيًّا رمزيًّا. ويوضّح فورًا أن هذا الرسم ليس صورة فوتوغرافية للجنة، وأنه لا ينبغي لأحد أن يدّعي معرفة هيئتها الدقيقة انطلاقًا من لعبتنا. فالقرآن لا يحدّد نوع الشجرة، ولذلك لن نقدّمها على أنها شجرة تفاح.\n\nيتيح لنا هذا المشهد أن نفكّر في معنى التوجيه. لماذا توجد أحيانًا حدود، حتى حين تتاح لنا أشياء طيبة كثيرة؟ قبل أن تتابع، تأكّد مما يقوله لنا النص فعلًا، ثم اطرح سؤالك على جدّي.",
+    "questions": [
+     "أي حدّ مذكور؟",
+     "هل نعرف أي ثمرة كانت تحملها هذه الشجرة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تذكّر الآية 35 من سورة البقرة بأن آدم وزوجه يسكنان الجنة وينعمان فيها، مع حدٍّ صريح يخصّ شجرة. يحدّد المقطع الشخصين والتوجيه، لكنه لا يعطي وصفًا يسمح بإعادة بناء معماري أو نباتي مفصّل. وهذا التمييز أساسيّ في أطلسنا.\n\nوهكذا يرى اللاعب منطقة رمزية من النبات والنور، لا منظرًا يُعرض على أنه الجنة الحقيقية. ولا يُسند إلى هذه المرحلة أي موضع جغرافي أرضي. وبالطريقة نفسها لن يُخترع اسم الشجرة ولا طبيعة ثمرتها بدقة. فأي صورة لثمرة بعينها ستكون اصطلاحًا بصريًّا لا يثبته المقطع.\n\nيرافق جدّي الطفل في قراءة متأنية: ما العناصر التي تنتمي مباشرة إلى القصة؟ آدم وزوجه، والجنة، وإباحة واسعة، ونهي محدّد. وما الذي يخصّ الإخراج؟ الألوان والممرات والنباتات المعروضة على شاشتنا. وهذا التحقيق هو النشاط الرئيسي في هذا المكان.",
+    "questions": [
+     "أي حدّ مذكور؟",
+     "هل نعرف أي ثمرة كانت تحملها هذه الشجرة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تذكّر الآية 35 من سورة البقرة بأن آدم وزوجه يسكنان الجنة وينعمان فيها، مع حدٍّ صريح يخصّ شجرة. يحدّد المقطع الشخصين والتوجيه، لكنه لا يعطي وصفًا يسمح بإعادة بناء معماري أو نباتي مفصّل. وهذا التمييز أساسيّ في أطلسنا.\n\nوهكذا يرى اللاعب منطقة رمزية من النبات والنور، لا منظرًا يُعرض على أنه الجنة الحقيقية. ولا يُسند إلى هذه المرحلة أي موضع جغرافي أرضي. وبالطريقة نفسها لن يُخترع اسم الشجرة ولا طبيعة ثمرتها بدقة. فأي صورة لثمرة بعينها ستكون اصطلاحًا بصريًّا لا يثبته المقطع.\n\nيرافق جدّي الطفل في قراءة متأنية: ما العناصر التي تنتمي مباشرة إلى القصة؟ آدم وزوجه، والجنة، وإباحة واسعة، ونهي محدّد. وما الذي يخصّ الإخراج؟ الألوان والممرات والنباتات المعروضة على شاشتنا. وهذا التحقيق هو النشاط الرئيسي في هذا المكان.",
+    "questions": [
+     "أي حدّ مذكور؟",
+     "هل نعرف أي ثمرة كانت تحملها هذه الشجرة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل كانت شجرة تفاح؟ لا يحدّد القرآن نوع الشجرة. ولا ينبغي أن نعطيها اسمًا بلا مصدر. هل يمكن وضعها على الخريطة؟ لا، فنحن لا نقترح أي موضع أرضي محدّد لهذه الجنة.",
+  "indices": [
+   {
+    "terme": "الجنة",
+    "explication": "موضع مذكور في القصة، لا يُحدَّد موقعه على خريطة حديثة."
+   },
+   {
+    "terme": "الشجرة",
+    "explication": "يُذكر حدٌّ، دون تحديد نوعها في القرآن."
+   },
+   {
+    "terme": "الإباحة",
+    "explication": "تتحدث القصة أيضًا عن النعم المتاحة، لا عن النهي وحده."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "لا يوضع على خريطة أرضية. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "أين كانت هذه الجنة يا جدّي؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يحدّثنا القرآن عن الجنة، لكننا لن نخترع لها موقعًا على خريطتنا للأرض.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "ماذا طُلب منهما؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "كان بإمكانهما أن يتمتعا بنعم الجنة، لكن نُهيا عن الاقتراب من شجرة معيّنة.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "لا يوضع على خريطة أرضية"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Baqara 2:35–36",
+  "sourate": 2,
+  "versets": "35–36",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/la-vache/35-36",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

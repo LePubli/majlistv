@@ -135,6 +135,8 @@ import { pagesOf, splitTag, type VoyageStep } from '../src/lib/voyage';
 test('voyage : la balise de nature devient un bandeau, le texte reste intact', () => {
   assert.deepEqual(splitTag('[FICTION PÉDAGOGIQUE] Dans le jardin, Jeddi ouvre un livre.'), { kind: 'fiction', body: 'Dans le jardin, Jeddi ouvre un livre.' });
   assert.equal(splitTag('[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf raconte.').kind, 'paraphrase');
+  assert.equal(splitTag('[خيال تربوي] يفتح جدّي كتابًا.').kind, 'fiction');
+  assert.equal(splitTag('[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf tells.').kind, 'paraphrase');
   assert.deepEqual(splitTag('Sans balise'), { kind: '', body: 'Sans balise' });
   assert.equal(splitTag('[AUTRE] x').kind, '');
 });

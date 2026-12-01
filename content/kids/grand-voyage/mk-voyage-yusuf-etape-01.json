@@ -1,0 +1,325 @@
+{
+ "id": "mk-voyage-yusuf-etape-01",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 1,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Le rêve aux onze étoiles",
+  "reference_pedagogique": "Sourate Yûsuf 12:4-6",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Dans le jardin, Jeddi ouvre un livre. « Aujourd’hui, nous allons écouter un début d’histoire raconté dans le Coran. Nous verrons ce que le texte dit, et ce qu’il ne dit pas. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La sourate Yûsuf s’ouvre sur une confidence de l’enfant Youssouf à son père, le prophète Yaʿqoub. Dans son rêve, onze étoiles, le Soleil et la Lune s’inclinent devant lui. Son récit attire aussitôt l’attention de son père. Youssouf ne connaît pas encore le chemin qui l’attend : des années de séparation, des épreuves en Égypte et, bien plus tard, une réunion familiale qui éclairera ce rêve. Pour l’instant, il ne rapporte que cette vision singulière, qui restera le fil de son histoire.\n\nYaʿqoub ne repousse pas la parole de son fils. Il lui recommande de garder ce rêve pour lui et de ne pas le rapporter à ses frères : une rivalité pourrait les conduire à préparer une ruse. Le père évoque aussi une faveur future d’Allah et un enseignement concernant l’interprétation de certains événements. Ainsi, dès les premiers versets, le récit associe une bonne annonce à un avertissement. Il ne promet pas à Youssouf un chemin sans épreuve.\n\nCette scène est la clef du voyage entier. Souviens-toi précisément des astres et du conseil de Yaʿqoub. Dans les actes suivants, les frères vont agir alors même qu’ils ne connaissent pas ce rêve. Beaucoup plus tard, lors des retrouvailles, Youssouf lui-même rappellera ce commencement. L’histoire part donc d’une confidence et nous invite à garder le fil de ce qui sera révélé peu à peu.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf a fait un rêve. Il en parle à son papa. Dans le rêve, il voit des étoiles, le Soleil et la Lune.",
+    "questions": [
+     "À qui parle Youssouf ?",
+     "Que voit-il dans son rêve ?"
+    ],
+    "activite": "Un adulte montre des cartes astres non figuratives. L’enfant montre l’étoile, le Soleil ou la Lune."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf raconte un rêve à son père Yaʿqoub : onze étoiles, le Soleil et la Lune. Son père l’écoute et lui donne un conseil de prudence.",
+    "questions": [
+     "Quels astres sont cités ?",
+     "Pourquoi le père recommande-t-il la discrétion ?"
+    ],
+    "activite": "Placer trois types de symboles sans représenter les personnes."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans les premiers versets de la sourate Youssouf, un père écoute une confidence importante et met son fils en garde contre une rivalité possible. L’histoire ne donne pas ici d’adresse ni de route.",
+    "questions": [
+     "Quel est le conseil exact du père ?",
+     "Qu’est-ce que le passage ne précise pas ?"
+    ],
+    "activite": "Séparer une carte « fait explicitement rapporté » et une carte « détail non précisé »."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] La tension narrative naît d’une confidence, suivie d’un conseil préventif. Les versets 4 à 6 annoncent une suite, sans documenter la ville, les décors ou les pensées intérieures. Une adaptation doit respecter cette limite.",
+    "questions": [
+     "Qu’est-ce qui vient du verset 4 ?",
+     "Que ne peut-on pas localiser avec certitude ?",
+     "Pourquoi ne pas attribuer une parole inventée à Yaʿqoub ?"
+    ],
+    "activite": "Classer les énoncés en « texte coranique paraphrasé », « pédagogie » et « fiction de Jeddi »."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-01-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que voit Youssouf dans son rêve ?",
+     "choix": [
+      "Une ville entourée de murailles",
+      "Onze étoiles, le Soleil et la Lune",
+      "Sept bateaux et trois montagnes"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Le récit nomme onze étoiles, le Soleil et la Lune en 12:4."
+    },
+    "en": {
+     "question": "What does Yusuf see in his dream?",
+     "choix": [
+      "A city surrounded by walls",
+      "Eleven stars, the Sun and the Moon",
+      "Seven boats and three mountains"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The account names eleven stars, the Sun and the Moon in 12:4."
+    },
+    "ar": {
+     "question": "ماذا يرى يوسف عليه السلام في رؤياه؟",
+     "choix": [
+      "مدينة محاطة بأسوار",
+      "أحد عشر كوكبًا والشمس والقمر",
+      "سبعة قوارب وثلاثة جبال"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "تذكر القصة أحد عشر كوكبًا والشمس والقمر في الآية 4 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:4-6",
+     "sourate": 12,
+     "versets": "4-6",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/4-6",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-01-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quel conseil donne Yaʿqoub ?",
+     "choix": [
+      "Quitter immédiatement sa famille",
+      "Raconter le rêve à tous",
+      "Ne pas le raconter à ses frères"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Yaʿqoub craint une ruse des frères et recommande la discrétion en 12:5."
+    },
+    "en": {
+     "question": "What advice does Ya‘qub give?",
+     "choix": [
+      "Leaving his family immediately",
+      "Telling the dream to everyone",
+      "Not to tell it to his brothers"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Ya‘qub fears a scheme by the brothers and recommends discretion in 12:5."
+    },
+    "ar": {
+     "question": "أي نصيحة يقدّمها يعقوب عليه السلام؟",
+     "choix": [
+      "مغادرة أسرته فورًا",
+      "أن يحكي الرؤيا للجميع",
+      "ألّا يحكيها لإخوته"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "يخشى يعقوب عليه السلام كيدًا من الإخوة ويوصي بالكتمان في الآية 5 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:4-6",
+     "sourate": 12,
+     "versets": "4-6",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/4-6",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pourquoi le père choisit-il la prudence alors que le rêve annonce quelque chose d’important ?",
+  "indices": [
+   {
+    "terme": "Songe",
+    "explication": "Un rêve. Celui de Youssouf a une place particulière dans ce récit prophétique."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "dream",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Sans regarder la réponse, dessine onze points pour les étoiles, puis ajoute deux symboles différents. Qu’a recommandé Yaʿqoub à son fils ?",
+  "sous_titre": "Première étape : apprendre à écouter et distinguer le texte de la mise en scène.",
+  "duree_indicative": "8 à 12 min selon l’âge et l’accompagnement ; la durée totale de 50 à 60 min concerne le récit intégral, non cette seule étape."
+ },
+ "en": {
+  "titre": "Yusuf — The dream of eleven stars",
+  "reference_pedagogique": "Sourate Yûsuf 12:4-6",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] In the garden, Jeddi opens a book. “Today, we are going to listen to the beginning of a story told in the Quran. We will see what the text says, and what it does not say.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Surah Yusuf opens with the child Yusuf confiding in his father, the prophet Ya‘qub. In his dream, eleven stars, the Sun and the Moon bow down to him. His account immediately catches his father's attention. Yusuf does not yet know the path that awaits him: years of separation, trials in Egypt and, much later, a family reunion that will shed light on this dream. For now, he reports only this singular vision, which will remain the thread of his story.\n\nYa‘qub does not reject his son's words. He recommends that he keep this dream to himself and not tell it to his brothers: a rivalry could lead them to plan a scheme. The father also mentions a future favour from Allah and a teaching about the interpretation of certain events. Thus, from the very first verses, the account pairs good news with a warning. It does not promise Yusuf a path without trials.\n\nThis scene is the key to the whole journey. Remember the stars and Ya‘qub's advice precisely. In the following acts, the brothers will act without knowing this dream. Much later, at the reunion, Yusuf himself will recall this beginning. The story therefore starts from a confidence and invites us to keep hold of the thread of what will be revealed little by little.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf had a dream. He tells his dad about it. In the dream, he sees stars, the Sun and the Moon.",
+    "questions": [
+     "Who is Yusuf speaking to?",
+     "What does he see in his dream?"
+    ],
+    "activite": "An adult shows non-figurative cards of heavenly bodies. The child points to the star, the Sun or the Moon."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf tells a dream to his father Ya‘qub: eleven stars, the Sun and the Moon. His father listens to him and gives him a piece of advice for caution.",
+    "questions": [
+     "Which heavenly bodies are mentioned?",
+     "Why does the father recommend discretion?"
+    ],
+    "activite": "Place three types of symbols without depicting people."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In the first verses of Surah Yusuf, a father listens to an important confidence and warns his son about a possible rivalry. The story gives neither an address nor a route here.",
+    "questions": [
+     "What exactly is the father's advice?",
+     "What does the passage not specify?"
+    ],
+    "activite": "Separate an “explicitly reported fact” card from an “unspecified detail” card."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The narrative tension comes from a confidence, followed by a cautionary piece of advice. Verses 4 to 6 announce what follows, without documenting the city, the settings or inner thoughts. An adaptation must respect this limit.",
+    "questions": [
+     "What comes from verse 4?",
+     "What cannot be located with certainty?",
+     "Why not attribute an invented saying to Ya‘qub?"
+    ],
+    "activite": "Sort the statements into “paraphrased Quranic text”, “teaching” and “Jeddi's fiction”."
+   }
+  },
+  "discussion_familiale": "Why does the father choose caution when the dream announces something important?",
+  "indices": [
+   {
+    "terme": "Dream",
+    "explication": "A dream. Yusuf's has a special place in this prophetic account."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Without looking at the answer, draw eleven dots for the stars, then add two different symbols. What did Ya‘qub advise his son?",
+  "sous_titre": "First step: learning to listen and to tell the text apart from the staging.",
+  "duree_indicative": "8 to 12 min depending on age and support; the total duration of 50 to 60 min refers to the full story, not just this step."
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — رؤيا الأحد عشر كوكبًا",
+  "reference_pedagogique": "Sourate يوسف 12:4-6",
+  "ouverture_jeddi": "[خيال تربوي] في الحديقة يفتح جدّي كتابًا. «اليوم سنستمع إلى بداية قصة يرويها القرآن. وسنرى ما يقوله النص وما لا يقوله.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تبدأ سورة يوسف بسرٍّ يبوح به الطفل يوسف لأبيه النبي يعقوب عليهما السلام. ففي رؤياه تسجد له أحد عشر كوكبًا والشمس والقمر. فتلفت روايته انتباه أبيه فورًا. ولا يعرف يوسف بعدُ الطريق الذي ينتظره: سنوات من الفراق، وابتلاءات في مصر، ثم بعد زمن طويل لقاء عائلي يضيء هذه الرؤيا. وهو الآن لا يروي سوى هذه الرؤيا الفريدة التي ستبقى خيط قصته.\n\nلا يردّ يعقوب عليه السلام كلام ابنه. بل يوصيه بأن يكتم هذه الرؤيا وألّا يقصّها على إخوته: فقد تقودهم المنافسة إلى تدبير كيد. ويذكر الأب أيضًا نعمة مستقبلية من الله وتعليمًا يتعلق بتأويل بعض الأحداث. وهكذا تقرن القصة منذ الآيات الأولى بين بشرى وتحذير. فهي لا تعد يوسف بطريق بلا ابتلاءات.\n\nهذا المشهد هو مفتاح الرحلة كلها. تذكّر الكواكب ونصيحة يعقوب عليه السلام بدقّة. ففي المشاهد التالية سيتصرّف الإخوة دون أن يعرفوا هذا الحلم. وبعد وقت طويل، عند اللقاء، سيذكّر يوسف نفسه بهذه البداية. فالقصة تنطلق إذن من سرٍّ أُسرّ به، وتدعونا إلى أن نمسك بخيط ما سيتكشّف شيئًا فشيئًا.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] رأى يوسف عليه السلام حلمًا. فحكاه لأبيه. في الحلم يرى كواكب والشمس والقمر.",
+    "questions": [
+     "مع مَن يتحدث يوسف عليه السلام؟",
+     "ماذا يرى في رؤياه؟"
+    ],
+    "activite": "يعرض شخص بالغ بطاقات أجرام سماوية غير تصويرية. ويشير الطفل إلى النجمة أو الشمس أو القمر."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يحكي يوسف عليه السلام رؤيا لأبيه يعقوب عليه السلام: أحد عشر كوكبًا والشمس والقمر. فيصغي إليه أبوه ويعطيه نصيحة بالحذر.",
+    "questions": [
+     "أي أجرام سماوية مذكورة؟",
+     "لماذا يوصي الأب بالكتمان؟"
+    ],
+    "activite": "ضع ثلاثة أنواع من الرموز دون تصوير أشخاص."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في الآيات الأولى من سورة يوسف، يستمع أبٌ إلى سرٍّ مهم ويحذّر ابنه من منافسةٍ محتملة. ولا تعطي القصة هنا عنوانًا ولا طريقًا.",
+    "questions": [
+     "ما نصيحة الأب بالتحديد؟",
+     "ما الذي لا يحدّده المقطع؟"
+    ],
+    "activite": "افصل بين بطاقة «واقعة منقولة صراحةً» وبطاقة «تفصيل غير محدّد»."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] ينشأ التوتر السردي من سرٍّ يُبَاح به يعقبه نصحٌ احترازي. وتعلن الآيات 4 إلى 6 ما سيأتي، دون توثيق المدينة أو المشاهد أو الأفكار الداخلية. ويجب على أي صيغة مقتبسة أن تحترم هذا الحدّ.",
+    "questions": [
+     "ما الذي يأتي من الآية 4؟",
+     "ما الذي لا يمكن تحديد موضعه بيقين؟",
+     "لماذا لا ننسب كلامًا مخترعًا إلى يعقوب عليه السلام؟"
+    ],
+    "activite": "صنّف العبارات إلى «نص قرآني مشروح بالمعنى» و«تربية» و«خيال جدّي»."
+   }
+  },
+  "discussion_familiale": "لماذا يختار الأب الحذر والرؤيا تُنبئ بشيء مهم؟",
+  "indices": [
+   {
+    "terme": "حُلم",
+    "explication": "حلم. وحلم يوسف عليه السلام له مكانة خاصة في هذه القصة النبوية."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "دون أن تنظر إلى الجواب، ارسم أحد عشر نقطة للكواكب، ثم أضف رمزين مختلفين. بماذا نصح يعقوب عليه السلام ابنه؟",
+  "sous_titre": "الخطوة الأولى: أن نتعلّم الإصغاء وأن نميّز النص من الإخراج.",
+  "duree_indicative": "من 8 إلى 12 دقيقة بحسب العمر والمرافقة؛ أما المدة الكاملة من 50 إلى 60 دقيقة فتخصّ القصة كلها لا هذه المرحلة وحدها."
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:4-6",
+  "sourate": 12,
+  "versets": "4-6",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/4-6",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

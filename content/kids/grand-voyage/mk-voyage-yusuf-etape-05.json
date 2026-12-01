@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-05",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 5,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — L’épreuve et la tunique déchirée",
+  "reference_pedagogique": "Sourate Yûsuf 12:23-29",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] En grandissant, Youssouf est confronté à une épreuve à l’intérieur du foyer égyptien. La femme dans la maison de laquelle il vit essaie de le séduire et ferme les portes. Youssouf refuse cette proposition et invoque la protection d’Allah. Pour les plus jeunes, on peut dire simplement qu’une adulte cherche à lui imposer une conduite qu’il rejette ; il est inutile de détailler davantage cette situation intime.\n\nLa scène se déplace vers la porte. Youssouf tente de s’échapper, tandis que la femme essaie de le retenir ; sa tunique est déchirée dans le dos. Au seuil, le maître de la maison apparaît. La femme porte alors une accusation contre Youssouf. Le récit donne sa réponse et indique qu’un témoin de la famille de la femme propose d’examiner la tunique : déchirée devant, elle confirmerait une version ; déchirée derrière, elle confirmerait l’autre.\n\nLa tunique est déchirée par derrière. L’élément matériel révèle que Youssouf cherchait à partir. Observe le contraste avec la tunique du puits : dans le premier épisode, des frères s’en servent pour appuyer un mensonge ; ici, un vêtement permet de mettre en évidence une contradiction. Pourtant, même cette preuve n’empêchera pas les difficultés futures. La vérité peut être reconnue sans que la justice soit immédiatement accomplie.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf a grandi dans la maison égyptienne. Un jour, la femme de la maison veut le pousser à faire quelque chose de mal. Elle ferme les portes. Youssouf refuse et cherche à s’éloigner.",
+    "questions": [
+     "Que fait Youssouf lorsque les portes sont fermées ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Youssouf a grandi dans la maison égyptienne. Un jour, la femme de la maison veut le pousser à faire quelque chose de mal. Elle ferme les portes. Youssouf refuse et cherche à s’éloigner.\n\nTous deux se dirigent vers la porte. La tunique de Youssouf se déchire par derrière. Une accusation est portée contre lui, mais un témoin propose de regarder de quel côté la tunique est déchirée.\n\nLa déchirure dans son dos montre qu’il cherchait à s’enfuir. Le récit nous apprend ainsi qu’un détail matériel peut aider à éclaircir une situation lorsque les paroles se contredisent.",
+    "questions": [
+     "Que fait Youssouf lorsque les portes sont fermées ?",
+     "De quel côté la tunique était-elle déchirée ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] En grandissant, Youssouf est confronté à une épreuve à l’intérieur du foyer égyptien. La femme dans la maison de laquelle il vit essaie de le séduire et ferme les portes. Youssouf refuse cette proposition et invoque la protection d’Allah. Pour les plus jeunes, on peut dire simplement qu’une adulte cherche à lui imposer une conduite qu’il rejette ; il est inutile de détailler davantage cette situation intime.\n\nLa scène se déplace vers la porte. Youssouf tente de s’échapper, tandis que la femme essaie de le retenir ; sa tunique est déchirée dans le dos. Au seuil, le maître de la maison apparaît. La femme porte alors une accusation contre Youssouf. Le récit donne sa réponse et indique qu’un témoin de la famille de la femme propose d’examiner la tunique : déchirée devant, elle confirmerait une version ; déchirée derrière, elle confirmerait l’autre.\n\nLa tunique est déchirée par derrière. L’élément matériel révèle que Youssouf cherchait à partir. Observe le contraste avec la tunique du puits : dans le premier épisode, des frères s’en servent pour appuyer un mensonge ; ici, un vêtement permet de mettre en évidence une contradiction. Pourtant, même cette preuve n’empêchera pas les difficultés futures. La vérité peut être reconnue sans que la justice soit immédiatement accomplie.",
+    "questions": [
+     "Que fait Youssouf lorsque les portes sont fermées ?",
+     "De quel côté la tunique était-elle déchirée ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] En grandissant, Youssouf est confronté à une épreuve à l’intérieur du foyer égyptien. La femme dans la maison de laquelle il vit essaie de le séduire et ferme les portes. Youssouf refuse cette proposition et invoque la protection d’Allah. Pour les plus jeunes, on peut dire simplement qu’une adulte cherche à lui imposer une conduite qu’il rejette ; il est inutile de détailler davantage cette situation intime.\n\nLa scène se déplace vers la porte. Youssouf tente de s’échapper, tandis que la femme essaie de le retenir ; sa tunique est déchirée dans le dos. Au seuil, le maître de la maison apparaît. La femme porte alors une accusation contre Youssouf. Le récit donne sa réponse et indique qu’un témoin de la famille de la femme propose d’examiner la tunique : déchirée devant, elle confirmerait une version ; déchirée derrière, elle confirmerait l’autre.\n\nLa tunique est déchirée par derrière. L’élément matériel révèle que Youssouf cherchait à partir. Observe le contraste avec la tunique du puits : dans le premier épisode, des frères s’en servent pour appuyer un mensonge ; ici, un vêtement permet de mettre en évidence une contradiction. Pourtant, même cette preuve n’empêchera pas les difficultés futures. La vérité peut être reconnue sans que la justice soit immédiatement accomplie.",
+    "questions": [
+     "Que fait Youssouf lorsque les portes sont fermées ?",
+     "De quel côté la tunique était-elle déchirée ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-05-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que fait Youssouf lorsque les portes sont fermées ?",
+     "choix": [
+      "Il accepte l’injustice",
+      "Il quitte l’Égypte en bateau",
+      "Il refuse et cherche à sortir"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "La sourate décrit son refus et sa course vers la porte."
+    },
+    "en": {
+     "question": "What does Yusuf do when the doors are closed?",
+     "choix": [
+      "He accepts the injustice",
+      "He leaves Egypt by boat",
+      "He refuses and tries to get out"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The surah describes his refusal and his race to the door."
+    },
+    "ar": {
+     "question": "ماذا يفعل يوسف عليه السلام عندما تُغلق الأبواب؟",
+     "choix": [
+      "يقبل الظلم",
+      "يغادر مصر بالقارب",
+      "يرفض ويحاول الخروج"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تصف السورة رفضه وسباقه إلى الباب."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:23-29",
+     "sourate": 12,
+     "versets": "23-29",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/23-29",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-05-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "De quel côté la tunique était-elle déchirée ?",
+     "choix": [
+      "Par derrière",
+      "Sur la manche gauche uniquement",
+      "Elle n’était pas déchirée"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "La déchirure par derrière est le détail examiné en 12:27–28."
+    },
+    "en": {
+     "question": "On which side was the tunic torn?",
+     "choix": [
+      "From behind",
+      "On the left sleeve only",
+      "It was not torn"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The tear from behind is the detail examined in 12:27–28."
+    },
+    "ar": {
+     "question": "من أيّ جهة كان القميص مقدودًا؟",
+     "choix": [
+      "من الخلف",
+      "على الكمّ الأيسر فقط",
+      "لم يكن مقدودًا"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "القدّ من الخلف هو التفصيل الذي يُفحص في الآيتين 27–28 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:23-29",
+     "sourate": 12,
+     "versets": "23-29",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/23-29",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pourquoi faut-il écouter une personne injustement accusée et rechercher des faits plutôt que des rumeurs ?",
+  "indices": [
+   {
+    "terme": "Preuve",
+    "explication": "Information ou élément qui permet de vérifier une affirmation."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "courtyard",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Compare les deux tuniques : celle rapportée par les frères et celle déchirée dans le dos. Quels rôles jouent-elles ?"
+ },
+ "en": {
+  "titre": "Yusuf — The trial and the torn tunic",
+  "reference_pedagogique": "Sourate Yûsuf 12:23-29",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] As he grows up, Yusuf faces a trial inside the Egyptian household. The woman in whose house he lives tries to seduce him and closes the doors. Yusuf refuses this proposal and asks for Allah's protection. For the youngest, one can simply say that an adult tries to impose on him a conduct that he rejects; there is no need to go into more detail about this intimate situation.\n\nThe scene moves to the door. Yusuf tries to escape while the woman tries to hold him back; his tunic is torn at the back. At the threshold, the master of the house appears. The woman then makes an accusation against Yusuf. The account gives his answer and says that a witness from the woman's family suggests examining the tunic: if torn in front, it would confirm one version; if torn behind, it would confirm the other.\n\nThe tunic is torn from behind. The physical evidence shows that Yusuf was trying to leave. Notice the contrast with the tunic from the well: in the first episode, brothers use it to support a lie; here, a garment brings out a contradiction. Yet even this proof will not prevent future difficulties. Truth can be recognised without justice being immediately done.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf grew up in the Egyptian house. One day, the woman of the house wants to push him to do something wrong. She closes the doors. Yusuf refuses and tries to get away.",
+    "questions": [
+     "What does Yusuf do when the doors are closed?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Yusuf grew up in the Egyptian house. One day, the woman of the house wants to push him to do something wrong. She closes the doors. Yusuf refuses and tries to get away.\n\nBoth head for the door. Yusuf's tunic is torn from behind. An accusation is made against him, but a witness suggests looking at which side the tunic is torn.\n\nThe tear at the back shows that he was trying to run away. The account thus teaches us that a physical detail can help clarify a situation when words contradict each other.",
+    "questions": [
+     "What does Yusuf do when the doors are closed?",
+     "On which side was the tunic torn?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] As he grows up, Yusuf faces a trial inside the Egyptian household. The woman in whose house he lives tries to seduce him and closes the doors. Yusuf refuses this proposal and asks for Allah's protection. For the youngest, one can simply say that an adult tries to impose on him a conduct that he rejects; there is no need to go into more detail about this intimate situation.\n\nThe scene moves to the door. Yusuf tries to escape while the woman tries to hold him back; his tunic is torn at the back. At the threshold, the master of the house appears. The woman then makes an accusation against Yusuf. The account gives his answer and says that a witness from the woman's family suggests examining the tunic: if torn in front, it would confirm one version; if torn behind, it would confirm the other.\n\nThe tunic is torn from behind. The physical evidence shows that Yusuf was trying to leave. Notice the contrast with the tunic from the well: in the first episode, brothers use it to support a lie; here, a garment brings out a contradiction. Yet even this proof will not prevent future difficulties. Truth can be recognised without justice being immediately done.",
+    "questions": [
+     "What does Yusuf do when the doors are closed?",
+     "On which side was the tunic torn?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] As he grows up, Yusuf faces a trial inside the Egyptian household. The woman in whose house he lives tries to seduce him and closes the doors. Yusuf refuses this proposal and asks for Allah's protection. For the youngest, one can simply say that an adult tries to impose on him a conduct that he rejects; there is no need to go into more detail about this intimate situation.\n\nThe scene moves to the door. Yusuf tries to escape while the woman tries to hold him back; his tunic is torn at the back. At the threshold, the master of the house appears. The woman then makes an accusation against Yusuf. The account gives his answer and says that a witness from the woman's family suggests examining the tunic: if torn in front, it would confirm one version; if torn behind, it would confirm the other.\n\nThe tunic is torn from behind. The physical evidence shows that Yusuf was trying to leave. Notice the contrast with the tunic from the well: in the first episode, brothers use it to support a lie; here, a garment brings out a contradiction. Yet even this proof will not prevent future difficulties. Truth can be recognised without justice being immediately done.",
+    "questions": [
+     "What does Yusuf do when the doors are closed?",
+     "On which side was the tunic torn?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Why should we listen to a person who is unjustly accused and look for facts rather than rumours?",
+  "indices": [
+   {
+    "terme": "Proof",
+    "explication": "Information or an element that makes it possible to verify a claim."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Compare the two tunics: the one brought by the brothers and the one torn at the back. What roles do they play?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — الابتلاء والقميص المقدود",
+  "reference_pedagogique": "Sourate يوسف 12:23-29",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] وعندما كبر يوسف عليه السلام واجه ابتلاءً داخل البيت المصري. فالمرأة التي يعيش في بيتها حاولت أن تفتنه وأغلقت الأبواب. فرفض يوسف هذا العرض واستعاذ بالله. وللأصغر سنًّا يمكن أن نقول ببساطة إن شخصًا بالغًا أراد أن يفرض عليه سلوكًا يرفضه؛ ولا حاجة إلى تفصيل هذا الموقف الخاص أكثر.\n\nينتقل المشهد إلى الباب. يحاول يوسف عليه السلام أن يفرّ بينما تحاول المرأة أن تمسكه؛ فيتمزّق قميصه من الخلف. وعند العتبة يظهر سيّد البيت. فتوجّه المرأة اتهامًا إلى يوسف. وتذكر القصة جوابه، وتبيّن أن شاهدًا من أهل المرأة اقترح فحص القميص: إن كان مقدودًا من الأمام فهو يؤيّد رواية، وإن كان مقدودًا من الخلف فهو يؤيّد الأخرى.\n\nالقميص مقدود من الخلف. ويدلّ هذا الدليل المادّي على أن يوسف عليه السلام كان يحاول المغادرة. لاحظ التباين مع قميص البئر: ففي الحلقة الأولى استعمله الإخوة لتأييد كذبة؛ أما هنا فيكشف ثوبٌ عن تناقض. ومع ذلك فإن هذا الدليل نفسه لن يمنع الصعوبات المقبلة. فقد تُعرف الحقيقة دون أن يتحقق العدل فورًا.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] كبر يوسف عليه السلام في البيت المصري. وفي يوم أرادت امرأة البيت أن تدفعه إلى فعل سيّئ. وأغلقت الأبواب. فرفض يوسف وحاول أن يبتعد.",
+    "questions": [
+     "ماذا يفعل يوسف عليه السلام عندما تُغلق الأبواب؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] كبر يوسف عليه السلام في البيت المصري. وفي يوم أرادت امرأة البيت أن تدفعه إلى فعل سيّئ. وأغلقت الأبواب. فرفض يوسف وحاول أن يبتعد.\n\nيتجه كلاهما نحو الباب. ويتمزّق قميص يوسف عليه السلام من الخلف. وتُوجَّه إليه تهمة، لكن شاهدًا يقترح أن يُنظر من أيّ جهة قُدَّ القميص.\n\nيدلّ القدّ من الخلف على أنه كان يحاول الفرار. وتعلّمنا القصة بذلك أن تفصيلًا مادّيًا قد يساعد على جلاء الموقف حين تتناقض الأقوال.",
+    "questions": [
+     "ماذا يفعل يوسف عليه السلام عندما تُغلق الأبواب؟",
+     "من أيّ جهة كان القميص مقدودًا؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] وعندما كبر يوسف عليه السلام واجه ابتلاءً داخل البيت المصري. فالمرأة التي يعيش في بيتها حاولت أن تفتنه وأغلقت الأبواب. فرفض يوسف هذا العرض واستعاذ بالله. وللأصغر سنًّا يمكن أن نقول ببساطة إن شخصًا بالغًا أراد أن يفرض عليه سلوكًا يرفضه؛ ولا حاجة إلى تفصيل هذا الموقف الخاص أكثر.\n\nينتقل المشهد إلى الباب. يحاول يوسف عليه السلام أن يفرّ بينما تحاول المرأة أن تمسكه؛ فيتمزّق قميصه من الخلف. وعند العتبة يظهر سيّد البيت. فتوجّه المرأة اتهامًا إلى يوسف. وتذكر القصة جوابه، وتبيّن أن شاهدًا من أهل المرأة اقترح فحص القميص: إن كان مقدودًا من الأمام فهو يؤيّد رواية، وإن كان مقدودًا من الخلف فهو يؤيّد الأخرى.\n\nالقميص مقدود من الخلف. ويدلّ هذا الدليل المادّي على أن يوسف عليه السلام كان يحاول المغادرة. لاحظ التباين مع قميص البئر: ففي الحلقة الأولى استعمله الإخوة لتأييد كذبة؛ أما هنا فيكشف ثوبٌ عن تناقض. ومع ذلك فإن هذا الدليل نفسه لن يمنع الصعوبات المقبلة. فقد تُعرف الحقيقة دون أن يتحقق العدل فورًا.",
+    "questions": [
+     "ماذا يفعل يوسف عليه السلام عندما تُغلق الأبواب؟",
+     "من أيّ جهة كان القميص مقدودًا؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] وعندما كبر يوسف عليه السلام واجه ابتلاءً داخل البيت المصري. فالمرأة التي يعيش في بيتها حاولت أن تفتنه وأغلقت الأبواب. فرفض يوسف هذا العرض واستعاذ بالله. وللأصغر سنًّا يمكن أن نقول ببساطة إن شخصًا بالغًا أراد أن يفرض عليه سلوكًا يرفضه؛ ولا حاجة إلى تفصيل هذا الموقف الخاص أكثر.\n\nينتقل المشهد إلى الباب. يحاول يوسف عليه السلام أن يفرّ بينما تحاول المرأة أن تمسكه؛ فيتمزّق قميصه من الخلف. وعند العتبة يظهر سيّد البيت. فتوجّه المرأة اتهامًا إلى يوسف. وتذكر القصة جوابه، وتبيّن أن شاهدًا من أهل المرأة اقترح فحص القميص: إن كان مقدودًا من الأمام فهو يؤيّد رواية، وإن كان مقدودًا من الخلف فهو يؤيّد الأخرى.\n\nالقميص مقدود من الخلف. ويدلّ هذا الدليل المادّي على أن يوسف عليه السلام كان يحاول المغادرة. لاحظ التباين مع قميص البئر: ففي الحلقة الأولى استعمله الإخوة لتأييد كذبة؛ أما هنا فيكشف ثوبٌ عن تناقض. ومع ذلك فإن هذا الدليل نفسه لن يمنع الصعوبات المقبلة. فقد تُعرف الحقيقة دون أن يتحقق العدل فورًا.",
+    "questions": [
+     "ماذا يفعل يوسف عليه السلام عندما تُغلق الأبواب؟",
+     "من أيّ جهة كان القميص مقدودًا؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "لماذا ينبغي أن نستمع إلى شخص اتُّهم ظلمًا وأن نبحث عن الوقائع لا عن الإشاعات؟",
+  "indices": [
+   {
+    "terme": "دليل",
+    "explication": "معلومة أو عنصر يتيح التحقق من ادّعاء ما."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "قارن بين القميصين: القميص الذي جاء به الإخوة والقميص المقدود من الخلف. ما الدور الذي يؤدّيه كلٌّ منهما؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:23-29",
+  "sourate": 12,
+  "versets": "23-29",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/23-29",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

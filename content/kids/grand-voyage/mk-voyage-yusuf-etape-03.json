@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-03",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 3,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Le puits et la tunique tachée",
+  "reference_pedagogique": "Sourate Yûsuf 12:11-18",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Pour mener leur plan à bien, les frères demandent à leur père de leur confier Youssouf. Yaʿqoub dit qu’il serait peiné de le voir partir et qu’il craint une attaque de loup pendant que les frères seraient occupés. Ils insistent : ils sont nombreux et promettent de veiller sur lui. Le texte montre ici une promesse de protection utilisée pour obtenir une confiance qu’ils vont trahir.\n\nQuand ils se retrouvent seuls avec Youssouf, ils décident de le placer au fond d’un puits. La sourate rapporte alors qu’Allah inspire à Youssouf une annonce : viendra le jour où il rappellera à ses frères leur acte, sans qu’ils le reconnaissent. Ce passage est essentiel ; l’abandon dans le puits n’est pas la dernière page de l’histoire. Le texte ne nous donne pas pour autant le droit d’inventer les paroles ou les sensations de l’enfant à cet instant.\n\nÀ la tombée du soir, les frères reviennent auprès de Yaʿqoub, en pleurs. Ils racontent qu’ils se sont éloignés pour faire une course et qu’un loup a dévoré Youssouf laissé près de leurs affaires. Ils montrent une tunique couverte d’un sang mensonger. Yaʿqoub ne croit pas ce récit. Il évoque une belle patience et demande secours à Allah. Un objet destiné à prouver un mensonge — la tunique — reviendra encore dans l’histoire sous d’autres formes.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères demandent à Yaʿqoub de les laisser emmener Youssouf. Le père hésite : il craint qu’un loup ne l’attaque pendant qu’ils seraient inattentifs. Ils promettent de veiller sur lui.",
+    "questions": [
+     "Que craignait Yaʿqoub avant le départ ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les frères demandent à Yaʿqoub de les laisser emmener Youssouf. Le père hésite : il craint qu’un loup ne l’attaque pendant qu’ils seraient inattentifs. Ils promettent de veiller sur lui.\n\nUne fois loin de leur père, ils exécutent leur projet : Youssouf est placé dans le fond d’un puits. Mais Allah lui annonce qu’un jour il leur rappellera ce qu’ils ont fait, alors qu’ils ne le reconnaîtront pas.\n\nLe soir, les frères reviennent en pleurant. Ils prétendent qu’un loup a dévoré Youssouf et montrent sa tunique couverte d’un faux sang. Yaʿqoub ne se laisse pas convaincre ; il choisit une belle patience et demande l’aide d’Allah.",
+    "questions": [
+     "Que craignait Yaʿqoub avant le départ ?",
+     "Quel objet les frères rapportent-ils ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Pour mener leur plan à bien, les frères demandent à leur père de leur confier Youssouf. Yaʿqoub dit qu’il serait peiné de le voir partir et qu’il craint une attaque de loup pendant que les frères seraient occupés. Ils insistent : ils sont nombreux et promettent de veiller sur lui. Le texte montre ici une promesse de protection utilisée pour obtenir une confiance qu’ils vont trahir.\n\nQuand ils se retrouvent seuls avec Youssouf, ils décident de le placer au fond d’un puits. La sourate rapporte alors qu’Allah inspire à Youssouf une annonce : viendra le jour où il rappellera à ses frères leur acte, sans qu’ils le reconnaissent. Ce passage est essentiel ; l’abandon dans le puits n’est pas la dernière page de l’histoire. Le texte ne nous donne pas pour autant le droit d’inventer les paroles ou les sensations de l’enfant à cet instant.\n\nÀ la tombée du soir, les frères reviennent auprès de Yaʿqoub, en pleurs. Ils racontent qu’ils se sont éloignés pour faire une course et qu’un loup a dévoré Youssouf laissé près de leurs affaires. Ils montrent une tunique couverte d’un sang mensonger. Yaʿqoub ne croit pas ce récit. Il évoque une belle patience et demande secours à Allah. Un objet destiné à prouver un mensonge — la tunique — reviendra encore dans l’histoire sous d’autres formes.",
+    "questions": [
+     "Que craignait Yaʿqoub avant le départ ?",
+     "Quel objet les frères rapportent-ils ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Pour mener leur plan à bien, les frères demandent à leur père de leur confier Youssouf. Yaʿqoub dit qu’il serait peiné de le voir partir et qu’il craint une attaque de loup pendant que les frères seraient occupés. Ils insistent : ils sont nombreux et promettent de veiller sur lui. Le texte montre ici une promesse de protection utilisée pour obtenir une confiance qu’ils vont trahir.\n\nQuand ils se retrouvent seuls avec Youssouf, ils décident de le placer au fond d’un puits. La sourate rapporte alors qu’Allah inspire à Youssouf une annonce : viendra le jour où il rappellera à ses frères leur acte, sans qu’ils le reconnaissent. Ce passage est essentiel ; l’abandon dans le puits n’est pas la dernière page de l’histoire. Le texte ne nous donne pas pour autant le droit d’inventer les paroles ou les sensations de l’enfant à cet instant.\n\nÀ la tombée du soir, les frères reviennent auprès de Yaʿqoub, en pleurs. Ils racontent qu’ils se sont éloignés pour faire une course et qu’un loup a dévoré Youssouf laissé près de leurs affaires. Ils montrent une tunique couverte d’un sang mensonger. Yaʿqoub ne croit pas ce récit. Il évoque une belle patience et demande secours à Allah. Un objet destiné à prouver un mensonge — la tunique — reviendra encore dans l’histoire sous d’autres formes.",
+    "questions": [
+     "Que craignait Yaʿqoub avant le départ ?",
+     "Quel objet les frères rapportent-ils ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-03-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que craignait Yaʿqoub avant le départ ?",
+     "choix": [
+      "Que le loup n’attaque Youssouf",
+      "Que la pluie ne tombe",
+      "Que les marchands ne viennent"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "La crainte du loup est rapportée en 12:13."
+    },
+    "en": {
+     "question": "What did Ya‘qub fear before the departure?",
+     "choix": [
+      "That the wolf does not attack Yusuf",
+      "That the rain does not fall",
+      "That the merchants do not come"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The fear of the wolf is reported in 12:13."
+    },
+    "ar": {
+     "question": "ممَّ كان يعقوب عليه السلام يخاف قبل الذهاب؟",
+     "choix": [
+      "ألّا يهاجم الذئب يوسف",
+      "ألّا ينزل المطر",
+      "ألّا يأتي التجّار"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يُذكر الخوف من الذئب في الآية 13 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:11-18",
+     "sourate": 12,
+     "versets": "11-18",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/11-18",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-03-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quel objet les frères rapportent-ils ?",
+     "choix": [
+      "Une couronne",
+      "Une tunique tachée d’un faux sang",
+      "Un anneau royal"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "La tunique tachée de faux sang apparaît en 12:18."
+    },
+    "en": {
+     "question": "What object do the brothers bring back?",
+     "choix": [
+      "A crown",
+      "A tunic stained with false blood",
+      "A royal ring"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The tunic stained with false blood appears in 12:18."
+    },
+    "ar": {
+     "question": "أي شيء يعود به الإخوة؟",
+     "choix": [
+      "تاج",
+      "قميص ملطّخ بدمٍ كذب",
+      "خاتم ملكي"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "يظهر القميص الملطّخ بدمٍ كذب في الآية 18 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:11-18",
+     "sourate": 12,
+     "versets": "11-18",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/11-18",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pourquoi ne suffit-il pas qu’un groupe raconte la même chose pour que cette chose soit vraie ?",
+  "indices": [
+   {
+    "terme": "Tunique",
+    "explication": "Vêtement porté sur le corps. Dans cette histoire, plusieurs épisodes importants lui sont liés."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "well",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Retrouve trois faits : la crainte de Yaʿqoub, ce que les frères font réellement et ce qu’ils prétendent ensuite."
+ },
+ "en": {
+  "titre": "Yusuf — The well and the stained tunic",
+  "reference_pedagogique": "Sourate Yûsuf 12:11-18",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] To carry out their plan, the brothers ask their father to entrust Yusuf to them. Ya‘qub says he would be pained to see him go and that he fears a wolf attack while the brothers are busy. They insist: they are many and promise to watch over him. The text shows here a promise of protection used to obtain a trust that they will betray.\n\nWhen they are alone with Yusuf, they decide to put him at the bottom of a well. The surah then reports that Allah inspires Yusuf with an announcement: the day will come when he will remind his brothers of what they did, without their recognising him. This passage is essential; being abandoned in the well is not the last page of the story. The text does not, however, give us the right to invent the child's words or feelings at that moment.\n\nAt nightfall, the brothers return to Ya‘qub, in tears. They tell him they went off to run an errand and that a wolf devoured Yusuf, left near their belongings. They show a tunic covered in false blood. Ya‘qub does not believe this account. He speaks of beautiful patience and asks Allah for help. An object meant to prove a lie — the tunic — will come back again in the story in other forms.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers ask Ya‘qub to let them take Yusuf with them. The father hesitates: he fears a wolf might attack him while they are not paying attention. They promise to watch over him.",
+    "questions": [
+     "What did Ya‘qub fear before the departure?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] The brothers ask Ya‘qub to let them take Yusuf with them. The father hesitates: he fears a wolf might attack him while they are not paying attention. They promise to watch over him.\n\nOnce far from their father, they carry out their plan: Yusuf is placed at the bottom of a well. But Allah announces to him that one day he will remind them of what they did, when they will not recognise him.\n\nIn the evening, the brothers return in tears. They claim that a wolf devoured Yusuf and show his tunic covered in false blood. Ya‘qub is not convinced; he chooses beautiful patience and asks Allah for help.",
+    "questions": [
+     "What did Ya‘qub fear before the departure?",
+     "What object do the brothers bring back?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] To carry out their plan, the brothers ask their father to entrust Yusuf to them. Ya‘qub says he would be pained to see him go and that he fears a wolf attack while the brothers are busy. They insist: they are many and promise to watch over him. The text shows here a promise of protection used to obtain a trust that they will betray.\n\nWhen they are alone with Yusuf, they decide to put him at the bottom of a well. The surah then reports that Allah inspires Yusuf with an announcement: the day will come when he will remind his brothers of what they did, without their recognising him. This passage is essential; being abandoned in the well is not the last page of the story. The text does not, however, give us the right to invent the child's words or feelings at that moment.\n\nAt nightfall, the brothers return to Ya‘qub, in tears. They tell him they went off to run an errand and that a wolf devoured Yusuf, left near their belongings. They show a tunic covered in false blood. Ya‘qub does not believe this account. He speaks of beautiful patience and asks Allah for help. An object meant to prove a lie — the tunic — will come back again in the story in other forms.",
+    "questions": [
+     "What did Ya‘qub fear before the departure?",
+     "What object do the brothers bring back?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] To carry out their plan, the brothers ask their father to entrust Yusuf to them. Ya‘qub says he would be pained to see him go and that he fears a wolf attack while the brothers are busy. They insist: they are many and promise to watch over him. The text shows here a promise of protection used to obtain a trust that they will betray.\n\nWhen they are alone with Yusuf, they decide to put him at the bottom of a well. The surah then reports that Allah inspires Yusuf with an announcement: the day will come when he will remind his brothers of what they did, without their recognising him. This passage is essential; being abandoned in the well is not the last page of the story. The text does not, however, give us the right to invent the child's words or feelings at that moment.\n\nAt nightfall, the brothers return to Ya‘qub, in tears. They tell him they went off to run an errand and that a wolf devoured Yusuf, left near their belongings. They show a tunic covered in false blood. Ya‘qub does not believe this account. He speaks of beautiful patience and asks Allah for help. An object meant to prove a lie — the tunic — will come back again in the story in other forms.",
+    "questions": [
+     "What did Ya‘qub fear before the departure?",
+     "What object do the brothers bring back?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Why is it not enough for a group to tell the same thing for that thing to be true?",
+  "indices": [
+   {
+    "terme": "Tunic",
+    "explication": "A garment worn on the body. In this story, several important episodes are tied to it."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Find three facts: Ya‘qub's fear, what the brothers actually do and what they claim afterwards."
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — البئر والقميص الملطّخ",
+  "reference_pedagogique": "Sourate يوسف 12:11-18",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] لتنفيذ خطتهم، يطلب الإخوة من أبيهم أن يأتمنهم على يوسف. فيقول يعقوب عليه السلام إنه يحزنه أن يذهب به وإنه يخشى أن يأكله الذئب وهم عنه غافلون. فيلحّون: إنهم جماعة كثيرة ويعدون بأن يحفظوه. ويُظهر النص هنا وعدًا بالحماية استُعمل للحصول على ثقة سيخونونها.\n\nوحين يخلون بيوسف، يقرّرون أن يلقوه في غيابة جُبّ. فتذكر السورة أن الله يوحي إلى يوسف عليه السلام بخبر: سيأتي يوم يذكّر فيه إخوته بفعلتهم وهم لا يشعرون. وهذا المقطع أساسي؛ فالإلقاء في البئر ليس آخر صفحة في القصة. ومع ذلك لا يعطينا النص الحق في اختراع كلمات الطفل أو مشاعره في تلك اللحظة.\n\nعند هبوط الليل يعود الإخوة إلى يعقوب عليه السلام وهم يبكون. ويحكون أنهم ذهبوا يستبقون وتركوا يوسف عند متاعهم فأكله الذئب. ويُظهرون قميصًا ملطّخًا بدمٍ كذب. فلا يصدّق يعقوب هذا الكلام، ويتحدث عن صبرٍ جميل ويستعين بالله. وشيء أُريد به إثبات كذبة — القميص — سيعود في القصة مرة أخرى بصور أخرى.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يطلب الإخوة من يعقوب عليه السلام أن يتركهم يأخذون يوسف معهم. فيتردّد الأب: إنه يخشى أن يأكله الذئب وهم غافلون عنه. فيعدونه بأن يحفظوه.",
+    "questions": [
+     "ممَّ كان يعقوب عليه السلام يخاف قبل الذهاب؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يطلب الإخوة من يعقوب عليه السلام أن يتركهم يأخذون يوسف معهم. فيتردّد الأب: إنه يخشى أن يأكله الذئب وهم غافلون عنه. فيعدونه بأن يحفظوه.\n\nوحين ابتعدوا عن أبيهم نفّذوا خطتهم: فأُلقي يوسف عليه السلام في قعر البئر. لكن الله يخبره بأنه سيذكّرهم يومًا بما فعلوا وهم لا يشعرون.\n\nفي المساء يعود الإخوة باكين. ويزعمون أن ذئبًا أكل يوسف ويُظهرون قميصه المغطّى بدمٍ كذب. فلا يقتنع يعقوب عليه السلام؛ ويختار صبرًا جميلًا ويستعين بالله.",
+    "questions": [
+     "ممَّ كان يعقوب عليه السلام يخاف قبل الذهاب؟",
+     "أي شيء يعود به الإخوة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لتنفيذ خطتهم، يطلب الإخوة من أبيهم أن يأتمنهم على يوسف. فيقول يعقوب عليه السلام إنه يحزنه أن يذهب به وإنه يخشى أن يأكله الذئب وهم عنه غافلون. فيلحّون: إنهم جماعة كثيرة ويعدون بأن يحفظوه. ويُظهر النص هنا وعدًا بالحماية استُعمل للحصول على ثقة سيخونونها.\n\nوحين يخلون بيوسف، يقرّرون أن يلقوه في غيابة جُبّ. فتذكر السورة أن الله يوحي إلى يوسف عليه السلام بخبر: سيأتي يوم يذكّر فيه إخوته بفعلتهم وهم لا يشعرون. وهذا المقطع أساسي؛ فالإلقاء في البئر ليس آخر صفحة في القصة. ومع ذلك لا يعطينا النص الحق في اختراع كلمات الطفل أو مشاعره في تلك اللحظة.\n\nعند هبوط الليل يعود الإخوة إلى يعقوب عليه السلام وهم يبكون. ويحكون أنهم ذهبوا يستبقون وتركوا يوسف عند متاعهم فأكله الذئب. ويُظهرون قميصًا ملطّخًا بدمٍ كذب. فلا يصدّق يعقوب هذا الكلام، ويتحدث عن صبرٍ جميل ويستعين بالله. وشيء أُريد به إثبات كذبة — القميص — سيعود في القصة مرة أخرى بصور أخرى.",
+    "questions": [
+     "ممَّ كان يعقوب عليه السلام يخاف قبل الذهاب؟",
+     "أي شيء يعود به الإخوة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] لتنفيذ خطتهم، يطلب الإخوة من أبيهم أن يأتمنهم على يوسف. فيقول يعقوب عليه السلام إنه يحزنه أن يذهب به وإنه يخشى أن يأكله الذئب وهم عنه غافلون. فيلحّون: إنهم جماعة كثيرة ويعدون بأن يحفظوه. ويُظهر النص هنا وعدًا بالحماية استُعمل للحصول على ثقة سيخونونها.\n\nوحين يخلون بيوسف، يقرّرون أن يلقوه في غيابة جُبّ. فتذكر السورة أن الله يوحي إلى يوسف عليه السلام بخبر: سيأتي يوم يذكّر فيه إخوته بفعلتهم وهم لا يشعرون. وهذا المقطع أساسي؛ فالإلقاء في البئر ليس آخر صفحة في القصة. ومع ذلك لا يعطينا النص الحق في اختراع كلمات الطفل أو مشاعره في تلك اللحظة.\n\nعند هبوط الليل يعود الإخوة إلى يعقوب عليه السلام وهم يبكون. ويحكون أنهم ذهبوا يستبقون وتركوا يوسف عند متاعهم فأكله الذئب. ويُظهرون قميصًا ملطّخًا بدمٍ كذب. فلا يصدّق يعقوب هذا الكلام، ويتحدث عن صبرٍ جميل ويستعين بالله. وشيء أُريد به إثبات كذبة — القميص — سيعود في القصة مرة أخرى بصور أخرى.",
+    "questions": [
+     "ممَّ كان يعقوب عليه السلام يخاف قبل الذهاب؟",
+     "أي شيء يعود به الإخوة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "لماذا لا يكفي أن تحكي جماعة الشيء نفسه ليكون هذا الشيء صحيحًا؟",
+  "indices": [
+   {
+    "terme": "قميص",
+    "explication": "ثوب يُلبس على الجسم. وترتبط به في هذه القصة عدّة حلقات مهمة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "استخرج ثلاث وقائع: خوف يعقوب عليه السلام، وما يفعله الإخوة فعلًا، وما يزعمونه بعد ذلك."
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:11-18",
+  "sourate": 12,
+  "versets": "11-18",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/11-18",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

@@ -1,0 +1,1778 @@
+{
+ "id": "mk-quiz-prototype-30-import",
+ "version": "1.1.0",
+ "rubrique": "quiz_thematiques",
+ "statut": "a_valider",
+ "elements": [
+  {
+   "id": "mk-proto-q-valeurs-01",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 1,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Que faire si une personne semble seule dans la cour ?",
+    "choix": [
+     "Faire semblant de ne pas la voir",
+     "Se moquer d’elle",
+     "L’inviter à jouer"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Proposer une invitation est un geste simple et accueillant."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "What can you do if someone seems to be alone in the playground?",
+    "choix": [
+     "Pretend not to see them",
+     "Make fun of them",
+     "Invite them to play"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Offering an invitation is a simple, welcoming gesture."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "ماذا تفعل إذا بدا شخصٌ وحيدًا في الساحة؟",
+    "choix": [
+     "تتظاهر بأنك لم تره",
+     "تسخر منه",
+     "تدعوه إلى اللعب"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "الدعوة إلى اللعب تصرّف بسيط ولطيف."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Compétences sociales · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-valeurs-02",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 2,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Tu as cassé un objet par accident. Quel est le meilleur réflexe ?",
+    "choix": [
+     "Dire la vérité et proposer de réparer",
+     "Accuser quelqu’un",
+     "Le cacher"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Être honnête aide à retrouver la confiance."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "You broke something by accident. What is the best thing to do?",
+    "choix": [
+     "Tell the truth and offer to fix it",
+     "Blame someone else",
+     "Hide it"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Being honest helps trust come back."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "كسرتَ شيئًا عن غير قصد. ما أفضل تصرّف؟",
+    "choix": [
+     "أقول الحقيقة وأعرض إصلاحه",
+     "أتّهم شخصًا آخر",
+     "أُخفيه"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "الصدق يُعيد الثقة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Compétences sociales · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-valeurs-03",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 3,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Quand un ami parle, comment montrer que tu écoutes ?",
+    "choix": [
+     "Regarder ailleurs",
+     "Laisser terminer et répondre avec respect",
+     "Le couper"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "L’écoute est une forme d’attention."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "When a friend is talking, how can you show that you are listening?",
+    "choix": [
+     "Look away",
+     "Let them finish and answer respectfully",
+     "Interrupt them"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Listening is a way of paying attention."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "عندما يتحدث صديقك، كيف تُظهر أنك تُصغي إليه؟",
+    "choix": [
+     "أنظر إلى مكان آخر",
+     "أتركه يُنهي كلامه ثم أجيبه باحترام",
+     "أقاطعه"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "الإصغاء شكلٌ من أشكال الاهتمام."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Compétences sociales · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-valeurs-04",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 4,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Une personne a des habitudes différentes des tiennes. Tu peux…",
+    "choix": [
+     "Lui imposer tes goûts",
+     "La respecter et apprendre à la connaître",
+     "La rejeter"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "La curiosité et le respect enrichissent les rencontres."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "Someone has different habits from yours. You can…",
+    "choix": [
+     "Force your tastes on them",
+     "Respect them and get to know them",
+     "Reject them"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Curiosity and respect make meeting people richer."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "لدى شخصٍ عاداتٌ تختلف عن عاداتك. يمكنك أن…",
+    "choix": [
+     "تفرض عليه ذوقك",
+     "تحترمه وتتعرّف عليه",
+     "ترفضه"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "الفضول والاحترام يُغنيان اللقاءات."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vivre ensemble · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-valeurs-05",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 5,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Que signifie aider sans attendre de récompense ?",
+    "choix": [
+     "Être pressé",
+     "Être distrait",
+     "Être généreux"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "La générosité peut se vivre en petits gestes."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "What does it mean to help without expecting a reward?",
+    "choix": [
+     "To be in a hurry",
+     "To be distracted",
+     "To be generous"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Generosity can be lived through small gestures."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "ماذا يعني أن تساعد دون انتظار مكافأة؟",
+    "choix": [
+     "أن تكون مستعجلًا",
+     "أن تكون مشتّتًا",
+     "أن تكون كريمًا"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "يمكن أن يظهر الكرم في أفعال صغيرة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vivre ensemble · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-valeurs-06",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 6,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les belles valeurs",
+    "question": "Après une dispute, quel geste peut rouvrir le dialogue ?",
+    "choix": [
+     "Demander pardon sincèrement",
+     "Ne jamais parler",
+     "Se moquer"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Une excuse sincère permet parfois d’avancer."
+   },
+   "en": {
+    "theme": "Beautiful values",
+    "question": "After an argument, which gesture can reopen the conversation?",
+    "choix": [
+     "Sincerely asking for forgiveness",
+     "Never speaking again",
+     "Making fun of them"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "A sincere apology can sometimes help you move forward."
+   },
+   "ar": {
+    "theme": "القيم الجميلة",
+    "question": "بعد خلاف، أيّ تصرّف يمكنه أن يفتح باب الحوار من جديد؟",
+    "choix": [
+     "طلب العفو بصدق",
+     "عدم الكلام أبدًا",
+     "السخرية منه"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "الاعتذار الصادق قد يساعد على المضي قدمًا."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vivre ensemble · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-01",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 7,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "Quel objet Nuh construisit-il selon le récit coranique ?",
+    "choix": [
+     "Une tour",
+     "Un grand pont",
+     "Une arche"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Le récit de Nuh mentionne une arche."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "According to the Quranic account, what did Nuh build?",
+    "choix": [
+     "A tower",
+     "A big bridge",
+     "An ark"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "The account of Nuh mentions an ark."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "بحسب القصة القرآنية، ماذا صنع نوحٌ عليه السلام؟",
+    "choix": [
+     "برجًا",
+     "جسرًا كبيرًا",
+     "سفينة"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "تذكر قصة نوح عليه السلام سفينة."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 11:37–44",
+    "sourate": 11,
+    "versets": "37–44",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-02",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 8,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "Quel animal est associé au récit de Yunus ?",
+    "choix": [
+     "Un grand poisson",
+     "Un lion",
+     "Un chameau"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Le récit évoque un grand poisson."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "Which animal is linked to the account of Yunus?",
+    "choix": [
+     "A big fish",
+     "A lion",
+     "A camel"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "The account mentions a big fish."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "أيّ حيوان يرتبط بقصة يونس عليه السلام؟",
+    "choix": [
+     "حوت كبير",
+     "أسد",
+     "جمل"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "تذكر القصة حوتًا كبيرًا."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 37:139–148",
+    "sourate": 37,
+    "versets": "139–148",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-03",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 9,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "Quelle qualité associe-t-on à Ayyub ?",
+    "choix": [
+     "L’orgueil",
+     "La patience",
+     "La vitesse"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Le Coran évoque sa patience au milieu de l’épreuve."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "Which quality is associated with Ayyub?",
+    "choix": [
+     "Pride",
+     "Patience",
+     "Speed"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "The Quran mentions his patience in the midst of hardship."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "أيّ صفة تُنسب إلى أيوب عليه السلام؟",
+    "choix": [
+     "الكِبر",
+     "الصبر",
+     "السرعة"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "يذكر القرآن صبره في وسط البلاء."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 21:83–84",
+    "sourate": 21,
+    "versets": "83–84",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-04",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 10,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "Avec qui Ibrahim éleva-t-il les fondations de la Maison ?",
+    "choix": [
+     "Sulayman",
+     "Ismaïl",
+     "Yusuf"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Le Coran nomme Ibrahim et Ismaïl."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "With whom did Ibrahim raise the foundations of the House?",
+    "choix": [
+     "Sulayman",
+     "Ismail",
+     "Yusuf"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "The Quran names Ibrahim and Ismail."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "مع مَن رفع إبراهيم عليه السلام قواعد البيت؟",
+    "choix": [
+     "سليمان",
+     "إسماعيل",
+     "يوسف"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "يذكر القرآن إبراهيم وإسماعيل عليهما السلام."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 2:127",
+    "sourate": 2,
+    "versets": "127",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-05",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 11,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "Qui était le frère de Musa ?",
+    "choix": [
+     "Yahya",
+     "Ishaq",
+     "Harun"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Harun accompagna son frère Musa dans sa mission."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "Who was the brother of Musa?",
+    "choix": [
+     "Yahya",
+     "Ishaq",
+     "Harun"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Harun accompanied his brother Musa on his mission."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "مَن كان أخو موسى عليه السلام؟",
+    "choix": [
+     "يحيى",
+     "إسحاق",
+     "هارون"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "رافق هارون أخاه موسى في رسالته."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 20:29–36",
+    "sourate": 20,
+    "versets": "29–36",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-recits-06",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 12,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Récits & enseignements",
+    "question": "De quelle qualité Idris est-il loué ?",
+    "choix": [
+     "La véracité",
+     "La richesse",
+     "La force"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Le Coran le décrit comme véridique."
+   },
+   "en": {
+    "theme": "Stories & lessons",
+    "question": "For which quality is Idris praised?",
+    "choix": [
+     "Truthfulness",
+     "Wealth",
+     "Strength"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "The Quran describes him as truthful."
+   },
+   "ar": {
+    "theme": "قصص وعِبَر",
+    "question": "بأيّ صفة يُثنى على إدريس عليه السلام؟",
+    "choix": [
+     "الصدق",
+     "الغنى",
+     "القوة"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "يصفه القرآن بأنه صدّيق."
+   },
+   "nature": "texte_source_paraphrase",
+   "source": {
+    "type": "coran",
+    "reference": "Coran 19:56–57",
+    "sourate": 19,
+    "versets": "56–57",
+    "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-01",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 13,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "Quelle ville devient un centre majeur de la période abbasside ?",
+    "choix": [
+     "Paris",
+     "Rome",
+     "Bagdad"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Bagdad joue un grand rôle dans les réseaux de savoir et d’échanges."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "Which city became a major centre of the Abbasid period?",
+    "choix": [
+     "Paris",
+     "Rome",
+     "Baghdad"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Baghdad played a major role in networks of knowledge and exchange."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "أيّ مدينة أصبحت مركزًا كبيرًا في العصر العباسي؟",
+    "choix": [
+     "باريس",
+     "روما",
+     "بغداد"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "أدّت بغداد دورًا كبيرًا في شبكات العلم والتبادل."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Metropolitan Museum of Art · chronologie",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-02",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 14,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "Quel domaine est associé à al-Khwarizmi ?",
+    "choix": [
+     "L’algèbre",
+     "Le cinéma",
+     "L’aviation"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Ses travaux ont marqué l’histoire des mathématiques."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "Which field is associated with al-Khwarizmi?",
+    "choix": [
+     "Algebra",
+     "Cinema",
+     "Aviation"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "His work left a mark on the history of mathematics."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "أيّ مجال يرتبط بالخوارزمي؟",
+    "choix": [
+     "الجبر",
+     "السينما",
+     "الطيران"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "تركت أعماله أثرًا في تاريخ الرياضيات."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Metropolitan Museum of Art · histoire des sciences",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-03",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 15,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "En quelle année s’achève le royaume nasride de Grenade ?",
+    "choix": [
+     "1922",
+     "1492",
+     "622"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "1492 marque une rupture majeure dans l’histoire d’al-Andalus."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "In which year did the Nasrid kingdom of Granada come to an end?",
+    "choix": [
+     "1922",
+     "1492",
+     "622"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "1492 marks a major break in the history of al-Andalus."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "في أيّ سنة انتهت مملكة بني نصر في غرناطة؟",
+    "choix": [
+     "1922",
+     "1492",
+     "622"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "تمثّل سنة 1492 قطيعة كبرى في تاريخ الأندلس."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Chronologie historique · révision requise",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-04",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 16,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "De quelle ville Ibn Battuta part-il en 1325 ?",
+    "choix": [
+     "Istanbul",
+     "Tanger",
+     "Le Caire"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Le voyageur part de Tanger vers La Mecque."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "From which city did Ibn Battuta set out in 1325?",
+    "choix": [
+     "Istanbul",
+     "Tangier",
+     "Cairo"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "The traveller set out from Tangier towards Mecca."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "من أيّ مدينة انطلق ابن بطوطة سنة 1325؟",
+    "choix": [
+     "إسطنبول",
+     "طنجة",
+     "القاهرة"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "انطلق الرحّالة من طنجة نحو مكة المكرمة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Rihla d’Ibn Battuta · chronologie",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-05",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 17,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "Quelle année marque la fin du sultanat ottoman ?",
+    "choix": [
+     "1924",
+     "1453",
+     "1922"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Le sultanat est aboli en 1922 ; le califat en 1924."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "Which year marks the end of the Ottoman sultanate?",
+    "choix": [
+     "1924",
+     "1453",
+     "1922"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "The sultanate was abolished in 1922; the caliphate in 1924."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "أيّ سنة تمثّل نهاية السلطنة العثمانية؟",
+    "choix": [
+     "1924",
+     "1453",
+     "1922"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "أُلغيت السلطنة سنة 1922، والخلافة سنة 1924."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Chronologie historique · révision requise",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-histoire-06",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 18,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Voyage dans l’Histoire",
+    "question": "Dans quelle ville trouve-t-on al-Azhar ?",
+    "choix": [
+     "Le Caire",
+     "Cordoue",
+     "Médine"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Al-Azhar se trouve au Caire."
+   },
+   "en": {
+    "theme": "A journey through history",
+    "question": "In which city can you find al-Azhar?",
+    "choix": [
+     "Cairo",
+     "Cordoba",
+     "Medina"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Al-Azhar is in Cairo."
+   },
+   "ar": {
+    "theme": "رحلة في التاريخ",
+    "question": "في أيّ مدينة يوجد الأزهر؟",
+    "choix": [
+     "القاهرة",
+     "قرطبة",
+     "المدينة المنورة"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "يوجد الأزهر في القاهرة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Metropolitan Museum of Art · chronologie",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-01",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 19,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Quel organe les poissons utilisent-ils pour respirer dans l’eau ?",
+    "choix": [
+     "Les ailes",
+     "Les feuilles",
+     "Les branchies"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Les branchies leur permettent de prélever de l’oxygène dissous."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "Which organ do fish use to breathe in water?",
+    "choix": [
+     "Wings",
+     "Leaves",
+     "Gills"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Gills let them take in dissolved oxygen."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "أيّ عضو تستعمله الأسماك للتنفس في الماء؟",
+    "choix": [
+     "الأجنحة",
+     "الأوراق",
+     "الخياشيم"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "تتيح لها الخياشيم أخذ الأكسجين الذائب في الماء."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Sciences naturelles · connaissances générales",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-02",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 20,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Que deviennent les gouttes d’eau chauffées par le Soleil ?",
+    "choix": [
+     "Elles s’évaporent",
+     "Elles disparaissent pour toujours",
+     "Elles se transforment en sable"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "L’évaporation participe au cycle de l’eau."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "What happens to drops of water heated by the Sun?",
+    "choix": [
+     "They evaporate",
+     "They disappear forever",
+     "They turn into sand"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Evaporation is part of the water cycle."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "ماذا يحدث لقطرات الماء التي تسخّنها الشمس؟",
+    "choix": [
+     "تتبخّر",
+     "تختفي إلى الأبد",
+     "تتحوّل إلى رمل"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "التبخّر جزء من دورة الماء."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Sciences naturelles · cycle de l’eau",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-03",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 21,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Quel animal aide à polliniser beaucoup de fleurs ?",
+    "choix": [
+     "Le lézard",
+     "L’abeille",
+     "Le dauphin"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Les abeilles transportent du pollen en visitant les fleurs."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "Which animal helps pollinate many flowers?",
+    "choix": [
+     "The lizard",
+     "The bee",
+     "The dolphin"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Bees carry pollen as they visit flowers."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "أيّ حيوان يساعد على تلقيح كثير من الأزهار؟",
+    "choix": [
+     "السحلية",
+     "النحلة",
+     "الدلفين"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "تحمل النحل حبوب اللقاح وهي تزور الأزهار."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Sciences naturelles · pollinisation",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-04",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 22,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Pourquoi voit-on des phases différentes de la Lune ?",
+    "choix": [
+     "Parce qu’elle s’éteint",
+     "Selon sa position relative au Soleil et à la Terre",
+     "Parce qu’elle change de taille"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Nous voyons différentes portions de sa face éclairée."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "Why do we see different phases of the Moon?",
+    "choix": [
+     "Because it switches off",
+     "Because of its position relative to the Sun and the Earth",
+     "Because it changes size"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "We see different parts of its lit side."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "لماذا نرى أطوارًا مختلفة للقمر؟",
+    "choix": [
+     "لأنه ينطفئ",
+     "بسبب موقعه بالنسبة إلى الشمس والأرض",
+     "لأن حجمه يتغيّر"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "نرى أجزاء مختلفة من وجهه المضيء."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Astronomie · phases lunaires",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-05",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 23,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Que faut-il à une plante pour bien pousser ?",
+    "choix": [
+     "Seulement du bruit",
+     "Uniquement des pierres",
+     "Eau, lumière et nutriments adaptés"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Les besoins varient selon la plante, mais eau, lumière et nutriments comptent."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "What does a plant need to grow well?",
+    "choix": [
+     "Only noise",
+     "Only stones",
+     "Water, light and suitable nutrients"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Needs vary from plant to plant, but water, light and nutrients matter."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "ماذا يحتاج النبات لينمو جيدًا؟",
+    "choix": [
+     "الضجيج فقط",
+     "الحجارة فقط",
+     "الماء والضوء والعناصر الغذائية المناسبة"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "تختلف الاحتياجات من نبات إلى آخر، لكن الماء والضوء والعناصر الغذائية مهمة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Botanique · bases",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-nature-06",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 24,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les merveilles de la nature",
+    "question": "Qu’est-ce qui aide à économiser de l’eau ?",
+    "choix": [
+     "Fermer le robinet après usage",
+     "Le laisser ouvert",
+     "Laver une seule cuillère pendant une heure"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "De petits gestes répétés évitent le gaspillage."
+   },
+   "en": {
+    "theme": "Wonders of nature",
+    "question": "What helps to save water?",
+    "choix": [
+     "Turning off the tap after use",
+     "Leaving it running",
+     "Washing a single spoon for an hour"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Small, repeated gestures prevent waste."
+   },
+   "ar": {
+    "theme": "عجائب الطبيعة",
+    "question": "ما الذي يساعد على توفير الماء؟",
+    "choix": [
+     "إغلاق الصنبور بعد الاستعمال",
+     "تركه مفتوحًا",
+     "غسل ملعقة واحدة لمدة ساعة"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "الأفعال الصغيرة المتكررة تمنع الإسراف."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Écogestes · vie quotidienne",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-01",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 25,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Comment peut-on faire preuve de générosité ?",
+    "choix": [
+     "Se vanter",
+     "Ne jamais aider",
+     "Partager du temps ou un objet utile"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Le partage peut prendre de nombreuses formes."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "How can we show generosity?",
+    "choix": [
+     "Boasting",
+     "Never helping",
+     "Sharing time or something useful"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Sharing can take many forms."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "كيف يمكن أن نُظهر الكرم؟",
+    "choix": [
+     "بالتفاخر",
+     "بعدم المساعدة أبدًا",
+     "بمشاركة الوقت أو شيء نافع"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "للمشاركة صور كثيرة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vie quotidienne · activité pédagogique",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-02",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 26,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Que peut-on préparer avec sa famille pour l’iftar ?",
+    "choix": [
+     "Une table accueillante",
+     "Une dispute",
+     "Une course bruyante"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Préparer et accueillir ensemble renforce les liens."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "What can you prepare with your family for iftar?",
+    "choix": [
+     "A welcoming table",
+     "An argument",
+     "A noisy race"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Preparing and welcoming together strengthens bonds."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "ماذا يمكنك أن تُعدّ مع عائلتك للإفطار؟",
+    "choix": [
+     "مائدة مرحِّبة",
+     "شجارًا",
+     "سباقًا صاخبًا"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "الإعداد والاستقبال معًا يقوّيان الروابط."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vie familiale · activité pédagogique",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-03",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 27,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Pour un enfant qui ne jeûne pas, comment participer à l’esprit de Ramadan ?",
+    "choix": [
+     "En se sentant exclu",
+     "Par de bonnes actions adaptées à son âge",
+     "En se forçant à jeûner"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "La participation doit rester adaptée à l’âge et à la santé, sous la responsabilité des parents."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "How can a child who is not fasting take part in the spirit of Ramadan?",
+    "choix": [
+     "By feeling left out",
+     "Through good deeds suited to their age",
+     "By forcing themselves to fast"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Taking part should stay suited to age and health, under the parents' responsibility."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "كيف يشارك الطفل الذي لا يصوم في روح رمضان؟",
+    "choix": [
+     "بالشعور بالإقصاء",
+     "بأعمال صالحة تناسب سنّه",
+     "بإجبار نفسه على الصيام"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "ينبغي أن تبقى المشاركة مناسبة للسن والصحة، تحت مسؤولية الوالدين."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Éducation familiale · avis parental",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-04",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 28,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Quand quelqu’un est fatigué, que peut-on faire ?",
+    "choix": [
+     "Le juger",
+     "Lui proposer de l’aide",
+     "L’embêter"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Prendre soin des autres est important toute l’année."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "When someone is tired, what can you do?",
+    "choix": [
+     "Judge them",
+     "Offer to help",
+     "Tease them"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "Caring for others matters all year round."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "عندما يكون شخصٌ متعبًا، ماذا يمكنك أن تفعل؟",
+    "choix": [
+     "تحكم عليه",
+     "تعرض عليه المساعدة",
+     "تزعجه"
+    ],
+    "bonne_reponse_index": 1,
+    "explication": "الاعتناء بالآخرين مهم طوال العام."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vie quotidienne · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-05",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 29,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Que faire avant de donner un objet dont on ne se sert plus ?",
+    "choix": [
+     "Le casser",
+     "Le cacher",
+     "Vérifier qu’il est propre et utile"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Donner avec respect implique de penser à la personne qui recevra."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "What should you do before giving away something you no longer use?",
+    "choix": [
+     "Break it",
+     "Hide it",
+     "Check that it is clean and useful"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "Giving with respect means thinking of the person who will receive it."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "ماذا ينبغي أن تفعل قبل التبرّع بشيء لم تعد تستعمله؟",
+    "choix": [
+     "أكسره",
+     "أُخفيه",
+     "أتأكد أنه نظيف ونافع"
+    ],
+    "bonne_reponse_index": 2,
+    "explication": "العطاء باحترام يعني التفكير في الشخص الذي سيتلقّاه."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Solidarité · activité pédagogique",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  },
+  {
+   "id": "mk-proto-q-ramadan-06",
+   "version": "1.1.0",
+   "rubrique": "quiz_thematiques",
+   "ordre": 30,
+   "tranches_age": [
+    "9-12",
+    "13-15"
+   ],
+   "fr": {
+    "theme": "Les moments de Ramadan",
+    "question": "Quel est un beau souvenir de Ramadan ?",
+    "choix": [
+     "Un geste de partage",
+     "Une moquerie",
+     "Une exclusion"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Les bons moments peuvent être simples et partagés."
+   },
+   "en": {
+    "theme": "Moments of Ramadan",
+    "question": "What is a beautiful memory of Ramadan?",
+    "choix": [
+     "A gesture of sharing",
+     "A mockery",
+     "An exclusion"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "Good moments can be simple and shared."
+   },
+   "ar": {
+    "theme": "لحظات رمضان",
+    "question": "ما الذكرى الجميلة من رمضان؟",
+    "choix": [
+     "موقف من المشاركة",
+     "سخرية",
+     "إقصاء"
+    ],
+    "bonne_reponse_index": 0,
+    "explication": "قد تكون اللحظات الجميلة بسيطة ومشتركة."
+   },
+   "nature": "paraphrase_ou_situation_pedagogique_a_controler",
+   "source": {
+    "type": "reference_imprecise",
+    "reference": "Vie familiale · situation fictive",
+    "sourate": null,
+    "versets": null,
+    "edition_arabe": null,
+    "traduction": null,
+    "lien": null,
+    "verification": "a_verifier_epok"
+   },
+   "statut": "a_valider",
+   "images_liees": [
+    "illustrations/webp/realiste/entree-quiz.webp"
+   ],
+   "traductions_completes_non_validees": true
+  }
+ ]
+}

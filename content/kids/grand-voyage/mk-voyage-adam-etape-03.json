@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-03",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 3,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Allah enseigne les noms à Adam",
+  "reference_pedagogique": "Al-Baqara 2:31–33",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 31 à 33 de la sourate Al-Baqara racontent qu’Allah enseigna les noms à Adam, puis les présenta aux anges. Lorsque les anges sont interrogés, ils reconnaissent les limites de leur science et affirment qu’ils ne connaissent que ce qu’Allah leur a enseigné. Adam donne ensuite les noms. Il s’agit d’un passage central pour comprendre la place du savoir dans ce récit.\n\nL’enseignement ne consiste pas à affirmer que l’on connaît aujourd’hui la liste exhaustive de ces noms. Les commentaires classiques proposent différentes explications, mais elles doivent être distinguées du texte coranique lui-même. Dans cette version du jeu, l’enfant n’est pas invité à inventer une liste puis à croire qu’elle figure dans le Coran.\n\nPour explorer cet épisode, tu reçois trois pièces de carnet : « un enseignement », « la reconnaissance des limites du savoir » et « la responsabilité de vérifier ce que l’on affirme ». Cette troisième formule est une application pédagogique moderne : elle n’est pas présentée comme une citation du passage. Jeddi explique ainsi pourquoi apprendre demande aussi de l’humilité.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après avoir entendu parler de la création d’Adam, tu découvres un autre événement. Le Coran rapporte qu’Allah a enseigné les noms à Adam. Jeddi s’arrête sur ce passage : apprendre, connaître et transmettre le savoir sont des choses précieuses.",
+    "questions": [
+     "Qui enseigne les noms à Adam ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après avoir entendu parler de la création d’Adam, tu découvres un autre événement. Le Coran rapporte qu’Allah a enseigné les noms à Adam. Jeddi s’arrête sur ce passage : apprendre, connaître et transmettre le savoir sont des choses précieuses.\n\nLe texte raconte qu’Allah présente ensuite les choses nommées aux anges. Ceux-ci reconnaissent qu’ils ne savent que ce qu’Allah leur a appris. Adam, lui, peut communiquer les noms qu’Il lui a enseignés. Ce savoir n’est donc pas un pouvoir gagné dans un concours : il est un don d’Allah.\n\nDans le jeu, tu peux examiner plusieurs cartes intitulées « savoir », « apprentissage » et « source ». Mais nous n’inventons pas la liste des noms enseignés à Adam. La bonne question n’est pas de deviner des mots manquants ; elle est de comprendre d’où vient ce savoir.",
+    "questions": [
+     "Qui enseigne les noms à Adam ?",
+     "Que reconnaissent les anges ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 31 à 33 de la sourate Al-Baqara racontent qu’Allah enseigna les noms à Adam, puis les présenta aux anges. Lorsque les anges sont interrogés, ils reconnaissent les limites de leur science et affirment qu’ils ne connaissent que ce qu’Allah leur a enseigné. Adam donne ensuite les noms. Il s’agit d’un passage central pour comprendre la place du savoir dans ce récit.\n\nL’enseignement ne consiste pas à affirmer que l’on connaît aujourd’hui la liste exhaustive de ces noms. Les commentaires classiques proposent différentes explications, mais elles doivent être distinguées du texte coranique lui-même. Dans cette version du jeu, l’enfant n’est pas invité à inventer une liste puis à croire qu’elle figure dans le Coran.\n\nPour explorer cet épisode, tu reçois trois pièces de carnet : « un enseignement », « la reconnaissance des limites du savoir » et « la responsabilité de vérifier ce que l’on affirme ». Cette troisième formule est une application pédagogique moderne : elle n’est pas présentée comme une citation du passage. Jeddi explique ainsi pourquoi apprendre demande aussi de l’humilité.",
+    "questions": [
+     "Qui enseigne les noms à Adam ?",
+     "Que reconnaissent les anges ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 31 à 33 de la sourate Al-Baqara racontent qu’Allah enseigna les noms à Adam, puis les présenta aux anges. Lorsque les anges sont interrogés, ils reconnaissent les limites de leur science et affirment qu’ils ne connaissent que ce qu’Allah leur a enseigné. Adam donne ensuite les noms. Il s’agit d’un passage central pour comprendre la place du savoir dans ce récit.\n\nL’enseignement ne consiste pas à affirmer que l’on connaît aujourd’hui la liste exhaustive de ces noms. Les commentaires classiques proposent différentes explications, mais elles doivent être distinguées du texte coranique lui-même. Dans cette version du jeu, l’enfant n’est pas invité à inventer une liste puis à croire qu’elle figure dans le Coran.\n\nPour explorer cet épisode, tu reçois trois pièces de carnet : « un enseignement », « la reconnaissance des limites du savoir » et « la responsabilité de vérifier ce que l’on affirme ». Cette troisième formule est une application pédagogique moderne : elle n’est pas présentée comme une citation du passage. Jeddi explique ainsi pourquoi apprendre demande aussi de l’humilité.",
+    "questions": [
+     "Qui enseigne les noms à Adam ?",
+     "Que reconnaissent les anges ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-03-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Qui enseigne les noms à Adam ?",
+     "choix": [
+      "Allah",
+      "Le roi d’Égypte",
+      "Les voyageurs"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Al-Baqara 2:31 attribue cet enseignement à Allah."
+    },
+    "en": {
+     "question": "Who teaches Adam the names?",
+     "choix": [
+      "Allah",
+      "The king of Egypt",
+      "The travellers"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Al-Baqara 2:31 attributes this teaching to Allah."
+    },
+    "ar": {
+     "question": "مَن يعلّم آدم الأسماء؟",
+     "choix": [
+      "الله",
+      "ملك مصر",
+      "المسافرون"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "تنسب الآية 31 من سورة البقرة هذا التعليم إلى الله."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:31–33",
+     "sourate": 2,
+     "versets": "31–33",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/31-33",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-03-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que reconnaissent les anges ?",
+     "choix": [
+      "Qu’ils habitent en Égypte",
+      "Qu’ils ne savent que ce qu’Allah leur a enseigné",
+      "Qu’ils ont inventé les noms"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Les anges reconnaissent les limites de leur savoir en 2:32."
+    },
+    "en": {
+     "question": "What do the angels acknowledge?",
+     "choix": [
+      "That they live in Egypt",
+      "That they know only what Allah taught them",
+      "That they invented the names"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The angels acknowledge the limits of their knowledge in 2:32."
+    },
+    "ar": {
+     "question": "بماذا تعترف الملائكة؟",
+     "choix": [
+      "أنهم يسكنون في مصر",
+      "أنهم لا يعلمون إلا ما علّمهم الله",
+      "أنهم اخترعوا الأسماء"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "تعترف الملائكة بحدود علمها في الآية 32 من سورة البقرة."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Baqara 2:31–33",
+     "sourate": 2,
+     "versets": "31–33",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/la-vache/31-33",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Est-ce qu’Adam a appris par hasard ? Non. Le Coran dit qu’Allah lui a enseigné les noms. Pourquoi vérifier les sources ? Pour ne pas présenter comme coranique un détail que le texte ne rapporte pas.",
+  "indices": [
+   {
+    "terme": "Un enseignement",
+    "explication": "Le Coran indique qu’Allah enseigna les noms à Adam."
+   },
+   {
+    "terme": "Une réponse",
+    "explication": "Les anges reconnaissent qu’ils ne savent que ce qui leur a été enseigné."
+   },
+   {
+    "terme": "Une limite",
+    "explication": "Le passage n’est pas une liste de noms d’objets à inventer ou à reproduire."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Épisode du récit, pas une localisation. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "dream",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, qu’est-ce qu’Allah a appris à Adam ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le Coran dit qu’Il lui a enseigné les noms. C’est un savoir qu’Allah lui a accordé.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Est-ce qu’on connaît tous ces noms ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le texte nous enseigne le fait de cet apprentissage, sans nous donner une liste à inventer.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Épisode du récit, pas une localisation"
+ },
+ "en": {
+  "titre": "Adam — Allah teaches Adam the names",
+  "reference_pedagogique": "Al-Baqara 2:31–33",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 31 to 33 of Surah Al-Baqara tell that Allah taught Adam the names, then presented them to the angels. When the angels are asked, they acknowledge the limits of their knowledge and affirm that they know only what Allah taught them. Adam then gives the names. This is a central passage for understanding the place of knowledge in this account.\n\nThe teaching does not consist in claiming that we know today the complete list of these names. Classical commentaries offer different explanations, but they must be distinguished from the Quranic text itself. In this version of the game, the child is not invited to invent a list and then believe that it appears in the Quran.\n\nTo explore this episode, you receive three notebook pieces: “a teaching”, “acknowledging the limits of knowledge” and “the responsibility to check what we claim”. This third phrase is a modern educational application: it is not presented as a quotation from the passage. Jeddi thus explains why learning also takes humility.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After hearing about the creation of Adam, you discover another event. The Quran reports that Allah taught Adam the names. Jeddi pauses on this passage: learning, knowing and passing on knowledge are precious.",
+    "questions": [
+     "Who teaches Adam the names?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After hearing about the creation of Adam, you discover another event. The Quran reports that Allah taught Adam the names. Jeddi pauses on this passage: learning, knowing and passing on knowledge are precious.\n\nThe text tells that Allah then presents the named things to the angels. They acknowledge that they know only what Allah has taught them. Adam, for his part, can communicate the names that He taught him. This knowledge is therefore not a power won in a competition: it is a gift from Allah.\n\nIn the game, you can look at several cards titled “knowledge”, “learning” and “source”. But we do not invent the list of names taught to Adam. The right question is not to guess missing words; it is to understand where this knowledge comes from.",
+    "questions": [
+     "Who teaches Adam the names?",
+     "What do the angels acknowledge?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 31 to 33 of Surah Al-Baqara tell that Allah taught Adam the names, then presented them to the angels. When the angels are asked, they acknowledge the limits of their knowledge and affirm that they know only what Allah taught them. Adam then gives the names. This is a central passage for understanding the place of knowledge in this account.\n\nThe teaching does not consist in claiming that we know today the complete list of these names. Classical commentaries offer different explanations, but they must be distinguished from the Quranic text itself. In this version of the game, the child is not invited to invent a list and then believe that it appears in the Quran.\n\nTo explore this episode, you receive three notebook pieces: “a teaching”, “acknowledging the limits of knowledge” and “the responsibility to check what we claim”. This third phrase is a modern educational application: it is not presented as a quotation from the passage. Jeddi thus explains why learning also takes humility.",
+    "questions": [
+     "Who teaches Adam the names?",
+     "What do the angels acknowledge?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 31 to 33 of Surah Al-Baqara tell that Allah taught Adam the names, then presented them to the angels. When the angels are asked, they acknowledge the limits of their knowledge and affirm that they know only what Allah taught them. Adam then gives the names. This is a central passage for understanding the place of knowledge in this account.\n\nThe teaching does not consist in claiming that we know today the complete list of these names. Classical commentaries offer different explanations, but they must be distinguished from the Quranic text itself. In this version of the game, the child is not invited to invent a list and then believe that it appears in the Quran.\n\nTo explore this episode, you receive three notebook pieces: “a teaching”, “acknowledging the limits of knowledge” and “the responsibility to check what we claim”. This third phrase is a modern educational application: it is not presented as a quotation from the passage. Jeddi thus explains why learning also takes humility.",
+    "questions": [
+     "Who teaches Adam the names?",
+     "What do the angels acknowledge?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Did Adam learn by chance? No. The Quran says that Allah taught him the names. Why check sources? So as not to present as Quranic a detail that the text does not report.",
+  "indices": [
+   {
+    "terme": "A teaching",
+    "explication": "The Quran states that Allah taught Adam the names."
+   },
+   {
+    "terme": "An answer",
+    "explication": "The angels acknowledge that they know only what they were taught."
+   },
+   {
+    "terme": "A limit",
+    "explication": "The passage is not a list of object names to invent or reproduce."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Episode of the account, not a location. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, what did Allah teach Adam?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The Quran says that He taught him the names. It is a knowledge that Allah granted him.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Do we know all these names?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The text teaches us the fact of this learning, without giving us a list to invent.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Episode of the account, not a location"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — الله يعلّم آدم الأسماء",
+  "reference_pedagogique": "البقرة 2:31–33",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تروي الآيات 31 إلى 33 من سورة البقرة أن الله علّم آدم الأسماء، ثم عرضها على الملائكة. وعندما تُسأل الملائكة تعترف بحدود علمها وتؤكد أنها لا تعلم إلا ما علّمها الله. ثم يخبر آدم عليه السلام بالأسماء. وهذا المقطع محوري لفهم مكانة العلم في هذه القصة.\n\nليس التعليم أن ندّعي أننا نعرف اليوم القائمة الكاملة لهذه الأسماء. فالتفاسير القديمة تقدّم تفسيرات مختلفة، لكن يجب أن تُميَّز عن النص القرآني نفسه. وفي هذه النسخة من اللعبة لا يُدعى الطفل إلى اختراع قائمة ثم الاعتقاد بأنها واردة في القرآن.\n\nلاستكشاف هذه الحلقة تتلقّى ثلاث قطع للدفتر: «تعليم» و«الاعتراف بحدود العلم» و«مسؤولية التحقق مما ندّعيه». وهذه الصيغة الثالثة تطبيق تربوي حديث: فهي لا تُعرض على أنها اقتباس من المقطع. وبذلك يشرح جدّي لماذا يتطلب التعلّم تواضعًا أيضًا.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد أن سمعتَ عن خلق آدم عليه السلام، تكتشف حدثًا آخر. يذكر القرآن أن الله علّم آدم الأسماء. يتوقف جدّي عند هذا المقطع: فالتعلّم والمعرفة ونقل العلم أمور ثمينة.",
+    "questions": [
+     "مَن يعلّم آدم الأسماء؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد أن سمعتَ عن خلق آدم عليه السلام، تكتشف حدثًا آخر. يذكر القرآن أن الله علّم آدم الأسماء. يتوقف جدّي عند هذا المقطع: فالتعلّم والمعرفة ونقل العلم أمور ثمينة.\n\nيروي النص أن الله يعرض بعد ذلك المسمّيات على الملائكة. فتعترف بأنها لا تعلم إلا ما علّمها الله. أما آدم عليه السلام فيستطيع أن يخبر بالأسماء التي علّمه إياها. فهذا العلم إذن ليس قوةً نِيلت في مسابقة، بل هو هبة من الله.\n\nفي اللعبة يمكنك أن تتأمل عدّة بطاقات بعناوين «المعرفة» و«التعلّم» و«المصدر». لكننا لا نخترع قائمة الأسماء التي عُلّمها آدم عليه السلام. فليس السؤال الصحيح أن نخمّن كلمات ناقصة، بل أن نفهم من أين جاءت هذه المعرفة.",
+    "questions": [
+     "مَن يعلّم آدم الأسماء؟",
+     "بماذا تعترف الملائكة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تروي الآيات 31 إلى 33 من سورة البقرة أن الله علّم آدم الأسماء، ثم عرضها على الملائكة. وعندما تُسأل الملائكة تعترف بحدود علمها وتؤكد أنها لا تعلم إلا ما علّمها الله. ثم يخبر آدم عليه السلام بالأسماء. وهذا المقطع محوري لفهم مكانة العلم في هذه القصة.\n\nليس التعليم أن ندّعي أننا نعرف اليوم القائمة الكاملة لهذه الأسماء. فالتفاسير القديمة تقدّم تفسيرات مختلفة، لكن يجب أن تُميَّز عن النص القرآني نفسه. وفي هذه النسخة من اللعبة لا يُدعى الطفل إلى اختراع قائمة ثم الاعتقاد بأنها واردة في القرآن.\n\nلاستكشاف هذه الحلقة تتلقّى ثلاث قطع للدفتر: «تعليم» و«الاعتراف بحدود العلم» و«مسؤولية التحقق مما ندّعيه». وهذه الصيغة الثالثة تطبيق تربوي حديث: فهي لا تُعرض على أنها اقتباس من المقطع. وبذلك يشرح جدّي لماذا يتطلب التعلّم تواضعًا أيضًا.",
+    "questions": [
+     "مَن يعلّم آدم الأسماء؟",
+     "بماذا تعترف الملائكة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تروي الآيات 31 إلى 33 من سورة البقرة أن الله علّم آدم الأسماء، ثم عرضها على الملائكة. وعندما تُسأل الملائكة تعترف بحدود علمها وتؤكد أنها لا تعلم إلا ما علّمها الله. ثم يخبر آدم عليه السلام بالأسماء. وهذا المقطع محوري لفهم مكانة العلم في هذه القصة.\n\nليس التعليم أن ندّعي أننا نعرف اليوم القائمة الكاملة لهذه الأسماء. فالتفاسير القديمة تقدّم تفسيرات مختلفة، لكن يجب أن تُميَّز عن النص القرآني نفسه. وفي هذه النسخة من اللعبة لا يُدعى الطفل إلى اختراع قائمة ثم الاعتقاد بأنها واردة في القرآن.\n\nلاستكشاف هذه الحلقة تتلقّى ثلاث قطع للدفتر: «تعليم» و«الاعتراف بحدود العلم» و«مسؤولية التحقق مما ندّعيه». وهذه الصيغة الثالثة تطبيق تربوي حديث: فهي لا تُعرض على أنها اقتباس من المقطع. وبذلك يشرح جدّي لماذا يتطلب التعلّم تواضعًا أيضًا.",
+    "questions": [
+     "مَن يعلّم آدم الأسماء؟",
+     "بماذا تعترف الملائكة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل تعلّم آدم عليه السلام بالصدفة؟ لا. يقول القرآن إن الله علّمه الأسماء. لماذا نتحقّق من المصادر؟ حتى لا نقدّم على أنه قرآني تفصيلًا لا يذكره النص.",
+  "indices": [
+   {
+    "terme": "تعليم",
+    "explication": "يذكر القرآن أن الله علّم آدم الأسماء."
+   },
+   {
+    "terme": "جواب",
+    "explication": "تعترف الملائكة بأنها لا تعلم إلا ما عُلِّمته."
+   },
+   {
+    "terme": "حدّ",
+    "explication": "المقطع ليس قائمة بأسماء أشياء ينبغي اختراعها أو إعادة إنتاجها."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "حلقة من القصة، لا موقع. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، ماذا علّم الله آدم؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يقول القرآن إن الله علّمه الأسماء. إنه علمٌ منحه الله إياه.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "هل نعرف كل هذه الأسماء؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يعلّمنا النص واقعة هذا التعليم، دون أن يعطينا قائمة نخترعها.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "حلقة من القصة، لا موقع"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Baqara 2:31–33",
+  "sourate": 2,
+  "versets": "31–33",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/la-vache/31-33",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

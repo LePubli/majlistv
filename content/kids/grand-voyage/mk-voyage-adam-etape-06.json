@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-06",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 6,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Une tentation et ses conséquences",
+  "reference_pedagogique": "Al-Aʿrâf 7:20–22",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans Al-Aʿrâf 7:20–22, le récit rapporte la manière dont Iblis tenta Adam et son épouse et les trompa au sujet de l’interdiction. L’épisode montre une promesse mensongère, suivie d’une transgression et de conséquences. Notre adaptation n’ajoute pas de dialogues inventés aux protagonistes historiques et évite toute visualisation directe de la scène intime décrite dans les versets.\n\nL’interaction proposée ne consiste donc pas à « prendre la bonne décision à la place d’Adam », ce qui changerait un événement de la révélation. L’enfant classe des éléments du récit dans leur ordre et distingue la consigne, la suggestion trompeuse et la conséquence. Ce sont des outils de compréhension, pas une simulation de l’histoire sacrée.\n\nJeddi prépare enfin la suite : la faute n’efface pas la possibilité de revenir sincèrement vers Allah. Pour transmettre cette leçon aux plus jeunes, il faut rester délicat : nous ne voulons ni culpabiliser les enfants, ni leur faire croire qu’une épreuve ou un danger réel doit être subi en silence. Le prochain épisode est consacré au repentir.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans le Jardin, une nouvelle épreuve arrive. Le Coran rapporte qu’Iblis tente Adam et son épouse en les trompant au sujet de l’arbre. Ils finissent par transgresser la limite qui leur avait été fixée. Leur acte a des conséquences.",
+    "questions": [
+     "Que fait Iblis dans ce passage ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans le Jardin, une nouvelle épreuve arrive. Le Coran rapporte qu’Iblis tente Adam et son épouse en les trompant au sujet de l’arbre. Ils finissent par transgresser la limite qui leur avait été fixée. Leur acte a des conséquences.\n\nJeddi raconte cette étape avec calme. Le but n’est pas de faire peur ni de rejouer la tromperie. L’enfant examine plutôt les faits : il y avait une consigne, une tentative de tromperie, puis une désobéissance. Il comprend ainsi la différence entre ce que quelqu’un promet et ce qui est réellement juste.\n\nTu remarques qu’Adam et son épouse ne sont pas présentés comme des personnes sans espoir après leur erreur. La prochaine scène va parler d’une chose essentielle : reconnaître sa faute et demander le pardon d’Allah. Jeddi t’invite à garder cette idée avant de continuer.",
+    "questions": [
+     "Que fait Iblis dans ce passage ?",
+     "L’enfant doit-il jouer le rôle d’Adam pour changer l’histoire ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans Al-Aʿrâf 7:20–22, le récit rapporte la manière dont Iblis tenta Adam et son épouse et les trompa au sujet de l’interdiction. L’épisode montre une promesse mensongère, suivie d’une transgression et de conséquences. Notre adaptation n’ajoute pas de dialogues inventés aux protagonistes historiques et évite toute visualisation directe de la scène intime décrite dans les versets.\n\nL’interaction proposée ne consiste donc pas à « prendre la bonne décision à la place d’Adam », ce qui changerait un événement de la révélation. L’enfant classe des éléments du récit dans leur ordre et distingue la consigne, la suggestion trompeuse et la conséquence. Ce sont des outils de compréhension, pas une simulation de l’histoire sacrée.\n\nJeddi prépare enfin la suite : la faute n’efface pas la possibilité de revenir sincèrement vers Allah. Pour transmettre cette leçon aux plus jeunes, il faut rester délicat : nous ne voulons ni culpabiliser les enfants, ni leur faire croire qu’une épreuve ou un danger réel doit être subi en silence. Le prochain épisode est consacré au repentir.",
+    "questions": [
+     "Que fait Iblis dans ce passage ?",
+     "L’enfant doit-il jouer le rôle d’Adam pour changer l’histoire ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Dans Al-Aʿrâf 7:20–22, le récit rapporte la manière dont Iblis tenta Adam et son épouse et les trompa au sujet de l’interdiction. L’épisode montre une promesse mensongère, suivie d’une transgression et de conséquences. Notre adaptation n’ajoute pas de dialogues inventés aux protagonistes historiques et évite toute visualisation directe de la scène intime décrite dans les versets.\n\nL’interaction proposée ne consiste donc pas à « prendre la bonne décision à la place d’Adam », ce qui changerait un événement de la révélation. L’enfant classe des éléments du récit dans leur ordre et distingue la consigne, la suggestion trompeuse et la conséquence. Ce sont des outils de compréhension, pas une simulation de l’histoire sacrée.\n\nJeddi prépare enfin la suite : la faute n’efface pas la possibilité de revenir sincèrement vers Allah. Pour transmettre cette leçon aux plus jeunes, il faut rester délicat : nous ne voulons ni culpabiliser les enfants, ni leur faire croire qu’une épreuve ou un danger réel doit être subi en silence. Le prochain épisode est consacré au repentir.",
+    "questions": [
+     "Que fait Iblis dans ce passage ?",
+     "L’enfant doit-il jouer le rôle d’Adam pour changer l’histoire ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-06-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Que fait Iblis dans ce passage ?",
+     "choix": [
+      "Il tente de les tromper",
+      "Il leur apporte une caravane",
+      "Il leur enseigne les noms"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Al-Aʿrâf raconte une tentative de tromperie."
+    },
+    "en": {
+     "question": "What does Iblis do in this passage?",
+     "choix": [
+      "He tries to deceive them",
+      "He brings them a caravan",
+      "He teaches them the names"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Al-A‘raf tells of an attempt at deception."
+    },
+    "ar": {
+     "question": "ماذا يفعل إبليس في هذا المقطع؟",
+     "choix": [
+      "يحاول أن يخدعهم",
+      "يأتيهم بقافلة",
+      "يعلّمهم الأسماء"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "تروي سورة الأعراف محاولة خداع."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:20–22",
+     "sourate": 7,
+     "versets": "20–22",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/20-22",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-06-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "L’enfant doit-il jouer le rôle d’Adam pour changer l’histoire ?",
+     "choix": [
+      "Oui",
+      "Non, il observe et comprend les événements",
+      "Seulement en mode télévision"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Le jeu n’invente pas de nouvelle fin à un événement du Coran."
+    },
+    "en": {
+     "question": "Must the child play the role of Adam to change the story?",
+     "choix": [
+      "Yes",
+      "No, he observes and understands the events",
+      "Only in television mode"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The game does not invent a new ending for an event in the Quran."
+    },
+    "ar": {
+     "question": "هل يجب على الطفل أن يؤدي دور آدم ليغيّر القصة؟",
+     "choix": [
+      "نعم",
+      "لا، هو يلاحظ الأحداث ويفهمها",
+      "في وضع التلفاز فقط"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "لا تخترع اللعبة نهاية جديدة لحدث في القرآن."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Al-Aʿrâf 7:20–22",
+     "sourate": 7,
+     "versets": "20–22",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/al-araf/20-22",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Pouvait-on empêcher l’événement dans le jeu ? Non. Les faits du récit restent les mêmes ; tu peux seulement apprendre à les comprendre. Pourquoi parle-t-on d’Iblis ? Parce que sa tentative de tromperie fait partie du passage coranique, sans que nous ayons à la rejouer.",
+  "indices": [
+   {
+    "terme": "La consigne",
+    "explication": "Une limite avait été donnée à Adam et à son épouse."
+   },
+   {
+    "terme": "La tromperie",
+    "explication": "Iblis les tente au sujet de l’arbre."
+   },
+   {
+    "terme": "La suite",
+    "explication": "Le récit ne s’arrête pas à la faute : le repentir est rapporté ensuite."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Suite du récit dans le Jardin. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "wind",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, que s’est-il passé ensuite ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Iblis a tenté de tromper Adam et son épouse. Ils ont été éprouvés et ont commis une faute.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Alors leur histoire est finie ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Non, et c’est justement ce qui rend la suite si importante : ils vont se tourner vers Allah pour demander pardon.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Suite du récit dans le Jardin"
+ },
+ "en": {
+  "titre": "Adam — A temptation and its consequences",
+  "reference_pedagogique": "Al-Aʿrâf 7:20–22",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Al-A‘raf 7:20–22, the account reports how Iblis tempted Adam and his wife and deceived them about the prohibition. The episode shows a false promise, followed by a transgression and its consequences. Our adaptation does not add invented dialogue to the historical figures and avoids any direct visualisation of the intimate scene described in the verses.\n\nThe interaction offered therefore does not consist in “making the right decision in place of Adam”, which would change an event of the revelation. The child puts elements of the account in order and tells apart the instruction, the misleading suggestion and the consequence. These are tools for understanding, not a simulation of sacred history.\n\nFinally, Jeddi prepares what comes next: a fault does not erase the possibility of sincerely returning to Allah. To pass this lesson on to the youngest, we must stay gentle: we want neither to make children feel guilty, nor to make them believe that a real trial or danger must be endured in silence. The next episode is devoted to repentance.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In the Garden, a new trial arrives. The Quran reports that Iblis tempts Adam and his wife by deceiving them about the tree. They end up crossing the limit that had been set for them. Their act has consequences.",
+    "questions": [
+     "What does Iblis do in this passage?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In the Garden, a new trial arrives. The Quran reports that Iblis tempts Adam and his wife by deceiving them about the tree. They end up crossing the limit that had been set for them. Their act has consequences.\n\nJeddi tells this step calmly. The aim is not to frighten or to replay the deception. Instead, the child examines the facts: there was an instruction, an attempt at deception, then a disobedience. In this way they understand the difference between what someone promises and what is truly right.\n\nYou notice that Adam and his wife are not presented as hopeless people after their mistake. The next scene will talk about something essential: acknowledging one's fault and asking for Allah's forgiveness. Jeddi invites you to keep this idea before going on.",
+    "questions": [
+     "What does Iblis do in this passage?",
+     "Must the child play the role of Adam to change the story?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Al-A‘raf 7:20–22, the account reports how Iblis tempted Adam and his wife and deceived them about the prohibition. The episode shows a false promise, followed by a transgression and its consequences. Our adaptation does not add invented dialogue to the historical figures and avoids any direct visualisation of the intimate scene described in the verses.\n\nThe interaction offered therefore does not consist in “making the right decision in place of Adam”, which would change an event of the revelation. The child puts elements of the account in order and tells apart the instruction, the misleading suggestion and the consequence. These are tools for understanding, not a simulation of sacred history.\n\nFinally, Jeddi prepares what comes next: a fault does not erase the possibility of sincerely returning to Allah. To pass this lesson on to the youngest, we must stay gentle: we want neither to make children feel guilty, nor to make them believe that a real trial or danger must be endured in silence. The next episode is devoted to repentance.",
+    "questions": [
+     "What does Iblis do in this passage?",
+     "Must the child play the role of Adam to change the story?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] In Al-A‘raf 7:20–22, the account reports how Iblis tempted Adam and his wife and deceived them about the prohibition. The episode shows a false promise, followed by a transgression and its consequences. Our adaptation does not add invented dialogue to the historical figures and avoids any direct visualisation of the intimate scene described in the verses.\n\nThe interaction offered therefore does not consist in “making the right decision in place of Adam”, which would change an event of the revelation. The child puts elements of the account in order and tells apart the instruction, the misleading suggestion and the consequence. These are tools for understanding, not a simulation of sacred history.\n\nFinally, Jeddi prepares what comes next: a fault does not erase the possibility of sincerely returning to Allah. To pass this lesson on to the youngest, we must stay gentle: we want neither to make children feel guilty, nor to make them believe that a real trial or danger must be endured in silence. The next episode is devoted to repentance.",
+    "questions": [
+     "What does Iblis do in this passage?",
+     "Must the child play the role of Adam to change the story?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Could the event be prevented in the game? No. The facts of the account stay the same; you can only learn to understand them. Why do we talk about Iblis? Because his attempt at deception is part of the Quranic passage, without our having to replay it.",
+  "indices": [
+   {
+    "terme": "The instruction",
+    "explication": "A limit had been given to Adam and his wife."
+   },
+   {
+    "terme": "The deception",
+    "explication": "Iblis tempts them about the tree."
+   },
+   {
+    "terme": "What comes next",
+    "explication": "The account does not stop at the fault: repentance is reported next."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The account continues in the Garden. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, what happened next?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Iblis tried to deceive Adam and his wife. They were tested and made a mistake.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "So their story is over?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "No, and that is precisely what makes what follows so important: they will turn to Allah to ask for forgiveness.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "The account continues in the Garden"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — إغواء وعواقبه",
+  "reference_pedagogique": "الأعراف 7:20–22",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] في الآيات 20–22 من سورة الأعراف، يروي النص كيف أغوى إبليس آدم وزوجه وخدعهما بشأن النهي. يُظهر المشهد وعدًا كاذبًا يتبعه تجاوزٌ وعواقب. ولا تضيف صيغتنا حوارات مخترعة على لسان الشخصيات التاريخية، وتتجنّب أي تصوير مباشر للمشهد الخاص المذكور في الآيات.\n\nولا يتمثّل التفاعل المقترح إذن في «اتخاذ القرار الصحيح مكان آدم»، لأن ذلك يغيّر حدثًا من الوحي. فالطفل يرتّب عناصر القصة ويميّز بين التوجيه والإيحاء المضلِّل والعاقبة. وهذه أدوات للفهم، وليست محاكاة للتاريخ المقدّس.\n\nوأخيرًا يمهّد جدّي لما بعد ذلك: فالخطأ لا يمحو إمكانية الرجوع بصدق إلى الله. ولكي ننقل هذا الدرس إلى الأصغر سنًّا لا بد أن نبقى لطفاء: فلا نريد أن نشعر الأطفال بالذنب، ولا أن نوهمهم بأن ابتلاءً أو خطرًا حقيقيًا يجب أن يُتحمَّل بصمت. والحلقة القادمة مخصصة للتوبة.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] وفي الجنة يأتي ابتلاء جديد. يذكر القرآن أن إبليس أغوى آدم وزوجه بخداعهما بشأن الشجرة، فتجاوزا في النهاية الحدّ الذي رُسم لهما. وكان لفعلهما عواقب.",
+    "questions": [
+     "ماذا يفعل إبليس في هذا المقطع؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] وفي الجنة يأتي ابتلاء جديد. يذكر القرآن أن إبليس أغوى آدم وزوجه بخداعهما بشأن الشجرة، فتجاوزا في النهاية الحدّ الذي رُسم لهما. وكان لفعلهما عواقب.\n\nيروي جدّي هذه المرحلة بهدوء. فالهدف ليس التخويف ولا إعادة تمثيل الخداع. بل يدرس الطفل الوقائع: كان هناك توجيه، ثم محاولة خداع، ثم عصيان. وهكذا يفهم الفرق بين ما يَعِد به أحدهم وما هو صواب حقًّا.\n\nتلاحظ أن آدم وزوجه لا يُقدَّمان على أنهما يائسان بعد خطئهما. وسيتحدث المشهد التالي عن أمر أساسي: الاعتراف بالخطأ وطلب مغفرة الله. يدعوك جدّي إلى أن تحتفظ بهذه الفكرة قبل أن تتابع.",
+    "questions": [
+     "ماذا يفعل إبليس في هذا المقطع؟",
+     "هل يجب على الطفل أن يؤدي دور آدم ليغيّر القصة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في الآيات 20–22 من سورة الأعراف، يروي النص كيف أغوى إبليس آدم وزوجه وخدعهما بشأن النهي. يُظهر المشهد وعدًا كاذبًا يتبعه تجاوزٌ وعواقب. ولا تضيف صيغتنا حوارات مخترعة على لسان الشخصيات التاريخية، وتتجنّب أي تصوير مباشر للمشهد الخاص المذكور في الآيات.\n\nولا يتمثّل التفاعل المقترح إذن في «اتخاذ القرار الصحيح مكان آدم»، لأن ذلك يغيّر حدثًا من الوحي. فالطفل يرتّب عناصر القصة ويميّز بين التوجيه والإيحاء المضلِّل والعاقبة. وهذه أدوات للفهم، وليست محاكاة للتاريخ المقدّس.\n\nوأخيرًا يمهّد جدّي لما بعد ذلك: فالخطأ لا يمحو إمكانية الرجوع بصدق إلى الله. ولكي ننقل هذا الدرس إلى الأصغر سنًّا لا بد أن نبقى لطفاء: فلا نريد أن نشعر الأطفال بالذنب، ولا أن نوهمهم بأن ابتلاءً أو خطرًا حقيقيًا يجب أن يُتحمَّل بصمت. والحلقة القادمة مخصصة للتوبة.",
+    "questions": [
+     "ماذا يفعل إبليس في هذا المقطع؟",
+     "هل يجب على الطفل أن يؤدي دور آدم ليغيّر القصة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في الآيات 20–22 من سورة الأعراف، يروي النص كيف أغوى إبليس آدم وزوجه وخدعهما بشأن النهي. يُظهر المشهد وعدًا كاذبًا يتبعه تجاوزٌ وعواقب. ولا تضيف صيغتنا حوارات مخترعة على لسان الشخصيات التاريخية، وتتجنّب أي تصوير مباشر للمشهد الخاص المذكور في الآيات.\n\nولا يتمثّل التفاعل المقترح إذن في «اتخاذ القرار الصحيح مكان آدم»، لأن ذلك يغيّر حدثًا من الوحي. فالطفل يرتّب عناصر القصة ويميّز بين التوجيه والإيحاء المضلِّل والعاقبة. وهذه أدوات للفهم، وليست محاكاة للتاريخ المقدّس.\n\nوأخيرًا يمهّد جدّي لما بعد ذلك: فالخطأ لا يمحو إمكانية الرجوع بصدق إلى الله. ولكي ننقل هذا الدرس إلى الأصغر سنًّا لا بد أن نبقى لطفاء: فلا نريد أن نشعر الأطفال بالذنب، ولا أن نوهمهم بأن ابتلاءً أو خطرًا حقيقيًا يجب أن يُتحمَّل بصمت. والحلقة القادمة مخصصة للتوبة.",
+    "questions": [
+     "ماذا يفعل إبليس في هذا المقطع؟",
+     "هل يجب على الطفل أن يؤدي دور آدم ليغيّر القصة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل يمكن منع الحدث في اللعبة؟ لا. فوقائع القصة تبقى كما هي؛ ولا يمكنك إلا أن تتعلّم فهمها. لماذا نتحدث عن إبليس؟ لأن محاولته الخداع جزء من المقطع القرآني، دون أن نضطر إلى إعادة تمثيلها.",
+  "indices": [
+   {
+    "terme": "التوجيه",
+    "explication": "كان قد رُسم حدٌّ لآدم وزوجه."
+   },
+   {
+    "terme": "الخداع",
+    "explication": "يُغويهما إبليس بشأن الشجرة."
+   },
+   {
+    "terme": "ما بعد ذلك",
+    "explication": "لا تتوقف القصة عند الخطأ: بل تُروى بعده التوبة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "تتواصل القصة في الجنة. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، ماذا حدث بعد ذلك؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "حاول إبليس أن يخدع آدم وزوجه. فابتُليا وأخطآ.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "إذن انتهت قصتهم؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "لا، وهذا بالضبط ما يجعل ما يأتي بعده مهمًّا جدًّا: فسيتوجّهان إلى الله ليطلبا المغفرة.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "تتواصل القصة في الجنة"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Al-Aʿrâf 7:20–22",
+  "sourate": 7,
+  "versets": "20–22",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/al-araf/20-22",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

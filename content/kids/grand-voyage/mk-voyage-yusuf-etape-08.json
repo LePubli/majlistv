@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-08",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 8,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — Le rêve du roi et les années de récoltes",
+  "reference_pedagogique": "Sourate Yûsuf 12:43-49",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Au palais d’Égypte, le roi annonce un rêve extraordinaire. Il a vu sept vaches grasses dévorées par sept vaches maigres, ainsi que sept épis verts et d’autres secs. Il demande à son entourage de lui en donner le sens. Ceux qui l’écoutent parlent de rêves confus et reconnaissent ne pas savoir les interpréter. Cette scène rappelle les deux prisonniers, mais elle se déroule cette fois au centre du pouvoir.\n\nLe survivant de l’ancien épisode en prison se souvient de Youssouf. Il demande à pouvoir aller le consulter. Youssouf ne réclame pas d’abord une récompense : il donne une explication accompagnée d’une solution concrète. Pendant sept années, les habitants devront cultiver comme d’habitude et conserver une grande part du grain dans ses épis, en ne consommant qu’une petite quantité. Ensuite viendront sept années difficiles qui utiliseront les réserves, sauf ce qu’il faudra protéger pour la suite.\n\nYoussouf annonce enfin une année où la pluie et l’abondance reviendront. Ce passage contient des images précises — les vaches et les épis — ainsi qu’une réponse précise : anticiper, conserver et répartir. C’est pourquoi notre atelier de provisions suit immédiatement cet acte. Les dix sacs du jeu sont imaginaires ; les « sept années » du récit, elles, appartiennent bien aux versets. Un homme longtemps oublié en prison vient d’apporter une aide possible à toute une population.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Un jour, le roi d’Égypte raconte un rêve qui trouble sa cour : sept vaches maigres mangent sept vaches grasses. Il voit aussi sept épis verts et d’autres épis desséchés. Ses conseillers n’arrivent pas à lui donner une explication convaincante.",
+    "questions": [
+     "Quelles images apparaissent dans le rêve du roi ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Un jour, le roi d’Égypte raconte un rêve qui trouble sa cour : sept vaches maigres mangent sept vaches grasses. Il voit aussi sept épis verts et d’autres épis desséchés. Ses conseillers n’arrivent pas à lui donner une explication convaincante.\n\nL’ancien compagnon de prison se souvient enfin de Youssouf. Il vient le consulter. Youssouf explique que sept années de bonnes récoltes arriveront, puis sept années très difficiles. Il recommande de garder une grande partie des récoltes en réserve.\n\nAprès ces périodes, une année de soulagement viendra. Le conseil de Youssouf ne concerne plus seulement quelques personnes : il pourrait aider tout un pays à traverser la disette.",
+    "questions": [
+     "Quelles images apparaissent dans le rêve du roi ?",
+     "Combien d’années favorables précèdent les années difficiles ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Au palais d’Égypte, le roi annonce un rêve extraordinaire. Il a vu sept vaches grasses dévorées par sept vaches maigres, ainsi que sept épis verts et d’autres secs. Il demande à son entourage de lui en donner le sens. Ceux qui l’écoutent parlent de rêves confus et reconnaissent ne pas savoir les interpréter. Cette scène rappelle les deux prisonniers, mais elle se déroule cette fois au centre du pouvoir.\n\nLe survivant de l’ancien épisode en prison se souvient de Youssouf. Il demande à pouvoir aller le consulter. Youssouf ne réclame pas d’abord une récompense : il donne une explication accompagnée d’une solution concrète. Pendant sept années, les habitants devront cultiver comme d’habitude et conserver une grande part du grain dans ses épis, en ne consommant qu’une petite quantité. Ensuite viendront sept années difficiles qui utiliseront les réserves, sauf ce qu’il faudra protéger pour la suite.\n\nYoussouf annonce enfin une année où la pluie et l’abondance reviendront. Ce passage contient des images précises — les vaches et les épis — ainsi qu’une réponse précise : anticiper, conserver et répartir. C’est pourquoi notre atelier de provisions suit immédiatement cet acte. Les dix sacs du jeu sont imaginaires ; les « sept années » du récit, elles, appartiennent bien aux versets. Un homme longtemps oublié en prison vient d’apporter une aide possible à toute une population.",
+    "questions": [
+     "Quelles images apparaissent dans le rêve du roi ?",
+     "Combien d’années favorables précèdent les années difficiles ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Au palais d’Égypte, le roi annonce un rêve extraordinaire. Il a vu sept vaches grasses dévorées par sept vaches maigres, ainsi que sept épis verts et d’autres secs. Il demande à son entourage de lui en donner le sens. Ceux qui l’écoutent parlent de rêves confus et reconnaissent ne pas savoir les interpréter. Cette scène rappelle les deux prisonniers, mais elle se déroule cette fois au centre du pouvoir.\n\nLe survivant de l’ancien épisode en prison se souvient de Youssouf. Il demande à pouvoir aller le consulter. Youssouf ne réclame pas d’abord une récompense : il donne une explication accompagnée d’une solution concrète. Pendant sept années, les habitants devront cultiver comme d’habitude et conserver une grande part du grain dans ses épis, en ne consommant qu’une petite quantité. Ensuite viendront sept années difficiles qui utiliseront les réserves, sauf ce qu’il faudra protéger pour la suite.\n\nYoussouf annonce enfin une année où la pluie et l’abondance reviendront. Ce passage contient des images précises — les vaches et les épis — ainsi qu’une réponse précise : anticiper, conserver et répartir. C’est pourquoi notre atelier de provisions suit immédiatement cet acte. Les dix sacs du jeu sont imaginaires ; les « sept années » du récit, elles, appartiennent bien aux versets. Un homme longtemps oublié en prison vient d’apporter une aide possible à toute une population.",
+    "questions": [
+     "Quelles images apparaissent dans le rêve du roi ?",
+     "Combien d’années favorables précèdent les années difficiles ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-08-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelles images apparaissent dans le rêve du roi ?",
+     "choix": [
+      "Des étoiles et une lune",
+      "Un bateau et une montagne",
+      "Des vaches et des épis"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Le verset 12:43 mentionne les vaches grasses et maigres ainsi que les épis."
+    },
+    "en": {
+     "question": "What images appear in the king's dream?",
+     "choix": [
+      "Stars and a moon",
+      "A boat and a mountain",
+      "Cows and ears of grain"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Verse 12:43 mentions the fat and lean cows as well as the ears of grain."
+    },
+    "ar": {
+     "question": "أي صور تظهر في رؤيا الملك؟",
+     "choix": [
+      "كواكب وقمر",
+      "قارب وجبل",
+      "بقرات وسنابل"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تذكر الآية 43 من سورة يوسف البقرات السمان والعجاف والسنابل."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:43-49",
+     "sourate": 12,
+     "versets": "43-49",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/43-49",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-08-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Combien d’années favorables précèdent les années difficiles ?",
+     "choix": [
+      "Sept",
+      "Onze",
+      "Trois"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Youssouf annonce sept années de culture suivies de sept années de difficulté en 12:47–48."
+    },
+    "en": {
+     "question": "How many favourable years come before the hard years?",
+     "choix": [
+      "Seven",
+      "Eleven",
+      "Three"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Yusuf announces seven years of farming followed by seven years of hardship in 12:47–48."
+    },
+    "ar": {
+     "question": "كم سنة طيّبة تسبق السنوات الصعبة؟",
+     "choix": [
+      "سبعة",
+      "أحد عشر",
+      "ثلاثة"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "يعلن يوسف عليه السلام سبع سنين من الزرع تليها سبع سنين من الشدّة في الآيتين 47–48 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:43-49",
+     "sourate": 12,
+     "versets": "43-49",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/43-49",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Quelles réserves notre famille prépare-t-elle sans gaspiller ni oublier les besoins des autres ?",
+  "indices": [
+   {
+    "terme": "Disette",
+    "explication": "Période où la nourriture manque et où les récoltes ne suffisent plus."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "harvest",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Relie les deux séries de sept aux périodes annoncées. Que doit-on faire des récoltes des premières années ?"
+ },
+ "en": {
+  "titre": "Yusuf — The king's dream and the years of harvest",
+  "reference_pedagogique": "Sourate Yûsuf 12:43-49",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] At the palace in Egypt, the king announces an extraordinary dream. He saw seven fat cows devoured by seven lean cows, as well as seven green ears of grain and others dry. He asks those around him to tell him its meaning. Those who listen speak of confused dreams and admit they do not know how to interpret them. This scene recalls the two prisoners, but this time it takes place at the centre of power.\n\nThe survivor of the earlier episode in prison remembers Yusuf. He asks to be allowed to go and consult him. Yusuf does not first demand a reward: he gives an explanation along with a practical solution. For seven years, the people must farm as usual and keep a large share of the grain in its ears, eating only a small amount. Then will come seven hard years that will use up the reserves, except for what must be protected for what follows.\n\nYusuf finally announces a year when rain and abundance will return. This passage contains precise images — the cows and the ears of grain — as well as a precise answer: anticipate, store and share out. That is why our provisions workshop follows this act immediately. The ten bags in the game are imaginary; the “seven years” of the account, however, do belong to the verses. A man long forgotten in prison has just brought possible help to a whole population.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] One day, the king of Egypt tells a dream that troubles his court: seven lean cows eat seven fat cows. He also sees seven green ears of grain and other dried-up ears. His advisers cannot give him a convincing explanation.",
+    "questions": [
+     "What images appear in the king's dream?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] One day, the king of Egypt tells a dream that troubles his court: seven lean cows eat seven fat cows. He also sees seven green ears of grain and other dried-up ears. His advisers cannot give him a convincing explanation.\n\nThe former prison companion finally remembers Yusuf. He comes to consult him. Yusuf explains that seven years of good harvests will come, then seven very hard years. He recommends keeping a large part of the harvests in reserve.\n\nAfter these periods, a year of relief will come. Yusuf's advice no longer concerns just a few people: it could help a whole country get through the famine.",
+    "questions": [
+     "What images appear in the king's dream?",
+     "How many favourable years come before the hard years?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] At the palace in Egypt, the king announces an extraordinary dream. He saw seven fat cows devoured by seven lean cows, as well as seven green ears of grain and others dry. He asks those around him to tell him its meaning. Those who listen speak of confused dreams and admit they do not know how to interpret them. This scene recalls the two prisoners, but this time it takes place at the centre of power.\n\nThe survivor of the earlier episode in prison remembers Yusuf. He asks to be allowed to go and consult him. Yusuf does not first demand a reward: he gives an explanation along with a practical solution. For seven years, the people must farm as usual and keep a large share of the grain in its ears, eating only a small amount. Then will come seven hard years that will use up the reserves, except for what must be protected for what follows.\n\nYusuf finally announces a year when rain and abundance will return. This passage contains precise images — the cows and the ears of grain — as well as a precise answer: anticipate, store and share out. That is why our provisions workshop follows this act immediately. The ten bags in the game are imaginary; the “seven years” of the account, however, do belong to the verses. A man long forgotten in prison has just brought possible help to a whole population.",
+    "questions": [
+     "What images appear in the king's dream?",
+     "How many favourable years come before the hard years?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] At the palace in Egypt, the king announces an extraordinary dream. He saw seven fat cows devoured by seven lean cows, as well as seven green ears of grain and others dry. He asks those around him to tell him its meaning. Those who listen speak of confused dreams and admit they do not know how to interpret them. This scene recalls the two prisoners, but this time it takes place at the centre of power.\n\nThe survivor of the earlier episode in prison remembers Yusuf. He asks to be allowed to go and consult him. Yusuf does not first demand a reward: he gives an explanation along with a practical solution. For seven years, the people must farm as usual and keep a large share of the grain in its ears, eating only a small amount. Then will come seven hard years that will use up the reserves, except for what must be protected for what follows.\n\nYusuf finally announces a year when rain and abundance will return. This passage contains precise images — the cows and the ears of grain — as well as a precise answer: anticipate, store and share out. That is why our provisions workshop follows this act immediately. The ten bags in the game are imaginary; the “seven years” of the account, however, do belong to the verses. A man long forgotten in prison has just brought possible help to a whole population.",
+    "questions": [
+     "What images appear in the king's dream?",
+     "How many favourable years come before the hard years?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "What reserves does our family prepare without wasting or forgetting the needs of others?",
+  "indices": [
+   {
+    "terme": "Famine",
+    "explication": "A period when food is lacking and harvests are no longer enough."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Match the two sets of seven with the announced periods. What should be done with the harvests of the first years?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — رؤيا الملك وسنوات الحصاد",
+  "reference_pedagogique": "Sourate يوسف 12:43-49",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] في قصر مصر، يروي الملك رؤيا عجيبة. لقد رأى سبع بقرات سمان يأكلهن سبع عجاف، وسبع سنبلات خضر وأخر يابسات. فيطلب من حاشيته أن يفسّروا له معناها. فيتحدّث السامعون عن أضغاث أحلام، ويعترفون بأنهم لا يعرفون تأويلها. يذكّرنا هذا المشهد بالسجينين، لكنه يجري هذه المرة في قلب السلطة.\n\nيتذكّر الناجي من الحادثة القديمة في السجن يوسف عليه السلام. فيطلب أن يُؤذن له بالذهاب لاستشارته. ولا يطلب يوسف مكافأة أولًا: بل يقدّم تفسيرًا مع حلٍّ عملي. فعلى الناس أن يزرعوا سبع سنين كعادتهم وأن يتركوا قدرًا كبيرًا من الحبّ في سنبله، فلا يأكلوا إلا قليلًا. ثم تأتي سبع سنين صعاب تستهلك المخزون، إلا ما ينبغي حفظه لما بعده.\n\nويبشّر يوسف عليه السلام أخيرًا بعامٍ يعود فيه المطر والرخاء. ويتضمن هذا المقطع صورًا دقيقة — البقرات والسنابل — وجوابًا دقيقًا: أن نستعدّ ونحفظ ونوزّع. ولهذا تأتي ورشة المؤن عندنا مباشرة بعد هذا المشهد. والأكياس العشرة في اللعبة متخيَّلة؛ أما «السنون السبع» في القصة فهي من الآيات حقًّا. فرجلٌ طال نسيانه في السجن جاء بعون ممكن لشعب بأكمله.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] ذات يوم يروي ملك مصر رؤيا تُقلق حاشيته: سبع بقرات عجاف يأكلن سبع سمان. ويرى أيضًا سبع سنبلات خضر وأخر يابسات. ولا يستطيع مستشاروه أن يعطوه تفسيرًا مقنعًا.",
+    "questions": [
+     "أي صور تظهر في رؤيا الملك؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] ذات يوم يروي ملك مصر رؤيا تُقلق حاشيته: سبع بقرات عجاف يأكلن سبع سمان. ويرى أيضًا سبع سنبلات خضر وأخر يابسات. ولا يستطيع مستشاروه أن يعطوه تفسيرًا مقنعًا.\n\nيتذكّر رفيق السجن القديم يوسف عليه السلام أخيرًا، ويأتي لاستشارته. فيشرح يوسف أن سبع سنين من المحاصيل الطيبة ستأتي، ثم سبع سنين عصيبة جدًّا. ويوصي بحفظ جزء كبير من المحاصيل مخزونًا.\n\nوبعد هذه المدة يأتي عام فرج. ولم تعد نصيحة يوسف عليه السلام تخصّ بضعة أشخاص فحسب، بل قد تساعد بلدًا كاملًا على اجتياز القحط.",
+    "questions": [
+     "أي صور تظهر في رؤيا الملك؟",
+     "كم سنة طيّبة تسبق السنوات الصعبة؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في قصر مصر، يروي الملك رؤيا عجيبة. لقد رأى سبع بقرات سمان يأكلهن سبع عجاف، وسبع سنبلات خضر وأخر يابسات. فيطلب من حاشيته أن يفسّروا له معناها. فيتحدّث السامعون عن أضغاث أحلام، ويعترفون بأنهم لا يعرفون تأويلها. يذكّرنا هذا المشهد بالسجينين، لكنه يجري هذه المرة في قلب السلطة.\n\nيتذكّر الناجي من الحادثة القديمة في السجن يوسف عليه السلام. فيطلب أن يُؤذن له بالذهاب لاستشارته. ولا يطلب يوسف مكافأة أولًا: بل يقدّم تفسيرًا مع حلٍّ عملي. فعلى الناس أن يزرعوا سبع سنين كعادتهم وأن يتركوا قدرًا كبيرًا من الحبّ في سنبله، فلا يأكلوا إلا قليلًا. ثم تأتي سبع سنين صعاب تستهلك المخزون، إلا ما ينبغي حفظه لما بعده.\n\nويبشّر يوسف عليه السلام أخيرًا بعامٍ يعود فيه المطر والرخاء. ويتضمن هذا المقطع صورًا دقيقة — البقرات والسنابل — وجوابًا دقيقًا: أن نستعدّ ونحفظ ونوزّع. ولهذا تأتي ورشة المؤن عندنا مباشرة بعد هذا المشهد. والأكياس العشرة في اللعبة متخيَّلة؛ أما «السنون السبع» في القصة فهي من الآيات حقًّا. فرجلٌ طال نسيانه في السجن جاء بعون ممكن لشعب بأكمله.",
+    "questions": [
+     "أي صور تظهر في رؤيا الملك؟",
+     "كم سنة طيّبة تسبق السنوات الصعبة؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] في قصر مصر، يروي الملك رؤيا عجيبة. لقد رأى سبع بقرات سمان يأكلهن سبع عجاف، وسبع سنبلات خضر وأخر يابسات. فيطلب من حاشيته أن يفسّروا له معناها. فيتحدّث السامعون عن أضغاث أحلام، ويعترفون بأنهم لا يعرفون تأويلها. يذكّرنا هذا المشهد بالسجينين، لكنه يجري هذه المرة في قلب السلطة.\n\nيتذكّر الناجي من الحادثة القديمة في السجن يوسف عليه السلام. فيطلب أن يُؤذن له بالذهاب لاستشارته. ولا يطلب يوسف مكافأة أولًا: بل يقدّم تفسيرًا مع حلٍّ عملي. فعلى الناس أن يزرعوا سبع سنين كعادتهم وأن يتركوا قدرًا كبيرًا من الحبّ في سنبله، فلا يأكلوا إلا قليلًا. ثم تأتي سبع سنين صعاب تستهلك المخزون، إلا ما ينبغي حفظه لما بعده.\n\nويبشّر يوسف عليه السلام أخيرًا بعامٍ يعود فيه المطر والرخاء. ويتضمن هذا المقطع صورًا دقيقة — البقرات والسنابل — وجوابًا دقيقًا: أن نستعدّ ونحفظ ونوزّع. ولهذا تأتي ورشة المؤن عندنا مباشرة بعد هذا المشهد. والأكياس العشرة في اللعبة متخيَّلة؛ أما «السنون السبع» في القصة فهي من الآيات حقًّا. فرجلٌ طال نسيانه في السجن جاء بعون ممكن لشعب بأكمله.",
+    "questions": [
+     "أي صور تظهر في رؤيا الملك؟",
+     "كم سنة طيّبة تسبق السنوات الصعبة؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "أي مخزونات تُعدّها عائلتنا دون إسراف ودون نسيان حاجات الآخرين؟",
+  "indices": [
+   {
+    "terme": "قحط",
+    "explication": "فترة يقلّ فيها الطعام ولا تكفي المحاصيل."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "اربط المجموعتين من السبع بالفترات المعلنة. ماذا ينبغي أن يُفعل بمحاصيل السنوات الأولى؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:43-49",
+  "sourate": 12,
+  "versets": "43-49",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/43-49",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

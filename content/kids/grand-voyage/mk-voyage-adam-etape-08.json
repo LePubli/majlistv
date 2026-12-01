@@ -1,0 +1,403 @@
+{
+ "id": "mk-voyage-adam-etape-08",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 8,
+ "histoire": "adam",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Adam — Une nouvelle étape pour l’humanité",
+  "reference_pedagogique": "Tâ-Hâ 20:122–123 et Al-Baqara 2:38–39",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] La conversation entre Jeddi et un enfant d’aujourd’hui sert de cadre à l’explication ; aucun personnage sacré n’est montré ou interprété.",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 122–123 de Tâ-Hâ évoquent l’élection et la guidance d’Adam après son repentir, puis la descente et l’annonce d’une guidance destinée aux êtres humains. Al-Baqara 2:38–39 relie également cette nouvelle vie à la responsabilité de suivre les indications d’Allah. Notre adaptation conclut donc sur la guidance, et non sur un événement spectaculaire inventé.\n\nLa représentation géographique exige une discipline particulière. Certains récits historiques attribuent à Adam des lieux de descente précis, mais le Coran ne les fixe pas dans les passages sélectionnés. Sans étude critique de leurs transmissions, nous ne les utiliserons pas comme des points certains sur notre atlas. La carte de cette étape restera explicitement symbolique.\n\nLe retour au salon ferme le cadre narratif : un grand-père a raconté à un enfant les passages essentiels d’une histoire. L’enfant peut désormais expliquer ce qu’il sait, formuler ce qu’il ignore et revenir aux sources. Les prochaines aventures permettront progressivement de passer de récits sans lieu localisable à des parcours associés à des régions mieux documentées.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après le repentir, le Coran raconte une nouvelle étape : la vie sur Terre. Allah annonce que Sa guidance viendra, et que ceux qui la suivent ne seront pas laissés sans direction. Jeddi te rappelle que l’histoire d’Adam est aussi le début de celle des êtres humains.",
+    "questions": [
+     "Quelle nouvelle étape suit le repentir dans ce parcours ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Après le repentir, le Coran raconte une nouvelle étape : la vie sur Terre. Allah annonce que Sa guidance viendra, et que ceux qui la suivent ne seront pas laissés sans direction. Jeddi te rappelle que l’histoire d’Adam est aussi le début de celle des êtres humains.\n\nSur la carte, une grande région symbolique s’ouvre. Elle représente la Terre, mais pas un pays précis. Le Coran ne donne pas dans les passages étudiés l’adresse ou la ville où Adam serait descendu. Nous n’allons donc pas placer un point imaginaire sur un globe et prétendre qu’il est certain.\n\nLe voyage s’achève par un retour au salon. Jeddi te demande ce que tu retiens : la création, le savoir accordé, le danger de l’orgueil, l’épreuve, puis le repentir. Si tu veux, tu peux rejouer les scènes, revoir les sources et demander à ta famille de raconter l’histoire dans l’ordre.",
+    "questions": [
+     "Quelle nouvelle étape suit le repentir dans ce parcours ?",
+     "Peut-on fixer le lieu exact de la descente d’Adam sur notre carte ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 122–123 de Tâ-Hâ évoquent l’élection et la guidance d’Adam après son repentir, puis la descente et l’annonce d’une guidance destinée aux êtres humains. Al-Baqara 2:38–39 relie également cette nouvelle vie à la responsabilité de suivre les indications d’Allah. Notre adaptation conclut donc sur la guidance, et non sur un événement spectaculaire inventé.\n\nLa représentation géographique exige une discipline particulière. Certains récits historiques attribuent à Adam des lieux de descente précis, mais le Coran ne les fixe pas dans les passages sélectionnés. Sans étude critique de leurs transmissions, nous ne les utiliserons pas comme des points certains sur notre atlas. La carte de cette étape restera explicitement symbolique.\n\nLe retour au salon ferme le cadre narratif : un grand-père a raconté à un enfant les passages essentiels d’une histoire. L’enfant peut désormais expliquer ce qu’il sait, formuler ce qu’il ignore et revenir aux sources. Les prochaines aventures permettront progressivement de passer de récits sans lieu localisable à des parcours associés à des régions mieux documentées.",
+    "questions": [
+     "Quelle nouvelle étape suit le repentir dans ce parcours ?",
+     "Peut-on fixer le lieu exact de la descente d’Adam sur notre carte ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Les versets 122–123 de Tâ-Hâ évoquent l’élection et la guidance d’Adam après son repentir, puis la descente et l’annonce d’une guidance destinée aux êtres humains. Al-Baqara 2:38–39 relie également cette nouvelle vie à la responsabilité de suivre les indications d’Allah. Notre adaptation conclut donc sur la guidance, et non sur un événement spectaculaire inventé.\n\nLa représentation géographique exige une discipline particulière. Certains récits historiques attribuent à Adam des lieux de descente précis, mais le Coran ne les fixe pas dans les passages sélectionnés. Sans étude critique de leurs transmissions, nous ne les utiliserons pas comme des points certains sur notre atlas. La carte de cette étape restera explicitement symbolique.\n\nLe retour au salon ferme le cadre narratif : un grand-père a raconté à un enfant les passages essentiels d’une histoire. L’enfant peut désormais expliquer ce qu’il sait, formuler ce qu’il ignore et revenir aux sources. Les prochaines aventures permettront progressivement de passer de récits sans lieu localisable à des parcours associés à des régions mieux documentées.",
+    "questions": [
+     "Quelle nouvelle étape suit le repentir dans ce parcours ?",
+     "Peut-on fixer le lieu exact de la descente d’Adam sur notre carte ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-adam-etape-08-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Quelle nouvelle étape suit le repentir dans ce parcours ?",
+     "choix": [
+      "Un voyage jusqu’à Rome",
+      "La construction du palais d’Égypte",
+      "La vie sur Terre et la guidance"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Tâ-Hâ 20:122–123 évoque la descente et la guidance."
+    },
+    "en": {
+     "question": "What new step follows repentance in this journey?",
+     "choix": [
+      "A journey to Rome",
+      "The building of the palace in Egypt",
+      "Life on Earth and guidance"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Ta-Ha 20:122–123 mentions the descent and guidance."
+    },
+    "ar": {
+     "question": "أي مرحلة جديدة تلي التوبة في هذه الرحلة؟",
+     "choix": [
+      "رحلة إلى روما",
+      "بناء القصر في مصر",
+      "الحياة على الأرض والهداية"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تذكر الآيتان 122–123 من سورة طه الهبوط والهداية."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Tâ-Hâ 20:122–123 et Al-Baqara 2:38–39",
+     "sourate": 20,
+     "versets": "122–123",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/ta-ha/122-123",
+     "verification": "plusieurs_passages_a_controler_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-adam-etape-08-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Peut-on fixer le lieu exact de la descente d’Adam sur notre carte ?",
+     "choix": [
+      "Non, ce lieu n’est pas établi par les passages étudiés",
+      "Oui, à partir d’une illustration",
+      "Oui, sans preuve"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "Le prototype ne crée pas de localisation précise non attestée."
+    },
+    "en": {
+     "question": "Can we fix the exact place of Adam's descent on our map?",
+     "choix": [
+      "No, this place is not established by the passages studied",
+      "Yes, from an illustration",
+      "Yes, without proof"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "The prototype does not create a precise location that is not attested."
+    },
+    "ar": {
+     "question": "هل يمكننا أن نحدّد موضع نزول آدم بدقة على خريطتنا؟",
+     "choix": [
+      "لا، هذا المكان غير ثابت في المقاطع المدروسة",
+      "نعم، من صورة",
+      "نعم، بلا دليل"
+     ],
+     "bonne_reponse_index": 0,
+     "explication": "لا ينشئ النموذج الأولي موقعًا دقيقًا غير ثابت."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Tâ-Hâ 20:122–123 et Al-Baqara 2:38–39",
+     "sourate": 20,
+     "versets": "122–123",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/ta-ha/122-123",
+     "verification": "plusieurs_passages_a_controler_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Sait-on où Adam est descendu ? Le Coran ne donne pas de coordonnées ou de ville précise dans ces passages. Nous restons prudents. Quelle sera la prochaine histoire ? Jeddi pourra te raconter d’autres récits prophétiques. Chaque escale du Grand Voyage sera développée avec le même soin.",
+  "indices": [
+   {
+    "terme": "La guidance",
+    "explication": "Le récit mentionne les indications qu’Allah donne aux êtres humains."
+   },
+   {
+    "terme": "La Terre",
+    "explication": "La nouvelle étape concerne la vie terrestre, sans ville exacte donnée ici."
+   },
+   {
+    "terme": "Le carnet",
+    "explication": "La création, le savoir, le refus d’Iblis, l’épreuve et le repentir forment le fil du récit."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Localisation précise non établie. Aucune position géographique nouvelle n’est attestée par ce décor.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "harvest",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, où Adam est-il arrivé sur Terre ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Le Coran nous parle de la descente sur Terre, mais il ne donne pas ici de ville précise à afficher sur une carte.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "Alors notre voyage s’arrête ?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "Au contraire : l’histoire des êtres humains ne fait que commencer. Nous découvrirons ensuite les récits transmis au sujet d’autres prophètes.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Localisation précise non établie"
+ },
+ "en": {
+  "titre": "Adam — A new stage for humanity",
+  "reference_pedagogique": "Tâ-Hâ 20:122–123 et Al-Baqara 2:38–39",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] The conversation between Jeddi and a child of today serves as a frame for the explanation; no sacred figure is shown or portrayed.",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 122–123 of Ta-Ha mention Adam's election and guidance after his repentance, then the descent and the announcement of guidance meant for human beings. Al-Baqara 2:38–39 also links this new life to the responsibility of following Allah's directions. Our adaptation therefore concludes on guidance, and not on a spectacular invented event.\n\nGeographical representation requires particular discipline. Some historical accounts attribute precise places of descent to Adam, but the Quran does not fix them in the selected passages. Without a critical study of how they were transmitted, we will not use them as certain points on our atlas. The map for this step will remain explicitly symbolic.\n\nThe return to the living room closes the narrative frame: a grandfather has told a child the essential passages of a story. The child can now explain what they know, put into words what they do not know and return to the sources. The next adventures will gradually make it possible to move from stories with no locatable place to journeys tied to better-documented regions.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the repentance, the Quran tells of a new stage: life on Earth. Allah announces that His guidance will come, and that those who follow it will not be left without direction. Jeddi reminds you that the story of Adam is also the beginning of the story of human beings.",
+    "questions": [
+     "What new step follows repentance in this journey?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] After the repentance, the Quran tells of a new stage: life on Earth. Allah announces that His guidance will come, and that those who follow it will not be left without direction. Jeddi reminds you that the story of Adam is also the beginning of the story of human beings.\n\nOn the map, a large symbolic region opens up. It represents the Earth, but not a specific country. In the passages studied, the Quran does not give the address or city where Adam would have come down. We will therefore not place an imaginary point on a globe and claim it is certain.\n\nThe journey ends with a return to the living room. Jeddi asks you what you take away: creation, the knowledge granted, the danger of pride, the trial, then repentance. If you like, you can replay the scenes, look at the sources again and ask your family to tell the story in order.",
+    "questions": [
+     "What new step follows repentance in this journey?",
+     "Can we fix the exact place of Adam's descent on our map?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 122–123 of Ta-Ha mention Adam's election and guidance after his repentance, then the descent and the announcement of guidance meant for human beings. Al-Baqara 2:38–39 also links this new life to the responsibility of following Allah's directions. Our adaptation therefore concludes on guidance, and not on a spectacular invented event.\n\nGeographical representation requires particular discipline. Some historical accounts attribute precise places of descent to Adam, but the Quran does not fix them in the selected passages. Without a critical study of how they were transmitted, we will not use them as certain points on our atlas. The map for this step will remain explicitly symbolic.\n\nThe return to the living room closes the narrative frame: a grandfather has told a child the essential passages of a story. The child can now explain what they know, put into words what they do not know and return to the sources. The next adventures will gradually make it possible to move from stories with no locatable place to journeys tied to better-documented regions.",
+    "questions": [
+     "What new step follows repentance in this journey?",
+     "Can we fix the exact place of Adam's descent on our map?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Verses 122–123 of Ta-Ha mention Adam's election and guidance after his repentance, then the descent and the announcement of guidance meant for human beings. Al-Baqara 2:38–39 also links this new life to the responsibility of following Allah's directions. Our adaptation therefore concludes on guidance, and not on a spectacular invented event.\n\nGeographical representation requires particular discipline. Some historical accounts attribute precise places of descent to Adam, but the Quran does not fix them in the selected passages. Without a critical study of how they were transmitted, we will not use them as certain points on our atlas. The map for this step will remain explicitly symbolic.\n\nThe return to the living room closes the narrative frame: a grandfather has told a child the essential passages of a story. The child can now explain what they know, put into words what they do not know and return to the sources. The next adventures will gradually make it possible to move from stories with no locatable place to journeys tied to better-documented regions.",
+    "questions": [
+     "What new step follows repentance in this journey?",
+     "Can we fix the exact place of Adam's descent on our map?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "Do we know where Adam came down? The Quran gives no coordinates or specific city in these passages. We stay cautious. What will the next story be? Jeddi will be able to tell you other prophetic accounts. Each stop of the Grand Journey will be developed with the same care.",
+  "indices": [
+   {
+    "terme": "Guidance",
+    "explication": "The account mentions the guidance that Allah gives to human beings."
+   },
+   {
+    "terme": "The Earth",
+    "explication": "The new step concerns life on Earth, with no exact city given here."
+   },
+   {
+    "terme": "The notebook",
+    "explication": "Creation, knowledge, Iblis's refusal, the trial and repentance form the thread of the account."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "Precise location not established. No new geographical position is attested by this setting.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "Jeddi, where did Adam arrive on Earth?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "The Quran tells us about the descent to Earth, but here it gives no specific city to display on a map.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "So our journey ends here?",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "On the contrary: the history of human beings is only beginning. We will then discover the accounts passed down about other prophets.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "Precise location not established"
+ },
+ "ar": {
+  "titre": "آدم عليه السلام — مرحلة جديدة للبشرية",
+  "reference_pedagogique": "طه 20:122–123 et البقرة 2:38–39",
+  "ouverture_jeddi": "[خيال تربوي] تُستعمل المحادثة بين جدّي وطفل من اليوم إطارًا للشرح؛ ولا تُعرض أو تُمثَّل أي شخصية مقدسة.",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تذكر الآيتان 122–123 من سورة طه اجتباء آدم وهدايته بعد توبته، ثم الهبوط والإعلان عن هدًى للبشر. وتربط الآيتان 38–39 من سورة البقرة هذه الحياة الجديدة بمسؤولية اتباع هدى الله. ولذلك تختتم صيغتنا بالهداية لا بحدث مشهدي مخترع.\n\nيتطلب التمثيل الجغرافي انضباطًا خاصًّا. فبعض الروايات التاريخية تنسب إلى آدم عليه السلام مواضع نزول محدّدة، لكن القرآن لا يثبتها في المقاطع المختارة. ومن دون دراسة نقدية لطرق نقلها لن نستعملها نقاطًا مؤكدة في أطلسنا. وستبقى خريطة هذه المرحلة رمزية صراحةً.\n\nتُغلق العودة إلى الصالون الإطار السردي: فقد روى جدٌّ لطفل المقاطع الأساسية من قصة. ويستطيع الطفل الآن أن يشرح ما يعرفه، وأن يصوغ ما يجهله، وأن يعود إلى المصادر. وستتيح المغامرات المقبلة تدريجيًّا الانتقال من قصص بلا موضع يمكن تحديده إلى رحلات مرتبطة بمناطق أفضل توثيقًا.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد التوبة يروي القرآن مرحلة جديدة: الحياة على الأرض. يعلن الله أن هداه سيأتي، وأن من يتبعه لن يُترك بلا وجهة. ويذكّرك جدّي بأن قصة آدم عليه السلام هي أيضًا بداية قصة البشر.",
+    "questions": [
+     "أي مرحلة جديدة تلي التوبة في هذه الرحلة؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] بعد التوبة يروي القرآن مرحلة جديدة: الحياة على الأرض. يعلن الله أن هداه سيأتي، وأن من يتبعه لن يُترك بلا وجهة. ويذكّرك جدّي بأن قصة آدم عليه السلام هي أيضًا بداية قصة البشر.\n\nتنفتح على الخريطة منطقة رمزية كبيرة. إنها تمثّل الأرض، لكن لا تمثّل بلدًا بعينه. ولا يذكر القرآن في المقاطع المدروسة العنوان أو المدينة التي نزل فيها آدم عليه السلام. ولذلك لن نضع نقطة متخيَّلة على كرة أرضية وندّعي أنها يقينية.\n\nتنتهي الرحلة بالعودة إلى الصالون. يسألك جدّي ماذا تحمل معك: الخلق، والعلم الممنوح، وخطر الكِبر، والابتلاء، ثم التوبة. وإن شئت يمكنك أن تعيد المشاهد، وتراجع المصادر، وتطلب من عائلتك أن ترويَ القصة بالترتيب.",
+    "questions": [
+     "أي مرحلة جديدة تلي التوبة في هذه الرحلة؟",
+     "هل يمكننا أن نحدّد موضع نزول آدم بدقة على خريطتنا؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تذكر الآيتان 122–123 من سورة طه اجتباء آدم وهدايته بعد توبته، ثم الهبوط والإعلان عن هدًى للبشر. وتربط الآيتان 38–39 من سورة البقرة هذه الحياة الجديدة بمسؤولية اتباع هدى الله. ولذلك تختتم صيغتنا بالهداية لا بحدث مشهدي مخترع.\n\nيتطلب التمثيل الجغرافي انضباطًا خاصًّا. فبعض الروايات التاريخية تنسب إلى آدم عليه السلام مواضع نزول محدّدة، لكن القرآن لا يثبتها في المقاطع المختارة. ومن دون دراسة نقدية لطرق نقلها لن نستعملها نقاطًا مؤكدة في أطلسنا. وستبقى خريطة هذه المرحلة رمزية صراحةً.\n\nتُغلق العودة إلى الصالون الإطار السردي: فقد روى جدٌّ لطفل المقاطع الأساسية من قصة. ويستطيع الطفل الآن أن يشرح ما يعرفه، وأن يصوغ ما يجهله، وأن يعود إلى المصادر. وستتيح المغامرات المقبلة تدريجيًّا الانتقال من قصص بلا موضع يمكن تحديده إلى رحلات مرتبطة بمناطق أفضل توثيقًا.",
+    "questions": [
+     "أي مرحلة جديدة تلي التوبة في هذه الرحلة؟",
+     "هل يمكننا أن نحدّد موضع نزول آدم بدقة على خريطتنا؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تذكر الآيتان 122–123 من سورة طه اجتباء آدم وهدايته بعد توبته، ثم الهبوط والإعلان عن هدًى للبشر. وتربط الآيتان 38–39 من سورة البقرة هذه الحياة الجديدة بمسؤولية اتباع هدى الله. ولذلك تختتم صيغتنا بالهداية لا بحدث مشهدي مخترع.\n\nيتطلب التمثيل الجغرافي انضباطًا خاصًّا. فبعض الروايات التاريخية تنسب إلى آدم عليه السلام مواضع نزول محدّدة، لكن القرآن لا يثبتها في المقاطع المختارة. ومن دون دراسة نقدية لطرق نقلها لن نستعملها نقاطًا مؤكدة في أطلسنا. وستبقى خريطة هذه المرحلة رمزية صراحةً.\n\nتُغلق العودة إلى الصالون الإطار السردي: فقد روى جدٌّ لطفل المقاطع الأساسية من قصة. ويستطيع الطفل الآن أن يشرح ما يعرفه، وأن يصوغ ما يجهله، وأن يعود إلى المصادر. وستتيح المغامرات المقبلة تدريجيًّا الانتقال من قصص بلا موضع يمكن تحديده إلى رحلات مرتبطة بمناطق أفضل توثيقًا.",
+    "questions": [
+     "أي مرحلة جديدة تلي التوبة في هذه الرحلة؟",
+     "هل يمكننا أن نحدّد موضع نزول آدم بدقة على خريطتنا؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "هل نعرف أين نزل آدم عليه السلام؟ لا يذكر القرآن إحداثيات ولا مدينة معيّنة في هذه المقاطع. ونحن نتحرّى الحذر. ما القصة القادمة؟ سيستطيع جدّي أن يروي لك قصصًا أخرى عن الأنبياء. وستُعدّ كل محطة من محطات الرحلة الكبرى بالعناية نفسها.",
+  "indices": [
+   {
+    "terme": "الهداية",
+    "explication": "تذكر القصة الهداية التي يعطيها الله للبشر."
+   },
+   {
+    "terme": "الأرض",
+    "explication": "تتعلق المرحلة الجديدة بالحياة على الأرض، دون ذكر مدينة محدّدة هنا."
+   },
+   {
+    "terme": "الدفتر",
+    "explication": "الخلق والعلم وإباء إبليس والابتلاء والتوبة هي خيط القصة."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "الموقع الدقيق غير ثابت. هذا المشهد لا يُثبت أي موقع جغرافي جديد.",
+  "dialogue_jeddi_fictif": [
+   {
+    "interlocuteur": "enfant",
+    "replique": "يا جدّي، أين نزل آدم على الأرض؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "يحدّثنا القرآن عن الهبوط إلى الأرض، لكنه لا يعطي هنا مدينة محدّدة تُعرض على خريطة.",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "enfant",
+    "replique": "إذن تنتهي رحلتنا هنا؟",
+    "nature": "fiction_pedagogique"
+   },
+   {
+    "interlocuteur": "jeddi",
+    "replique": "بل على العكس: إن تاريخ البشر في بدايته فقط. وسنتعرّف بعد ذلك على الروايات المنقولة عن الأنبياء الآخرين.",
+    "nature": "fiction_pedagogique"
+   }
+  ],
+  "lieu_ou_scene_symbolique": "الموقع الدقيق غير ثابت"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Tâ-Hâ 20:122–123 et Al-Baqara 2:38–39",
+  "sourate": 20,
+  "versets": "122–123",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/ta-ha/122-123",
+  "verification": "plusieurs_passages_a_controler_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}

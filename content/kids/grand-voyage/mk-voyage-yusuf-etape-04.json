@@ -1,0 +1,313 @@
+{
+ "id": "mk-voyage-yusuf-etape-04",
+ "version": "1.1.0",
+ "rubrique": "grand_voyage",
+ "ordre": 4,
+ "histoire": "yusuf",
+ "tranches_age": [
+  "3-5",
+  "6-8",
+  "9-12",
+  "13-15"
+ ],
+ "statut": "a_valider",
+ "fr": {
+  "titre": "Youssouf — La caravane et la maison d’Égypte",
+  "reference_pedagogique": "Sourate Yûsuf 12:19-22",
+  "ouverture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ouvre le carnet de voyage : « Écoutons ce que le récit présente à cette étape, sans inventer des paroles aux prophètes. »",
+  "recit_source_paraphrase": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Un groupe de voyageurs s’arrête au puits. Un homme envoyé pour puiser de l’eau y descend son seau et découvre Youssouf. Les voyageurs se réjouissent de cette découverte, puis le cachent comme une marchandise. La sourate indique qu’ils le vendent pour un prix dérisoire, quelques pièces d’argent. Elle ne présente donc pas son déplacement comme un voyage choisi : Youssouf se retrouve emmené loin de sa famille et vendu injustement.\n\nL’histoire change de lieu et nous conduit en Égypte. Celui qui achète Youssouf demande à son épouse de l’honorer dans leur foyer : il pourra leur être utile, et ils pourraient même le prendre pour fils. Voilà un changement considérable depuis le puits. Le lecteur voit que la vie de Youssouf avance désormais dans un entourage totalement différent, mais le Coran ne fournit pas les villes et les routes exactes de la caravane.\n\nLe récit laisse ensuite passer du temps. Quand Youssouf atteint l’âge de la maturité, Allah lui accorde la sagesse du jugement et la connaissance. Ce détail prépare la suite : Youssouf ne grandit pas seulement en âge ; il reçoit les capacités qui lui permettront de traverser les épreuves, de comprendre des rêves et plus tard d’assumer une responsabilité publique. Ce n’est pas encore le dénouement : une nouvelle injustice l’attend.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Des voyageurs arrivent près du puits. L’un d’eux descend un seau pour prendre de l’eau et découvre Youssouf ! Les voyageurs l’emmènent et le traitent comme une marchandise.",
+    "questions": [
+     "Comment Youssouf est-il découvert ?"
+    ],
+    "activite": "Avec un adulte, observer des images symboliques sans personnages religieux."
+   },
+   "6-8": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Des voyageurs arrivent près du puits. L’un d’eux descend un seau pour prendre de l’eau et découvre Youssouf ! Les voyageurs l’emmènent et le traitent comme une marchandise.\n\nYoussouf est vendu pour une faible somme. Il arrive en Égypte, loin de son père. L’homme égyptien qui l’achète demande à son épouse de bien l’accueillir ; il envisage peut-être de l’adopter.\n\nLes années passent. Le Coran dit qu’Allah lui donne, lorsqu’il atteint sa maturité, jugement et savoir. Son histoire en Égypte ne fait que commencer.",
+    "questions": [
+     "Comment Youssouf est-il découvert ?",
+     "Dans quel pays Youssouf arrive-t-il ?"
+    ],
+    "activite": "Reconstituer l’ordre du récit avec les repères du carnet."
+   },
+   "9-12": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Un groupe de voyageurs s’arrête au puits. Un homme envoyé pour puiser de l’eau y descend son seau et découvre Youssouf. Les voyageurs se réjouissent de cette découverte, puis le cachent comme une marchandise. La sourate indique qu’ils le vendent pour un prix dérisoire, quelques pièces d’argent. Elle ne présente donc pas son déplacement comme un voyage choisi : Youssouf se retrouve emmené loin de sa famille et vendu injustement.\n\nL’histoire change de lieu et nous conduit en Égypte. Celui qui achète Youssouf demande à son épouse de l’honorer dans leur foyer : il pourra leur être utile, et ils pourraient même le prendre pour fils. Voilà un changement considérable depuis le puits. Le lecteur voit que la vie de Youssouf avance désormais dans un entourage totalement différent, mais le Coran ne fournit pas les villes et les routes exactes de la caravane.\n\nLe récit laisse ensuite passer du temps. Quand Youssouf atteint l’âge de la maturité, Allah lui accorde la sagesse du jugement et la connaissance. Ce détail prépare la suite : Youssouf ne grandit pas seulement en âge ; il reçoit les capacités qui lui permettront de traverser les épreuves, de comprendre des rêves et plus tard d’assumer une responsabilité publique. Ce n’est pas encore le dénouement : une nouvelle injustice l’attend.",
+    "questions": [
+     "Comment Youssouf est-il découvert ?",
+     "Dans quel pays Youssouf arrive-t-il ?"
+    ],
+    "activite": "Repérer les faits explicitement rapportés et les détails non documentés."
+   },
+   "13-15": {
+    "lecture": "[PARAPHRASE PÉDAGOGIQUE, NON TRADUCTION] Un groupe de voyageurs s’arrête au puits. Un homme envoyé pour puiser de l’eau y descend son seau et découvre Youssouf. Les voyageurs se réjouissent de cette découverte, puis le cachent comme une marchandise. La sourate indique qu’ils le vendent pour un prix dérisoire, quelques pièces d’argent. Elle ne présente donc pas son déplacement comme un voyage choisi : Youssouf se retrouve emmené loin de sa famille et vendu injustement.\n\nL’histoire change de lieu et nous conduit en Égypte. Celui qui achète Youssouf demande à son épouse de l’honorer dans leur foyer : il pourra leur être utile, et ils pourraient même le prendre pour fils. Voilà un changement considérable depuis le puits. Le lecteur voit que la vie de Youssouf avance désormais dans un entourage totalement différent, mais le Coran ne fournit pas les villes et les routes exactes de la caravane.\n\nLe récit laisse ensuite passer du temps. Quand Youssouf atteint l’âge de la maturité, Allah lui accorde la sagesse du jugement et la connaissance. Ce détail prépare la suite : Youssouf ne grandit pas seulement en âge ; il reçoit les capacités qui lui permettront de traverser les épreuves, de comprendre des rêves et plus tard d’assumer une responsabilité publique. Ce n’est pas encore le dénouement : une nouvelle injustice l’attend.",
+    "questions": [
+     "Comment Youssouf est-il découvert ?",
+     "Dans quel pays Youssouf arrive-t-il ?"
+    ],
+    "activite": "Établir un tableau récit / explication / fiction pour ce passage."
+   }
+  },
+  "questions": [
+   {
+    "id": "mk-voyage-yusuf-etape-04-question-01",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 1,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Comment Youssouf est-il découvert ?",
+     "choix": [
+      "Par son père sur la route",
+      "Par un voyageur venu puiser de l’eau",
+      "Par le roi dans un jardin"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "Le seau descendu dans le puits permet sa découverte en 12:19."
+    },
+    "en": {
+     "question": "How is Yusuf discovered?",
+     "choix": [
+      "By his father on the road",
+      "By a traveller who came to draw water",
+      "By the king in a garden"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "The bucket lowered into the well makes his discovery possible in 12:19."
+    },
+    "ar": {
+     "question": "كيف يُكتشف يوسف؟",
+     "choix": [
+      "من أبيه على الطريق",
+      "من مسافر جاء ليستقي ماءً",
+      "من الملك في حديقة"
+     ],
+     "bonne_reponse_index": 1,
+     "explication": "الدلو المُنزَل في البئر هو ما يتيح اكتشافه في الآية 19 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:19-22",
+     "sourate": 12,
+     "versets": "19-22",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/19-22",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   },
+   {
+    "id": "mk-voyage-yusuf-etape-04-question-02",
+    "version": "1.1.0",
+    "rubrique": "grand_voyage",
+    "ordre": 2,
+    "tranches_age": [
+     "3-5",
+     "6-8",
+     "9-12",
+     "13-15"
+    ],
+    "statut": "a_valider",
+    "nature": "question_sur_paraphrase_pedagogique",
+    "fr": {
+     "question": "Dans quel pays Youssouf arrive-t-il ?",
+     "choix": [
+      "En Andalousie",
+      "À Bagdad",
+      "En Égypte"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "Le récit place la suite de sa vie en Égypte en 12:21."
+    },
+    "en": {
+     "question": "In which country does Yusuf arrive?",
+     "choix": [
+      "In Andalusia",
+      "In Baghdad",
+      "In Egypt"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "The account places the rest of his life in Egypt in 12:21."
+    },
+    "ar": {
+     "question": "في أيّ بلد يصل يوسف عليه السلام؟",
+     "choix": [
+      "في الأندلس",
+      "في بغداد",
+      "في مصر"
+     ],
+     "bonne_reponse_index": 2,
+     "explication": "تضع القصة بقية حياته في مصر في الآية 21 من سورة يوسف."
+    },
+    "source": {
+     "type": "coran",
+     "reference": "Sourate Yûsuf 12:19-22",
+     "sourate": 12,
+     "versets": "19-22",
+     "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+     "traduction": null,
+     "lien": "https://quran.com/fr/joseph/19-22",
+     "verification": "a_verifier_epok"
+    },
+    "images_liees": [
+     "illustrations/webp/enfantin/entree-grand_voyage.webp",
+     "illustrations/webp/realiste/entree-grand_voyage.webp"
+    ],
+    "traductions_completes_non_validees": true
+   }
+  ],
+  "discussion_familiale": "Quelle différence y a-t-il entre accueillir quelqu’un et considérer une personne comme une marchandise ?",
+  "indices": [
+   {
+    "terme": "Caravane",
+    "explication": "Groupe de voyageurs qui se déplacent ensemble avec leurs biens."
+   }
+  ],
+  "cloture_jeddi": "[FICTION PÉDAGOGIQUE] Jeddi ferme doucement le carnet : « Nous continuerons en respectant ce qui est rapporté et ce qui ne l’est pas. »",
+  "contexte_geographique": "Les décors, chemins, positions des objets et habitats servent uniquement de repères de jeu ; aucune localisation non établie n’est une donnée historique.",
+  "audio": {
+   "enregistrement_existant": false,
+   "fichier": null,
+   "ambiance_suggeree": "caravan",
+   "notes": "Consignes audio uniquement ; aucun fichier sonore enregistré ou livré."
+  },
+  "enquete": "Retrouve la succession : le seau, la découverte, la vente, l’arrivée en Égypte. Qu’est-ce qui n’était pas un choix de Youssouf ?"
+ },
+ "en": {
+  "titre": "Yusuf — The caravan and the house in Egypt",
+  "reference_pedagogique": "Sourate Yûsuf 12:19-22",
+  "ouverture_jeddi": "[PEDAGOGICAL FICTION] Jeddi opens the travel notebook: “Let us listen to what the account presents at this step, without inventing words for the prophets.”",
+  "recit_source_paraphrase": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] A group of travellers stops at the well. A man sent to draw water lowers his bucket and discovers Yusuf. The travellers rejoice at this discovery, then hide him like merchandise. The surah says they sell him for a pitiful price, a few silver coins. It therefore does not present his journey as a chosen trip: Yusuf finds himself taken far from his family and unjustly sold.\n\nThe story changes place and takes us to Egypt. The one who buys Yusuf asks his wife to honour him in their home: he may be useful to them, and they might even take him as a son. This is a considerable change from the well. The reader sees that Yusuf's life now moves forward in a completely different setting, but the Quran does not give the exact cities and routes of the caravan.\n\nThe account then lets time pass. When Yusuf reaches maturity, Allah grants him wisdom of judgement and knowledge. This detail prepares what follows: Yusuf does not only grow in age; he receives the abilities that will let him get through trials, understand dreams and later take on public responsibility. This is not yet the resolution: a new injustice awaits him.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Travellers arrive near the well. One of them lowers a bucket to draw water and discovers Yusuf! The travellers take him away and treat him like merchandise.",
+    "questions": [
+     "How is Yusuf discovered?"
+    ],
+    "activite": "With an adult, look at symbolic images without religious figures."
+   },
+   "6-8": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] Travellers arrive near the well. One of them lowers a bucket to draw water and discovers Yusuf! The travellers take him away and treat him like merchandise.\n\nYusuf is sold for a small sum. He arrives in Egypt, far from his father. The Egyptian man who buys him asks his wife to welcome him well; he perhaps considers adopting him.\n\nYears pass. The Quran says that Allah gives him, when he reaches maturity, judgement and knowledge. His story in Egypt is only beginning.",
+    "questions": [
+     "How is Yusuf discovered?",
+     "In which country does Yusuf arrive?"
+    ],
+    "activite": "Put the order of the account back together using the notebook landmarks."
+   },
+   "9-12": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] A group of travellers stops at the well. A man sent to draw water lowers his bucket and discovers Yusuf. The travellers rejoice at this discovery, then hide him like merchandise. The surah says they sell him for a pitiful price, a few silver coins. It therefore does not present his journey as a chosen trip: Yusuf finds himself taken far from his family and unjustly sold.\n\nThe story changes place and takes us to Egypt. The one who buys Yusuf asks his wife to honour him in their home: he may be useful to them, and they might even take him as a son. This is a considerable change from the well. The reader sees that Yusuf's life now moves forward in a completely different setting, but the Quran does not give the exact cities and routes of the caravan.\n\nThe account then lets time pass. When Yusuf reaches maturity, Allah grants him wisdom of judgement and knowledge. This detail prepares what follows: Yusuf does not only grow in age; he receives the abilities that will let him get through trials, understand dreams and later take on public responsibility. This is not yet the resolution: a new injustice awaits him.",
+    "questions": [
+     "How is Yusuf discovered?",
+     "In which country does Yusuf arrive?"
+    ],
+    "activite": "Identify the facts explicitly reported and the undocumented details."
+   },
+   "13-15": {
+    "lecture": "[PEDAGOGICAL PARAPHRASE, NOT A TRANSLATION] A group of travellers stops at the well. A man sent to draw water lowers his bucket and discovers Yusuf. The travellers rejoice at this discovery, then hide him like merchandise. The surah says they sell him for a pitiful price, a few silver coins. It therefore does not present his journey as a chosen trip: Yusuf finds himself taken far from his family and unjustly sold.\n\nThe story changes place and takes us to Egypt. The one who buys Yusuf asks his wife to honour him in their home: he may be useful to them, and they might even take him as a son. This is a considerable change from the well. The reader sees that Yusuf's life now moves forward in a completely different setting, but the Quran does not give the exact cities and routes of the caravan.\n\nThe account then lets time pass. When Yusuf reaches maturity, Allah grants him wisdom of judgement and knowledge. This detail prepares what follows: Yusuf does not only grow in age; he receives the abilities that will let him get through trials, understand dreams and later take on public responsibility. This is not yet the resolution: a new injustice awaits him.",
+    "questions": [
+     "How is Yusuf discovered?",
+     "In which country does Yusuf arrive?"
+    ],
+    "activite": "Draw up a table of account / explanation / fiction for this passage."
+   }
+  },
+  "discussion_familiale": "What is the difference between welcoming someone and treating a person as merchandise?",
+  "indices": [
+   {
+    "terme": "Caravan",
+    "explication": "A group of travellers moving together with their belongings."
+   }
+  ],
+  "cloture_jeddi": "[PEDAGOGICAL FICTION] Jeddi gently closes the notebook: “We will continue, respecting what is reported and what is not.”",
+  "contexte_geographique": "The settings, paths, positions of objects and dwellings serve only as game landmarks; no unestablished location is a historical fact.",
+  "enquete": "Put the sequence back in order: the bucket, the discovery, the sale, the arrival in Egypt. What was not Yusuf's choice?"
+ },
+ "ar": {
+  "titre": "يوسف عليه السلام — القافلة والبيت في مصر",
+  "reference_pedagogique": "Sourate يوسف 12:19-22",
+  "ouverture_jeddi": "[خيال تربوي] يفتح جدّي دفتر الرحلة: «لنستمع إلى ما تعرضه القصة في هذه المرحلة، دون أن نخترع كلامًا على ألسنة الأنبياء.»",
+  "recit_source_paraphrase": "[شرح تربوي بالمعنى، وليس ترجمة] تتوقف جماعة من المسافرين عند البئر. فينزل رجل أُرسل ليستقي دلوه فيكتشف يوسف عليه السلام. ويفرح المسافرون بهذا الاكتشاف ثم يُخفونه كأنه بضاعة. وتذكر السورة أنهم باعوه بثمن بخس دراهم معدودة. فهي لا تعرض رحلته على أنها سفر اختاره: بل يجد يوسف نفسه مأخوذًا بعيدًا عن أسرته ومبيعًا ظلمًا.\n\nتغيّر القصة مكانها وتنقلنا إلى مصر. فالذي اشترى يوسف عليه السلام يطلب من زوجه أن تُكرم مثواه: فقد ينفعهما، وقد يتخذانه ولدًا. وهذا تغيّر كبير منذ البئر. ويرى القارئ أن حياة يوسف تسير الآن في محيط مختلف تمامًا، لكن القرآن لا يذكر المدن والطرق الدقيقة للقافلة.\n\nثم تدع القصة الزمن يمضي. فلما بلغ يوسف عليه السلام أشدّه آتاه الله حكمًا وعلمًا. ويمهّد هذا التفصيل لما بعده: فيوسف لا يكبر في العمر فقط، بل ينال القدرات التي تمكّنه من اجتياز الابتلاءات وفهم الرؤى ثم تحمّل مسؤولية عامة لاحقًا. وهذه ليست الخاتمة بعد: فظلمٌ جديد ينتظره.",
+  "adaptations_par_age": {
+   "3-5": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يصل مسافرون قرب البئر. فيُنزل أحدهم دلوه ليستقي الماء فيكتشف يوسف عليه السلام! فيأخذه المسافرون ويعاملونه كأنه بضاعة.",
+    "questions": [
+     "كيف يُكتشف يوسف؟"
+    ],
+    "activite": "مع شخص بالغ، تأمّل صورًا رمزية لا تتضمّن شخصيات دينية."
+   },
+   "6-8": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] يصل مسافرون قرب البئر. فيُنزل أحدهم دلوه ليستقي الماء فيكتشف يوسف عليه السلام! فيأخذه المسافرون ويعاملونه كأنه بضاعة.\n\nيُباع يوسف عليه السلام بثمن زهيد. ويصل إلى مصر بعيدًا عن أبيه. ويطلب الرجل المصري الذي اشتراه من زوجه أن تُحسن استقباله؛ وربما يفكّر في تبنّيه.\n\nتمرّ السنون. يقول القرآن إن الله آتاه، لما بلغ أشدّه، حكمًا وعلمًا. وقصته في مصر في بدايتها فقط.",
+    "questions": [
+     "كيف يُكتشف يوسف؟",
+     "في أيّ بلد يصل يوسف عليه السلام؟"
+    ],
+    "activite": "أعد ترتيب القصة باستعمال معالم الدفتر."
+   },
+   "9-12": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتوقف جماعة من المسافرين عند البئر. فينزل رجل أُرسل ليستقي دلوه فيكتشف يوسف عليه السلام. ويفرح المسافرون بهذا الاكتشاف ثم يُخفونه كأنه بضاعة. وتذكر السورة أنهم باعوه بثمن بخس دراهم معدودة. فهي لا تعرض رحلته على أنها سفر اختاره: بل يجد يوسف نفسه مأخوذًا بعيدًا عن أسرته ومبيعًا ظلمًا.\n\nتغيّر القصة مكانها وتنقلنا إلى مصر. فالذي اشترى يوسف عليه السلام يطلب من زوجه أن تُكرم مثواه: فقد ينفعهما، وقد يتخذانه ولدًا. وهذا تغيّر كبير منذ البئر. ويرى القارئ أن حياة يوسف تسير الآن في محيط مختلف تمامًا، لكن القرآن لا يذكر المدن والطرق الدقيقة للقافلة.\n\nثم تدع القصة الزمن يمضي. فلما بلغ يوسف عليه السلام أشدّه آتاه الله حكمًا وعلمًا. ويمهّد هذا التفصيل لما بعده: فيوسف لا يكبر في العمر فقط، بل ينال القدرات التي تمكّنه من اجتياز الابتلاءات وفهم الرؤى ثم تحمّل مسؤولية عامة لاحقًا. وهذه ليست الخاتمة بعد: فظلمٌ جديد ينتظره.",
+    "questions": [
+     "كيف يُكتشف يوسف؟",
+     "في أيّ بلد يصل يوسف عليه السلام؟"
+    ],
+    "activite": "حدّد الوقائع المنقولة صراحةً والتفاصيل غير الموثّقة."
+   },
+   "13-15": {
+    "lecture": "[شرح تربوي بالمعنى، وليس ترجمة] تتوقف جماعة من المسافرين عند البئر. فينزل رجل أُرسل ليستقي دلوه فيكتشف يوسف عليه السلام. ويفرح المسافرون بهذا الاكتشاف ثم يُخفونه كأنه بضاعة. وتذكر السورة أنهم باعوه بثمن بخس دراهم معدودة. فهي لا تعرض رحلته على أنها سفر اختاره: بل يجد يوسف نفسه مأخوذًا بعيدًا عن أسرته ومبيعًا ظلمًا.\n\nتغيّر القصة مكانها وتنقلنا إلى مصر. فالذي اشترى يوسف عليه السلام يطلب من زوجه أن تُكرم مثواه: فقد ينفعهما، وقد يتخذانه ولدًا. وهذا تغيّر كبير منذ البئر. ويرى القارئ أن حياة يوسف تسير الآن في محيط مختلف تمامًا، لكن القرآن لا يذكر المدن والطرق الدقيقة للقافلة.\n\nثم تدع القصة الزمن يمضي. فلما بلغ يوسف عليه السلام أشدّه آتاه الله حكمًا وعلمًا. ويمهّد هذا التفصيل لما بعده: فيوسف لا يكبر في العمر فقط، بل ينال القدرات التي تمكّنه من اجتياز الابتلاءات وفهم الرؤى ثم تحمّل مسؤولية عامة لاحقًا. وهذه ليست الخاتمة بعد: فظلمٌ جديد ينتظره.",
+    "questions": [
+     "كيف يُكتشف يوسف؟",
+     "في أيّ بلد يصل يوسف عليه السلام؟"
+    ],
+    "activite": "ضع جدولًا يفصل بين القصة والشرح والخيال لهذا المقطع."
+   }
+  },
+  "discussion_familiale": "ما الفرق بين استقبال شخص ومعاملته كأنه بضاعة؟",
+  "indices": [
+   {
+    "terme": "قافلة",
+    "explication": "جماعة من المسافرين يتنقلون معًا بأمتعتهم."
+   }
+  ],
+  "cloture_jeddi": "[خيال تربوي] يغلق جدّي الدفتر برفق: «سنواصل مع احترام ما هو منقول وما ليس منقولًا.»",
+  "contexte_geographique": "المشاهد والممرات ومواضع الأشياء والمساكن مجرد معالم للّعب؛ وأي موضع غير ثابت ليس معلومة تاريخية.",
+  "enquete": "أعد ترتيب التسلسل: الدلو، والاكتشاف، والبيع، والوصول إلى مصر. ما الذي لم يكن اختيارًا ليوسف عليه السلام؟"
+ },
+ "nature": "paraphrase_et_encadrement_fictif_distingues",
+ "source": {
+  "type": "coran",
+  "reference": "Sourate Yûsuf 12:19-22",
+  "sourate": 12,
+  "versets": "19-22",
+  "edition_arabe": "Mushaf de Médine, lecture Hafs — vérification exacte non effectuée",
+  "traduction": null,
+  "lien": "https://quran.com/fr/joseph/19-22",
+  "verification": "a_verifier_epok"
+ },
+ "citations_canoniques": [],
+ "images_liees": [
+  "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "illustrations/webp/realiste/entree-grand_voyage.webp"
+ ],
+ "illustration_par_age": {
+  "3-5": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "6-8": "illustrations/webp/enfantin/entree-grand_voyage.webp",
+  "9-12": "illustrations/webp/realiste/entree-grand_voyage.webp",
+  "13-15": "illustrations/webp/realiste/entree-grand_voyage.webp"
+ },
+ "illustration_historique_certifiee": false,
+ "fichier_audio": null,
+ "remarques_validation": "Paraphrases V10 non recoupées mot à mot avec une édition source. Epok doit valider tous les faits, le vocabulaire, les questions et les images.",
+ "traductions_completes_non_validees": true
+}
