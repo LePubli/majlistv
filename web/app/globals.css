@@ -4410,7 +4410,7 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kr-row > button { flex: 1 1 auto; min-width: 0; width: auto; }
 .kr-check { flex: 0 0 auto; width: 22px; height: 22px; align-self: center; accent-color: var(--accent); cursor: pointer; }
 .kr-all { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
-.kr-batch { padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); }
+.kr-batch { position: sticky; top: 0; z-index: 5; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); }
 @media (max-width: 600px) { .kr-actions .btn { flex: 1 1 100%; } .kr-bar .btn { flex: 1 1 auto; } }
 /* Mejliss Kids : message « en attente de validation » du Studio, avertissement avant copie ; flèche de retour en arabe */
 .kdw { border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; margin: 16px 16px 0; background: var(--surface); color: var(--text); }

@@ -14,6 +14,12 @@ assert.ok(src.includes("'/admin/kids/review/batch'"), 'route des actions en lot'
 assert.ok(src.includes('window.confirm(t(`kvrBatchAsk_${action}`)'), 'confirmation avant action');
 assert.ok(src.includes("runBatch('approve', true)") && src.includes("runBatch('approve', false)"), 'valider la sélection ET tout le filtre');
 
+// La barre d'actions est dans l'écran de la liste (et non dans la fiche d'un contenu), avant la liste.
+const list = src.slice(src.indexOf('export default function KidsReview'));
+assert.ok(list.includes('kr-batch') && list.indexOf('kr-batch') < list.indexOf('<ul className="kr-list">'), 'barre d\'actions dans l\'écran de la liste, au-dessus des lignes');
+assert.ok(!src.slice(0, src.indexOf('export default function KidsReview')).includes('kr-batch'), 'pas de barre dans la fiche d\'un contenu');
+assert.ok(list.includes('toggleAll'), 'tout sélectionner');
+
 // Tous les textes existent en français, anglais et arabe, avec leurs paramètres.
 const keys = ['kvrBatchBar', 'kvrSelAll', 'kvrSelCount', 'kvrSelect', 'kvrBatchApprove', 'kvrBatchHide', 'kvrBatchDelete', 'kvrBatchApproveAll',
   'kvrBatchAsk_approve', 'kvrBatchAsk_hide', 'kvrBatchAsk_delete', 'kvrBatchDone_approve', 'kvrBatchDone_hide', 'kvrBatchDone_delete', 'kvrBatchChanged'];

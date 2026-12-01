@@ -207,15 +207,6 @@ function Detail({ target, onBack, onDone }) {
       <button type="button" className="btn ghost" onClick={onBack}><span className="kr-arrow" aria-hidden="true">←</span> {t('kvrBack')}</button>
       <h2>{t(`kvrK_${target.kind}`)}{target.lang ? ` · ${langName(target.lang, locale)}` : ''}</h2>
       {msg && <p className="error" role="alert">{t(msg)}</p>}
-      {d?.items?.length > 0 && (
-        <div className="kr-bar kr-batch" role="group" aria-label={t('kvrBatchBar')}>
-          <label className="kr-all"><input type="checkbox" checked={allOnPage} onChange={toggleAll} disabled={working} /> {t('kvrSelAll')}</label>
-          <span className="meta" aria-live="polite">{t('kvrSelCount').replace('{n}', sel.size)}</span>
-          {state !== 'approved' && <button type="button" className="btn" disabled={working || !sel.size} onClick={() => runBatch('approve', false)}>{t('kvrBatchApprove')}</button>}
-          {state !== 'pending' && <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('hide', false)}>{t('kvrBatchHide')}</button>}
-          <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('delete', false)}>{t('kvrBatchDelete')}</button>
-          {state !== 'approved' && d.total > 1 && <button type="button" className="btn ghost" disabled={working} onClick={() => runBatch('approve', true)}>{t('kvrBatchApproveAll').replace('{n}', d.total)}</button>}
-        </div>)}
       {!d ? <p className="meta">{t('kvrLoading')}</p> : d.error ? <p className="error">{t(d.error)}</p> : (<>
         <p><span className={`kr-state kr-${tone}`}>{label}</span></p>
         {!it.online && <p className="meta">{t('kvrOffline')}</p>}
@@ -349,6 +340,15 @@ export default function KidsReview({ onCounts }) {
         </select>
       </div>
       {doneText && <p className="kr-done" role="status">{doneText}</p>}
+      {d?.items?.length > 0 && (
+        <div className="kr-bar kr-batch" role="group" aria-label={t('kvrBatchBar')}>
+          <label className="kr-all"><input type="checkbox" checked={allOnPage} onChange={toggleAll} disabled={working} /> {t('kvrSelAll')}</label>
+          <span className="meta" aria-live="polite">{t('kvrSelCount').replace('{n}', sel.size)}</span>
+          {state !== 'approved' && <button type="button" className="btn" disabled={working || !sel.size} onClick={() => runBatch('approve', false)}>{t('kvrBatchApprove')}</button>}
+          {state !== 'pending' && <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('hide', false)}>{t('kvrBatchHide')}</button>}
+          <button type="button" className="btn ghost" disabled={working || !sel.size} onClick={() => runBatch('delete', false)}>{t('kvrBatchDelete')}</button>
+          {state !== 'approved' && d.total > 1 && <button type="button" className="btn ghost" disabled={working} onClick={() => runBatch('approve', true)}>{t('kvrBatchApproveAll').replace('{n}', d.total)}</button>}
+        </div>)}
       {!d ? <p className="meta">{t('kvrLoading')}</p> : d.error ? <p className="error">{t(d.error)}</p> : d.items.length === 0 ? <p className="meta">{t('kvrEmpty')}</p> : (
         <ul className="kr-list">
           {d.items.map((it) => (
