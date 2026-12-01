@@ -2,7 +2,6 @@
 // Quiz thématiques de l'espace enfant (étape 7) : liste des quiz de sa tranche d'âge, puis une question à la fois.
 // Le serveur corrige chaque réponse (la bonne réponse n'est jamais envoyée avant) ; les choix sont déjà mélangés. Aucun chronomètre, aucun « raté ».
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useApp } from './Providers';
 import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
@@ -64,7 +63,7 @@ function Play({ id, onClose }) {
   }
   return (
     <section className="kd-quiz" aria-labelledby="kqt-q" ref={box} tabIndex={-1}>
-      <p className="meta">{q.title} · {t('kdQuestionOf').replace('{i}', step + 1).replace('{n}', q.questions.length)}</p>
+      <ol className="kqz-prog" role="img" aria-label={t('kdQuestionOf').replace('{i}', step + 1).replace('{n}', q.questions.length)}>{q.questions.map((x, i) => <li key={x.id} className={i <= step ? 'on' : ''} />)}</ol>
       {step === 0 && q.fallback && <p className="meta small" role="note">{t('kdQuizOtherLang').replace('{l}', t(`kdLang_${q.lang}`))}</p>}
       {step === 0 && q.adultHelp && <p className="meta small" dir="auto" lang={q.lang}>{q.adultHelp}</p>}
       <h2 id="kqt-q" lang={q.lang} dir="auto">{cur.question}</h2>
@@ -76,19 +75,15 @@ function Play({ id, onClose }) {
             <button key={o.i} type="button" lang={q.lang} dir="auto" disabled={!!fb || busy} aria-pressed={!!chosen}
               className={`kd-option${chosen ? ' on' : ''}${good ? ' kqt-good' : ''}`} onClick={() => pick(o)}>
               {o.image && <img className="kqt-img" src={`/kids/img/${o.image}`} alt="" loading="lazy" decoding="async" />}
-              {good ? '✓ ' : ''}{o.text}
+              <span className="kqz-ck" aria-hidden="true">{good ? '✓' : ''}</span><span>{o.text}</span>
             </button>);
         })}
       </div>
       {fb && (
         <div role="status" className="kqt-fb">
-          <p className={fb.correct ? 'kd-ok' : 'kd-almost'}>{fb.correct ? `✓ ${t('kdRight')}` : t('kqtAlmost')}</p>
-          {fb.explanation && <p dir="auto" lang={q.lang}>{fb.explanation}</p>}
+          <p className={fb.correct ? 'kd-ok' : 'kd-almost'}><b>{fb.correct ? t('kdRight') : t('kqtAlmost')}</b>{fb.explanation ? ' ' : ''}{fb.explanation && <span dir="auto" lang={q.lang}>{fb.explanation}</span>}</p>
         </div>)}
-      <div className="panel-actions">
-        {fb && <button type="button" className="btn" disabled={busy} onClick={next}>{last ? t('kdSee') : t('kdQNext')}</button>}
-        <button type="button" className="btn ghost" onClick={onClose}>{t('kqtBack')}</button>
-      </div>
+      {fb && <button type="button" className="kcd-go kqz-next" disabled={busy} onClick={next}>{last ? t('kdSee') : t('kdQNext')}</button>}
     </section>
   );
 }
@@ -101,10 +96,8 @@ export default function KidThemeQuiz() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <KidPage className="kqt-page">
-      <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
+    <KidPage className="kqt-page" title={t('kgA_tquiz')} backHref="/kids" onBack={play ? () => { setPlay(null); load(); } : null}>
       {play ? <Play id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
-        <h1>{t('kgA_tquiz')}</h1>
         {d && <KidEntryArt art={d.art} name="quiz" />}
         <p className="meta">{t('kqtIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kqtEmpty')}</p> : (
