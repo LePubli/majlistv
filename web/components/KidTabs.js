@@ -1,0 +1,38 @@
+'use client';
+// Mejliss Kids, nouveau design (validé par Epok le 01/12) : menu de l'espace enfant avec icônes.
+// Téléphone : barre fixe en bas de l'écran (4 à 5 boutons d'au moins 48 px). Ordinateur et TV : colonne à gauche.
+// Les icônes sont des traits SVG (pas d'emoji) ; le texte reste présent sous chaque icône.
+import Link from 'next/link';
+
+const PATHS = {
+  home: 'M3 11l9-8 9 8M5 10v10h14V10',
+  garden: 'M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z',
+  watch: 'M12 21a9 9 0 100-18 9 9 0 000 18zM10 8l6 4-6 4z',
+  learn: 'M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z',
+  act: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7',
+};
+
+export function KidIcon({ name, size = 26 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PATHS[name] || PATHS.home} />
+    </svg>
+  );
+}
+
+/** items : [clé, libellé, adresse] ; tab : clé active. */
+export default function KidTabs({ items, tab, label, note }) {
+  return (
+    <aside className="kd-side">
+      <nav aria-label={label} className="kd-tabbar">
+        {items.map(([k, text, href]) => (
+          <Link key={k} href={href} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}>
+            <span className="kd-tab-ico"><KidIcon name={k} /></span>
+            <span className="kd-tab-txt">{text}</span>
+          </Link>
+        ))}
+      </nav>
+      {note ? <p className="kd-side-note">{note}</p> : null}
+    </aside>
+  );
+}

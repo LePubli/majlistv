@@ -763,3 +763,31 @@ Les illustrations d'entrée de ChatGPT (`web/public/kids/img/enfantin|realiste/e
 
 **Tests.** `web/tests/test_adventure_protocol.mjs`, `mobile/tests/garden.test.ts`.
 
+
+
+### Mejliss Kids : nouveau design — étape 1 (base, menu, accueil)
+
+**Ce que c'est.** Les maquettes d'Epok du 01/12 (fond crème, cartes blanches arrondies, or pour l'action, menu avec icônes) passent en code page par page.
+Cette étape pose la base : feuille de style `web/app/kids2.css`, menu `KidTabs`, accueil `KidHomeHero`. Une page adopte le nouveau design en recevant la classe
+`k2-page` (la palette crème s'applique alors à toute la page, en-tête compris). Les pages pas encore refaites gardent le thème « nuit étoilée ».
+
+**Ce qui change pour l'enfant.**
+- L'**accueil** (`/kids`) montre le jardin en grand, un mot doux, le bouton « Arroser mon jardin » et trois idées du jour (histoire du soir si la fonction est active, quiz, activités).
+- « **Mon jardin** » devient un onglet à part (`/kids?tab=garden`) : le jardin, ses activités, la famille.
+- **Menu** : barre fixe en bas sur téléphone (icônes + mots, 60 px de haut), colonne à gauche sur grand écran et TV. Cinq entrées : Accueil, Mon jardin, Regarder, Apprendre (si la formule l'inclut), Agir.
+- **En-tête** compact : sur téléphone le logo seul, le prénom et un bouton « Quitter » (le libellé complet reste lu par les lecteurs d'écran) ; plus de chevauchement avec les titres.
+- Textes en français, anglais et arabe (RTL : le menu et les cartes se retournent).
+
+**Prérequis.** Aucun : pas de migration, pas de nouvelle variable. Les images viennent de `web/public/kids/` (livraisons ChatGPT déjà en place).
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-web` seulement (l'API ne change pas). Ensuite sur le VPS : `/root/apply-limits.sh`, `grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*`, `nginx -t && systemctl reload nginx`, `bash /root/verify-deploy.sh`.
+
+**Debug.**
+- Page restée sombre : la page n'a pas la classe `k2-page` (pas encore refaite) ou le navigateur est trop ancien pour `:has()` (Chrome/Safari/Firefox récents : ok).
+- Menu en colonne sur téléphone : vider le cache ; la barre du bas vient de `@media (max-width: 900px)` dans `kids2.css`.
+- Après avoir ajouté des classes CSS : `node api/theme-kit/scan.mjs` puis commit de `api/theme-kit`.
+
+**Exemples.** Téléphone : `https://majlisstv.le-publicitaire.fr/kids` (profil enfant entré) ; onglets : `/kids?tab=garden`, `/kids?tab=watch`, `/kids?tab=learn`, `/kids?tab=act`.
+
+**Testé / non testé.** Testé : tests web (`node --test web/tests/test_kids_design_step1.mjs`), compilation du site, captures réelles à 390 px et 1280 px (accueil, jardin, actions). Non testé : appareil réel, arabe en capture, TV, thème Premium (inchangé).
+**Reste (étapes suivantes).** Pages Histoires, Quiz, Défis, Jeux, Grand Voyage, Aventure, Badges, Pause, Sortie, « Qui joue ? » ; variantes 3–5 / 9–15 ans ; application téléphone et TV.

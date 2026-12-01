@@ -1,0 +1,117 @@
+/* Mejliss Kids : nouveau design (maquettes validées par Epok le 01/12/2026) — fond crème, cartes blanches arrondies, or pour l'action,
+   menu avec icônes (barre du bas sur téléphone). Appliqué page par page : une page adopte le design en ajoutant la classe « k2-page ».
+   Les pages pas encore refaites gardent le thème « nuit étoilée » de globals.css. */
+
+/* ---- Palette : surcharge des variables quand une page k2 est affichée ---- */
+body.kd-theme:has(.k2-page) {
+  --k2-ink: #14264A; --k2-muted: #46557A; --k2-line: #E8DCC0; --k2-navy: #0F2147; --k2-gold: #F5B63D;
+  --bg: #FFF7E6; --surface: #FFFFFF; --surface-2: #FFF0C9; --line: #E8DCC0; --line-soft: #E8DCC0; --line-strong: #D9C79A;
+  --accent: #F5B63D; --accent-hover: #FFC95E; --on-accent: #0F2147; --gold: #F5B63D; --gold-soft: rgba(245, 182, 61, .2);
+  --text: #14264A; --text-2: #14264A; --muted: #46557A; --accent-light: #0F2147;
+  background: #FFF7E6; color: #14264A;
+}
+body.kd-theme:has(.k2-page)::before { display: none; }
+html:has(.k2-page) { background: #FFF7E6; }
+body.kd-theme:has(.k2-page) .btn { box-shadow: 0 4px 0 rgba(15, 33, 71, .25); }
+body.kd-theme:has(.k2-page) .btn.ghost { color: #14264A; border-color: #14264A; }
+
+/* ---- En-tête : une barre bleu nuit sobre, sans chevauchement avec les titres ---- */
+body.kd-theme:has(.k2-page) .kd-header { background: #0F2147; border: 0; border-image: none; box-shadow: none; backdrop-filter: none; flex-wrap: nowrap; gap: 8px 12px; }
+body.kd-theme:has(.k2-page) .kd-header .logo { flex: 0 1 auto; min-width: 0; }
+body.kd-theme:has(.k2-page) .kd-header nav { flex: 0 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+body.kd-theme:has(.k2-page) .kd-header .kd-me { color: #fff; }
+body.kd-theme:has(.k2-page) .kd-header .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .7); min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.kd-leave-short { display: none; }
+@media (max-width: 700px) {
+  body.kd-theme:has(.k2-page) .kd-header { padding-inline: 12px; }
+  body.kd-theme:has(.k2-page) .kd-header .kd-brand { display: none; }
+  body.kd-theme:has(.k2-page) .kd-header .kd-me { padding: 4px 12px; font-size: .95rem; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kd-leave-long { display: none; }
+  .kd-leave-short { display: inline; }
+}
+
+/* ---- Menu : colonne à gauche sur grand écran, barre du bas sur téléphone ---- */
+.k2-page .kd-side { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; }
+.k2-page .kd-side nav { align-items: stretch; }
+.k2-page .kd-side nav a { color: #46557A; font-weight: 600; width: 100%; box-sizing: border-box; }
+.k2-page .kd-side nav a:hover { background: #FFF0C9; }
+.k2-page .kd-side nav a.on { background: #F5B63D; color: #0F2147; }
+.k2-page .kd-tab-ico { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; }
+.k2-page .kd-side-note { color: #46557A; }
+@media (max-width: 900px) {
+  .k2-page.kd-shell { padding-bottom: 104px; }
+  .k2-page .kd-side { position: fixed; inset-inline: 0; bottom: 0; top: auto; margin: 0; padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 0; background: #fff; border-top: 1px solid #E8DCC0; box-shadow: 0 -4px 14px rgba(15, 33, 71, .08); z-index: 30; }
+  .k2-page .kd-side nav { flex-direction: row; overflow: visible; gap: 4px; }
+  .k2-page .kd-side nav a { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; min-height: 60px; padding: 4px 2px; border-radius: 16px; font-size: .82rem; font-weight: 500; justify-content: center; text-align: center; background: transparent; }
+  .k2-page .kd-side nav a.on { background: transparent; color: #0F2147; font-weight: 700; }
+  .k2-page .kd-tab-ico { width: 56px; height: 32px; border-radius: 16px; }
+  .k2-page .kd-side nav a.on .kd-tab-ico { background: #F5B63D; }
+}
+@media (min-width: 901px) { .k2-page .kd-side nav a { justify-content: flex-start; } }
+
+/* ---- Accueil : le jardin en grand, un mot doux, un gros bouton, les idées du jour ---- */
+.kh-hero { position: relative; margin: 0 0 8px; }
+.kh-hero picture { display: block; position: relative; height: clamp(230px, 34vw, 400px); overflow: hidden; border-radius: 30px; background: #CFE8FF; }
+.kh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kh-fade { display: none; }
+.kh-text { padding: 14px 6px 0; }
+.kh-text h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; color: #14264A; background: none; -webkit-text-fill-color: #14264A; }
+.kh-text p { margin: 8px 0 0; font-size: 1.1rem; line-height: 1.4; color: #46557A; }
+.kh-cta { margin: 14px 0 22px; }
+.kh-cta .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; font-size: 1.3rem; border-radius: 30px; }
+@media (min-width: 701px) { .kh-cta .btn { width: auto; min-width: 320px; } }
+.k2-page .kd-page h2, .k2-page .kd-page h3 { display: block; background: none; padding: 0; border-radius: 0; box-shadow: none; transform: none; margin-inline-start: 0; justify-self: auto; color: #14264A; }
+.kh-today h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.kh-today ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.kh-card { display: flex; flex-direction: column; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; text-decoration: none; min-height: 48px; }
+.kh-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.kh-card b { padding: 10px 14px 14px; font-size: 1.1rem; color: #14264A; }
+.kh-card:hover, .kh-card:focus-visible { box-shadow: 0 0 0 3px #F5B63D; }
+
+/* ---- Pages de l'espace enfant déjà refaites : cartes blanches, textes bleu nuit ---- */
+.k2-page .kd-hello { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #14264A; -webkit-text-fill-color: #14264A; }
+.k2-page .kd-hello span { -webkit-text-fill-color: initial; }
+.k2-page .kd-page h2, .k2-page .kd-page h3 { color: #14264A; }
+.k2-page .kd-timeleft { background: #FFF0C9; border-color: #F5B63D; color: #14264A; }
+.k2-page .kd-pcard { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; border-radius: 26px; }
+.k2-page .kd-pcard b { color: #0F2147; }
+.k2-page .kd-pcard > span:last-of-type { color: #46557A; }
+.k2-page .kd-pbar { background: #E4EEDD; }
+.k2-page a.kd-pcard:hover { box-shadow: 0 0 0 3px #F5B63D; }
+.k2-page .kd-total { color: #0F2147; }
+.k2-page .kd-badge { border-color: #E8DCC0; background: #fff; }
+.k2-page .kd-badge.on { border-color: #F5B63D; background: #FFF0C9; }
+.k2-page .kd-badges-big .kd-badge small { color: #46557A; }
+.k2-page .ka-item { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; border-radius: 24px; }
+.k2-page .ka-item.validated { box-shadow: 0 0 0 3px #2F8F5B; }
+.k2-page .ka-item.claimed { box-shadow: 0 0 0 3px #F5B63D; }
+.k2-page .ka-box { border-color: #14264A; }
+.k2-page .ka-item.validated .ka-box { background: #F5B63D; border-color: #F5B63D; color: #0F2147; }
+.k2-page .ka-text small { color: #46557A; }
+.k2-page .ka-after { background: #fff; }
+.k2-page .kd-thumb { border-color: #E8DCC0; background-color: #fff; }
+.k2-page .kc-search input, .k2-page .kc-chip { background: #fff; color: #14264A; border-color: #E8DCC0; }
+.k2-page .kc-chip.on { background: #F5B63D; color: #0F2147; border-color: #F5B63D; }
+
+/* Mon jardin (KidGarden) */
+.k2-page .kg-space { color: #2F8F5B; }
+.k2-page .kg-head h1 { color: #14264A; }
+.k2-page .kg-tab { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; min-height: 48px; }
+.k2-page .kg-tab.on { background: #F5B63D; color: #0F2147; }
+.k2-page .kg-scene { border: 0; border-radius: 30px; }
+.k2-page .kg-card { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; border-radius: 28px; }
+.k2-page .kg-card-head h2, .k2-page .kg-msg { color: #14264A; }
+.k2-page .kg-of { color: #46557A; }
+.k2-page .kg-steps li { background: #FFF7E6; border-color: #E8DCC0; }
+.k2-page .kg-steps li.on { background: #FFF0C9; border-color: #F5B63D; }
+.k2-page .kg-cta { min-height: 56px; font-size: 1.15rem; }
+.k2-page .kg-acts h2 { color: #14264A; }
+.k2-page .kg-act { background: #fff; border: 0; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; border-radius: 24px; }
+.k2-page .kg-act span { color: #46557A; }
+.k2-page .kg-act em { border-color: #46557A; color: #46557A; }
+.k2-page .kg-pager { background: rgba(255, 255, 255, .92); border-color: #E8DCC0; color: #14264A; }
+.k2-page .kg-name { background: rgba(255, 255, 255, .95); color: #14264A; }
+
+/* ---- « Qui joue ? » : grandes pastilles faciles à toucher ---- */
+.kd-profile { min-width: 140px; }
+.kd-profile b { font-size: 1.35rem; }

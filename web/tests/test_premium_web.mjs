@@ -113,7 +113,7 @@ assert.match(read('components/Header.js'), /skin === 'premium' \? <PmKidHeader \
 const kh = read('components/KidsHome.js');
 assert.match(kh, /pm\s*\? <div className="v20-app pm-page pm-kids">/, 'accueil Kids premium sans menu latéral');
 assert.match(kh, /<PmKidsTop /);
-assert.match(kh, /!pm && <aside className="kd-side">/, 'menu latéral conservé pour les autres thèmes');
+assert.match(kh, /!pm && <KidTabs /, 'menu (colonne ou barre du bas) conservé pour les autres thèmes');
 assert.match(read('components/KidCatalog.js'), /useSearchParams\(\)\.get\('r'\)/, 'rubrique choisie par l’adresse');
 assert.match(css, /\.v20-app\.pm-kids \.v20-kids-v8 \.v20-kids-hero-visual \{ background-image: url\('\/premium\/kids-hero-scene\.webp'\)/, 'illustration de décor du bandeau');
 assert.match(kd, /mtrMin/, 'durées traduites (arabe)');

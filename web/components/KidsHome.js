@@ -7,7 +7,6 @@ import { useApp } from './Providers';
 import { AVATAR_EMOJI, BADGE_CODES, Stars } from '../lib/kids';
 import KidBadge from './KidBadge';
 import { useKidTime, leftMin } from '../lib/kidTime';
-import KidsBanner from './KidsBanner';
 import { KidActions } from './KidsActions';
 import { KidRamadan } from './KidsRamadan';
 import KidCatalog from './KidCatalog';
@@ -15,6 +14,8 @@ import KidShorts from './KidShorts';
 import KidUniverses from './KidUniverses';
 import { PmKidsTop } from './premium/PmKids';
 import KidGarden from './KidGarden';
+import KidTabs from './KidTabs';
+import KidHomeHero from './KidHomeHero';
 
 const mins = (s) => (s ? `${Math.max(1, Math.round(s / 60))} min` : '');
 
@@ -51,8 +52,9 @@ export default function KidsHome() {
         {feat('audyn') && <p><Link href="/kids/histoires" className="btn">🌙 {t('awkNav')}</Link></p>}</section>
     </main>
   );
-  // Étape Kids 6 : le Jardin de la foi est la page d'accueil (décision d'Epok du 30/11) ; l'ancien accueil vidéo est l'onglet « home ».
-  const tab = ['home', 'watch', 'learn', 'act'].includes(tab0) ? tab0 : 'garden';
+  // Nouveau design (validé le 01/12) : l'accueil (jardin en grand, bouton « Arroser », idées du jour) est la page d'arrivée ;
+  // « Mon jardin » (le jardin lui-même, ses activités, la famille) est un onglet à part : /kids?tab=garden.
+  const tab = ['home', 'garden', 'watch', 'learn', 'act'].includes(tab0) ? tab0 : 'home';
   const talks = d?.talks || [];
   const seen = talks.filter((x) => x.completed).length;
   // Thème Premium, réglage « Bandeau Kids = vidéo mise en avant » : la vidéo mise en avant (visible par l'enfant) prend le bandeau ;
@@ -60,7 +62,7 @@ export default function KidsHome() {
   const featuredHero = d?.heroMode === 'featured' ? talks.find((x) => x.featured && x.posterUrl) || null : null;
   const hero = featuredHero || (d?.resume || [])[0] || talks.find((x) => !x.completed) || talks[0] || null;
   const earned = sum?.badges?.length || 0;
-  const MENU = [['garden', 'kgTMine', '🌳', '/kids'], ['home', 'kdMHome', '🏠', '/kids?tab=home'], ['watch', 'kdMWatch', '▶️', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '🧠', '/kids?tab=learn']] : []), ['act', 'kdMAct', '🌱', '/kids?tab=act']];
+  const MENU = [['home', 'kdMHome', '/kids'], ['garden', 'kgTMine', '/kids?tab=garden'], ['watch', 'kdMWatch', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '/kids?tab=learn']] : []), ['act', 'kdMAct', '/kids?tab=act']];
   const Stars3 = () => sum && <p className="kd-total"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</p>;
   const Badges = ({ detail }) => sum?.learning && (
     <ul className={detail ? 'kd-badges kd-badges-big' : 'kd-badges'} aria-label={t('kdBadges')}>
@@ -71,20 +73,13 @@ export default function KidsHome() {
   );
   const shell = (inner) => (pm
     ? <div className="v20-app pm-page pm-kids"><div className="v20-kids-page v20-faithful-kids v20-kids-v8">{tab === 'home' && <PmKidsTop d={d} hero={hero} art={featuredHero ? featuredHero.posterUrl : null} />}{inner}</div></div>
-    : <div className="kd-shell">{inner}</div>);
+    : <div className="kd-shell k2-page">{inner}</div>);
   return shell(
     <>
-      {!pm && <aside className="kd-side">
-        <nav aria-label={t('kdMenu')}>
-          {MENU.map(([k, label, ico, href]) => (
-            <Link key={k} href={href} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><span aria-hidden="true">{ico}</span><span>{t(label)}</span></Link>
-          ))}
-        </nav>
-        <p className="kd-side-note">{t('kdMNote')}</p>
-      </aside>}
+      {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab} label={t('kdMenu')} note={t('kdMNote')} />}
       <main className={`page kd-page kd-home${pm ? ' pm-kd-body' : ''}`}>
-        {!pm && tab !== 'garden' && <KidsBanner variant="compact" />}
-        {!pm && tab !== 'garden' && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}
+        {!pm && tab === 'home' && <KidHomeHero />}
+        {!pm && tab !== 'garden' && tab !== 'home' && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}
         {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
 
         {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} />}

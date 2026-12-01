@@ -52,7 +52,7 @@ function KidHeader() {
       <nav aria-label={t('mainNav')}>
         <PrayerPill />
         <span className="kd-me"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {kid.name}</span>
-        <button type="button" className="btn ghost" onClick={() => { setOpen(true); setErr(''); setCode(''); }}>{t('kdLeave')}</button>
+        <button type="button" className="btn ghost" aria-label={t('kdLeave')} onClick={() => { setOpen(true); setErr(''); setCode(''); }}><span className="kd-leave-long">{t('kdLeave')}</span><span className="kd-leave-short" aria-hidden="true">{t('kdLeaveShort')}</span></button>
       </nav>
       {open && createPortal(
         <div className="kd-modal" role="dialog" aria-modal="true" aria-labelledby="kd-exit-title">

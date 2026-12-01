@@ -27,6 +27,7 @@ import './globals.css';
 import './skin-nuit.css'; // thème « Nuit et or » (html[data-skin="nuit"])
 import './skin-bleu.css'; // thème « Mejliss bleu » (html[data-skin="bleu"], étape D2)
 import './skin-premium.css'; // thème « Premium » V20 (html[data-skin="premium"] : couleurs des écrans pas encore refaits)
+import './kids2.css'; // Mejliss Kids : nouveau design crème (pages marquées k2-page, étape design 1)
 import Providers from '../components/Providers';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
