@@ -1,0 +1,4341 @@
+{
+  "id": "mk-six-jeux-familiaux-import",
+  "version": "1.1.0",
+  "statut": "a_valider",
+  "rubrique": "jeux_en_famille",
+  "elements": [
+    {
+      "id": "mk-inventaire-jeu-quiz",
+      "ordre": 1,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "Le grand quiz familial",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "10 à 20 minutes",
+        "materiel": [
+          "Cartes de questions"
+        ],
+        "regles_completes": [
+          "Choisissez un lecteur et jouez en équipe, sans classement.",
+          "Le lecteur présente une carte et trois choix.",
+          "Chaque personne peut répondre ou passer sans pénalité.",
+          "Lisez l’explication ensemble ; changez de lecteur quand vous le voulez."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-quiz-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Quel geste montre de l’attention ?",
+              "choix": [
+                "Proposer de l’aide",
+                "Interrompre quelqu’un",
+                "Ignorer une demande"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Une aide proposée sans obligation peut faire plaisir."
+            },
+            "en": {
+              "question": "Which action shows care?",
+              "choix": [
+                "Offer help",
+                "Interrupt someone",
+                "Ignore a request"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Offering help without pressure can be kind."
+            },
+            "ar": {
+              "question": "ما التصرف الذي يدل على الاهتمام؟",
+              "choix": [
+                "عرض المساعدة",
+                "مقاطعة شخص",
+                "تجاهل طلب"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "عرض المساعدة دون ضغط تصرف لطيف."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Un proche est fatigué. Que proposes-tu ?",
+              "choix": [
+                "Parler plus fort",
+                "Laisser un moment de calme",
+                "Exiger un jeu"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Respecter le besoin de calme aide le groupe."
+            },
+            "en": {
+              "question": "A relative is tired. What do you offer?",
+              "choix": [
+                "Speak louder",
+                "Allow a quiet moment",
+                "Demand a game"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Respecting the need for rest helps everyone."
+            },
+            "ar": {
+              "question": "أحد الأقارب متعب. ماذا تقترح؟",
+              "choix": [
+                "رفع الصوت",
+                "ترك وقت هادئ",
+                "الإصرار على اللعب"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "احترام الحاجة إلى الراحة يفيد الجميع."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Qui peut lire une consigne à un petit ?",
+              "choix": [
+                "Un livre fermé",
+                "Un adulte disponible",
+                "Une image muette"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Un adulte peut lire et expliquer calmement."
+            },
+            "en": {
+              "question": "Who can read instructions to a young child?",
+              "choix": [
+                "A closed book",
+                "An available adult",
+                "A silent picture"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "An adult can read and explain calmly."
+            },
+            "ar": {
+              "question": "من يستطيع قراءة التعليمات للصغير؟",
+              "choix": [
+                "كتاب مغلق",
+                "شخص بالغ متاح",
+                "صورة صامتة"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "يمكن للبالغ أن يقرأ ويشرح بهدوء."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Que faire si tu t’es trompé ?",
+              "choix": [
+                "Recommencer tranquillement",
+                "Accuser le voisin",
+                "Quitter en colère"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Une erreur peut devenir un apprentissage."
+            },
+            "en": {
+              "question": "What if you made a mistake?",
+              "choix": [
+                "Try again calmly",
+                "Blame a neighbor",
+                "Leave angrily"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "A mistake can help us learn."
+            },
+            "ar": {
+              "question": "ماذا تفعل إذا أخطأت؟",
+              "choix": [
+                "أحاول من جديد بهدوء",
+                "ألوم غيري",
+                "أنسحب غاضبًا"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "يمكن أن نتعلم من الخطأ."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Quelle habitude économise de l’eau ?",
+              "choix": [
+                "Laisser couler le robinet",
+                "Fermer le robinet après usage",
+                "Remplir un seau sans raison"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Fermer le robinet évite le gaspillage."
+            },
+            "en": {
+              "question": "Which habit saves water?",
+              "choix": [
+                "Leave a tap running",
+                "Turn the tap off after use",
+                "Fill a bucket needlessly"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Turning off the tap reduces waste."
+            },
+            "ar": {
+              "question": "أي عادة توفر الماء؟",
+              "choix": [
+                "ترك الصنبور مفتوحًا",
+                "إغلاقه بعد الاستعمال",
+                "ملء دلو بلا حاجة"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "إغلاق الصنبور يقلل الهدر."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Quel geste permet de jouer ensemble ?",
+              "choix": [
+                "Partager les tours",
+                "Garder tous les tours",
+                "Retirer les cartes des autres"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "L’alternance permet à chacun de participer."
+            },
+            "en": {
+              "question": "Which action helps everyone play?",
+              "choix": [
+                "Take turns",
+                "Keep every turn",
+                "Take others’ cards"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Taking turns lets everyone join."
+            },
+            "ar": {
+              "question": "ما التصرف الذي يساعد الجميع على اللعب؟",
+              "choix": [
+                "تبادل الأدوار",
+                "الاستئثار بكل الأدوار",
+                "أخذ بطاقات الآخرين"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "تبادل الأدوار يتيح المشاركة للجميع."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Tu ne connais pas une réponse. Que peux-tu dire ?",
+              "choix": [
+                "J’invente avec certitude",
+                "Je ne sais pas encore",
+                "Tous les autres ont tort"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Dire « je ne sais pas » est honnête."
+            },
+            "en": {
+              "question": "You do not know an answer. What can you say?",
+              "choix": [
+                "I will pretend to know",
+                "I do not know yet",
+                "Everyone else is wrong"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "“I do not know” is honest."
+            },
+            "ar": {
+              "question": "لا تعرف الجواب. ماذا تقول؟",
+              "choix": [
+                "سأدعي أنني أعرف",
+                "لا أعرف بعد",
+                "الجميع مخطئ"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "الاعتراف بعدم المعرفة صدق."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Comment accueillir une nouvelle personne ?",
+              "choix": [
+                "L’inviter avec gentillesse",
+                "La laisser toujours de côté",
+                "Lui interdire de parler"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Une invitation est un début d’accueil."
+            },
+            "en": {
+              "question": "How do you welcome someone new?",
+              "choix": [
+                "Invite them kindly",
+                "Always exclude them",
+                "Forbid them to speak"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "An invitation is a kind welcome."
+            },
+            "ar": {
+              "question": "كيف ترحب بشخص جديد؟",
+              "choix": [
+                "أدعوه بلطف",
+                "أستبعده دائمًا",
+                "أمنعه من الكلام"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "الدعوة اللطيفة بداية ترحيب."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-09",
+            "ordre": 9,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Un objet est emprunté. Que fais-tu ensuite ?",
+              "choix": [
+                "Le conserver sans demander",
+                "Le rendre avec soin",
+                "Le cacher"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Rendre ce qui est prêté est juste."
+            },
+            "en": {
+              "question": "You borrowed an item. What next?",
+              "choix": [
+                "Keep it without asking",
+                "Return it carefully",
+                "Hide it"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Returning borrowed items is fair."
+            },
+            "ar": {
+              "question": "استعرت غرضًا. ماذا تفعل بعد ذلك؟",
+              "choix": [
+                "أحتفظ به بلا إذن",
+                "أعيده بعناية",
+                "أخفيه"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "إعادة المستعار تصرف عادل."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-10",
+            "ordre": 10,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Comment écouter quelqu’un ?",
+              "choix": [
+                "Attendre la fin de sa phrase",
+                "Parler en même temps",
+                "Changer toujours de sujet"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Attendre permet de mieux comprendre."
+            },
+            "en": {
+              "question": "How can you listen well?",
+              "choix": [
+                "Let the speaker finish",
+                "Speak at the same time",
+                "Always change the subject"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Waiting helps us understand."
+            },
+            "ar": {
+              "question": "كيف تستمع إلى شخص؟",
+              "choix": [
+                "أنتظر حتى ينتهي",
+                "أتحدث معه في الوقت نفسه",
+                "أغير الموضوع دائمًا"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "الانتظار يساعد على الفهم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-11",
+            "ordre": 11,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Quelle activité peut se faire sans écran ?",
+              "choix": [
+                "Dessiner ensemble",
+                "Regarder un écran sans arrêt",
+                "Rester connecté toute la nuit"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Un dessin en famille est une activité hors écran."
+            },
+            "en": {
+              "question": "Which activity needs no screen?",
+              "choix": [
+                "Draw together",
+                "Watch a screen nonstop",
+                "Stay connected all night"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Family drawing works without screens."
+            },
+            "ar": {
+              "question": "أي نشاط لا يحتاج إلى شاشة؟",
+              "choix": [
+                "الرسم معًا",
+                "مشاهدة الشاشة بلا توقف",
+                "البقاء متصلًا طوال الليل"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "الرسم العائلي نشاط بلا شاشة."
+            }
+          },
+          {
+            "id": "mk-carte-famille-quiz-12",
+            "ordre": 12,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "question": "Que faire avant un jeu avec les petits ?",
+              "choix": [
+                "Lire les règles ensemble",
+                "Commencer sans expliquer",
+                "Cacher les cartes nécessaires"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Une explication simple aide les petits."
+            },
+            "en": {
+              "question": "Before playing with younger children?",
+              "choix": [
+                "Read rules together",
+                "Start without explaining",
+                "Hide needed cards"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Simple explanations help young players."
+            },
+            "ar": {
+              "question": "ماذا نفعل قبل اللعب مع الصغار؟",
+              "choix": [
+                "نقرأ القواعد معًا",
+                "نبدأ دون شرح",
+                "نخفي البطاقات اللازمة"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "الشرح البسيط يساعد الصغار."
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "The family quiz",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "10 to 20 minutes",
+        "materiel": [
+          "Question cards"
+        ],
+        "regles_completes": [
+          "Choose one reader and play cooperatively, with no ranking.",
+          "The reader presents one card and three choices.",
+          "Anyone may answer or skip without a penalty.",
+          "Read the explanation together, then change readers if you wish."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-quiz-01",
+            "question": "Which action shows care?",
+            "choix": [
+              "Offer help",
+              "Interrupt someone",
+              "Ignore a request"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "Offering help without pressure can be kind."
+          },
+          {
+            "id": "mk-carte-famille-quiz-02",
+            "question": "A relative is tired. What do you offer?",
+            "choix": [
+              "Speak louder",
+              "Allow a quiet moment",
+              "Demand a game"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "Respecting the need for rest helps everyone."
+          },
+          {
+            "id": "mk-carte-famille-quiz-03",
+            "question": "Who can read instructions to a young child?",
+            "choix": [
+              "A closed book",
+              "An available adult",
+              "A silent picture"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "An adult can read and explain calmly."
+          },
+          {
+            "id": "mk-carte-famille-quiz-04",
+            "question": "What if you made a mistake?",
+            "choix": [
+              "Try again calmly",
+              "Blame a neighbor",
+              "Leave angrily"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "A mistake can help us learn."
+          },
+          {
+            "id": "mk-carte-famille-quiz-05",
+            "question": "Which habit saves water?",
+            "choix": [
+              "Leave a tap running",
+              "Turn the tap off after use",
+              "Fill a bucket needlessly"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "Turning off the tap reduces waste."
+          },
+          {
+            "id": "mk-carte-famille-quiz-06",
+            "question": "Which action helps everyone play?",
+            "choix": [
+              "Take turns",
+              "Keep every turn",
+              "Take others’ cards"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "Taking turns lets everyone join."
+          },
+          {
+            "id": "mk-carte-famille-quiz-07",
+            "question": "You do not know an answer. What can you say?",
+            "choix": [
+              "I will pretend to know",
+              "I do not know yet",
+              "Everyone else is wrong"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "“I do not know” is honest."
+          },
+          {
+            "id": "mk-carte-famille-quiz-08",
+            "question": "How do you welcome someone new?",
+            "choix": [
+              "Invite them kindly",
+              "Always exclude them",
+              "Forbid them to speak"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "An invitation is a kind welcome."
+          },
+          {
+            "id": "mk-carte-famille-quiz-09",
+            "question": "You borrowed an item. What next?",
+            "choix": [
+              "Keep it without asking",
+              "Return it carefully",
+              "Hide it"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "Returning borrowed items is fair."
+          },
+          {
+            "id": "mk-carte-famille-quiz-10",
+            "question": "How can you listen well?",
+            "choix": [
+              "Let the speaker finish",
+              "Speak at the same time",
+              "Always change the subject"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "Waiting helps us understand."
+          },
+          {
+            "id": "mk-carte-famille-quiz-11",
+            "question": "Which activity needs no screen?",
+            "choix": [
+              "Draw together",
+              "Watch a screen nonstop",
+              "Stay connected all night"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "Family drawing works without screens."
+          },
+          {
+            "id": "mk-carte-famille-quiz-12",
+            "question": "Before playing with younger children?",
+            "choix": [
+              "Read rules together",
+              "Start without explaining",
+              "Hide needed cards"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "Simple explanations help young players."
+          }
+        ]
+      },
+      "ar": {
+        "titre": "المسابقة العائلية الكبرى",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ١٠ إلى ٢٠ دقيقة",
+        "materiel": [
+          "بطاقات الأسئلة"
+        ],
+        "regles_completes": [
+          "اختاروا قارئًا والعبوا معًا دون ترتيب للفائزين.",
+          "يعرض القارئ بطاقة وثلاثة اختيارات.",
+          "يمكن لكل شخص الإجابة أو التخطي دون عقوبة.",
+          "اقرؤوا التوضيح معًا ثم بدّلوا القارئ إن شئتم."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-quiz-01",
+            "question": "ما التصرف الذي يدل على الاهتمام؟",
+            "choix": [
+              "عرض المساعدة",
+              "مقاطعة شخص",
+              "تجاهل طلب"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "عرض المساعدة دون ضغط تصرف لطيف."
+          },
+          {
+            "id": "mk-carte-famille-quiz-02",
+            "question": "أحد الأقارب متعب. ماذا تقترح؟",
+            "choix": [
+              "رفع الصوت",
+              "ترك وقت هادئ",
+              "الإصرار على اللعب"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "احترام الحاجة إلى الراحة يفيد الجميع."
+          },
+          {
+            "id": "mk-carte-famille-quiz-03",
+            "question": "من يستطيع قراءة التعليمات للصغير؟",
+            "choix": [
+              "كتاب مغلق",
+              "شخص بالغ متاح",
+              "صورة صامتة"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "يمكن للبالغ أن يقرأ ويشرح بهدوء."
+          },
+          {
+            "id": "mk-carte-famille-quiz-04",
+            "question": "ماذا تفعل إذا أخطأت؟",
+            "choix": [
+              "أحاول من جديد بهدوء",
+              "ألوم غيري",
+              "أنسحب غاضبًا"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "يمكن أن نتعلم من الخطأ."
+          },
+          {
+            "id": "mk-carte-famille-quiz-05",
+            "question": "أي عادة توفر الماء؟",
+            "choix": [
+              "ترك الصنبور مفتوحًا",
+              "إغلاقه بعد الاستعمال",
+              "ملء دلو بلا حاجة"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "إغلاق الصنبور يقلل الهدر."
+          },
+          {
+            "id": "mk-carte-famille-quiz-06",
+            "question": "ما التصرف الذي يساعد الجميع على اللعب؟",
+            "choix": [
+              "تبادل الأدوار",
+              "الاستئثار بكل الأدوار",
+              "أخذ بطاقات الآخرين"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "تبادل الأدوار يتيح المشاركة للجميع."
+          },
+          {
+            "id": "mk-carte-famille-quiz-07",
+            "question": "لا تعرف الجواب. ماذا تقول؟",
+            "choix": [
+              "سأدعي أنني أعرف",
+              "لا أعرف بعد",
+              "الجميع مخطئ"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "الاعتراف بعدم المعرفة صدق."
+          },
+          {
+            "id": "mk-carte-famille-quiz-08",
+            "question": "كيف ترحب بشخص جديد؟",
+            "choix": [
+              "أدعوه بلطف",
+              "أستبعده دائمًا",
+              "أمنعه من الكلام"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "الدعوة اللطيفة بداية ترحيب."
+          },
+          {
+            "id": "mk-carte-famille-quiz-09",
+            "question": "استعرت غرضًا. ماذا تفعل بعد ذلك؟",
+            "choix": [
+              "أحتفظ به بلا إذن",
+              "أعيده بعناية",
+              "أخفيه"
+            ],
+            "bonne_reponse_index": 1,
+            "explication": "إعادة المستعار تصرف عادل."
+          },
+          {
+            "id": "mk-carte-famille-quiz-10",
+            "question": "كيف تستمع إلى شخص؟",
+            "choix": [
+              "أنتظر حتى ينتهي",
+              "أتحدث معه في الوقت نفسه",
+              "أغير الموضوع دائمًا"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "الانتظار يساعد على الفهم."
+          },
+          {
+            "id": "mk-carte-famille-quiz-11",
+            "question": "أي نشاط لا يحتاج إلى شاشة؟",
+            "choix": [
+              "الرسم معًا",
+              "مشاهدة الشاشة بلا توقف",
+              "البقاء متصلًا طوال الليل"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "الرسم العائلي نشاط بلا شاشة."
+          },
+          {
+            "id": "mk-carte-famille-quiz-12",
+            "question": "ماذا نفعل قبل اللعب مع الصغار؟",
+            "choix": [
+              "نقرأ القواعد معًا",
+              "نبدأ دون شرح",
+              "نخفي البطاقات اللازمة"
+            ],
+            "bonne_reponse_index": 0,
+            "explication": "الشرح البسيط يساعد الصغار."
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    },
+    {
+      "id": "mk-inventaire-jeu-vrai",
+      "ordre": 2,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "Vrai ou faux ?",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "10 à 20 minutes",
+        "materiel": [
+          "Cartes d’affirmations"
+        ],
+        "regles_completes": [
+          "Un lecteur lit une affirmation.",
+          "Chacun choisit vrai ou faux, ou passe.",
+          "On révèle la solution puis l’explication.",
+          "Aucun classement ni élimination."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-vf-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Une personne peut choisir de passer son tour.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "A person may skip their turn.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "يمكن للشخص أن يتخطى دوره.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Pour bien écouter, il faut interrompre souvent.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "Good listening means interrupting often.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "يعني حسن الاستماع كثرة المقاطعة.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Un livre emprunté peut être rendu à son propriétaire.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "A borrowed book can be returned to its owner.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "يمكن إعادة الكتاب المستعار إلى صاحبه.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Tous les joueurs doivent avoir exactement le même âge.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "All players must be exactly the same age.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "يجب أن يكون جميع اللاعبين في العمر نفسه.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "On peut remercier une personne pour son aide.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "We can thank someone for their help.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "يمكننا شكر من يساعدنا.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Un jardin n’a jamais besoin d’eau.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "A garden never needs water.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "لا تحتاج الحديقة إلى الماء أبدًا.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "On peut apprendre en posant des questions.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "We can learn by asking questions.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "يمكن أن نتعلم بطرح الأسئلة.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Faire une erreur signifie qu’on ne peut plus essayer.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "Making a mistake means you can never try again.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "الخطأ يعني أننا لا نستطيع المحاولة مجددًا.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-09",
+            "ordre": 9,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Partager son tour peut aider un plus petit.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "Sharing your turn can help a younger child.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "مشاركة الدور قد تساعد الطفل الأصغر.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-10",
+            "ordre": 10,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Il est toujours nécessaire de crier pour être entendu.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "It is always necessary to shout to be heard.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "يجب دائمًا الصراخ حتى يسمعنا الآخرون.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-11",
+            "ordre": 11,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "On peut jouer sans compter les points.",
+              "bonne_reponse": true,
+              "explication": "C’est une observation ou une possibilité de la vie quotidienne."
+            },
+            "en": {
+              "affirmation": "We can play without counting scores.",
+              "bonne_reponse": true,
+              "explication": "This can be true in everyday life."
+            },
+            "ar": {
+              "affirmation": "يمكن أن نلعب دون احتساب النقاط.",
+              "bonne_reponse": true,
+              "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+            }
+          },
+          {
+            "id": "mk-carte-famille-vf-12",
+            "ordre": 12,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "affirmation": "Un dessin imaginaire prouve l’emplacement exact d’un lieu historique.",
+              "bonne_reponse": false,
+              "explication": "Cette affirmation est fausse ou trop absolue."
+            },
+            "en": {
+              "affirmation": "An imaginary drawing proves the exact site of a historical place.",
+              "bonne_reponse": false,
+              "explication": "This claim is false or too absolute."
+            },
+            "ar": {
+              "affirmation": "الرسم الخيالي يثبت الموقع الدقيق لمكان تاريخي.",
+              "bonne_reponse": false,
+              "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "True or false?",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "10 to 20 minutes",
+        "materiel": [
+          "Statement cards"
+        ],
+        "regles_completes": [
+          "A reader reads a statement.",
+          "Everyone chooses true or false, or skips.",
+          "Reveal the answer and explanation.",
+          "No ranking or elimination."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-vf-01",
+            "affirmation": "A person may skip their turn.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-02",
+            "affirmation": "Good listening means interrupting often.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          },
+          {
+            "id": "mk-carte-famille-vf-03",
+            "affirmation": "A borrowed book can be returned to its owner.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-04",
+            "affirmation": "All players must be exactly the same age.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          },
+          {
+            "id": "mk-carte-famille-vf-05",
+            "affirmation": "We can thank someone for their help.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-06",
+            "affirmation": "A garden never needs water.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          },
+          {
+            "id": "mk-carte-famille-vf-07",
+            "affirmation": "We can learn by asking questions.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-08",
+            "affirmation": "Making a mistake means you can never try again.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          },
+          {
+            "id": "mk-carte-famille-vf-09",
+            "affirmation": "Sharing your turn can help a younger child.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-10",
+            "affirmation": "It is always necessary to shout to be heard.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          },
+          {
+            "id": "mk-carte-famille-vf-11",
+            "affirmation": "We can play without counting scores.",
+            "bonne_reponse": true,
+            "explication": "This can be true in everyday life."
+          },
+          {
+            "id": "mk-carte-famille-vf-12",
+            "affirmation": "An imaginary drawing proves the exact site of a historical place.",
+            "bonne_reponse": false,
+            "explication": "This claim is false or too absolute."
+          }
+        ]
+      },
+      "ar": {
+        "titre": "صح أم خطأ؟",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ١٠ إلى ٢٠ دقيقة",
+        "materiel": [
+          "بطاقات العبارات"
+        ],
+        "regles_completes": [
+          "يقرأ أحدهم عبارة.",
+          "يختار الجميع صح أو خطأ أو يتخطون.",
+          "اكشفوا الجواب والتوضيح.",
+          "لا ترتيب ولا إقصاء."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-vf-01",
+            "affirmation": "يمكن للشخص أن يتخطى دوره.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-02",
+            "affirmation": "يعني حسن الاستماع كثرة المقاطعة.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          },
+          {
+            "id": "mk-carte-famille-vf-03",
+            "affirmation": "يمكن إعادة الكتاب المستعار إلى صاحبه.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-04",
+            "affirmation": "يجب أن يكون جميع اللاعبين في العمر نفسه.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          },
+          {
+            "id": "mk-carte-famille-vf-05",
+            "affirmation": "يمكننا شكر من يساعدنا.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-06",
+            "affirmation": "لا تحتاج الحديقة إلى الماء أبدًا.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          },
+          {
+            "id": "mk-carte-famille-vf-07",
+            "affirmation": "يمكن أن نتعلم بطرح الأسئلة.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-08",
+            "affirmation": "الخطأ يعني أننا لا نستطيع المحاولة مجددًا.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          },
+          {
+            "id": "mk-carte-famille-vf-09",
+            "affirmation": "مشاركة الدور قد تساعد الطفل الأصغر.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-10",
+            "affirmation": "يجب دائمًا الصراخ حتى يسمعنا الآخرون.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          },
+          {
+            "id": "mk-carte-famille-vf-11",
+            "affirmation": "يمكن أن نلعب دون احتساب النقاط.",
+            "bonne_reponse": true,
+            "explication": "هذا صحيح أو ممكن في الحياة اليومية."
+          },
+          {
+            "id": "mk-carte-famille-vf-12",
+            "affirmation": "الرسم الخيالي يثبت الموقع الدقيق لمكان تاريخي.",
+            "bonne_reponse": false,
+            "explication": "هذا الادعاء خاطئ أو مطلق أكثر من اللازم."
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    },
+    {
+      "id": "mk-inventaire-jeu-mime",
+      "ordre": 3,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "Mime & devine",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "8 à 15 minutes",
+        "materiel": [
+          "Cartes à mimer",
+          "Espace sûr pour bouger"
+        ],
+        "regles_completes": [
+          "Une personne pioche une carte secrète.",
+          "Elle représente l’action avec un geste, sans parole.",
+          "Les autres devinent ensemble ; il est permis de passer.",
+          "Changez de mime à chaque carte, sans chronomètre imposé."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mime-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un chat qui s’étire"
+            },
+            "en": {
+              "action": "A stretching cat"
+            },
+            "ar": {
+              "action": "قطة تتمدد"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une abeille qui cherche une fleur"
+            },
+            "en": {
+              "action": "A bee searching for a flower"
+            },
+            "ar": {
+              "action": "نحلة تبحث عن زهرة"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un jardinier qui arrose"
+            },
+            "en": {
+              "action": "A gardener watering plants"
+            },
+            "ar": {
+              "action": "بستاني يسقي النباتات"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un livre qui s’ouvre"
+            },
+            "en": {
+              "action": "A book opening"
+            },
+            "ar": {
+              "action": "كتاب يُفتح"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une personne qui balaie"
+            },
+            "en": {
+              "action": "A person sweeping"
+            },
+            "ar": {
+              "action": "شخص يكنس"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un arbre qui bouge avec le vent"
+            },
+            "en": {
+              "action": "A tree swaying in the wind"
+            },
+            "ar": {
+              "action": "شجرة تتحرك مع الريح"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un oiseau qui prend son envol"
+            },
+            "en": {
+              "action": "A bird taking flight"
+            },
+            "ar": {
+              "action": "طائر يبدأ الطيران"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Un enfant qui range ses jouets"
+            },
+            "en": {
+              "action": "A child tidying toys"
+            },
+            "ar": {
+              "action": "طفل يرتب ألعابه"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-09",
+            "ordre": 9,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une porte qui grince"
+            },
+            "en": {
+              "action": "A creaking door"
+            },
+            "ar": {
+              "action": "باب يصدر صريرًا"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-10",
+            "ordre": 10,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une pluie légère"
+            },
+            "en": {
+              "action": "Light rain"
+            },
+            "ar": {
+              "action": "مطر خفيف"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-11",
+            "ordre": 11,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une personne qui porte un sac"
+            },
+            "en": {
+              "action": "Someone carrying a bag"
+            },
+            "ar": {
+              "action": "شخص يحمل حقيبة"
+            }
+          },
+          {
+            "id": "mk-carte-famille-mime-12",
+            "ordre": 12,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "action": "Une fleur qui s’ouvre"
+            },
+            "en": {
+              "action": "A flower blooming"
+            },
+            "ar": {
+              "action": "زهرة تتفتح"
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "Mime and guess",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "8 to 15 minutes",
+        "materiel": [
+          "Mime cards",
+          "A safe place to move"
+        ],
+        "regles_completes": [
+          "One person picks a secret card.",
+          "They mime the action without speaking.",
+          "Everyone guesses together; skipping is allowed.",
+          "Switch players each card with no forced timer."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mime-01",
+            "action": "A stretching cat"
+          },
+          {
+            "id": "mk-carte-famille-mime-02",
+            "action": "A bee searching for a flower"
+          },
+          {
+            "id": "mk-carte-famille-mime-03",
+            "action": "A gardener watering plants"
+          },
+          {
+            "id": "mk-carte-famille-mime-04",
+            "action": "A book opening"
+          },
+          {
+            "id": "mk-carte-famille-mime-05",
+            "action": "A person sweeping"
+          },
+          {
+            "id": "mk-carte-famille-mime-06",
+            "action": "A tree swaying in the wind"
+          },
+          {
+            "id": "mk-carte-famille-mime-07",
+            "action": "A bird taking flight"
+          },
+          {
+            "id": "mk-carte-famille-mime-08",
+            "action": "A child tidying toys"
+          },
+          {
+            "id": "mk-carte-famille-mime-09",
+            "action": "A creaking door"
+          },
+          {
+            "id": "mk-carte-famille-mime-10",
+            "action": "Light rain"
+          },
+          {
+            "id": "mk-carte-famille-mime-11",
+            "action": "Someone carrying a bag"
+          },
+          {
+            "id": "mk-carte-famille-mime-12",
+            "action": "A flower blooming"
+          }
+        ]
+      },
+      "ar": {
+        "titre": "مثّل وخمّن",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ٨ إلى ١٥ دقيقة",
+        "materiel": [
+          "بطاقات التمثيل",
+          "مساحة آمنة للحركة"
+        ],
+        "regles_completes": [
+          "يسحب شخص بطاقة سرية.",
+          "يمثل الفعل بحركة دون كلام.",
+          "يخمن الجميع معًا ويمكن التخطي.",
+          "غيّروا الممثل كل بطاقة دون وقت إلزامي."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mime-01",
+            "action": "قطة تتمدد"
+          },
+          {
+            "id": "mk-carte-famille-mime-02",
+            "action": "نحلة تبحث عن زهرة"
+          },
+          {
+            "id": "mk-carte-famille-mime-03",
+            "action": "بستاني يسقي النباتات"
+          },
+          {
+            "id": "mk-carte-famille-mime-04",
+            "action": "كتاب يُفتح"
+          },
+          {
+            "id": "mk-carte-famille-mime-05",
+            "action": "شخص يكنس"
+          },
+          {
+            "id": "mk-carte-famille-mime-06",
+            "action": "شجرة تتحرك مع الريح"
+          },
+          {
+            "id": "mk-carte-famille-mime-07",
+            "action": "طائر يبدأ الطيران"
+          },
+          {
+            "id": "mk-carte-famille-mime-08",
+            "action": "طفل يرتب ألعابه"
+          },
+          {
+            "id": "mk-carte-famille-mime-09",
+            "action": "باب يصدر صريرًا"
+          },
+          {
+            "id": "mk-carte-famille-mime-10",
+            "action": "مطر خفيف"
+          },
+          {
+            "id": "mk-carte-famille-mime-11",
+            "action": "شخص يحمل حقيبة"
+          },
+          {
+            "id": "mk-carte-famille-mime-12",
+            "action": "زهرة تتفتح"
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    },
+    {
+      "id": "mk-inventaire-jeu-mystery",
+      "ordre": 4,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "Le mot mystère",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "10 à 20 minutes",
+        "materiel": [
+          "Cartes de mots et indices"
+        ],
+        "regles_completes": [
+          "Un lecteur garde le mot caché.",
+          "Il lit les indices un à un.",
+          "La famille discute et propose des mots ; on peut passer.",
+          "Révélez le mot puis passez à une autre carte."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mot-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Livre",
+              "indices": [
+                "On l’ouvre",
+                "Il contient des pages",
+                "On peut le lire"
+              ]
+            },
+            "en": {
+              "mot": "Book",
+              "indices": [
+                "You open it",
+                "It has pages",
+                "You can read it"
+              ]
+            },
+            "ar": {
+              "mot": "كتاب",
+              "indices": [
+                "نفتحه",
+                "فيه صفحات",
+                "يمكن قراءته"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Arbre",
+              "indices": [
+                "Il a un tronc",
+                "Ses feuilles bougent",
+                "Il peut donner de l’ombre"
+              ]
+            },
+            "en": {
+              "mot": "Tree",
+              "indices": [
+                "It has a trunk",
+                "Its leaves move",
+                "It gives shade"
+              ]
+            },
+            "ar": {
+              "mot": "شجرة",
+              "indices": [
+                "لها جذع",
+                "تتحرك أوراقها",
+                "تمنح الظل"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Eau",
+              "indices": [
+                "On la boit",
+                "Elle coule",
+                "Elle aide les plantes"
+              ]
+            },
+            "en": {
+              "mot": "Water",
+              "indices": [
+                "We drink it",
+                "It flows",
+                "Plants need it"
+              ]
+            },
+            "ar": {
+              "mot": "ماء",
+              "indices": [
+                "نشربه",
+                "يسيل",
+                "تحتاجه النباتات"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Soleil",
+              "indices": [
+                "On le voit le jour",
+                "Il éclaire",
+                "Il est dans le ciel"
+              ]
+            },
+            "en": {
+              "mot": "Sun",
+              "indices": [
+                "Visible by day",
+                "It shines",
+                "It is in the sky"
+              ]
+            },
+            "ar": {
+              "mot": "شمس",
+              "indices": [
+                "نراها نهارًا",
+                "تضيء",
+                "في السماء"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Lune",
+              "indices": [
+                "On la voit souvent la nuit",
+                "Elle change d’apparence",
+                "Elle est dans le ciel"
+              ]
+            },
+            "en": {
+              "mot": "Moon",
+              "indices": [
+                "Often seen at night",
+                "Its shape seems to change",
+                "It is in the sky"
+              ]
+            },
+            "ar": {
+              "mot": "قمر",
+              "indices": [
+                "نراه غالبًا ليلًا",
+                "يتغير شكله الظاهر",
+                "في السماء"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Clé",
+              "indices": [
+                "Elle est petite",
+                "On la tourne parfois",
+                "Elle ouvre une serrure"
+              ]
+            },
+            "en": {
+              "mot": "Key",
+              "indices": [
+                "Often small",
+                "We sometimes turn it",
+                "It opens a lock"
+              ]
+            },
+            "ar": {
+              "mot": "مفتاح",
+              "indices": [
+                "غالبًا صغير",
+                "نديره أحيانًا",
+                "يفتح القفل"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Fleur",
+              "indices": [
+                "Elle pousse",
+                "Elle peut être parfumée",
+                "Elle porte des pétales"
+              ]
+            },
+            "en": {
+              "mot": "Flower",
+              "indices": [
+                "It grows",
+                "It may smell nice",
+                "It has petals"
+              ]
+            },
+            "ar": {
+              "mot": "زهرة",
+              "indices": [
+                "تنمو",
+                "قد تكون عطرة",
+                "لها بتلات"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Boussole",
+              "indices": [
+                "Elle indique une direction",
+                "Elle a une aiguille",
+                "Elle aide à s’orienter"
+              ]
+            },
+            "en": {
+              "mot": "Compass",
+              "indices": [
+                "It shows a direction",
+                "It has a needle",
+                "It helps navigation"
+              ]
+            },
+            "ar": {
+              "mot": "بوصلة",
+              "indices": [
+                "تشير إلى اتجاه",
+                "لها إبرة",
+                "تساعد على تحديد الاتجاه"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-09",
+            "ordre": 9,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Carte",
+              "indices": [
+                "Elle représente des lieux",
+                "Elle peut être pliée",
+                "Elle sert à s’orienter"
+              ]
+            },
+            "en": {
+              "mot": "Map",
+              "indices": [
+                "It depicts places",
+                "It can be folded",
+                "It helps orientation"
+              ]
+            },
+            "ar": {
+              "mot": "خريطة",
+              "indices": [
+                "تمثل أماكن",
+                "يمكن طيها",
+                "تساعد على معرفة الطريق"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-10",
+            "ordre": 10,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Pain",
+              "indices": [
+                "On peut le partager",
+                "Il se prépare avec de la farine",
+                "On le mange"
+              ]
+            },
+            "en": {
+              "mot": "Bread",
+              "indices": [
+                "It can be shared",
+                "Made from flour",
+                "We eat it"
+              ]
+            },
+            "ar": {
+              "mot": "خبز",
+              "indices": [
+                "يمكن تقاسمه",
+                "يُصنع من الدقيق",
+                "نأكله"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-11",
+            "ordre": 11,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Banc",
+              "indices": [
+                "On le trouve au jardin",
+                "On peut y faire une pause",
+                "On s’y assoit"
+              ]
+            },
+            "en": {
+              "mot": "Bench",
+              "indices": [
+                "Found in parks",
+                "You can rest there",
+                "You sit on it"
+              ]
+            },
+            "ar": {
+              "mot": "مقعد",
+              "indices": [
+                "نجده في الحدائق",
+                "يمكن الاستراحة عليه",
+                "نجلس عليه"
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-mot-12",
+            "ordre": 12,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "mot": "Cahier",
+              "indices": [
+                "Il contient des feuilles",
+                "On y écrit",
+                "Il garde nos notes"
+              ]
+            },
+            "en": {
+              "mot": "Notebook",
+              "indices": [
+                "It has sheets",
+                "You write in it",
+                "It holds notes"
+              ]
+            },
+            "ar": {
+              "mot": "دفتر",
+              "indices": [
+                "فيه أوراق",
+                "نكتب فيه",
+                "يحفظ ملاحظاتنا"
+              ]
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "The mystery word",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "10 to 20 minutes",
+        "materiel": [
+          "Word and clue cards"
+        ],
+        "regles_completes": [
+          "A reader hides the word.",
+          "They read clues one by one.",
+          "The family discusses and guesses; passing is fine.",
+          "Reveal the word and move to another card."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mot-01",
+            "mot": "Book",
+            "indices": [
+              "You open it",
+              "It has pages",
+              "You can read it"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-02",
+            "mot": "Tree",
+            "indices": [
+              "It has a trunk",
+              "Its leaves move",
+              "It gives shade"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-03",
+            "mot": "Water",
+            "indices": [
+              "We drink it",
+              "It flows",
+              "Plants need it"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-04",
+            "mot": "Sun",
+            "indices": [
+              "Visible by day",
+              "It shines",
+              "It is in the sky"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-05",
+            "mot": "Moon",
+            "indices": [
+              "Often seen at night",
+              "Its shape seems to change",
+              "It is in the sky"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-06",
+            "mot": "Key",
+            "indices": [
+              "Often small",
+              "We sometimes turn it",
+              "It opens a lock"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-07",
+            "mot": "Flower",
+            "indices": [
+              "It grows",
+              "It may smell nice",
+              "It has petals"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-08",
+            "mot": "Compass",
+            "indices": [
+              "It shows a direction",
+              "It has a needle",
+              "It helps navigation"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-09",
+            "mot": "Map",
+            "indices": [
+              "It depicts places",
+              "It can be folded",
+              "It helps orientation"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-10",
+            "mot": "Bread",
+            "indices": [
+              "It can be shared",
+              "Made from flour",
+              "We eat it"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-11",
+            "mot": "Bench",
+            "indices": [
+              "Found in parks",
+              "You can rest there",
+              "You sit on it"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-12",
+            "mot": "Notebook",
+            "indices": [
+              "It has sheets",
+              "You write in it",
+              "It holds notes"
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "titre": "الكلمة الغامضة",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ١٠ إلى ٢٠ دقيقة",
+        "materiel": [
+          "بطاقات الكلمات والتلميحات"
+        ],
+        "regles_completes": [
+          "يُخفي القارئ الكلمة.",
+          "يقرأ التلميحات واحدًا بعد آخر.",
+          "يتناقش الجميع ويخمنون ويمكنهم التخطي.",
+          "اكشفوا الكلمة ثم انتقلوا إلى بطاقة أخرى."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-mot-01",
+            "mot": "كتاب",
+            "indices": [
+              "نفتحه",
+              "فيه صفحات",
+              "يمكن قراءته"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-02",
+            "mot": "شجرة",
+            "indices": [
+              "لها جذع",
+              "تتحرك أوراقها",
+              "تمنح الظل"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-03",
+            "mot": "ماء",
+            "indices": [
+              "نشربه",
+              "يسيل",
+              "تحتاجه النباتات"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-04",
+            "mot": "شمس",
+            "indices": [
+              "نراها نهارًا",
+              "تضيء",
+              "في السماء"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-05",
+            "mot": "قمر",
+            "indices": [
+              "نراه غالبًا ليلًا",
+              "يتغير شكله الظاهر",
+              "في السماء"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-06",
+            "mot": "مفتاح",
+            "indices": [
+              "غالبًا صغير",
+              "نديره أحيانًا",
+              "يفتح القفل"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-07",
+            "mot": "زهرة",
+            "indices": [
+              "تنمو",
+              "قد تكون عطرة",
+              "لها بتلات"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-08",
+            "mot": "بوصلة",
+            "indices": [
+              "تشير إلى اتجاه",
+              "لها إبرة",
+              "تساعد على تحديد الاتجاه"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-09",
+            "mot": "خريطة",
+            "indices": [
+              "تمثل أماكن",
+              "يمكن طيها",
+              "تساعد على معرفة الطريق"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-10",
+            "mot": "خبز",
+            "indices": [
+              "يمكن تقاسمه",
+              "يُصنع من الدقيق",
+              "نأكله"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-11",
+            "mot": "مقعد",
+            "indices": [
+              "نجده في الحدائق",
+              "يمكن الاستراحة عليه",
+              "نجلس عليه"
+            ]
+          },
+          {
+            "id": "mk-carte-famille-mot-12",
+            "mot": "دفتر",
+            "indices": [
+              "فيه أوراق",
+              "نكتب فيه",
+              "يحفظ ملاحظاتنا"
+            ]
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    },
+    {
+      "id": "mk-inventaire-jeu-memory",
+      "ordre": 5,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "Mémo des images",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "10 à 20 minutes",
+        "materiel": [
+          "Deux exemplaires de chacune des 12 cartes-images"
+        ],
+        "regles_completes": [
+          "Placez deux copies de chaque image face cachée.",
+          "Retournez deux cartes à tour de rôle.",
+          "Si elles se ressemblent, laissez la paire visible ; sinon retournez-les.",
+          "L’objectif collectif est de retrouver les paires, sans score individuel."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-memo-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Soleil",
+              "identifiant_paire": "sun",
+              "image": "illustrations/webp/cartes-memoire/sun.webp"
+            },
+            "en": {
+              "symbole": "Sun",
+              "identifiant_paire": "sun",
+              "image": "illustrations/webp/cartes-memoire/sun.webp"
+            },
+            "ar": {
+              "symbole": "شمس",
+              "identifiant_paire": "sun",
+              "image": "illustrations/webp/cartes-memoire/sun.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Lune",
+              "identifiant_paire": "moon",
+              "image": "illustrations/webp/cartes-memoire/moon.webp"
+            },
+            "en": {
+              "symbole": "Moon",
+              "identifiant_paire": "moon",
+              "image": "illustrations/webp/cartes-memoire/moon.webp"
+            },
+            "ar": {
+              "symbole": "قمر",
+              "identifiant_paire": "moon",
+              "image": "illustrations/webp/cartes-memoire/moon.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Arbre",
+              "identifiant_paire": "tree",
+              "image": "illustrations/webp/cartes-memoire/tree.webp"
+            },
+            "en": {
+              "symbole": "Tree",
+              "identifiant_paire": "tree",
+              "image": "illustrations/webp/cartes-memoire/tree.webp"
+            },
+            "ar": {
+              "symbole": "شجرة",
+              "identifiant_paire": "tree",
+              "image": "illustrations/webp/cartes-memoire/tree.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Fleur",
+              "identifiant_paire": "flower",
+              "image": "illustrations/webp/cartes-memoire/flower.webp"
+            },
+            "en": {
+              "symbole": "Flower",
+              "identifiant_paire": "flower",
+              "image": "illustrations/webp/cartes-memoire/flower.webp"
+            },
+            "ar": {
+              "symbole": "زهرة",
+              "identifiant_paire": "flower",
+              "image": "illustrations/webp/cartes-memoire/flower.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Eau",
+              "identifiant_paire": "water",
+              "image": "illustrations/webp/cartes-memoire/water.webp"
+            },
+            "en": {
+              "symbole": "Water",
+              "identifiant_paire": "water",
+              "image": "illustrations/webp/cartes-memoire/water.webp"
+            },
+            "ar": {
+              "symbole": "ماء",
+              "identifiant_paire": "water",
+              "image": "illustrations/webp/cartes-memoire/water.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Livre",
+              "identifiant_paire": "book",
+              "image": "illustrations/webp/cartes-memoire/book.webp"
+            },
+            "en": {
+              "symbole": "Book",
+              "identifiant_paire": "book",
+              "image": "illustrations/webp/cartes-memoire/book.webp"
+            },
+            "ar": {
+              "symbole": "كتاب",
+              "identifiant_paire": "book",
+              "image": "illustrations/webp/cartes-memoire/book.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Oiseau",
+              "identifiant_paire": "bird",
+              "image": "illustrations/webp/cartes-memoire/bird.webp"
+            },
+            "en": {
+              "symbole": "Bird",
+              "identifiant_paire": "bird",
+              "image": "illustrations/webp/cartes-memoire/bird.webp"
+            },
+            "ar": {
+              "symbole": "طائر",
+              "identifiant_paire": "bird",
+              "image": "illustrations/webp/cartes-memoire/bird.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Cœur",
+              "identifiant_paire": "heart",
+              "image": "illustrations/webp/cartes-memoire/heart.webp"
+            },
+            "en": {
+              "symbole": "Heart",
+              "identifiant_paire": "heart",
+              "image": "illustrations/webp/cartes-memoire/heart.webp"
+            },
+            "ar": {
+              "symbole": "قلب",
+              "identifiant_paire": "heart",
+              "image": "illustrations/webp/cartes-memoire/heart.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-09",
+            "ordre": 9,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Maison",
+              "identifiant_paire": "house",
+              "image": "illustrations/webp/cartes-memoire/house.webp"
+            },
+            "en": {
+              "symbole": "House",
+              "identifiant_paire": "house",
+              "image": "illustrations/webp/cartes-memoire/house.webp"
+            },
+            "ar": {
+              "symbole": "بيت",
+              "identifiant_paire": "house",
+              "image": "illustrations/webp/cartes-memoire/house.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-10",
+            "ordre": 10,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Feuille",
+              "identifiant_paire": "leaf",
+              "image": "illustrations/webp/cartes-memoire/leaf.webp"
+            },
+            "en": {
+              "symbole": "Leaf",
+              "identifiant_paire": "leaf",
+              "image": "illustrations/webp/cartes-memoire/leaf.webp"
+            },
+            "ar": {
+              "symbole": "ورقة",
+              "identifiant_paire": "leaf",
+              "image": "illustrations/webp/cartes-memoire/leaf.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-11",
+            "ordre": 11,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Étoile",
+              "identifiant_paire": "star",
+              "image": "illustrations/webp/cartes-memoire/star.webp"
+            },
+            "en": {
+              "symbole": "Star",
+              "identifiant_paire": "star",
+              "image": "illustrations/webp/cartes-memoire/star.webp"
+            },
+            "ar": {
+              "symbole": "نجمة",
+              "identifiant_paire": "star",
+              "image": "illustrations/webp/cartes-memoire/star.webp"
+            }
+          },
+          {
+            "id": "mk-carte-famille-memo-12",
+            "ordre": 12,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "symbole": "Pain",
+              "identifiant_paire": "bread",
+              "image": "illustrations/webp/cartes-memoire/bread.webp"
+            },
+            "en": {
+              "symbole": "Bread",
+              "identifiant_paire": "bread",
+              "image": "illustrations/webp/cartes-memoire/bread.webp"
+            },
+            "ar": {
+              "symbole": "خبز",
+              "identifiant_paire": "bread",
+              "image": "illustrations/webp/cartes-memoire/bread.webp"
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "Picture memory",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "10 to 20 minutes",
+        "materiel": [
+          "Two copies of each of the 12 picture cards"
+        ],
+        "regles_completes": [
+          "Place two copies of each picture face down.",
+          "Take turns revealing two cards.",
+          "If they match, leave the pair visible; otherwise turn them down.",
+          "Find all pairs together, without individual scores."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-memo-01",
+            "symbole": "Sun",
+            "identifiant_paire": "sun",
+            "image": "illustrations/webp/cartes-memoire/sun.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-02",
+            "symbole": "Moon",
+            "identifiant_paire": "moon",
+            "image": "illustrations/webp/cartes-memoire/moon.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-03",
+            "symbole": "Tree",
+            "identifiant_paire": "tree",
+            "image": "illustrations/webp/cartes-memoire/tree.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-04",
+            "symbole": "Flower",
+            "identifiant_paire": "flower",
+            "image": "illustrations/webp/cartes-memoire/flower.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-05",
+            "symbole": "Water",
+            "identifiant_paire": "water",
+            "image": "illustrations/webp/cartes-memoire/water.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-06",
+            "symbole": "Book",
+            "identifiant_paire": "book",
+            "image": "illustrations/webp/cartes-memoire/book.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-07",
+            "symbole": "Bird",
+            "identifiant_paire": "bird",
+            "image": "illustrations/webp/cartes-memoire/bird.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-08",
+            "symbole": "Heart",
+            "identifiant_paire": "heart",
+            "image": "illustrations/webp/cartes-memoire/heart.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-09",
+            "symbole": "House",
+            "identifiant_paire": "house",
+            "image": "illustrations/webp/cartes-memoire/house.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-10",
+            "symbole": "Leaf",
+            "identifiant_paire": "leaf",
+            "image": "illustrations/webp/cartes-memoire/leaf.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-11",
+            "symbole": "Star",
+            "identifiant_paire": "star",
+            "image": "illustrations/webp/cartes-memoire/star.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-12",
+            "symbole": "Bread",
+            "identifiant_paire": "bread",
+            "image": "illustrations/webp/cartes-memoire/bread.webp"
+          }
+        ]
+      },
+      "ar": {
+        "titre": "ذاكرة الصور",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ١٠ إلى ٢٠ دقيقة",
+        "materiel": [
+          "نسختان من كل بطاقة من بطاقات الصور الاثنتي عشرة"
+        ],
+        "regles_completes": [
+          "ضعوا نسختين من كل صورة مقلوبتين.",
+          "اكشفوا بطاقتين بالتناوب.",
+          "إذا تطابقتا فاتركوهما ظاهرتين وإلا اقلبوهما.",
+          "ابحثوا عن جميع الأزواج معًا دون نقاط فردية."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-memo-01",
+            "symbole": "شمس",
+            "identifiant_paire": "sun",
+            "image": "illustrations/webp/cartes-memoire/sun.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-02",
+            "symbole": "قمر",
+            "identifiant_paire": "moon",
+            "image": "illustrations/webp/cartes-memoire/moon.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-03",
+            "symbole": "شجرة",
+            "identifiant_paire": "tree",
+            "image": "illustrations/webp/cartes-memoire/tree.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-04",
+            "symbole": "زهرة",
+            "identifiant_paire": "flower",
+            "image": "illustrations/webp/cartes-memoire/flower.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-05",
+            "symbole": "ماء",
+            "identifiant_paire": "water",
+            "image": "illustrations/webp/cartes-memoire/water.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-06",
+            "symbole": "كتاب",
+            "identifiant_paire": "book",
+            "image": "illustrations/webp/cartes-memoire/book.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-07",
+            "symbole": "طائر",
+            "identifiant_paire": "bird",
+            "image": "illustrations/webp/cartes-memoire/bird.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-08",
+            "symbole": "قلب",
+            "identifiant_paire": "heart",
+            "image": "illustrations/webp/cartes-memoire/heart.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-09",
+            "symbole": "بيت",
+            "identifiant_paire": "house",
+            "image": "illustrations/webp/cartes-memoire/house.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-10",
+            "symbole": "ورقة",
+            "identifiant_paire": "leaf",
+            "image": "illustrations/webp/cartes-memoire/leaf.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-11",
+            "symbole": "نجمة",
+            "identifiant_paire": "star",
+            "image": "illustrations/webp/cartes-memoire/star.webp"
+          },
+          {
+            "id": "mk-carte-famille-memo-12",
+            "symbole": "خبز",
+            "identifiant_paire": "bread",
+            "image": "illustrations/webp/cartes-memoire/bread.webp"
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    },
+    {
+      "id": "mk-inventaire-jeu-order",
+      "ordre": 6,
+      "tranches_age": [
+        "3-5",
+        "6-8",
+        "9-12",
+        "13-15"
+      ],
+      "images_liees": [
+        "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      ],
+      "illustrations_par_style": {
+        "enfantin": "illustrations/webp/enfantin/entree-jeux_en_famille.webp",
+        "realiste": "illustrations/webp/realiste/entree-jeux_en_famille.webp"
+      },
+      "version": "1.1.0",
+      "rubrique": "jeux_en_famille",
+      "statut": "a_valider",
+      "nature": "fiction_jeu_sans_affirmation_religieuse",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "fr": {
+        "titre": "L’histoire en désordre",
+        "nombre_joueurs": "2 à 8 joueurs, dont un adulte lecteur pour les 3–5 ans",
+        "duree_indicative": "10 à 20 minutes",
+        "materiel": [
+          "Cartes de séquences quotidiennes"
+        ],
+        "regles_completes": [
+          "Un adulte lit les quatre scènes d’une carte dans un ordre mélangé.",
+          "Les joueurs les remettent ensemble dans un ordre logique.",
+          "Comparez avec la solution proposée et expliquez votre choix.",
+          "Aucune vitesse imposée, aucune mauvaise réponse humiliante."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-ordre-01",
+            "ordre": 1,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 1",
+              "scenes": [
+                "Elle montre son dessin à sa famille.",
+                "Le matin, Lina ouvre son cahier.",
+                "Elle range son cahier.",
+                "Elle dessine une fleur."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 1",
+              "scenes": [
+                "She shows the drawing to her family.",
+                "In the morning Lina opens her notebook.",
+                "She puts away the notebook.",
+                "She draws a flower."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 1",
+              "scenes": [
+                "تُري رسمها لعائلتها.",
+                "صباحًا تفتح لينا دفترها.",
+                "ترتب دفترها.",
+                "ترسم زهرة."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-02",
+            "ordre": 2,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 2",
+              "scenes": [
+                "Une pousse apparaît.",
+                "Une graine est placée dans la terre.",
+                "Des feuilles se développent.",
+                "On l’arrose doucement."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 2",
+              "scenes": [
+                "A sprout appears.",
+                "A seed goes into soil.",
+                "Leaves grow.",
+                "It is watered gently."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 2",
+              "scenes": [
+                "تظهر نبتة صغيرة.",
+                "توضع بذرة في التراب.",
+                "تنمو الأوراق.",
+                "تُسقى برفق."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-03",
+            "ordre": 3,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 3",
+              "scenes": [
+                "Chacun prend son tour.",
+                "La famille choisit un jeu.",
+                "La partie se termine dans la bonne humeur.",
+                "Un adulte lit les règles."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 3",
+              "scenes": [
+                "Everyone takes turns.",
+                "The family chooses a game.",
+                "The game ends happily.",
+                "An adult reads the rules."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 3",
+              "scenes": [
+                "يتبادل الجميع الأدوار.",
+                "تختار العائلة لعبة.",
+                "تنتهي اللعبة بفرح.",
+                "يقرأ بالغ القواعد."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-04",
+            "ordre": 4,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 4",
+              "scenes": [
+                "On partage une activité.",
+                "Une amie arrive à la maison.",
+                "On lui dit au revoir.",
+                "On lui propose une place."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 4",
+              "scenes": [
+                "Everyone shares an activity.",
+                "A friend arrives at home.",
+                "They say goodbye.",
+                "She is offered a seat."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 4",
+              "scenes": [
+                "يشتركون في نشاط.",
+                "تصل صديقة إلى البيت.",
+                "يودعونها.",
+                "يُعرض عليها مقعد."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-05",
+            "ordre": 5,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 5",
+              "scenes": [
+                "Tout le monde mange ensemble.",
+                "La table est vide.",
+                "On nettoie la table.",
+                "La famille prépare le repas."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 5",
+              "scenes": [
+                "Everyone eats together.",
+                "The table is empty.",
+                "They clean the table.",
+                "The family prepares food."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 5",
+              "scenes": [
+                "يأكل الجميع معًا.",
+                "تكون المائدة فارغة.",
+                "ينظفون المائدة.",
+                "تحضر العائلة الطعام."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-06",
+            "ordre": 6,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 6",
+              "scenes": [
+                "Le sol se mouille.",
+                "Le ciel devient nuageux.",
+                "Le soleil revient.",
+                "La pluie commence."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 6",
+              "scenes": [
+                "The ground gets wet.",
+                "Clouds gather.",
+                "The sun returns.",
+                "Rain begins."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 6",
+              "scenes": [
+                "تبتل الأرض.",
+                "تتجمع الغيوم.",
+                "تعود الشمس.",
+                "يبدأ المطر."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-07",
+            "ordre": 7,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 7",
+              "scenes": [
+                "On note une idée intéressante.",
+                "On emprunte un livre.",
+                "On rend le livre.",
+                "On le lit avec soin."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 7",
+              "scenes": [
+                "An interesting idea is noted.",
+                "A book is borrowed.",
+                "The book is returned.",
+                "It is read carefully."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 7",
+              "scenes": [
+                "نكتب فكرة مفيدة.",
+                "نستعير كتابًا.",
+                "نعيد الكتاب.",
+                "نقرأه بعناية."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "id": "mk-carte-famille-ordre-08",
+            "ordre": 8,
+            "version": "1.1.0",
+            "rubrique": "jeux_en_famille",
+            "statut": "a_valider",
+            "nature": "fiction_jeu_sans_affirmation_religieuse",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Cartes de jeu fictives originales, adaptées des six concepts du prototype V10",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "fr": {
+              "titre": "Suite 8",
+              "scenes": [
+                "Ils cherchent une réparation sûre.",
+                "Un jouet se casse.",
+                "Ils rangent l’objet.",
+                "L’enfant prévient un adulte."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "en": {
+              "titre": "Sequence 8",
+              "scenes": [
+                "They look for a safe repair.",
+                "A toy breaks.",
+                "They put the item away.",
+                "The child tells an adult."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "ar": {
+              "titre": "تسلسل 8",
+              "scenes": [
+                "يبحثان عن إصلاح آمن.",
+                "تنكسر لعبة.",
+                "يرتبان الغرض.",
+                "يخبر الطفل بالغًا."
+              ],
+              "ordre_correct": [
+                1,
+                3,
+                0,
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "en": {
+        "titre": "The mixed-up story",
+        "nombre_joueurs": "2 to 8 players, including an adult reader for ages 3–5",
+        "duree_indicative": "10 to 20 minutes",
+        "materiel": [
+          "Everyday sequence cards"
+        ],
+        "regles_completes": [
+          "An adult reads four scenes in mixed order.",
+          "Players arrange them into a logical sequence together.",
+          "Compare with the suggested order and explain why.",
+          "No time pressure and no shaming."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-ordre-01",
+            "titre": "Sequence 1",
+            "scenes": [
+              "She shows the drawing to her family.",
+              "In the morning Lina opens her notebook.",
+              "She puts away the notebook.",
+              "She draws a flower."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-02",
+            "titre": "Sequence 2",
+            "scenes": [
+              "A sprout appears.",
+              "A seed goes into soil.",
+              "Leaves grow.",
+              "It is watered gently."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-03",
+            "titre": "Sequence 3",
+            "scenes": [
+              "Everyone takes turns.",
+              "The family chooses a game.",
+              "The game ends happily.",
+              "An adult reads the rules."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-04",
+            "titre": "Sequence 4",
+            "scenes": [
+              "Everyone shares an activity.",
+              "A friend arrives at home.",
+              "They say goodbye.",
+              "She is offered a seat."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-05",
+            "titre": "Sequence 5",
+            "scenes": [
+              "Everyone eats together.",
+              "The table is empty.",
+              "They clean the table.",
+              "The family prepares food."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-06",
+            "titre": "Sequence 6",
+            "scenes": [
+              "The ground gets wet.",
+              "Clouds gather.",
+              "The sun returns.",
+              "Rain begins."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-07",
+            "titre": "Sequence 7",
+            "scenes": [
+              "An interesting idea is noted.",
+              "A book is borrowed.",
+              "The book is returned.",
+              "It is read carefully."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-08",
+            "titre": "Sequence 8",
+            "scenes": [
+              "They look for a safe repair.",
+              "A toy breaks.",
+              "They put the item away.",
+              "The child tells an adult."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "titre": "القصة غير المرتبة",
+        "nombre_joueurs": "من لاعبين إلى ثمانية، مع بالغ يقرأ للأطفال من ٣ إلى ٥ سنوات",
+        "duree_indicative": "من ١٠ إلى ٢٠ دقيقة",
+        "materiel": [
+          "بطاقات تسلسل الحياة اليومية"
+        ],
+        "regles_completes": [
+          "يقرأ بالغ أربع مشاهد بترتيب مختلط.",
+          "يرتبها اللاعبون معًا ترتيبًا منطقيًا.",
+          "قارنوا بالترتيب المقترح واشرحوا اختياركم.",
+          "دون ضغط وقت أو إحراج لأحد."
+        ],
+        "cartes": [
+          {
+            "id": "mk-carte-famille-ordre-01",
+            "titre": "تسلسل 1",
+            "scenes": [
+              "تُري رسمها لعائلتها.",
+              "صباحًا تفتح لينا دفترها.",
+              "ترتب دفترها.",
+              "ترسم زهرة."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-02",
+            "titre": "تسلسل 2",
+            "scenes": [
+              "تظهر نبتة صغيرة.",
+              "توضع بذرة في التراب.",
+              "تنمو الأوراق.",
+              "تُسقى برفق."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-03",
+            "titre": "تسلسل 3",
+            "scenes": [
+              "يتبادل الجميع الأدوار.",
+              "تختار العائلة لعبة.",
+              "تنتهي اللعبة بفرح.",
+              "يقرأ بالغ القواعد."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-04",
+            "titre": "تسلسل 4",
+            "scenes": [
+              "يشتركون في نشاط.",
+              "تصل صديقة إلى البيت.",
+              "يودعونها.",
+              "يُعرض عليها مقعد."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-05",
+            "titre": "تسلسل 5",
+            "scenes": [
+              "يأكل الجميع معًا.",
+              "تكون المائدة فارغة.",
+              "ينظفون المائدة.",
+              "تحضر العائلة الطعام."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-06",
+            "titre": "تسلسل 6",
+            "scenes": [
+              "تبتل الأرض.",
+              "تتجمع الغيوم.",
+              "تعود الشمس.",
+              "يبدأ المطر."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-07",
+            "titre": "تسلسل 7",
+            "scenes": [
+              "نكتب فكرة مفيدة.",
+              "نستعير كتابًا.",
+              "نعيد الكتاب.",
+              "نقرأه بعناية."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "mk-carte-famille-ordre-08",
+            "titre": "تسلسل 8",
+            "scenes": [
+              "يبحثان عن إصلاح آمن.",
+              "تنكسر لعبة.",
+              "يرتبان الغرض.",
+              "يخبر الطفل بالغًا."
+            ],
+            "ordre_correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      "langues_disponibles": [
+        "fr",
+        "en",
+        "ar"
+      ],
+      "accompagnement_adulte_3_5": true
+    }
+  ]
+}

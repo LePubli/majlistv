@@ -1,0 +1,1976 @@
+{
+  "id": "mk-defis-mensuels-48-import",
+  "version": "1.2.0",
+  "rubrique": "defis_du_mois",
+  "statut": "a_valider",
+  "elements": [
+    {
+      "id": "mk-proto-defi-m01-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 1,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 1,
+        "theme": "Le mois des mercis",
+        "consigne": "Avec un adulte : Dire merci à trois personnes."
+      },
+      "en": {
+        "mois": 1,
+        "theme": "The month of thank-yous",
+        "consigne": "With an adult, thank three people."
+      },
+      "ar": {
+        "mois": 1,
+        "theme": "شهر الشكر",
+        "consigne": "مع شخص بالغ، اشكر ثلاثة أشخاص."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Janvier, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 1,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m01-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 2,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 1,
+        "theme": "Le mois des mercis",
+        "consigne": "Écrire ou dessiner une carte de gratitude"
+      },
+      "en": {
+        "mois": 1,
+        "theme": "The month of thank-yous",
+        "consigne": "Write or draw a thank-you card."
+      },
+      "ar": {
+        "mois": 1,
+        "theme": "شهر الشكر",
+        "consigne": "اكتب بطاقة شكر أو ارسمها."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Janvier, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 1,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m01-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 3,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 1,
+        "theme": "Le mois des mercis",
+        "consigne": "Aider quelqu’un sans qu’il le demande"
+      },
+      "en": {
+        "mois": 1,
+        "theme": "The month of thank-yous",
+        "consigne": "Help someone without being asked."
+      },
+      "ar": {
+        "mois": 1,
+        "theme": "شهر الشكر",
+        "consigne": "ساعد شخصًا قبل أن يطلب منك المساعدة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Janvier, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 1,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m01-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 4,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 1,
+        "theme": "Le mois des mercis",
+        "consigne": "Raconter ton geste préféré"
+      },
+      "en": {
+        "mois": 1,
+        "theme": "The month of thank-yous",
+        "consigne": "Tell your family which kind gesture meant the most to you."
+      },
+      "ar": {
+        "mois": 1,
+        "theme": "شهر الشكر",
+        "consigne": "احكِ لعائلتك عن لفتتك الطيبة المفضلة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Janvier, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 1,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m02-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 5,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 2,
+        "theme": "La petite fabrique de gentillesse",
+        "consigne": "Avec un adulte : Faire un compliment sincère."
+      },
+      "en": {
+        "mois": 2,
+        "theme": "The kindness workshop",
+        "consigne": "With an adult, give someone a sincere compliment."
+      },
+      "ar": {
+        "mois": 2,
+        "theme": "ورشة اللطف الصغيرة",
+        "consigne": "مع شخص بالغ، قل كلمة طيبة وصادقة لشخص ما."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Février, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 2,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m02-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 6,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 2,
+        "theme": "La petite fabrique de gentillesse",
+        "consigne": "Partager un jeu"
+      },
+      "en": {
+        "mois": 2,
+        "theme": "The kindness workshop",
+        "consigne": "Share a game with someone."
+      },
+      "ar": {
+        "mois": 2,
+        "theme": "ورشة اللطف الصغيرة",
+        "consigne": "شارك شخصًا آخر في لعبة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Février, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 2,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m02-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 7,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 2,
+        "theme": "La petite fabrique de gentillesse",
+        "consigne": "Écouter une personne attentivement"
+      },
+      "en": {
+        "mois": 2,
+        "theme": "The kindness workshop",
+        "consigne": "Listen carefully to someone."
+      },
+      "ar": {
+        "mois": 2,
+        "theme": "ورشة اللطف الصغيرة",
+        "consigne": "استمع باهتمام إلى شخص يتحدث."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Février, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 2,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m02-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 8,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 2,
+        "theme": "La petite fabrique de gentillesse",
+        "consigne": "Dessiner une affiche de gentillesse"
+      },
+      "en": {
+        "mois": 2,
+        "theme": "The kindness workshop",
+        "consigne": "Draw a kindness poster."
+      },
+      "ar": {
+        "mois": 2,
+        "theme": "ورشة اللطف الصغيرة",
+        "consigne": "ارسم ملصقًا عن اللطف."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Février, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 2,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m03-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 9,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 3,
+        "theme": "Les aventuriers de la nature",
+        "consigne": "Avec un adulte : Observer une plante."
+      },
+      "en": {
+        "mois": 3,
+        "theme": "Nature explorers",
+        "consigne": "With an adult, look closely at a plant."
+      },
+      "ar": {
+        "mois": 3,
+        "theme": "مستكشفو الطبيعة",
+        "consigne": "مع شخص بالغ، تأمل نبتة عن قرب."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mars, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 3,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m03-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 10,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 3,
+        "theme": "Les aventuriers de la nature",
+        "consigne": "Dessiner un animal"
+      },
+      "en": {
+        "mois": 3,
+        "theme": "Nature explorers",
+        "consigne": "Draw an animal."
+      },
+      "ar": {
+        "mois": 3,
+        "theme": "مستكشفو الطبيعة",
+        "consigne": "ارسم حيوانًا."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mars, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 3,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m03-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 11,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 3,
+        "theme": "Les aventuriers de la nature",
+        "consigne": "Économiser de l’eau une journée"
+      },
+      "en": {
+        "mois": 3,
+        "theme": "Nature explorers",
+        "consigne": "Try to save water for a whole day."
+      },
+      "ar": {
+        "mois": 3,
+        "theme": "مستكشفو الطبيعة",
+        "consigne": "حاول ترشيد استهلاك الماء طوال يوم."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mars, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 3,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m03-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 12,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 3,
+        "theme": "Les aventuriers de la nature",
+        "consigne": "Expliquer une découverte à la famille"
+      },
+      "en": {
+        "mois": 3,
+        "theme": "Nature explorers",
+        "consigne": "Tell your family about something you discovered."
+      },
+      "ar": {
+        "mois": 3,
+        "theme": "مستكشفو الطبيعة",
+        "consigne": "اشرح لعائلتك شيئًا اكتشفته."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mars, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 3,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m04-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 13,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 4,
+        "theme": "Le défi du partage",
+        "consigne": "Avec un adulte : choisir un objet utile à donner."
+      },
+      "en": {
+        "mois": 4,
+        "theme": "The sharing challenge",
+        "consigne": "With an adult, choose one useful item to give away."
+      },
+      "ar": {
+        "mois": 4,
+        "theme": "تحدي المشاركة",
+        "consigne": "مع شخص بالغ، اختر شيئًا نافعًا لتقديمه للغير."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Avril, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 4,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m04-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 14,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 4,
+        "theme": "Le défi du partage",
+        "consigne": "Inviter quelqu’un à participer à un jeu"
+      },
+      "en": {
+        "mois": 4,
+        "theme": "The sharing challenge",
+        "consigne": "Invite someone to join a game."
+      },
+      "ar": {
+        "mois": 4,
+        "theme": "تحدي المشاركة",
+        "consigne": "ادعُ شخصًا للمشاركة في لعبة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Avril, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 4,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m04-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 15,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 4,
+        "theme": "Le défi du partage",
+        "consigne": "Préparer une surprise bienveillante"
+      },
+      "en": {
+        "mois": 4,
+        "theme": "The sharing challenge",
+        "consigne": "Prepare a thoughtful surprise."
+      },
+      "ar": {
+        "mois": 4,
+        "theme": "تحدي المشاركة",
+        "consigne": "حضّر مفاجأة لطيفة لشخص ما."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Avril, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 4,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m04-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 16,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 4,
+        "theme": "Le défi du partage",
+        "consigne": "Raconter ce que partager t’a appris"
+      },
+      "en": {
+        "mois": 4,
+        "theme": "The sharing challenge",
+        "consigne": "Explain what sharing has taught you."
+      },
+      "ar": {
+        "mois": 4,
+        "theme": "تحدي المشاركة",
+        "consigne": "اشرح ما تعلمته من المشاركة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Avril, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 4,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m05-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 17,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 5,
+        "theme": "La semaine des explorateurs",
+        "consigne": "Avec un adulte : Poser une nouvelle question chaque jour."
+      },
+      "en": {
+        "mois": 5,
+        "theme": "The explorers’ week",
+        "consigne": "With an adult, ask a new question each day."
+      },
+      "ar": {
+        "mois": 5,
+        "theme": "أسبوع المستكشفين",
+        "consigne": "مع شخص بالغ، اطرح سؤالًا جديدًا كل يوم."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mai, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 5,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m05-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 18,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 5,
+        "theme": "La semaine des explorateurs",
+        "consigne": "Chercher une réponse avec un adulte"
+      },
+      "en": {
+        "mois": 5,
+        "theme": "The explorers’ week",
+        "consigne": "Look for an answer with an adult."
+      },
+      "ar": {
+        "mois": 5,
+        "theme": "أسبوع المستكشفين",
+        "consigne": "ابحث عن إجابة مع شخص بالغ."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mai, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 5,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m05-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 19,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 5,
+        "theme": "La semaine des explorateurs",
+        "consigne": "Dessiner une carte imaginaire"
+      },
+      "en": {
+        "mois": 5,
+        "theme": "The explorers’ week",
+        "consigne": "Draw an imaginary map."
+      },
+      "ar": {
+        "mois": 5,
+        "theme": "أسبوع المستكشفين",
+        "consigne": "ارسم خريطة متخيلة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mai, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 5,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m05-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 20,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 5,
+        "theme": "La semaine des explorateurs",
+        "consigne": "Présenter une découverte en famille"
+      },
+      "en": {
+        "mois": 5,
+        "theme": "The explorers’ week",
+        "consigne": "Present a discovery to your family."
+      },
+      "ar": {
+        "mois": 5,
+        "theme": "أسبوع المستكشفين",
+        "consigne": "اعرض اكتشافًا على عائلتك."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Mai, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 5,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m06-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 21,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 6,
+        "theme": "L’atelier du courage",
+        "consigne": "Avec un adulte : Tenter une nouvelle activité."
+      },
+      "en": {
+        "mois": 6,
+        "theme": "The courage workshop",
+        "consigne": "With an adult, try a new activity."
+      },
+      "ar": {
+        "mois": 6,
+        "theme": "ورشة الشجاعة",
+        "consigne": "مع شخص بالغ، جرّب نشاطًا جديدًا."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juin, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 6,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m06-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 22,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 6,
+        "theme": "L’atelier du courage",
+        "consigne": "Dire quand on a besoin d’aide"
+      },
+      "en": {
+        "mois": 6,
+        "theme": "The courage workshop",
+        "consigne": "Say when you need help."
+      },
+      "ar": {
+        "mois": 6,
+        "theme": "ورشة الشجاعة",
+        "consigne": "قل متى تحتاج إلى المساعدة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juin, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 6,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m06-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 23,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 6,
+        "theme": "L’atelier du courage",
+        "consigne": "Encourager un proche"
+      },
+      "en": {
+        "mois": 6,
+        "theme": "The courage workshop",
+        "consigne": "Encourage someone close to you."
+      },
+      "ar": {
+        "mois": 6,
+        "theme": "ورشة الشجاعة",
+        "consigne": "شجّع شخصًا قريبًا منك."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juin, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 6,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m06-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 24,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 6,
+        "theme": "L’atelier du courage",
+        "consigne": "Raconter un petit progrès"
+      },
+      "en": {
+        "mois": 6,
+        "theme": "The courage workshop",
+        "consigne": "Tell someone about a small step forward."
+      },
+      "ar": {
+        "mois": 6,
+        "theme": "ورشة الشجاعة",
+        "consigne": "تحدث عن تقدم صغير أحرزته."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juin, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 6,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m07-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 25,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 7,
+        "theme": "Le carnet des souvenirs",
+        "consigne": "Avec un adulte : Dessiner un beau souvenir."
+      },
+      "en": {
+        "mois": 7,
+        "theme": "The memory notebook",
+        "consigne": "With an adult, draw a happy memory."
+      },
+      "ar": {
+        "mois": 7,
+        "theme": "دفتر الذكريات",
+        "consigne": "مع شخص بالغ، ارسم ذكرى جميلة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juillet, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 7,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m07-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 26,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 7,
+        "theme": "Le carnet des souvenirs",
+        "consigne": "Écouter une histoire de famille"
+      },
+      "en": {
+        "mois": 7,
+        "theme": "The memory notebook",
+        "consigne": "Listen to a family story."
+      },
+      "ar": {
+        "mois": 7,
+        "theme": "دفتر الذكريات",
+        "consigne": "استمع إلى قصة من قصص عائلتك."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juillet, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 7,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m07-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 27,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 7,
+        "theme": "Le carnet des souvenirs",
+        "consigne": "Prendre soin d’une photo ou d’un objet"
+      },
+      "en": {
+        "mois": 7,
+        "theme": "The memory notebook",
+        "consigne": "Take care of a photograph or a keepsake."
+      },
+      "ar": {
+        "mois": 7,
+        "theme": "دفتر الذكريات",
+        "consigne": "اعتنِ بصورة أو شيء يحمل ذكرى."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juillet, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 7,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m07-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 28,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 7,
+        "theme": "Le carnet des souvenirs",
+        "consigne": "Créer une page de carnet"
+      },
+      "en": {
+        "mois": 7,
+        "theme": "The memory notebook",
+        "consigne": "Create a page in your notebook."
+      },
+      "ar": {
+        "mois": 7,
+        "theme": "دفتر الذكريات",
+        "consigne": "صمّم صفحة في دفتر الذكريات."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Juillet, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 7,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m08-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 29,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 8,
+        "theme": "Les grands jeux de famille",
+        "consigne": "Avec un adulte : organiser un petit quiz en images."
+      },
+      "en": {
+        "mois": 8,
+        "theme": "Family game time",
+        "consigne": "With an adult, set up a little picture quiz."
+      },
+      "ar": {
+        "mois": 8,
+        "theme": "ألعاب العائلة الكبيرة",
+        "consigne": "مع شخص بالغ، جهّز مسابقة صور صغيرة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Août, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 8,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m08-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 30,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 8,
+        "theme": "Les grands jeux de famille",
+        "consigne": "Inviter un invité ou un proche"
+      },
+      "en": {
+        "mois": 8,
+        "theme": "Family game time",
+        "consigne": "Invite a relative or family friend to play."
+      },
+      "ar": {
+        "mois": 8,
+        "theme": "ألعاب العائلة الكبيرة",
+        "consigne": "ادعُ قريبًا أو صديقًا للعائلة للعب."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Août, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 8,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m08-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 31,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 8,
+        "theme": "Les grands jeux de famille",
+        "consigne": "Féliciter un autre joueur"
+      },
+      "en": {
+        "mois": 8,
+        "theme": "Family game time",
+        "consigne": "Congratulate another player."
+      },
+      "ar": {
+        "mois": 8,
+        "theme": "ألعاب العائلة الكبيرة",
+        "consigne": "هنّئ لاعبًا آخر."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Août, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 8,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m08-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 32,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 8,
+        "theme": "Les grands jeux de famille",
+        "consigne": "Inventer ensemble une règle de fair-play"
+      },
+      "en": {
+        "mois": 8,
+        "theme": "Family game time",
+        "consigne": "Invent a fair-play rule together."
+      },
+      "ar": {
+        "mois": 8,
+        "theme": "ألعاب العائلة الكبيرة",
+        "consigne": "ابتكروا معًا قاعدة للعب النزيه."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Août, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 8,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m09-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 33,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 9,
+        "theme": "Le mois des découvertes",
+        "consigne": "Avec un adulte : Apprendre un mot nouveau."
+      },
+      "en": {
+        "mois": 9,
+        "theme": "A month of discoveries",
+        "consigne": "With an adult, learn one new word."
+      },
+      "ar": {
+        "mois": 9,
+        "theme": "شهر الاكتشافات",
+        "consigne": "مع شخص بالغ، تعلم كلمة جديدة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Septembre, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 9,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m09-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 34,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 9,
+        "theme": "Le mois des découvertes",
+        "consigne": "Découvrir une bibliothèque"
+      },
+      "en": {
+        "mois": 9,
+        "theme": "A month of discoveries",
+        "consigne": "Explore a library."
+      },
+      "ar": {
+        "mois": 9,
+        "theme": "شهر الاكتشافات",
+        "consigne": "اكتشف مكتبة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Septembre, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 9,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m09-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 35,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 9,
+        "theme": "Le mois des découvertes",
+        "consigne": "Aider une personne à s’orienter, avec la supervision d’un adulte."
+      },
+      "en": {
+        "mois": 9,
+        "theme": "A month of discoveries",
+        "consigne": "Help someone find their way, with adult supervision."
+      },
+      "ar": {
+        "mois": 9,
+        "theme": "شهر الاكتشافات",
+        "consigne": "ساعد شخصًا في معرفة الطريق بإشراف شخص بالغ."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Septembre, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 9,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m09-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 36,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 9,
+        "theme": "Le mois des découvertes",
+        "consigne": "Partager une bonne idée"
+      },
+      "en": {
+        "mois": 9,
+        "theme": "A month of discoveries",
+        "consigne": "Share a useful idea."
+      },
+      "ar": {
+        "mois": 9,
+        "theme": "شهر الاكتشافات",
+        "consigne": "شارك الآخرين بفكرة نافعة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Septembre, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 9,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m10-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 37,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 10,
+        "theme": "Les histoires de courage",
+        "consigne": "Avec un adulte : Écouter un récit."
+      },
+      "en": {
+        "mois": 10,
+        "theme": "Stories of courage",
+        "consigne": "With an adult, listen to a story."
+      },
+      "ar": {
+        "mois": 10,
+        "theme": "قصص الشجاعة",
+        "consigne": "مع شخص بالغ، استمع إلى قصة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Octobre, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 10,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m10-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 38,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 10,
+        "theme": "Les histoires de courage",
+        "consigne": "Identifier une belle valeur"
+      },
+      "en": {
+        "mois": 10,
+        "theme": "Stories of courage",
+        "consigne": "Name one positive value in the story."
+      },
+      "ar": {
+        "mois": 10,
+        "theme": "قصص الشجاعة",
+        "consigne": "سمِّ خُلُقًا حسنًا في القصة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Octobre, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 10,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m10-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 39,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 10,
+        "theme": "Les histoires de courage",
+        "consigne": "Dessiner le décor du récit"
+      },
+      "en": {
+        "mois": 10,
+        "theme": "Stories of courage",
+        "consigne": "Draw the setting of a story."
+      },
+      "ar": {
+        "mois": 10,
+        "theme": "قصص الشجاعة",
+        "consigne": "ارسم مكان أحداث القصة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Octobre, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 10,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m10-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 40,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 10,
+        "theme": "Les histoires de courage",
+        "consigne": "Raconter une fin pleine d’espoir"
+      },
+      "en": {
+        "mois": 10,
+        "theme": "Stories of courage",
+        "consigne": "Tell an ending full of hope."
+      },
+      "ar": {
+        "mois": 10,
+        "theme": "قصص الشجاعة",
+        "consigne": "اروِ خاتمة تبعث على الأمل."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Octobre, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 10,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m11-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 41,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 11,
+        "theme": "La constellation des bonnes actions",
+        "consigne": "Avec un adulte : dire bonjour à une nouvelle personne dans un cadre sûr."
+      },
+      "en": {
+        "mois": 11,
+        "theme": "A constellation of good deeds",
+        "consigne": "With an adult, greet someone new in a safe setting."
+      },
+      "ar": {
+        "mois": 11,
+        "theme": "كوكبة الأعمال الطيبة",
+        "consigne": "مع شخص بالغ، سلّم على شخص جديد في مكان آمن."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Novembre, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 11,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m11-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 42,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 11,
+        "theme": "La constellation des bonnes actions",
+        "consigne": "Rendre un petit service à la maison"
+      },
+      "en": {
+        "mois": 11,
+        "theme": "A constellation of good deeds",
+        "consigne": "Do a small helpful task at home."
+      },
+      "ar": {
+        "mois": 11,
+        "theme": "كوكبة الأعمال الطيبة",
+        "consigne": "قدّم مساعدة بسيطة في المنزل."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Novembre, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 11,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m11-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 43,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 11,
+        "theme": "La constellation des bonnes actions",
+        "consigne": "Réparer une petite erreur avec sincérité"
+      },
+      "en": {
+        "mois": 11,
+        "theme": "A constellation of good deeds",
+        "consigne": "Try to make up sincerely for a small mistake."
+      },
+      "ar": {
+        "mois": 11,
+        "theme": "كوكبة الأعمال الطيبة",
+        "consigne": "حاول إصلاح خطأ صغير بصدق."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Novembre, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 11,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m11-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 44,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 11,
+        "theme": "La constellation des bonnes actions",
+        "consigne": "Raconter une belle action en famille"
+      },
+      "en": {
+        "mois": 11,
+        "theme": "A constellation of good deeds",
+        "consigne": "Tell your family about a kind action."
+      },
+      "ar": {
+        "mois": 11,
+        "theme": "كوكبة الأعمال الطيبة",
+        "consigne": "احكِ لعائلتك عن عمل طيب."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Novembre, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 11,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m12-1",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 45,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "mois": 12,
+        "theme": "Le trésor des liens",
+        "consigne": "Avec un adulte : Écouter une histoire d’un aîné."
+      },
+      "en": {
+        "mois": 12,
+        "theme": "The treasure of family bonds",
+        "consigne": "With an adult, listen to an older relative’s story."
+      },
+      "ar": {
+        "mois": 12,
+        "theme": "كنز الروابط العائلية",
+        "consigne": "مع شخص بالغ، استمع إلى قصة يرويها أحد الكبار من العائلة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Décembre, tâche 1",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 12,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m12-2",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 46,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "mois": 12,
+        "theme": "Le trésor des liens",
+        "consigne": "Préparer un jeu pour la famille"
+      },
+      "en": {
+        "mois": 12,
+        "theme": "The treasure of family bonds",
+        "consigne": "Prepare a game for your family."
+      },
+      "ar": {
+        "mois": 12,
+        "theme": "كنز الروابط العائلية",
+        "consigne": "حضّر لعبة للعائلة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Décembre, tâche 2",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/entree-defis_du_mois.webp"
+      ],
+      "mois": 12,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m12-3",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 47,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "mois": 12,
+        "theme": "Le trésor des liens",
+        "consigne": "Écrire une attention personnalisée"
+      },
+      "en": {
+        "mois": 12,
+        "theme": "The treasure of family bonds",
+        "consigne": "Write a thoughtful personal note."
+      },
+      "ar": {
+        "mois": 12,
+        "theme": "كنز الروابط العائلية",
+        "consigne": "اكتب رسالة لطيفة مخصصة لشخص ما."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Décembre, tâche 3",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 12,
+      "traductions_completes_non_validees": true
+    },
+    {
+      "id": "mk-proto-defi-m12-4",
+      "version": "1.2.0",
+      "rubrique": "defis_du_mois",
+      "ordre": 48,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "mois": 12,
+        "theme": "Le trésor des liens",
+        "consigne": "Partager son meilleur souvenir de l’année"
+      },
+      "en": {
+        "mois": 12,
+        "theme": "The treasure of family bonds",
+        "consigne": "Share your favourite memory from this year."
+      },
+      "ar": {
+        "mois": 12,
+        "theme": "كنز الروابط العائلية",
+        "consigne": "شارك عائلتك أجمل ذكرى من هذه السنة."
+      },
+      "nature": "proposition_activite_familiale",
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "dist/content.js : Décembre, tâche 4",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      },
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/entree-defis_du_mois.webp"
+      ],
+      "mois": 12,
+      "traductions_completes_non_validees": true
+    }
+  ]
+}

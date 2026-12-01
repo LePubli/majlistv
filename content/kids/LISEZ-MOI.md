@@ -11,3 +11,10 @@ Choix de traduction : « Jeddi » gardé tel quel (« جدّي » en arabe) ; fo
 
 ## Importer
 Admin → Kids & familles → Validation → import de quiz / import du Grand Voyage : choisir ces fichiers à la place des versions françaises. L'import met à jour les contenus existants (un texte modifié remet la langue concernée « à valider »).
+
+## Défis, jeux et quiz thématiques (ChatGPT, déjà en FR / EN / AR)
+- `defis-jeux/defis-du-mois-48-import.json` : 48 défis du mois.
+- `defis-jeux/jeux-en-famille-6-import.json` : 6 jeux en famille.
+- `quiz-thematiques-lot0-fr-en-ar.json` : quiz thématiques du lot 0.
+
+Même procédure : Admin → Kids & familles → Validation → bouton d'import, un fichier à la fois (le bon type de contenu est reconnu automatiquement dans le fichier). Ensuite relire et valider langue par langue.

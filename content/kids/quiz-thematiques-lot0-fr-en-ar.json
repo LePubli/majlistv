@@ -1,0 +1,1656 @@
+{
+  "id": "mk-lot0-quizzes",
+  "version": "1.1.0",
+  "rubrique": "quiz_thematiques",
+  "ordre": 1,
+  "fr": {
+    "notice": "Quatre échantillons de validation, un quiz par tranche. Les 30 questions du prototype figurent séparément dans son inventaire."
+  },
+  "en": {},
+  "ar": {},
+  "statut": "a_valider",
+  "elements": [
+    {
+      "id": "mk-quiz-3-5-bienveillance",
+      "version": "1.1.0",
+      "rubrique": "quiz_thematiques",
+      "ordre": 1,
+      "tranches_age": [
+        "3-5"
+      ],
+      "fr": {
+        "titre": "Les gestes gentils",
+        "consigne": "Écoute. Montre la bonne image.",
+        "accompagnement_adulte": "Obligatoire : lire chaque question et montrer les trois images.",
+        "questions": [
+          {
+            "id": "mk-q-35-vie-1",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 1,
+            "fr": {
+              "question": "Un ami est seul. Que fais-tu ?",
+              "choix": [
+                "Je lui tourne le dos.",
+                "Je lui prends son jeu.",
+                "Je lui propose de jouer."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Tu peux l’inviter gentiment.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Je lui propose de jouer.",
+                "Petite scène illustrant sans texte : Je lui tourne le dos.",
+                "Petite scène illustrant sans texte : Je lui prends son jeu."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/01-ami_dos.webp",
+                "illustrations/webp/quiz-reponses-3-5/02-ami_prend_jeu.webp",
+                "illustrations/webp/quiz-reponses-3-5/03-ami_invite.webp"
+              ]
+            },
+            "en": {
+              "question": "A friend is alone. What do you do?",
+              "choix": [
+                "I turn away.",
+                "I take their toy.",
+                "I invite them to play."
+              ],
+              "explication": "You can invite your friend kindly.",
+              "bonne_reponse_index": 2,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/01-ami_dos.webp",
+                "illustrations/webp/quiz-reponses-3-5/02-ami_prend_jeu.webp",
+                "illustrations/webp/quiz-reponses-3-5/03-ami_invite.webp"
+              ]
+            },
+            "ar": {
+              "question": "صديق وحيد. ماذا تفعل؟",
+              "choix": [
+                "أدير ظهري له.",
+                "آخذ لعبته.",
+                "أدعوه ليلعب معي."
+              ],
+              "explication": "يمكنك دعوة صديقك بلطف.",
+              "bonne_reponse_index": 2,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/01-ami_dos.webp",
+                "illustrations/webp/quiz-reponses-3-5/02-ami_prend_jeu.webp",
+                "illustrations/webp/quiz-reponses-3-5/03-ami_invite.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/01-ami_dos.webp",
+              "illustrations/webp/quiz-reponses-3-5/02-ami_prend_jeu.webp",
+              "illustrations/webp/quiz-reponses-3-5/03-ami_invite.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          },
+          {
+            "id": "mk-q-35-vie-2",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 2,
+            "fr": {
+              "question": "Un livre est tombé. Que fais-tu ?",
+              "choix": [
+                "Je le ramasse.",
+                "Je le cache.",
+                "Je marche dessus."
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Prendre soin des affaires aide tout le monde.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Je marche dessus.",
+                "Petite scène illustrant sans texte : Je le ramasse.",
+                "Petite scène illustrant sans texte : Je le cache."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/04-livre_ramasse.webp",
+                "illustrations/webp/quiz-reponses-3-5/05-livre_cache.webp",
+                "illustrations/webp/quiz-reponses-3-5/06-livre_marche.webp"
+              ]
+            },
+            "en": {
+              "question": "A book fell. What do you do?",
+              "choix": [
+                "I pick it up.",
+                "I hide it.",
+                "I step on it."
+              ],
+              "explication": "Let us take care of our things.",
+              "bonne_reponse_index": 0,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/04-livre_ramasse.webp",
+                "illustrations/webp/quiz-reponses-3-5/05-livre_cache.webp",
+                "illustrations/webp/quiz-reponses-3-5/06-livre_marche.webp"
+              ]
+            },
+            "ar": {
+              "question": "سقط كتاب. ماذا تفعل؟",
+              "choix": [
+                "أرفعه.",
+                "أخفيه.",
+                "أدوس عليه."
+              ],
+              "explication": "لنحافظ على أغراضنا.",
+              "bonne_reponse_index": 0,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/04-livre_ramasse.webp",
+                "illustrations/webp/quiz-reponses-3-5/05-livre_cache.webp",
+                "illustrations/webp/quiz-reponses-3-5/06-livre_marche.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/04-livre_ramasse.webp",
+              "illustrations/webp/quiz-reponses-3-5/05-livre_cache.webp",
+              "illustrations/webp/quiz-reponses-3-5/06-livre_marche.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          },
+          {
+            "id": "mk-q-35-vie-3",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 3,
+            "fr": {
+              "question": "Tu veux un jouet. Que dis-tu ?",
+              "choix": [
+                "Pousse-toi !",
+                "S’il te plaît.",
+                "Donne !"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Tu peux demander gentiment.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Donne !",
+                "Petite scène illustrant sans texte : Pousse-toi !",
+                "Petite scène illustrant sans texte : S’il te plaît."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/07-demande_pousse.webp",
+                "illustrations/webp/quiz-reponses-3-5/08-demande_svp.webp",
+                "illustrations/webp/quiz-reponses-3-5/09-demande_donne.webp"
+              ]
+            },
+            "en": {
+              "question": "You want a toy. What do you say?",
+              "choix": [
+                "Move away!",
+                "Please.",
+                "Give it to me!"
+              ],
+              "explication": "You can ask politely.",
+              "bonne_reponse_index": 1,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/07-demande_pousse.webp",
+                "illustrations/webp/quiz-reponses-3-5/08-demande_svp.webp",
+                "illustrations/webp/quiz-reponses-3-5/09-demande_donne.webp"
+              ]
+            },
+            "ar": {
+              "question": "تريد لعبة. ماذا تقول؟",
+              "choix": [
+                "ابتعد!",
+                "من فضلك.",
+                "أعطني إياها!"
+              ],
+              "explication": "يمكنك أن تطلب بلطف.",
+              "bonne_reponse_index": 1,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/07-demande_pousse.webp",
+                "illustrations/webp/quiz-reponses-3-5/08-demande_svp.webp",
+                "illustrations/webp/quiz-reponses-3-5/09-demande_donne.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/07-demande_pousse.webp",
+              "illustrations/webp/quiz-reponses-3-5/08-demande_svp.webp",
+              "illustrations/webp/quiz-reponses-3-5/09-demande_donne.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          },
+          {
+            "id": "mk-q-35-vie-4",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 4,
+            "fr": {
+              "question": "Mamie parle. Tu peux…",
+              "choix": [
+                "Partir en riant.",
+                "Écouter.",
+                "Crier plus fort."
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Écouter montre qu’on fait attention.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Écouter.",
+                "Petite scène illustrant sans texte : Crier plus fort.",
+                "Petite scène illustrant sans texte : Partir en riant."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/10-ecoute_partir.webp",
+                "illustrations/webp/quiz-reponses-3-5/11-ecoute_oreille.webp",
+                "illustrations/webp/quiz-reponses-3-5/12-ecoute_crier.webp"
+              ]
+            },
+            "en": {
+              "question": "Grandma is speaking. You can…",
+              "choix": [
+                "Walk away laughing.",
+                "Listen.",
+                "Shout louder."
+              ],
+              "explication": "Listening shows you care.",
+              "bonne_reponse_index": 1,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/10-ecoute_partir.webp",
+                "illustrations/webp/quiz-reponses-3-5/11-ecoute_oreille.webp",
+                "illustrations/webp/quiz-reponses-3-5/12-ecoute_crier.webp"
+              ]
+            },
+            "ar": {
+              "question": "الجدة تتحدث. يمكنك أن...",
+              "choix": [
+                "أبتعد ضاحكًا.",
+                "أستمع.",
+                "أصرخ بصوت أعلى."
+              ],
+              "explication": "الاستماع علامة اهتمام.",
+              "bonne_reponse_index": 1,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/10-ecoute_partir.webp",
+                "illustrations/webp/quiz-reponses-3-5/11-ecoute_oreille.webp",
+                "illustrations/webp/quiz-reponses-3-5/12-ecoute_crier.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/10-ecoute_partir.webp",
+              "illustrations/webp/quiz-reponses-3-5/11-ecoute_oreille.webp",
+              "illustrations/webp/quiz-reponses-3-5/12-ecoute_crier.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          },
+          {
+            "id": "mk-q-35-vie-5",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 5,
+            "fr": {
+              "question": "Tu as renversé de l’eau. Tu peux…",
+              "choix": [
+                "Te cacher.",
+                "Accuser un ami.",
+                "Prévenir un adulte."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Un adulte peut t’aider à nettoyer.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Accuser un ami.",
+                "Petite scène illustrant sans texte : Prévenir un adulte.",
+                "Petite scène illustrant sans texte : Te cacher."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/13-eau_cacher.webp",
+                "illustrations/webp/quiz-reponses-3-5/14-eau_accuser.webp",
+                "illustrations/webp/quiz-reponses-3-5/15-eau_prevenir.webp"
+              ]
+            },
+            "en": {
+              "question": "You spilled water. You can…",
+              "choix": [
+                "Hide.",
+                "Blame a friend.",
+                "Tell an adult."
+              ],
+              "explication": "An adult can help you clean up.",
+              "bonne_reponse_index": 2,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/13-eau_cacher.webp",
+                "illustrations/webp/quiz-reponses-3-5/14-eau_accuser.webp",
+                "illustrations/webp/quiz-reponses-3-5/15-eau_prevenir.webp"
+              ]
+            },
+            "ar": {
+              "question": "سكبت الماء. يمكنك أن...",
+              "choix": [
+                "أختبئ.",
+                "ألوم صديقًا.",
+                "أخبر شخصًا بالغًا."
+              ],
+              "explication": "يمكن أن يساعدك شخص بالغ في التنظيف.",
+              "bonne_reponse_index": 2,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/13-eau_cacher.webp",
+                "illustrations/webp/quiz-reponses-3-5/14-eau_accuser.webp",
+                "illustrations/webp/quiz-reponses-3-5/15-eau_prevenir.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/13-eau_cacher.webp",
+              "illustrations/webp/quiz-reponses-3-5/14-eau_accuser.webp",
+              "illustrations/webp/quiz-reponses-3-5/15-eau_prevenir.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          },
+          {
+            "id": "mk-q-35-vie-6",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 6,
+            "fr": {
+              "question": "On t’a aidé. Tu dis…",
+              "choix": [
+                "Merci.",
+                "Jamais !",
+                "Laisse-moi !"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Dire merci fait plaisir.",
+              "consigne_audio": "Écoute, puis montre ton choix.",
+              "visuels_a_illustrer": [
+                "Petite scène illustrant sans texte : Jamais !",
+                "Petite scène illustrant sans texte : Laisse-moi !",
+                "Petite scène illustrant sans texte : Merci."
+              ],
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/16-merci_coeur.webp",
+                "illustrations/webp/quiz-reponses-3-5/17-merci_jamais.webp",
+                "illustrations/webp/quiz-reponses-3-5/18-merci_laisse.webp"
+              ]
+            },
+            "en": {
+              "question": "Someone helped you. You say…",
+              "choix": [
+                "Thank you.",
+                "Never!",
+                "Leave me alone!"
+              ],
+              "explication": "Saying thank you is kind.",
+              "bonne_reponse_index": 0,
+              "consigne_audio": "Listen, then point to your choice.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/16-merci_coeur.webp",
+                "illustrations/webp/quiz-reponses-3-5/17-merci_jamais.webp",
+                "illustrations/webp/quiz-reponses-3-5/18-merci_laisse.webp"
+              ]
+            },
+            "ar": {
+              "question": "ساعدك أحدهم. ماذا تقول؟",
+              "choix": [
+                "شكرًا.",
+                "أبدًا!",
+                "دعني وشأني!"
+              ],
+              "explication": "من اللطف أن تقول شكرًا.",
+              "bonne_reponse_index": 0,
+              "consigne_audio": "استمع ثم أشر إلى اختيارك.",
+              "illustrations_reponses_disponibles": true,
+              "images_choix": [
+                "illustrations/webp/quiz-reponses-3-5/16-merci_coeur.webp",
+                "illustrations/webp/quiz-reponses-3-5/17-merci_jamais.webp",
+                "illustrations/webp/quiz-reponses-3-5/18-merci_laisse.webp"
+              ]
+            },
+            "nature": "fiction_situation_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Création pédagogique originale ; aucune affirmation religieuse",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-bienveillance.webp",
+              "illustrations/webp/quiz-reponses-3-5/16-merci_coeur.webp",
+              "illustrations/webp/quiz-reponses-3-5/17-merci_jamais.webp",
+              "illustrations/webp/quiz-reponses-3-5/18-merci_laisse.webp"
+            ],
+            "tranches_age": [
+              "3-5"
+            ]
+          }
+        ],
+        "couverture": "illustrations/webp/enfantin/quiz-theme-bienveillance.webp"
+      },
+      "en": {
+        "titre": "Kind gestures",
+        "consigne": "Choose an answer, then listen to or read the explanation.",
+        "couverture": "illustrations/webp/enfantin/quiz-theme-bienveillance.webp"
+      },
+      "ar": {
+        "titre": "التصرفات الطيبة",
+        "consigne": "اختر جوابًا ثم استمع إلى الشرح أو اقرأه.",
+        "couverture": "illustrations/webp/enfantin/quiz-theme-bienveillance.webp"
+      },
+      "nature": "contenu_pedagogique_avec_faits_sources_et_situations_identifiees",
+      "origine_prototype": "Adaptation enfantine originale à partir du thème « belles valeurs »",
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/quiz-theme-bienveillance.webp"
+      ],
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Quiz original Lot 0 ; faits coraniques sourcés par question",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      }
+    },
+    {
+      "id": "mk-quiz-6-8-recits",
+      "version": "1.1.0",
+      "rubrique": "quiz_thematiques",
+      "ordre": 1,
+      "tranches_age": [
+        "6-8"
+      ],
+      "fr": {
+        "titre": "Les récits du Coran",
+        "consigne": "Choisis une réponse, puis lis l’explication.",
+        "accompagnement_adulte": "Conseillé.",
+        "questions": [
+          {
+            "id": "mk-q-68-recits-1",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 1,
+            "fr": {
+              "question": "Quel objet Nuh construisit-il selon le récit coranique ?",
+              "choix": [
+                "Une tour",
+                "Un grand pont",
+                "Une arche"
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Le récit de Nuh mentionne une arche."
+            },
+            "en": {
+              "question": "What did Nuh build in the Quranic account?",
+              "choix": [
+                "A tower",
+                "A great bridge",
+                "An ark"
+              ],
+              "explication": "The account of Nuh mentions an ark.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "ماذا صنع نوح في القصة القرآنية؟",
+              "choix": [
+                "برجًا",
+                "جسرًا كبيرًا",
+                "سفينة"
+              ],
+              "explication": "تذكر قصة نوح السفينة.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 11:37–44",
+              "sourate": 11,
+              "versets": "37–44",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          },
+          {
+            "id": "mk-q-68-recits-2",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 2,
+            "fr": {
+              "question": "Quel animal est associé au récit de Yunus ?",
+              "choix": [
+                "Un grand poisson",
+                "Un lion",
+                "Un chameau"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Le récit évoque un grand poisson."
+            },
+            "en": {
+              "question": "Which creature appears in the account of Yunus?",
+              "choix": [
+                "A large fish",
+                "A lion",
+                "A camel"
+              ],
+              "explication": "The account mentions a great fish.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "أي مخلوق ورد في قصة يونس؟",
+              "choix": [
+                "حوتًا كبيرًا",
+                "أسدًا",
+                "جملًا"
+              ],
+              "explication": "تذكر القصة حوتًا كبيرًا.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 37:139–148",
+              "sourate": 37,
+              "versets": "139–148",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          },
+          {
+            "id": "mk-q-68-recits-3",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 3,
+            "fr": {
+              "question": "Quelle qualité associe-t-on à Ayyub ?",
+              "choix": [
+                "L’orgueil",
+                "La patience",
+                "La vitesse"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Le Coran évoque sa patience au milieu de l’épreuve."
+            },
+            "en": {
+              "question": "Which quality is associated with Ayyub?",
+              "choix": [
+                "Pride",
+                "Patience",
+                "Speed"
+              ],
+              "explication": "The Quran praises his patience during hardship.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "ما الصفة المرتبطة بأيوب؟",
+              "choix": [
+                "الكبر",
+                "الصبر",
+                "السرعة"
+              ],
+              "explication": "يمدح القرآن صبره عند الابتلاء.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 38:44 (rectifie la source de prototype 21:83–84 pour la mention explicite de patience)",
+              "sourate": 38,
+              "versets": "44",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          },
+          {
+            "id": "mk-q-68-recits-4",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 4,
+            "fr": {
+              "question": "Avec qui Ibrahim éleva-t-il les fondations de la Maison ?",
+              "choix": [
+                "Sulayman",
+                "Ismaïl",
+                "Yusuf"
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Le Coran nomme Ibrahim et Ismaïl."
+            },
+            "en": {
+              "question": "With whom did Ibrahim raise the foundations of the House?",
+              "choix": [
+                "Sulayman",
+                "Ismail",
+                "Yusuf"
+              ],
+              "explication": "The Quran names Ibrahim and Ismail.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "مع من رفع إبراهيم قواعد البيت؟",
+              "choix": [
+                "سليمان",
+                "إسماعيل",
+                "يوسف"
+              ],
+              "explication": "يذكر القرآن إبراهيم وإسماعيل.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 2:127",
+              "sourate": 2,
+              "versets": "127",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          },
+          {
+            "id": "mk-q-68-recits-5",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 5,
+            "fr": {
+              "question": "Qui était le frère de Musa ?",
+              "choix": [
+                "Yahya",
+                "Ishaq",
+                "Harun"
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Harun accompagna son frère Musa dans sa mission."
+            },
+            "en": {
+              "question": "Who was the brother of Musa?",
+              "choix": [
+                "Yahya",
+                "Ishaq",
+                "Harun"
+              ],
+              "explication": "Harun accompanied his brother Musa.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "من كان أخا موسى؟",
+              "choix": [
+                "يحيى",
+                "إسحاق",
+                "هارون"
+              ],
+              "explication": "رافق هارون أخاه موسى.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 20:29–36",
+              "sourate": 20,
+              "versets": "29–36",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          },
+          {
+            "id": "mk-q-68-recits-6",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 6,
+            "fr": {
+              "question": "De quelle qualité Idris est-il loué ?",
+              "choix": [
+                "La véracité",
+                "La richesse",
+                "La force"
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Le Coran le décrit comme véridique."
+            },
+            "en": {
+              "question": "For which quality is Idris praised?",
+              "choix": [
+                "Truthfulness",
+                "Wealth",
+                "Strength"
+              ],
+              "explication": "The Quran describes him as truthful.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "بأي صفة مدح إدريس؟",
+              "choix": [
+                "الصدق",
+                "الغنى",
+                "القوة"
+              ],
+              "explication": "يصفه القرآن بالصدق.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Coran 19:56–57",
+              "sourate": 19,
+              "versets": "56–57",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/enfantin/quiz-theme-recits.webp"
+            ],
+            "tranches_age": [
+              "6-8"
+            ]
+          }
+        ],
+        "couverture": "illustrations/webp/enfantin/quiz-theme-recits.webp"
+      },
+      "en": {
+        "titre": "Accounts from the Quran",
+        "consigne": "Choose an answer, then listen to or read the explanation.",
+        "couverture": "illustrations/webp/enfantin/quiz-theme-recits.webp"
+      },
+      "ar": {
+        "titre": "قصص من القرآن",
+        "consigne": "اختر جوابًا ثم استمع إلى الشرح أو اقرأه.",
+        "couverture": "illustrations/webp/enfantin/quiz-theme-recits.webp"
+      },
+      "nature": "contenu_pedagogique_avec_faits_sources_et_situations_identifiees",
+      "origine_prototype": "Six questions du prototype, révisées à la marge ; références coraniques non finalisées",
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/enfantin/quiz-theme-recits.webp"
+      ],
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Quiz original Lot 0 ; faits coraniques sourcés par question",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      }
+    },
+    {
+      "id": "mk-quiz-9-12-reve",
+      "version": "1.1.0",
+      "rubrique": "quiz_thematiques",
+      "ordre": 1,
+      "tranches_age": [
+        "9-12"
+      ],
+      "fr": {
+        "titre": "Youssouf : le premier rêve",
+        "consigne": "Choisis une réponse, puis lis l’explication.",
+        "accompagnement_adulte": "Conseillé.",
+        "questions": [
+          {
+            "id": "mk-q-912-yusuf-1",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 1,
+            "fr": {
+              "question": "Que voit Youssouf dans son rêve ?",
+              "choix": [
+                "Douze étoiles, le Soleil et la Lune.",
+                "Onze étoiles et deux planètes.",
+                "Onze étoiles, le Soleil et la Lune."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Le rêve est rapporté au verset 4."
+            },
+            "en": {
+              "question": "What appears in Youssouf’s dream?",
+              "choix": [
+                "Twelve stars, the sun and the moon.",
+                "Eleven stars and two planets.",
+                "Eleven stars, the sun and the moon."
+              ],
+              "explication": "The dream includes eleven stars, the sun and the moon.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "ماذا رأى يوسف في رؤياه؟",
+              "choix": [
+                "اثني عشر كوكبًا والشمس والقمر.",
+                "أحد عشر كوكبًا وكوكبين آخرين.",
+                "أحد عشر كوكبًا والشمس والقمر."
+              ],
+              "explication": "تتضمن الرؤيا أحد عشر كوكبًا والشمس والقمر.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          },
+          {
+            "id": "mk-q-912-yusuf-2",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 2,
+            "fr": {
+              "question": "À qui raconte-t-il son rêve ?",
+              "choix": [
+                "À son père.",
+                "À son oncle.",
+                "À ses frères."
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Youssouf se confie à son père."
+            },
+            "en": {
+              "question": "To whom does he tell his dream?",
+              "choix": [
+                "To his father.",
+                "To his uncle.",
+                "To his brothers."
+              ],
+              "explication": "He confides in his father.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "لمن قص يوسف رؤياه؟",
+              "choix": [
+                "لأبيه.",
+                "لعمه.",
+                "لإخوته."
+              ],
+              "explication": "أخبر أباه بالرؤيا.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          },
+          {
+            "id": "mk-q-912-yusuf-3",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 3,
+            "fr": {
+              "question": "Que lui conseille son père ?",
+              "choix": [
+                "De garder une trace écrite du rêve.",
+                "De ne pas le raconter à ses frères.",
+                "De raconter le rêve à tous les proches."
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Yaʿqoub recommande la discrétion."
+            },
+            "en": {
+              "question": "What does his father advise?",
+              "choix": [
+                "Write the dream down.",
+                "Do not tell his brothers.",
+                "Tell all the relatives."
+              ],
+              "explication": "His father advises discretion.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "بماذا نصحه أبوه؟",
+              "choix": [
+                "أن يكتب الرؤيا.",
+                "ألا يقصها على إخوته.",
+                "أن يخبر جميع الأقارب."
+              ],
+              "explication": "نصحه أبوه بالكتمان.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "5",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/5",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          },
+          {
+            "id": "mk-q-912-yusuf-4",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 4,
+            "fr": {
+              "question": "Quelle inquiétude explique ce conseil ?",
+              "choix": [
+                "Le souvenir du rêve pourrait s’effacer.",
+                "Ses frères pourraient lui tendre un piège.",
+                "Les frères pourraient mal interpréter le rêve."
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Le verset 5 évoque une ruse possible."
+            },
+            "en": {
+              "question": "What concern explains this advice?",
+              "choix": [
+                "He might forget the dream.",
+                "His brothers could plot against him.",
+                "His brothers might misunderstand the dream."
+              ],
+              "explication": "The father warns of a possible plot.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "ما الخشية التي تفسر هذه النصيحة؟",
+              "choix": [
+                "قد ينسى الرؤيا.",
+                "قد يكيد له إخوته.",
+                "قد يسيء إخوته فهم الرؤيا."
+              ],
+              "explication": "حذّر الأب من كيد محتمل.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "5",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/5",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          },
+          {
+            "id": "mk-q-912-yusuf-5",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 5,
+            "fr": {
+              "question": "Quel apprentissage à venir est évoqué ?",
+              "choix": [
+                "Apprendre toutes les langues du pays.",
+                "Comprendre le langage des animaux.",
+                "Interpréter certains événements et rêves."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Le verset 6 mentionne un enseignement accordé à Youssouf."
+            },
+            "en": {
+              "question": "What future learning is mentioned?",
+              "choix": [
+                "Learning all languages.",
+                "Understanding animal language.",
+                "Interpreting certain events and dreams."
+              ],
+              "explication": "His father mentions an interpretation-related gift.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "ما العلم الذي بُشّر به؟",
+              "choix": [
+                "تعلم جميع اللغات.",
+                "فهم لغة الحيوانات.",
+                "تأويل بعض الأحداث والرؤى."
+              ],
+              "explication": "ذكر الأب نعمة تتعلق بالتأويل.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "6",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/6",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          },
+          {
+            "id": "mk-q-912-yusuf-6",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 6,
+            "fr": {
+              "question": "Quel détail n’est PAS précisé en 12:4–6 ?",
+              "choix": [
+                "Le lieu exact de la confidence.",
+                "Les astres du rêve.",
+                "Le nom de son père."
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Le texte ne nomme pas le lieu précis de cette confidence."
+            },
+            "en": {
+              "question": "Which detail is NOT specified in 12:4–6?",
+              "choix": [
+                "The exact place of the conversation.",
+                "The objects in the dream.",
+                "His father’s identity."
+              ],
+              "explication": "The passage gives no exact location for this conversation.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "أي تفصيل لم يرد تحديده في الآيات ١٢:٤–٦؟",
+              "choix": [
+                "المكان الدقيق للحديث.",
+                "الأجرام المذكورة في الرؤيا.",
+                "هوية أبيه."
+              ],
+              "explication": "لا يحدد المقطع مكان الحديث بدقة.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+            ],
+            "tranches_age": [
+              "9-12"
+            ]
+          }
+        ],
+        "couverture": "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+      },
+      "en": {
+        "titre": "Youssouf’s early story",
+        "consigne": "Choose an answer, then listen to or read the explanation.",
+        "couverture": "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+      },
+      "ar": {
+        "titre": "بداية قصة يوسف",
+        "consigne": "اختر جوابًا ثم استمع إلى الشرح أو اقرأه.",
+        "couverture": "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+      },
+      "nature": "contenu_pedagogique_avec_faits_sources_et_situations_identifiees",
+      "origine_prototype": "Nouvel ensemble fondé sur Grand Voyage étape 1",
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/quiz-theme-reve-youssouf.webp"
+      ],
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Quiz original Lot 0 ; faits coraniques sourcés par question",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      }
+    },
+    {
+      "id": "mk-quiz-13-15-discernement",
+      "version": "1.1.0",
+      "rubrique": "quiz_thematiques",
+      "ordre": 1,
+      "tranches_age": [
+        "13-15"
+      ],
+      "fr": {
+        "titre": "Youssouf : lire avec précision",
+        "consigne": "Choisis une réponse, puis lis l’explication.",
+        "accompagnement_adulte": "Conseillé.",
+        "questions": [
+          {
+            "id": "mk-q-1315-yusuf-1",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 1,
+            "fr": {
+              "question": "Quelles observations sont explicitement citées dans le rêve ?",
+              "choix": [
+                "Douze étoiles, le Soleil et la Lune.",
+                "Onze planètes et une lune.",
+                "Onze étoiles, le Soleil et la Lune."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "La sourate donne ces éléments et pas les autres."
+            },
+            "en": {
+              "question": "Which objects are explicitly described in the dream?",
+              "choix": [
+                "Twelve stars, the sun and the moon.",
+                "Eleven planets and one moon.",
+                "Eleven stars, the sun and the moon."
+              ],
+              "explication": "The verse specifies eleven stars, the sun and the moon.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "ما الأجرام المذكورة صراحة في الرؤيا؟",
+              "choix": [
+                "اثنا عشر كوكبًا والشمس والقمر.",
+                "أحد عشر كوكبًا وقمر واحد.",
+                "أحد عشر كوكبًا والشمس والقمر."
+              ],
+              "explication": "تذكر الآية أحد عشر كوكبًا والشمس والقمر.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          },
+          {
+            "id": "mk-q-1315-yusuf-2",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 2,
+            "fr": {
+              "question": "Quelle démarche ouvre le récit ?",
+              "choix": [
+                "Une confidence de Youssouf à son père.",
+                "Une explication donnée à une caravane.",
+                "Une confidence faite à ses frères."
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "Le verset 4 commence par cette confidence."
+            },
+            "en": {
+              "question": "What begins the account?",
+              "choix": [
+                "A confidence shared by Youssouf with his father.",
+                "An explanation to a caravan.",
+                "A confidence shared with his brothers."
+              ],
+              "explication": "The story opens with a private confidence to his father.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "بماذا يبدأ السرد؟",
+              "choix": [
+                "بسر يبوح به يوسف لأبيه.",
+                "بشرح يقدمه لقافلة.",
+                "بحديث يرويه لإخوته."
+              ],
+              "explication": "يبدأ السرد بحديث خاص مع أبيه.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          },
+          {
+            "id": "mk-q-1315-yusuf-3",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 3,
+            "fr": {
+              "question": "Pourquoi Yaʿqoub conseille-t-il de garder le rêve discret ?",
+              "choix": [
+                "Pour attendre une nouvelle interprétation du rêve.",
+                "Pour prévenir une ruse possible de ses frères.",
+                "Pour ne pas être interrompu pendant le récit."
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Le verset 5 indique le risque d’une ruse."
+            },
+            "en": {
+              "question": "Why does Yaqub advise keeping the dream private?",
+              "choix": [
+                "To wait for another interpretation.",
+                "To prevent a possible plot by his brothers.",
+                "To avoid an interruption."
+              ],
+              "explication": "The warning concerns the brothers’ potential plot.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "لماذا نصح يعقوب بكتمان الرؤيا؟",
+              "choix": [
+                "انتظار تأويل آخر.",
+                "اتقاء كيد محتمل من إخوته.",
+                "حتى لا يقاطعه أحد."
+              ],
+              "explication": "يتعلق التحذير بكيد محتمل من الإخوة.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "5",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/5",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          },
+          {
+            "id": "mk-q-1315-yusuf-4",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 4,
+            "fr": {
+              "question": "Quelle affirmation sur le lieu du rêve est rigoureuse ?",
+              "choix": [
+                "Le texte décrit une route détaillée.",
+                "Le passage ne nomme aucune ville précise.",
+                "La ville est explicitement identifiée."
+              ],
+              "bonne_reponse_index": 1,
+              "explication": "Les versets 4 à 6 ne donnent pas de localisation cartographique précise."
+            },
+            "en": {
+              "question": "What is rigorous to say about the place?",
+              "choix": [
+                "A detailed route is given.",
+                "The passage does not name a precise city.",
+                "The city is explicitly identified."
+              ],
+              "explication": "No specific city is named in these verses.",
+              "bonne_reponse_index": 1
+            },
+            "ar": {
+              "question": "ما القول الدقيق عن المكان؟",
+              "choix": [
+                "تُذكر طريق مفصلة.",
+                "لا يسمي المقطع مدينة بعينها.",
+                "تُحدد المدينة صراحة."
+              ],
+              "explication": "لا تسمي الآيات مدينة محددة.",
+              "bonne_reponse_index": 1
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "4-6",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/4-6",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          },
+          {
+            "id": "mk-q-1315-yusuf-5",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 5,
+            "fr": {
+              "question": "Qu’annonce Yaʿqoub concernant Youssouf ?",
+              "choix": [
+                "Une rencontre prochaine avec le roi.",
+                "Un départ proche pour l’Égypte.",
+                "Un enseignement et un bienfait d’Allah."
+              ],
+              "bonne_reponse_index": 2,
+              "explication": "Le verset 6 évoque une élection, un enseignement et un bienfait."
+            },
+            "en": {
+              "question": "What does Yaqub announce for Youssouf?",
+              "choix": [
+                "An early meeting with the king.",
+                "An imminent trip to Egypt.",
+                "Learning and a blessing from Allah."
+              ],
+              "explication": "The father mentions learning and Allah’s favor.",
+              "bonne_reponse_index": 2
+            },
+            "ar": {
+              "question": "بماذا بشّر يعقوب يوسف؟",
+              "choix": [
+                "بلقاء قريب مع الملك.",
+                "برحلة قريبة إلى مصر.",
+                "بعلم ونعمة من الله."
+              ],
+              "explication": "ذكر الأب علمًا وفضلًا من الله.",
+              "bonne_reponse_index": 2
+            },
+            "nature": "texte_source_paraphrase",
+            "source": {
+              "type": "coran",
+              "reference": "Référence coranique à vérifier",
+              "sourate": 12,
+              "versets": "6",
+              "edition_arabe": "Mushaf de Médine, Hafs — non contrôlé ligne à ligne",
+              "traduction": null,
+              "lien": "https://quran.com/fr/joseph/6",
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          },
+          {
+            "id": "mk-q-1315-yusuf-6",
+            "version": "1.1.0",
+            "rubrique": "quiz_thematiques",
+            "ordre": 6,
+            "fr": {
+              "question": "La phrase « Jeddi pose une lanterne sur la table » relève de quelle catégorie ?",
+              "choix": [
+                "Une scène fictionnelle de médiation.",
+                "Une description ajoutée par un commentateur.",
+                "Un dialogue cité dans le texte canonique."
+              ],
+              "bonne_reponse_index": 0,
+              "explication": "La lanterne de Jeddi est une invention de mise en scène, non une parole ou un fait coranique."
+            },
+            "en": {
+              "question": "How should “Jeddi places a lantern on the table” be classified?",
+              "choix": [
+                "A fictional teaching scene.",
+                "A detail added by a commentator.",
+                "A line from the canonical text."
+              ],
+              "explication": "Jeddi’s stage directions belong to educational fiction.",
+              "bonne_reponse_index": 0
+            },
+            "ar": {
+              "question": "كيف تصنف عبارة «يضع جدي مصباحًا على الطاولة»؟",
+              "choix": [
+                "مشهدًا تربويًا متخيّلًا.",
+                "تفصيلًا أضافه مفسر.",
+                "عبارة من النص القرآني."
+              ],
+              "explication": "تعليمات مشاهد جدي من الخيال التربوي.",
+              "bonne_reponse_index": 0
+            },
+            "nature": "fiction_pedagogique",
+            "source": {
+              "type": "creation_pedagogique",
+              "reference": "Jeddi : personnage original, non historique",
+              "sourate": null,
+              "versets": null,
+              "edition_arabe": null,
+              "traduction": null,
+              "lien": null,
+              "verification": "a_verifier_epok"
+            },
+            "statut": "a_valider",
+            "images_liees": [
+              "illustrations/webp/realiste/quiz-theme-discernement.webp"
+            ],
+            "tranches_age": [
+              "13-15"
+            ]
+          }
+        ],
+        "couverture": "illustrations/webp/realiste/quiz-theme-discernement.webp"
+      },
+      "en": {
+        "titre": "Sources and Youssouf’s account",
+        "consigne": "Choose an answer, then listen to or read the explanation.",
+        "couverture": "illustrations/webp/realiste/quiz-theme-discernement.webp"
+      },
+      "ar": {
+        "titre": "المصادر وقصة يوسف",
+        "consigne": "اختر جوابًا ثم استمع إلى الشرح أو اقرأه.",
+        "couverture": "illustrations/webp/realiste/quiz-theme-discernement.webp"
+      },
+      "nature": "contenu_pedagogique_avec_faits_sources_et_situations_identifiees",
+      "origine_prototype": "Nouvel ensemble, question critique distingue fiction et texte",
+      "statut": "a_valider",
+      "images_liees": [
+        "illustrations/webp/realiste/quiz-theme-discernement.webp"
+      ],
+      "source": {
+        "type": "creation_pedagogique",
+        "reference": "Quiz original Lot 0 ; faits coraniques sourcés par question",
+        "sourate": null,
+        "versets": null,
+        "edition_arabe": null,
+        "traduction": null,
+        "lien": null,
+        "verification": "a_verifier_epok"
+      }
+    }
+  ]
+}
