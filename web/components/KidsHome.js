@@ -74,12 +74,13 @@ export default function KidsHome() {
   const earned = sum?.badges?.length || 0;
   const MENU = [['home', 'kdMHome', '/kids'], ['watch', 'kdMWatch', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '/kids?tab=learn']] : []), ['act', 'kdMAct', '/kids?tab=act']];
   const Stars3 = () => sum && <p className="kd-total"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</p>;
-  const Badges = ({ detail }) => sum?.learning && (
+  const Badges = ({ detail }) => sum?.learning && (<>
+    {detail && <p className="kbd-count"><b>{t('kbdWon').replace('{n}', earned)}</b><span>{t('kbdOf').replace('{n}', BADGE_CODES.length)}</span></p>}
     <ul className={detail ? 'kd-badges kd-badges-big' : 'kd-badges'} aria-label={t('kdBadges')}>
       {BADGE_CODES.map((c) => { const got = sum.badges.some((b) => b.code === c); return (
         <li key={c} className={got ? 'kd-badge on' : 'kd-badge'} title={t(`kdB_${c}`) + ' — ' + t(`kdBd_${c}`)}><KidBadge code={c} size={detail ? 84 : 56} /><span className="kd-badge-name">{t(`kdB_${c}`)}</span>{detail && <small>{t(`kdBd_${c}`)}</small>}</li>
       ); })}
-    </ul>
+    </ul></>
   );
   const shell = (inner) => (pm
     ? <div className="v20-app pm-page pm-kids"><div className="v20-kids-page v20-faithful-kids v20-kids-v8">{tab === 'home' && <PmKidsTop d={d} hero={hero} art={featuredHero ? featuredHero.posterUrl : null} />}{inner}</div></div>

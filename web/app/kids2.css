@@ -303,3 +303,11 @@ body.kd-theme:has(.k2-night) { background: #0F2147; }
 .kg-q1 { background: #C8E2FB; } .kg-q2 { background: #CBE9D1; } .kg-q3 { background: #FFE0A3; }
 .kg-famlink { margin: 8px 0 0; text-align: center; } .kg-famlink a { color: #14264A; font-weight: 700; }
 .k2-page .kg-over .kt-title, body.kd-theme .kg-over .kt-title { color: #fff; }
+
+/* Lot 2 : Mes badges (maquette Badges) */
+.kbd-count { display: flex; justify-content: space-between; margin: 0 0 14px; padding: 12px 16px; border-radius: 18px; background: #fff; color: #14264A; box-shadow: 0 2px 0 #E8DCC0; }
+.k2-page .kd-badges-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+.k2-page .kd-badges-big .kd-badge { width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
+.k2-page .kd-badges-big .kd-badge:not(.on) { opacity: .55; filter: grayscale(.7); }
+.k2-page .kd-badges-big .kd-badge-name { font-weight: 700; font-size: .85rem; color: #14264A; }
+.k2-page .kd-badges-big .kd-badge small { display: none; }
