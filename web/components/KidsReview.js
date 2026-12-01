@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useApp } from './Providers';
 import { langName } from './Transcript';
 
-const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe'];
+const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game'];
 const STATES = [['pending', 'kvrStPending'], ['legacy', 'kvrStLegacy'], ['approved', 'kvrStApproved']];
 const when = (d, locale) => (d ? new Date(d).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' }) : '');
 const reasonKey = (r) => `kvrR_${r || 'new'}`;
@@ -50,6 +50,50 @@ function Content({ kind, id, c, t, locale }) {
         <ul>{q.options.map((o, j) => <li key={j} dir="auto" className={j === q.correct_index ? 'kr-good' : ''}>{j === q.correct_index ? '✓ ' : ''}{o}</li>)}</ul>
         {q.explanation && <p dir="auto" className="meta">{q.explanation}</p>}
       </li>))}</ol>
+    </>);
+  }
+  if (kind === 'tquiz') {
+    const src = (x) => Object.entries(x || {}).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k} : ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ');
+    return (<>
+      <p className="meta">{t('kvrQuizLang').replace('{l}', langName(c.lang, locale))} · {t('kvrYears').replace('{b}', c.band)}</p>
+      <Text label={t('kvrFTitle')} value={c.title} /><Text label={t('kvrTqIntro')} value={c.intro} /><Text label={t('kvrTqAdult')} value={c.adultHelp} />
+      <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
+      <ol className="kr-quiz">{c.questions.map((q, i) => (
+        <li key={i}>
+          <p dir="auto" lang={c.lang}><strong>{q.question}</strong></p>
+          <ul>{q.choices.map((o, j) => <li key={j} dir="auto" className={j === q.correct ? 'kr-good' : ''}>{j === q.correct ? '✓ ' : ''}{o}</li>)}</ul>
+          {q.explanation && <p dir="auto" className="meta">{q.explanation}</p>}
+          <p className="meta" dir="auto">{[q.nature, src(q.source)].filter(Boolean).join(' — ')}</p>
+        </li>))}</ol>
+      <p className="meta">{t('kvrTqHelp')}</p>
+    </>);
+  }
+  if (kind === 'challenge') {
+    const src = (x) => Object.entries(x || {}).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k} : ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ');
+    return (<>
+      <p className="meta">{t('kvrQuizLang').replace('{l}', langName(c.lang, locale))} · {t('kvrYears').replace('{b}', c.band)} · {c.month ? t('kvrChMonth').replace('{m}', c.month) : t('kvrChAllYear')}</p>
+      <Text label={t('kvrFTitle')} value={c.title} /><Text label={t('kvrTqIntro')} value={c.instruction} />
+      <div className="kr-field"><span>{t('kvrChSteps')}</span><ol>{c.steps.map((x, i) => <li key={i} dir="auto" lang={c.lang}>{x}</li>)}</ol></div>
+      <Text label={t('kvrTqAdult')} value={c.adultHelp} /><Text label={t('kvrChCalendar')} value={c.calendar} />
+      <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
+      <p className="meta">{t('kvrChHelp')}</p>
+    </>);
+  }
+  if (kind === 'game') {
+    const src = (x) => Object.entries(x || {}).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k} : ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ');
+    return (<>
+      <p className="meta">{t('kvrQuizLang').replace('{l}', langName(c.lang, locale))} · {t('kvrYears').replace('{b}', c.band)}</p>
+      <Text label={t('kvrFTitle')} value={c.title} /><Text label={t('kvrGmPlayers')} value={c.players} /><Text label={t('kvrGmDuration')} value={c.duration} />
+      <Text label={t('kvrGmMaterials')} value={c.materials.join(' · ')} />
+      <div className="kr-field"><span>{t('kvrGmRules')}</span><ol>{c.rules.map((x, i) => <li key={i} dir="auto" lang={c.lang}>{x}</li>)}</ol></div>
+      <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
+      <div className="kr-field"><span>{t('kvrGmCards')} ({c.cards.length})</span>
+        <ol className="kr-quiz">{c.cards.map((k, i) => (
+          <li key={i} dir="auto" lang={c.lang}>
+            {Object.entries(k.fields).map(([f, v]) => <p key={f}><strong>{f}</strong> : {Array.isArray(v) ? v.join(' · ') : String(v)}</p>)}
+            <p className="meta">{[k.group, k.nature, src(k.source)].filter(Boolean).join(' — ')}</p>
+          </li>))}</ol></div>
+      <p className="meta">{t('kvrGmHelp')}</p>
     </>);
   }
   if (kind === 'subs') {
@@ -147,6 +191,39 @@ function Detail({ target, onBack, onDone }) {
   );
 }
 
+// Import des fichiers JSON de ChatGPT (un quiz, ou un lot « elements »). Les quiz importés restent cachés des enfants jusqu'à validation.
+function TQuizImport({ onDone }) {
+  const { call, t } = useApp();
+  const [msg, setMsg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const pick = async (e) => {
+    const f = e.target.files?.[0]; e.target.value = '';
+    if (!f) return;
+    setBusy(true); setMsg(null);
+    let body;
+    try { body = JSON.parse(await f.text()); } catch { setBusy(false); setMsg({ err: t('kvrTqBadJson') }); return; }
+    // Le type de contenu se lit dans le fichier : « rubrique » du lot ou du premier élément.
+    const rub = body?.rubrique || body?.elements?.[0]?.rubrique || body?.elements?.[0]?.questions?.[0]?.rubrique || '';
+    const path = rub === 'defis_du_mois' ? '/admin/kids/challenges/import' : rub === 'jeux_en_famille' ? '/admin/kids/games/import' : '/admin/kids/tquizzes/import';
+    const r = await call(path, { method: 'POST', body: JSON.stringify(body) });
+    setBusy(false);
+    if (!r.ok) { setMsg({ err: r.data?.error || t('kvrTqErr') }); return; }
+    setMsg({ ok: t('kvrTqDone').replace('{c}', r.data.created).replace('{u}', r.data.updated).replace('{n}', r.data.unchanged) });
+    onDone?.();
+  };
+  return (
+    <div className="kr-import">
+      <label className="btn ghost">
+        {busy ? t('kvrLoading') : t('kvrTqImport')}
+        <input type="file" accept="application/json,.json" onChange={pick} disabled={busy} hidden />
+      </label>
+      <span className="meta">{t('kvrTqImportHelp')}</span>
+      {msg?.ok && <p className="kr-done" role="status">{msg.ok}</p>}
+      {msg?.err && <p className="error" role="alert">{msg.err}</p>}
+    </div>
+  );
+}
+
 export default function KidsReview({ onCounts }) {
   const { call, t, locale } = useApp();
   const [state, setState] = useState('pending');
@@ -172,6 +249,7 @@ export default function KidsReview({ onCounts }) {
   return (
     <div>
       <p className="meta">{t('kvrIntro')}</p>
+      <TQuizImport onDone={() => { setPage(1); setState('pending'); load(); }} />
       <div className="kr-bar" role="group" aria-label={t('kvrStates')}>
         {STATES.map(([id, key]) => (
           <button key={id} type="button" className={`btn ${state === id ? '' : 'ghost'}`} aria-pressed={state === id} onClick={() => pick(setState)(id)}>

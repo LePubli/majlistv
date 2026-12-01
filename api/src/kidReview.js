@@ -6,7 +6,7 @@ import { pool } from './db.js';
 import { visibleSql } from './visibility.js';
 import { kidQuizSql } from './kidQuizSql.js';
 
-export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe'];
+export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game'];
 
 /** Fiche vidéo d'un enfant : on retire le quiz et les langues de sous-titres qui ne sont pas validés. */
 export async function kidTalkFilter(talk, id, db = pool) {
@@ -58,7 +58,16 @@ const CANDIDATES = `
   SELECT 'collection', o.id, '', o.title, o.published AND o.on_home FROM collections o WHERE o.catalogue = 'kids' AND o.series_id IS NULL
   UNION ALL
   SELECT 'universe', kid_cat_uuid(g.id), '', g.name, k.is_active FROM category_names g JOIN categories k ON k.id = g.id
-   WHERE k.catalogue_type = 'kids'`;
+   WHERE k.catalogue_type = 'kids'
+  UNION ALL
+  SELECT 'tquiz', z.id, l.lang, COALESCE(NULLIF(z.texts -> 'fr' ->> 'titre', ''), z.key), true
+    FROM kid_tquizzes z CROSS JOIN LATERAL unnest(kid_tq_langs(z.id)) l(lang)
+  UNION ALL
+  SELECT 'challenge', c.id, l.lang, COALESCE(NULLIF(c.texts -> 'fr' ->> 'titre', ''), c.key), true
+    FROM kid_challenges c CROSS JOIN LATERAL unnest(kid_ch_langs(c.id)) l(lang)
+  UNION ALL
+  SELECT 'game', g.id, l.lang, COALESCE(NULLIF(g.texts -> 'fr' ->> 'titre', ''), g.key), true
+    FROM kid_games g CROSS JOIN LATERAL unnest(kid_game_langs(g.id)) l(lang)`;
 
 const JOINED = `SELECT c.kind, c.item_id AS id, c.lang, c.title, c.online,
     COALESCE(r.status, 'pending') AS state, COALESCE(r.reason, 'new') AS reason,
@@ -131,6 +140,32 @@ const LOADERS = {
   collection: (db, id) => one(db, 'SELECT title, description FROM collections WHERE id = $1', [id]),
   universe: (db, id) => one(db, `SELECT c.name, c.translations -> 'en' ->> 'name' AS name_en, c.translations -> 'ar' ->> 'name' AS name_ar, c.icon, c.image,
       p.name AS parent FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE kid_cat_uuid(c.id) = $1`, [id]),
+  // Quiz thématique, dans UNE langue, avec ce que l'enfant verra ET ce que l'administrateur doit contrôler (source, bonne réponse).
+  tquiz: async (db, id, lang) => {
+    const z = await one(db, 'SELECT key, band, texts, nature, source FROM kid_tquizzes WHERE id = $1', [id]);
+    if (!z || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_tq_langs($1::uuid))', [id, lang]))) return null;
+    const qs = await many(db, 'SELECT key, texts, nature, source FROM kid_tquestions WHERE quiz_id = $1 ORDER BY position, created_at', [id]);
+    const t = z.texts[lang] || {};
+    return { lang, key: z.key, band: z.band, title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '', nature: z.nature, source: z.source,
+      questions: qs.map((q) => ({ key: q.key, question: q.texts[lang].question, choices: q.texts[lang].choix, correct: q.texts[lang].bonne_reponse_index,
+        explanation: q.texts[lang].explication || '', nature: q.nature, source: q.source })) };
+  },
+  // Défi du mois, dans UNE langue : ce que l'enfant verra, plus la nature du contenu et la source à contrôler.
+  challenge: async (db, id, lang) => {
+    const c = await one(db, 'SELECT key, band, month, texts, nature, source FROM kid_challenges WHERE id = $1', [id]);
+    if (!c || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_ch_langs($1::uuid))', [id, lang]))) return null;
+    const t = c.texts[lang];
+    return { lang, key: c.key, band: c.band, month: c.month, title: t.titre, instruction: t.consigne, steps: t.etapes, adultHelp: t.accompagnement || '', calendar: t.calendrier || '', nature: c.nature, source: c.source };
+  },
+  // Jeu en famille, dans UNE langue : règles et TOUTES les cartes (avec leurs réponses et leur source) pour que l'administrateur contrôle tout.
+  game: async (db, id, lang) => {
+    const g = await one(db, 'SELECT key, band, texts, nature, source FROM kid_games WHERE id = $1', [id]);
+    if (!g || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_game_langs($1::uuid))', [id, lang]))) return null;
+    const t = g.texts[lang];
+    const cards = await many(db, 'SELECT key, group_key, texts, nature, source FROM kid_game_cards WHERE game_id = $1 ORDER BY position, created_at', [id]);
+    return { lang, key: g.key, band: g.band, title: t.titre, players: t.nombre_joueurs || '', duration: t.duree_indicative || '', materials: t.materiel || [], rules: t.regles_completes, nature: g.nature, source: g.source,
+      cards: cards.map((c) => ({ key: c.key, group: c.group_key, fields: c.texts[lang], nature: c.nature, source: c.source })) };
+  },
   series: async (db, id) => {
     const s = await one(db, `SELECT title, description, speaker, poster_key, cover_key, audience, ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM series WHERE id = $1`, [id]);
     if (!s) return null;

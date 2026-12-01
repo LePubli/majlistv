@@ -22,6 +22,9 @@ import { sendReportNow } from '../../kidsReportMailer.js';
 import { pendingFor } from './pending.js';
 import { gardenFor, gardenForParent } from '../../kidGarden.js';
 import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
+import { listForKid, playForKid, answerForKid, finishForKid, TQ_LANGS } from '../../kidTQuiz.js';
+import { challengesForKid, claimChallenge } from '../../kidChallenges.js';
+import { gamesForKid, gameForKid, playedGame } from '../../kidGames.js';
 import { starsOf, starTotal, awardBadges, recordKidAttempt, KID_BADGES, KID_QUESTIONS } from '../../kidsLearning.js';
 
 export const BANDS = ['3-5', '6-8', '9-12', '13-15'];
@@ -191,6 +194,82 @@ export default async function kidsRoutes(app) {
   app.get('/me/kids/garden', auth, async (req, reply) => {
     if (await off(reply)) return;
     return gardenForParent(req.user.account);
+  });
+
+  // ------------------------------------------------------------------ Quiz thématiques (étape Kids 7)
+  // Seuls les quiz de la tranche d'âge de l'enfant ET validés (par langue). Choix mélangés ; la bonne réponse n'est révélée qu'après chaque réponse.
+  const tqLangQ = z.object({ lang: z.enum(TQ_LANGS).optional().catch(undefined) });
+  const tqGate = async (c, reply) => {
+    if ((await timeState(c.profile)).timeUp) { reply.code(403).send({ error: "C'est fini pour aujourd'hui", code: 'kid_time_up' }); return false; }
+    return true;
+  };
+  app.get('/kids/quizzes', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    return { items: await listForKid(c.profile, lang || 'fr') };
+  });
+  app.get('/kids/quizzes/:id', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    if (!(await tqGate(c, reply))) return;
+    const { id } = idSchema.parse(req.params);
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    const q = await playForKid(c.profile, id, lang || 'fr');
+    return q || reply.code(404).send({ error: 'Quiz introuvable', code: 'no_quiz' });
+  });
+  app.post('/kids/quizzes/:id/answer', { ...kidAuth, config: { kidOk: true, rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    if (!(await tqGate(c, reply))) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ questionId: z.guid(), i: z.number().int().min(0).max(3), lang: z.enum(TQ_LANGS).optional() }).parse(req.body ?? {});
+    const r = await answerForKid(c.profile, id, b.lang || 'fr', b.questionId, b.i);
+    return r || reply.code(404).send({ error: 'Question introuvable', code: 'no_quiz' });
+  });
+  app.post('/kids/quizzes/:id/finish', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    if (!(await tqGate(c, reply))) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ lang: z.enum(TQ_LANGS).optional(), answers: z.array(z.object({ questionId: z.guid(), i: z.number().int().min(0).max(3) })).min(1).max(40) }).parse(req.body ?? {});
+    const r = await finishForKid(c.profile, id, b.lang || 'fr', b.answers);
+    if (!r) return reply.code(404).send({ error: 'Quiz introuvable', code: 'no_quiz' });
+    if (r.error) return reply.code(400).send({ error: 'Il manque des réponses', code: 'incomplete' });
+    return r;
+  });
+
+  // ------------------------------------------------------------------ Défis du mois (étape Kids 8)
+  // Les défis du mois (et ceux proposés tous les mois) de SA tranche d'âge, validés. « J'ai relevé le défi » → petite action chez le parent.
+  app.get('/kids/challenges', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    return { items: await challengesForKid(c.profile, lang || 'fr') };
+  });
+  app.post('/kids/challenges/:id/claim', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ lang: z.enum(TQ_LANGS).optional() }).parse(req.body ?? {});
+    const r = await claimChallenge(c.profile, id, b.lang || 'fr');
+    if (r.error === 'already') return reply.code(409).send({ error: 'Déjà relevé ce mois-ci', code: 'already' });
+    if (r.error) return reply.code(404).send({ error: 'Défi introuvable', code: 'no_challenge' });
+    return { ok: true };
+  });
+
+  // ------------------------------------------------------------------ Jeux en famille (étape Kids 9)
+  app.get('/kids/games', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    return { items: await gamesForKid(c.profile, lang || 'fr') };
+  });
+  app.get('/kids/games/:id', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const { lang } = tqLangQ.parse(req.query ?? {});
+    const g = await gameForKid(c.profile, id, lang || 'fr');
+    return g || reply.code(404).send({ error: 'Jeu introuvable', code: 'no_game' });
+  });
+  app.post('/kids/games/:id/played', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const { id } = idSchema.parse(req.params);
+    const b = z.object({ lang: z.enum(TQ_LANGS).optional() }).parse(req.body ?? {});
+    return (await playedGame(c.profile, id, b.lang || 'fr')) ? { ok: true } : reply.code(404).send({ error: 'Jeu introuvable', code: 'no_game' });
   });
 
   app.get('/kids/me', kidAuth, async (req, reply) => {

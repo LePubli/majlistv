@@ -78,9 +78,9 @@ export default function KidsGarden() {
 
   const acts = () => {
     const items: [string, (() => void) | null][] = [
-      ['video', () => router.push('/kids/home')], ['quiz', () => router.push('/kids/home')],
+      ['video', () => router.push('/kids/home')], ['quiz', () => router.push('/kids/home')], ['tquiz', () => router.push('/kids/quiz')],
       ...(feat('audyn') ? [['story', () => router.push('/kids/stories')] as [string, () => void]] : []), ['action', () => router.push('/kids/home')],
-      ['voyage', null], ['defi', null], ['jeu', null], ['aventure', null],
+      ['voyage', null], ['defi', () => router.push('/kids/challenges')], ['jeu', () => router.push('/kids/games')], ['aventure', null],
     ];
     return (
       <View style={{ paddingHorizontal: 12, gap: 10 }}>

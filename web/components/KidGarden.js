@@ -62,9 +62,9 @@ function Mine({ g, t, onGrow }) {
 
 function Activities({ t, feat, learning }) {
   const items = [
-    ['video', '/kids?tab=watch', true], ['quiz', learning ? '/kids?tab=learn' : '/kids?tab=watch', true],
+    ['video', '/kids?tab=watch', true], ['quiz', learning ? '/kids?tab=learn' : '/kids?tab=watch', true], ['tquiz', '/kids/quiz', true],
     ...(feat('audyn') ? [['story', '/kids/histoires', true]] : []), ['action', '/kids?tab=act', true],
-    ['voyage', null, false], ['defi', null, false], ['jeu', null, false], ['aventure', null, false],
+    ['voyage', null, false], ['defi', '/kids/defis', true], ['jeu', '/kids/jeux', true], ['aventure', null, false],
   ];
   return (
     <section className="kg-acts" aria-labelledby="kg-ah">

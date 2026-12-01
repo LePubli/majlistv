@@ -54,6 +54,9 @@ export default function TvKidsGarden() {
         </View>
         <TvButton first={view === 'mine'} label={t('kgTMine' as never)} icon="sun" onPress={() => setView('mine')} {...acc} />
         <TvButton label={t('kgTFamily' as never)} icon="users" onPress={() => { setView('family'); setPage(0); }} {...acc} />
+        <TvButton label={t('kgA_tquiz' as never)} icon="help-circle" onPress={() => router.push('/tv/kids/quiz')} {...acc} />
+        <TvButton label={t('kgA_defi' as never)} icon="target" onPress={() => router.push('/tv/kids/challenges')} {...acc} />
+        <TvButton label={t('kgA_jeu' as never)} icon="grid" onPress={() => router.push('/tv/kids/games')} {...acc} />
         <TvButton label={t('kdMWatch' as never)} icon="play" onPress={() => router.push('/tv/kids/home')} {...acc} />
         {feat('audyn') ? <TvButton label={t('kgTStories' as never)} icon="moon" onPress={() => router.push('/tv/kids/stories')} {...acc} /> : null}
         <TvButton label={t('kdLeave' as never)} icon="lock" onPress={() => router.push('/tv/kids/exit')} {...acc} />

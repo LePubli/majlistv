@@ -468,3 +468,135 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 **Exemples.** Un enfant de 7 ans regarde une vidéo (+2), fait son quiz (+2) et écoute l'histoire du soir (+2) : 6 points. Le parent valide sa petite action : +3 (9). Il passe à l'étape 2 à 10 points. S'il s'arrête 6 jours, il perd 2 points par jour dès le 4ᵉ jour, sans jamais redescendre de plus d'une étape dans la semaine.
 
 **Tests.** `python3 api/tests/test_kids_garden.py` (API) ; `cd mobile && npm run check` (mise en page, messages, routes TV).
+
+## Mejliss Kids, étape 7 : quiz thématiques (site, téléphone, télé) (01/12)
+
+**Description.**
+- **Des quiz qui ne dépendent d'aucune vidéo** (« Les gestes gentils », « Les récits du Coran »…), un par thème et par tranche d'âge (3-5, 6-8, 9-12, 13-15). L'enfant ne voit que les quiz de **sa** tranche, dans **sa** langue quand elle est validée (sinon une autre langue validée, avec la phrase « Ce quiz n'existe pas encore dans ta langue »).
+- **Contenu importé depuis les fichiers JSON de ChatGPT** (format « lot », ex. `quiz-lot0.json`) : Administration → Kids & familles → Validation → bouton « Importer des quiz (fichier JSON) ». Un fichier peut contenir un quiz ou un lot (`elements`). Un quiz = une seule tranche d'âge. Chaque quiz et chaque question gardent leur identifiant (`mk-quiz-…`, `mk-q-…`) : ré-importer le même fichier ne change rien ; un fichier modifié met à jour le quiz **et le remet « à valider »**. Les textes `en` et `ar` se remplissent plus tard dans le même fichier (même identifiants) : une langue n'est proposée que si le titre et **toutes** les questions y sont complets.
+- **Verrou de validation** (étape 2) : aucun quiz n'est visible tant que l'administrateur ne l'a pas validé, **langue par langue** (type « Quiz thématique »). L'écran de validation montre tout : consigne, accompagnement de l'adulte, nature du contenu, source du quiz, chaque question avec sa bonne réponse (✓), son explication et sa source. Toute modification remet les trois langues à valider ; « Masquer » retire une langue.
+- **Jeu** : une question à la fois, grands boutons, aucun chronomètre ; les choix sont **mélangés** à chaque partie ; la bonne réponse n'est révélée **par le serveur qu'après la réponse** (avec l'explication) ; la note est recalculée côté serveur ; 1 à 3 étoiles, jamais « raté ». Le temps d'écran du jour s'applique.
+- **Jardin** : un quiz thématique terminé = **2 points, une seule fois par quiz** (quelle que soit la note ; refaire ne rapporte rien ; plafond de 10 points par jour). Le parent le voit dans « ce qui a fait grandir la plante cette semaine » (clé `tquiz`).
+- **Où** : site `/kids/quiz` (Jardin → Activités → « Les quiz du jardin »), téléphone `/kids/quiz`, télé `/tv/kids/quiz` (bouton « Les quiz du jardin » du Jardin). FR / EN / AR, arabe en RTL.
+- **Serveur** : migration `145_kid_theme_quiz.sql` (tables `kid_tquizzes`, `kid_tquestions`, `kid_tq_attempts`, verrou `kid_reviews` kind `tquiz`, déclencheur du Jardin). Routes : `POST /admin/kids/tquizzes/import`, `GET /admin/kids/tquizzes` (administrateur) ; `GET /kids/quizzes`, `GET /kids/quizzes/:id`, `POST /kids/quizzes/:id/answer`, `POST /kids/quizzes/:id/finish` (enfant). Effacement du profil : les essais sont supprimés.
+
+**Limites.**
+- **Aucune image de réponse** : les quiz 3-5 ans de ChatGPT prévoient une image par choix (« illustrations_reponses_disponibles : false ») ; elles n'existent pas encore (demandées à ChatGPT, lot 1). En attendant, les réponses sont du texte : un adulte doit lire pour les 3-5 ans (message « Accompagnement » affiché).
+- Les images de couverture de chaque quiz ne sont pas encore montrées (aucune n'est validée) ; la liste utilise un simple tableau de cartes.
+- **Le fond religieux n'est pas validé par Claude** : c'est le rôle d'Epok (références coraniques « à contrôler », édition du Coran et traduction, droits). Les 4 quiz d'essai du lot 0 sont importables mais invisibles tant qu'ils ne sont pas validés.
+- Les 30 questions du prototype (`inventaire-30-quiz-prototype-a-verifier.json`) sont un inventaire à documenter, pas un format importable : ChatGPT doit les livrer au format « quiz » (lot 1).
+- Pas de traduction automatique de ces quiz (les traductions sont fournies par ChatGPT, puis relues).
+- Essais faits avec le vrai fichier du lot 0 et des captures du site (390 et 1440 px, FR et AR) ; téléphone et télé : tests de code seulement, pas d'appareil réel.
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `145_kid_theme_quiz.sql`.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migration), puis `majlistv-web`. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (`mobile/`). Ensuite sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Utilisation (administrateur).**
+1. Administration → Kids & familles → Validation → « Importer des quiz (fichier JSON) » → choisir le fichier de ChatGPT.
+2. Filtre « Quiz thématique » : ouvrir chaque ligne, relire (réponses, explications, sources religieuses), puis « Valider ». Un quiz par langue.
+3. Le quiz apparaît chez les enfants de la tranche d'âge (Jardin → Activités → « Les quiz du jardin »).
+
+**Debug.**
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select key, band, kid_tq_langs(id) as langues from kid_tquizzes order by band, position"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select item_id, lang, status, reason from kid_reviews where kind = '"'"'tquiz'"'"' order by changed_at desc"'
+```
+- Quiz invisible pour un enfant : tranche d'âge différente, langue non validée ou quiz « à valider » (ligne absente ou `pending`) ; langue incomplète (`kid_tq_langs` ne la liste pas).
+- Import refusé (`bad_file`) : le message nomme le champ en cause (une seule tranche d'âge, 2 à 4 choix, identifiant en minuscules…).
+
+**Tests.** `python3 api/tests/test_kids_tquiz.py` ; `cd mobile && npm run check`.
+
+## Mejliss Kids, étape 8 : défis du mois (site, téléphone, télé) (01/12)
+
+**Description.**
+- **Un défi par tranche d'âge**, à relever en famille (« Le merci sincère », « Observer la plante »…). L'enfant voit la consigne, les étapes et un mot pour l'adulte, puis touche **« J'ai relevé le défi »**.
+- **Le parent valide** : le geste crée une petite action « à valider » dans l'espace parent (étape 3). Quand le parent la valide, la plante reçoit **3 points** (règle existante des petites actions, plafond 10 points par jour). L'enfant ne voit jamais de chiffre : « En attente de tes parents », puis « Défi relevé, bravo ! ».
+- **Un défi ne se relève qu'une fois par période** : une fois par mois si le défi a un champ `mois`, une seule fois sinon. Un défi sans `mois` (cas du lot 0) est proposé **tous les mois**.
+- **Contenu** : fichier JSON de ChatGPT (`defis-lot0.json`), import par Administration → Kids & familles → Validation → « Importer des quiz (fichier JSON) » (le site choisit la route selon la rubrique `defis_du_mois`). Ré-importer un fichier inchangé ne retire pas la validation ; toute modification redemande la validation, langue par langue (type « Défi du mois »).
+- **Langue** : une langue n'est proposée que si elle est complète ; sinon l'enfant reçoit le français, puis l'anglais, puis l'arabe, avec une mention.
+- **Où** : site `/kids/defis`, téléphone `/kids/challenges`, télé `/tv/kids/challenges` (bouton « Défis du mois » du Jardin). FR / EN / AR (RTL).
+- **Serveur** : migration `146_kid_challenges.sql` (table `kid_challenges`, colonnes `challenge_id` et `challenge_period` dans `kid_actions`, index d'unicité, verrou kind `challenge`). Routes : `POST /admin/kids/challenges/import`, `GET /kids/challenges`, `POST /kids/challenges/:id/claim`.
+
+**Limites.**
+- Aucun contenu par mois n'existe encore : le lot 0 n'a pas de champ `mois` (à demander à ChatGPT, lot 1).
+- **Le fond religieux n'est pas validé par Claude** : c'est le rôle d'Epok. Les 4 défis d'essai restent invisibles tant qu'ils ne sont pas validés.
+- Je me suis permis un choix à confirmer : « relever » un défi passe par la validation du parent (3 points), pas par un gain automatique.
+- Pas de traduction automatique. Téléphone et télé : tests de code seulement, pas d'appareil réel.
+- Essais faits avec le vrai fichier du lot 0 (API + captures du site à 390 et 1440 px, FR et AR).
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `146_kid_challenges.sql`.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migration), puis `majlistv-web`. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (`mobile/`).
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Utilisation (administrateur).**
+1. Administration → Kids & familles → Validation → importer `defis-lot0.json`.
+2. Filtre « Défi du mois » : relire chaque défi, puis « Valider » (une langue à la fois).
+3. L'enfant le voit dans Jardin → Activités → « Défis du mois » ; le parent valide l'action dans son espace.
+
+**Debug.**
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select key, band, kid_ch_langs(id) as langues from kid_challenges order by band"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select item_id, lang, status, reason from kid_reviews where kind = '"'"'challenge'"'"' order by changed_at desc"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select title, status, challenge_id from kid_actions where challenge_id is not null order by created_at desc limit 20"'
+```
+- Défi invisible : mauvaise tranche d'âge, `mois` différent du mois courant, langue non validée ou incomplète.
+- « Déjà relevé » : l'unicité `(profil, défi, période)` a joué ; la ligne existe dans `kid_actions`.
+
+**Tests.** `python3 api/tests/test_kids_challenges.py` ; `cd mobile && npm run check`.
+
+## Mejliss Kids, étape 9 : jeux en famille (site, téléphone, télé) (01/12)
+
+**Description.**
+- **Des jeux à jouer en famille, sans écran de score** : mime, vrai ou faux, mot mystère, histoire en désordre. Chaque jeu a un titre, le nombre de joueurs, la durée, le matériel et les règles, puis un **paquet de cartes**.
+- **Cartes** : « Tirer une carte » → le recto s'affiche (action, affirmation, indices…) ; **« Voir la réponse »** montre le verso (réponse, explication). Pour l'histoire en désordre, les scènes d'une même histoire forment **une seule carte** : le recto les montre mélangées (A, B, C…, ordre stable), le verso donne le bon ordre.
+- **« On a joué ! »** (dernière carte) : **2 points une seule fois par jeu** (plafond 10 points par jour). Pas de classement, pas de chiffre pour l'enfant.
+- **Contenu** : fichier JSON de ChatGPT (`jeux-famille-lot0.json`), import par la même fenêtre de validation (rubrique `jeux_en_famille`). Verrou de validation langue par langue (type « Jeu en famille »), comme les quiz ; une langue n'est proposée que si toutes les cartes sont complètes.
+- **Où** : site `/kids/jeux`, téléphone `/kids/games`, télé `/tv/kids/games`. FR / EN / AR (RTL).
+- **Serveur** : migration `147_kid_games.sql` (tables `kid_games`, `kid_game_cards`, `kid_game_plays`, verrou kind `game`, déclencheur du Jardin). Routes : `POST /admin/kids/games/import`, `GET /kids/games`, `GET /kids/games/:id`, `POST /kids/games/:id/played`.
+
+**Limites.**
+- Le lot 0 contient 4 jeux d'essai (un par tranche d'âge) ; la bonne réponse des cartes est **dans la réponse de l'API** (le jeu se joue à plusieurs, sans correction serveur) : c'est voulu, la réponse n'est cachée qu'à l'écran.
+- Le message « contenu dans une autre langue » du jeu reprend le texte des quiz (« ce quiz »). À affiner si besoin.
+- **Fond religieux non validé par Claude** (rôle d'Epok). Jeux invisibles tant qu'ils ne sont pas validés.
+- Téléphone et télé : tests de code seulement (paquet de cartes, écrans branchés), pas d'appareil réel. Site essayé en captures (390 et 1440 px, FR et AR, sans débordement ni erreur JS).
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `147_kid_games.sql`.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migration), puis `majlistv-web`. Application : le workflow GitHub « Application Android (APK) » se lance seul au push (`mobile/`).
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Utilisation (administrateur).**
+1. Administration → Kids & familles → Validation → importer `jeux-famille-lot0.json`.
+2. Filtre « Jeu en famille » : relire règles et cartes, puis « Valider ».
+3. L'enfant le trouve dans Jardin → Activités → « Jeux en famille ».
+
+**Debug.**
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select key, band, kid_game_langs(id) as langues from kid_games order by band"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select item_id, lang, status, reason from kid_reviews where kind = '"'"'game'"'"' order by changed_at desc"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select game_id, count(*) from kid_game_cards group by game_id"'
+```
+- Jeu invisible : tranche d'âge, langue non validée, ou une carte sans texte dans cette langue (`kid_game_langs` ne la liste pas).
+
+**Tests.** `python3 api/tests/test_kids_games.py` ; `cd mobile && npm run check`.

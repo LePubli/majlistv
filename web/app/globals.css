@@ -4490,3 +4490,29 @@ body.cinema-on .wb-backdrop { opacity: .35; }
   .kg-tab { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
 @media (min-width: 1100px) { .kg-mine.kg-scene { aspect-ratio: 21 / 9; } }
+
+/* Quiz thématiques de l'espace enfant (étape 7) */
+.kqt-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.kqt-card { width: 100%; min-height: 96px; display: flex; flex-direction: column; gap: 6px; text-align: start; padding: 16px 18px; border-radius: 20px; border: 2px solid var(--kd-line, rgba(255,255,255,.18)); background: var(--kd-card, rgba(22,33,95,.7)); color: inherit; cursor: pointer; font: inherit; }
+.kqt-card b { font-size: 1.15rem; overflow-wrap: anywhere; }
+.kqt-card span { opacity: .85; overflow-wrap: anywhere; }
+.kqt-card em { font-style: normal; color: var(--gold, #e4b34a); font-weight: 700; }
+.kqt-card:focus-visible { outline: 3px solid var(--gold, #e4b34a); outline-offset: 2px; }
+.kd-option.kqt-good { border-color: #6fcf97; box-shadow: 0 0 0 2px #6fcf97 inset; }
+.kqt-fb { margin: 12px 0; overflow-wrap: anywhere; }
+
+/* Défis du mois de l'espace enfant (étape 8) */
+.kcd-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.kcd-card { padding: 18px 20px; border-radius: 22px; border: 2px solid var(--kd-line, rgba(255,255,255,.18)); background: var(--kd-card, rgba(22,33,95,.7)); overflow-wrap: anywhere; }
+.kcd-card h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.kcd-card h3 { margin: 12px 0 4px; font-size: 1rem; opacity: .85; }
+.kcd-card ol { margin: 0 0 12px; padding-inline-start: 1.3em; display: grid; gap: 4px; }
+.kcd-wait { color: var(--gold, #e4b34a); font-weight: 700; }
+.kcd-ok { color: #6fcf97; font-weight: 700; }
+
+/* Jeux en famille de l'espace enfant (étape 9) */
+.kgm-rules { margin: 0 0 12px; padding-inline-start: 1.3em; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.kgm-card { margin: 12px 0; padding: 22px; border-radius: 24px; border: 2px solid var(--gold, #e4b34a); background: var(--kd-card, rgba(22,33,95,.8)); font-size: 1.25rem; line-height: 1.5; overflow-wrap: anywhere; }
+.kgm-card h2 { margin: 0 0 10px; }
+.kgm-card p { margin: 6px 0; }
+.kgm-back { margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgba(255,255,255,.3); }

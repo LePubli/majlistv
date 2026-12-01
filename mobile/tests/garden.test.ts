@@ -62,3 +62,69 @@ test('écrans : téléphone, télé et site branchés sur la même route serveur
   assert.match(read('src/lib/tvRules.ts'), /'garden'/);
   for (const l of ['fr', 'en', 'ar']) assert.ok(read('src/lib/webTexts.ts').includes('kgSt6'), l);
 });
+
+test('quiz thématiques : étoiles de 1 à 3, jamais zéro', async () => {
+  const { themeStars } = await import('../src/lib/themeQuiz');
+  assert.equal(themeStars(6, 6), 3);
+  assert.equal(themeStars(4, 6), 2);
+  assert.equal(themeStars(0, 6), 1);
+  assert.equal(themeStars(0, 0), 1);
+});
+
+test('quiz thématiques : écrans téléphone et télé branchés sur l’API, la bonne réponse vient du serveur', () => {
+  for (const f of ['src/app/kids/quiz.tsx', 'src/app/tv/kids/quiz.tsx']) {
+    const s = read(f);
+    assert.match(s, /\/kids\/quizzes\/\$\{/);
+    assert.match(s, /\/answer/); assert.match(s, /\/finish/);
+    assert.doesNotMatch(s, /bonne_reponse|correct_index/);
+  }
+  assert.match(read('src/lib/tvRules.ts'), /'quiz'/);
+  assert.match(read('src/app/kids/garden.tsx'), /\/kids\/quiz/);
+  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/quiz/);
+});
+
+test('défis du mois : écrans branchés sur l’API, état d’attente du parent, routes télé', async () => {
+  const { challengeStateKey } = await import('../src/lib/challenges');
+  assert.equal(challengeStateKey('todo'), '');
+  assert.equal(challengeStateKey('claimed'), 'kcWaiting');
+  assert.equal(challengeStateKey('validated'), 'kcValidated');
+  for (const f of ['src/app/kids/challenges.tsx', 'src/app/tv/kids/challenges.tsx']) {
+    const s = read(f);
+    assert.match(s, /\/kids\/challenges/); assert.match(s, /\/claim/); assert.doesNotMatch(s, /\.points/);
+  }
+  assert.match(read('src/lib/tvRules.ts'), /'challenges'/);
+  assert.match(read('src/app/kids/garden.tsx'), /\/kids\/challenges/);
+  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/challenges/);
+});
+
+// Jeux en famille (étape 9)
+import { buildDeck, seeded } from '../src/lib/games';
+
+test('jeux : carte simple = recto/verso, la réponse reste au verso', () => {
+  const d = buildDeck([{ id: 'a', group: null, fields: { affirmation: 'Le ciel est bleu', reponse: 'Vrai', explication: 'Parce que.' } }]);
+  assert.equal(d.length, 1);
+  assert.deepEqual(d[0].front.map((l) => l.k), ['affirmation']);
+  assert.deepEqual(d[0].back.map((l) => l.k), ['reponse', 'explication']);
+});
+
+test('jeux : les scènes d\'une histoire forment une seule carte, le verso donne le bon ordre', () => {
+  const sc = (n: number, o: number) => ({ id: `s${n}`, group: 'h1', fields: { titre_histoire: 'Titre', scene: `scène ${o}`, solution_ordre: o } });
+  const d = buildDeck([sc(1, 3), sc(2, 1), sc(3, 2)]);
+  assert.equal(d.length, 1);
+  assert.equal(d[0].title, 'Titre');
+  assert.equal(d[0].front.length, 3);
+  assert.deepEqual(d[0].back.map((l) => l.v.split(' : ')[1]), ['scène 1', 'scène 2', 'scène 3']);
+});
+
+test('jeux : le mélange est stable et complet', () => {
+  const a = [1, 2, 3, 4, 5, 6];
+  assert.deepEqual(seeded(a, 'x'), seeded(a, 'x'));
+  assert.deepEqual([...seeded(a, 'x')].sort(), a);
+});
+
+test('jeux : écrans branchés (téléphone, télé, jardin)', () => {
+  assert.match(read('src/lib/tvRules.ts'), /'games'/);
+  assert.match(read('src/app/kids/garden.tsx'), /\/kids\/games/);
+  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/games/);
+  assert.match(read('src/app/kids/_layout.tsx'), /name="games"/);
+});

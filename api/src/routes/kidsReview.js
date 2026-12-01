@@ -7,6 +7,10 @@
 import { z } from 'zod';
 import { presignGet } from '../storage.js';
 import { KINDS, reviewCounts, reviewList, reviewState, loadContent, fingerprint, approve, withdraw, waitingFor } from '../kidReview.js';
+import { importBody, importQuizzes } from '../kidTQuiz.js';
+import { challengeImport, importChallenges } from '../kidChallenges.js';
+import { gameImport, importGames } from '../kidGames.js';
+import { pool } from '../db.js';
 import { managedSpeakers } from '../channelAccess.js';
 import { getSetting, isOn } from '../settings.js';
 
@@ -19,7 +23,7 @@ const listQuery = z.object({
 });
 const LABEL = {
   talk: 'vidéo', quiz: 'quiz', subs: 'sous-titres', story: 'histoire du soir', short: 'short', series: 'série',
-  collection: 'collection', universe: 'univers ou thème',
+  collection: 'collection', universe: 'univers ou thème', tquiz: 'quiz thématique', challenge: 'défi du mois', game: 'jeu en famille',
 };
 
 const sign = async (key) => (key ? presignGet(key).catch(() => null) : null);
@@ -45,6 +49,39 @@ export default async function kidsReviewRoutes(app) {
     const q = z.object({ id: z.guid().optional() }).parse(req.query);
     if (!isOn(await getSetting('kids_enabled'))) return { total: 0, items: [] };
     return waitingFor({ userId: req.user.sub, speakers: await managedSpeakers(req.user.sub), id: q.id ?? null });
+  });
+
+  // Quiz thématiques : import des fichiers JSON de ChatGPT (un quiz ou un lot « elements »). Rien n'est visible des enfants avant validation.
+  app.post('/admin/kids/tquizzes/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
+    const b = importBody.safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
+    const r = await importQuizzes(b.data.elements);
+    req.auditSummary = `Kids : import de quiz thématiques (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
+    return r;
+  });
+  // Défis du mois : même principe (fichier JSON de ChatGPT, `mois` facultatif, validation par langue).
+  app.post('/admin/kids/challenges/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
+    const b = challengeImport.safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
+    const r = await importChallenges(b.data.elements);
+    req.auditSummary = `Kids : import de défis du mois (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
+    return r;
+  });
+  // Jeux en famille : même principe (fichier JSON de ChatGPT, validation par langue).
+  app.post('/admin/kids/games/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
+    const b = gameImport.safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
+    const r = await importGames(b.data.elements);
+    req.auditSummary = `Kids : import de jeux en famille (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
+    return r;
+  });
+  app.get('/admin/kids/tquizzes', adminOnly, async () => {
+    const { rows } = await pool.query(
+      `SELECT z.id, z.key, z.band, z.version, z.texts -> 'fr' ->> 'titre' AS title, (SELECT count(*)::int FROM kid_tquestions q WHERE q.quiz_id = z.id) AS questions,
+              kid_tq_langs(z.id) AS langs,
+              ARRAY(SELECT r.lang FROM kid_reviews r WHERE r.kind = 'tquiz' AND r.item_id = z.id AND r.status <> 'pending' ORDER BY r.lang) AS approved
+         FROM kid_tquizzes z ORDER BY z.band, z.position, z.key`);
+    return { items: rows };
   });
 
   app.get('/admin/kids/review', adminOnly, async (req) => {
