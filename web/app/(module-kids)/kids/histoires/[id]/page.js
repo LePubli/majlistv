@@ -8,6 +8,7 @@ import { useApp } from '../../../../../components/Providers';
 import { useAudyn } from '../../../../../components/AudynPlayer';
 import AudynControls from '../../../../../components/AudynControls';
 import { fmtClock, fmtLong, resumePoint } from '../../../../../lib/audyn';
+import KidPage from '../../../../../components/KidPage';
 
 export default function KidsStory() {
   const { id } = useParams();
@@ -22,12 +23,12 @@ export default function KidsStory() {
   }, [id, call, kid]);
   useEffect(() => { if (b) { const s = au.savedFor(b.resumeId, b.resume || null); setSaved(s ? resumePoint(b.chapters, s) : null); } }, [b, au.index]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!kid) return null;
-  if (missing) return <main className="page kd-page"><p className="soon">{t('awkMissing')}</p><Link className="btn" href="/kids/histoires">{t('awkTitle')}</Link></main>;
-  if (!b) return <main className="page kd-page"><p className="meta">…</p></main>;
+  if (missing) return <KidPage><p className="soon">{t('awkMissing')}</p><Link className="btn" href="/kids/histoires">{t('awkTitle')}</Link></KidPage>;
+  if (!b) return <KidPage><p className="meta">…</p></KidPage>;
   const current = au.book?.id === b.id;
   const firstOk = Math.max(0, b.chapters.findIndex((c) => c.playable));
   return (
-    <main className="page kd-page aw-page">
+    <KidPage className="aw-page">
       <p><Link href="/kids/histoires" className="btn ghost">← {t('awkTitle')}</Link></p>
       <div className="aw-head">
         {b.coverUrl ? <img src={b.coverUrl} alt="" width="200" height="200" /> : <span className="aw-ph big" aria-hidden="true">🌙</span>}
@@ -52,6 +53,6 @@ export default function KidsStory() {
           </li>
         ))}
       </ol>
-    </main>
+    </KidPage>
   );
 }

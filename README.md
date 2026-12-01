@@ -807,3 +807,8 @@ l'écran « temps de jeu terminé » est un écran calme bleu nuit et or (icône
 (fond crème, menu du bas, cartes blanches arrondies, réponses de quiz en gros boutons, illustrations d'entrée arrondies). Pendant le jeu Unity, le menu du bas est masqué
 pour libérer l'écran. Les petits emoji des titres sont retirés. Déploiement : `majlistv-web` seul. Testé : tests web, compilation, captures 390 px (quiz, défis, jeux, voyage, aventure).
 Non testé : l'écran de question de quiz et les cartes de jeu en capture, arabe, appareil réel.
+
+## Mejliss Kids : nouveau design — étape 5 (écrans restants du site)
+
+Lecteur vidéo (`/kids/watch/[id]`, sans menu), histoire du soir, page série, page univers et « Qui joue ? » passent dans le cadre commun `KidPage` (fond crème, menu du bas sauf lecteur et « Qui joue ? »). Aucun changement d'API : il suffit de redéployer `majlistv-web`, puis les commandes VPS habituelles.
+Non fait : il n'existe pas d'écran « pause prière » dans le code actuel (il n'était que dans la maquette) ; à décider avant de le coder.

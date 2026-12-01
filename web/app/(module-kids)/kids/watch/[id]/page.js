@@ -13,6 +13,7 @@ import { KidCard } from '../../../../../components/KidsHome';
 import { Stars, bandLabel } from '../../../../../lib/kids';
 import { useKidTime, leftMin } from '../../../../../lib/kidTime';
 import { useTalkStats } from '../../../../../lib/stats';
+import KidPage from '../../../../../components/KidPage';
 
 export default function KidsWatch() {
   const { id } = useParams();
@@ -60,12 +61,12 @@ export default function KidsWatch() {
   }, [talk, id, call]);
 
   if (!kid) return null;
-  if (talk === undefined) return <main className="page kd-page" />;
+  if (talk === undefined) return <KidPage tabs={false} />;
   const back = <p><Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link></p>;
   if (talk?.timeUp || time?.timeUp) return (
-    <main className="page kd-page"><section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>{back}</section></main>
+    <KidPage tabs={false}><section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>{back}</section></KidPage>
   );
-  if (talk === null || talk.locked) return <main className="page kd-page">{back}<p className="soon">{t('kdUnavailableTalk')}</p></main>;
+  if (talk === null || talk.locked) return <KidPage tabs={false}>{back}<p className="soon">{t('kdUnavailableTalk')}</p></KidPage>;
   const tracks = (talk.tracks || []).map((lang) => ({ lang, isDefault: lang === locale && lang !== String(talk.language || '').split('-')[0], label: langName(lang, locale), src: `/api/talks/${id}/subs/${lang}.vtt?t=${encodeURIComponent(talk.playbackToken)}` }));
   const start = (talk.resumeMs || 0) / 1000;
   let player = <p className="soon">{t('playerUnavailable')}</p>;
@@ -77,7 +78,7 @@ export default function KidsWatch() {
   const next = list.filter((x) => x.id !== id).slice(0, 8);
   const openQuiz = () => { try { videoRef.current?.pause?.(); } catch { /* lecteur pas prêt */ } setQuiz(true); document.getElementById('kd-stage')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   return (
-    <main className="page kd-page kd-watch">
+    <KidPage className="kd-watch" tabs={false}>
       <div className="kd-topbar">
         <Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link>
         {sum && <span className="kd-chip kd-chip-stars"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</span>}
@@ -114,6 +115,6 @@ export default function KidsWatch() {
       {next.length > 0 && (
         <section aria-labelledby="kd-nx"><h2 id="kd-nx">{t('kdNext')}</h2><ul className="kd-grid">{next.map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul></section>
       )}
-    </main>
+    </KidPage>
   );
 }

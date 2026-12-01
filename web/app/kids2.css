@@ -173,3 +173,15 @@ body.kd-theme:has(.k2-page) .kd-modal-box .btn.ghost { color: #14264A; border-co
 .k2-b915 .kh-card img { width: 88px; height: 64px; aspect-ratio: auto; border-radius: 14px; margin: 8px; }
 .k2-b915 .kh-card b { padding: 0 14px 0 4px; font-size: 1.05rem; }
 .k2-b915 .kd-pcard, .k2-b915 .kg-card, .k2-b915 .kqt-card, .k2-b915 .kcd-card { border-radius: 18px; }
+
+/* Étape 5 : lecteur, histoire, séries, univers, « Qui joue ? » */
+.k2-page .kd-watch .player, .k2-page .kd-stage .player { border-radius: 24px; overflow: hidden; box-shadow: 0 4px 0 rgba(15, 33, 71, .25); }
+.k2-page .kd-watch-title { color: var(--ink, #14264A); }
+.k2-page .kd-chip { background: #fff; color: #14264A; border: 1px solid rgba(20, 38, 74, .12); border-radius: 999px; }
+.k2-page .ku-serie-head { border-radius: 28px; background: linear-gradient(135deg, #14264A, #0F2147); color: #fff; padding: 20px; }
+.k2-page .ku-serie-head h1, .k2-page .ku-serie-head p, .k2-page .ku-serie-head small { color: #fff; }
+.k2-page .aw-head { background: #fff; border-radius: 28px; padding: 16px; box-shadow: 0 4px 0 rgba(15, 33, 71, .12); }
+.k2-page .aw-head img { border-radius: 20px; max-width: 100%; height: auto; }
+.k2-page .ku-title { color: #14264A; }
+.k2-page .kc-chip.on { background: #F5B63D; color: #14264A; }
+.k2-page.k2-bare .kd-back { align-self: flex-start; }

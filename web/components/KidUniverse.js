@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useApp } from './Providers';
 import { KidCard } from './KidsHome';
 import { uniName, countLabel } from './KidUniverses';
+import KidPage from './KidPage';
 
 export function SeriesCards({ list, t }) {
   return (
@@ -35,13 +36,13 @@ export default function KidUniverse() {
     call(`/kids/universes/${slug}?page=${page}${sub ? `&sub=${encodeURIComponent(sub)}` : ''}`).then((r) => setD(r.ok ? r.data : null));
   }, [call, kid, slug, sub, page]);
   if (!kid) return null;
-  if (d === undefined) return <main className="page kd-page ku-page" aria-busy="true" />;
-  if (d === null) return <main className="page kd-page ku-page"><p><Link href="/kids?tab=watch" className="btn ghost">← {t('kuBack')}</Link></p><p className="soon">{t('kuGone')}</p></main>;
+  if (d === undefined) return <KidPage className="ku-page" aria-busy="true" />;
+  if (d === null) return <KidPage className="ku-page"><p><Link href="/kids?tab=watch" className="btn ghost">← {t('kuBack')}</Link></p><p className="soon">{t('kuGone')}</p></KidPage>;
   const u = d.universe;
   const pages = Math.max(1, Math.ceil(d.total / d.pageSize));
   const href = (n, s) => `/kids/univers/${u.slug}${s || n > 1 ? '?' : ''}${[s ? `sub=${s}` : '', n > 1 ? `page=${n}` : ''].filter(Boolean).join('&')}`;
   return (
-    <main className="page kd-page ku-page" style={u.color ? { '--ku': u.color } : undefined}>
+    <KidPage className="ku-page" style={u.color ? { '--ku': u.color } : undefined}>
       <p><Link href="/kids?tab=watch" className="btn ghost">← {t('kuBack')}</Link></p>
       <h1 className="ku-title"><span aria-hidden="true">{u.emoji}</span> {uniName(d.sub || u, locale)}</h1>
       {d.subs.length > 0 && (
@@ -64,6 +65,6 @@ export default function KidUniverse() {
           {page < pages ? <Link className="btn" href={href(page + 1, sub)} rel="next">{t('kuMore')}</Link> : <span />}
         </nav>
       )}
-    </main>
+    </KidPage>
   );
 }

@@ -9,6 +9,7 @@ import { KidActionsParent } from './KidsActions';
 import { KidRamadanParent } from './KidsRamadan';
 import KidsReport from './KidsReport';
 import KidsBanner from './KidsBanner';
+import KidPage from './KidPage';
 
 function Avatar({ a, size = 56 }) { return <span className="kd-avatar" style={{ fontSize: size * 0.7, width: size, height: size }} aria-hidden="true">{AVATAR_EMOJI[a] || '🦁'}</span>; }
 
@@ -79,13 +80,13 @@ export default function KidsParent() {
 
   if (!ready) return null;
   if (!user) return (
-    <main className="page kd-page"><h1>{t('kdTitle')}</h1><p>{t('kdNeedLogin')}</p>
-      <p><Link className="btn" href="/login?next=/kids">{t('login')}</Link> <Link className="btn ghost" href="/register?next=/kids">{t('register')}</Link></p></main>
+    <KidPage tabs={false}><h1>{t('kdTitle')}</h1><p>{t('kdNeedLogin')}</p>
+      <p><Link className="btn" href="/login?next=/kids">{t('login')}</Link> <Link className="btn ghost" href="/register?next=/kids">{t('register')}</Link></p></KidPage>
   );
-  if (state === 'loading') return <main className="page kd-page" />;
-  if (state === 'off' || state === 'error') return <main className="page kd-page"><h1>{t('kdTitle')}</h1><p>{t('kdUnavailable')}</p></main>;
+  if (state === 'loading') return <KidPage tabs={false} />;
+  if (state === 'off' || state === 'error') return <KidPage tabs={false}><h1>{t('kdTitle')}</h1><p>{t('kdUnavailable')}</p></KidPage>;
   if (!d.allowed) return (
-    <main className="page kd-page"><h1>{t('kdTitle')}</h1><p>{t('kdNeedSub')}</p><p><Link className="btn" href="/pricing?from=/kids">{t('pricing')}</Link></p></main>
+    <KidPage tabs={false}><h1>{t('kdTitle')}</h1><p>{t('kdNeedSub')}</p><p><Link className="btn" href="/pricing?from=/kids">{t('pricing')}</Link></p></KidPage>
   );
 
   const enter = async (p) => {
@@ -105,7 +106,7 @@ export default function KidsParent() {
   const savePendingEmail = async (on) => { setD((x) => ({ ...x, pendingEmail: on })); await call('/me/kids/pending-prefs', { method: 'PUT', body: JSON.stringify({ email: on }) }); };
 
   return (
-    <main className="page kd-page">
+    <KidPage tabs={false}>
       <KidsBanner variant="full" />
       <h1>{t('kdWho')}</h1>
       {d.pending?.total > 0 && (
@@ -160,6 +161,6 @@ export default function KidsParent() {
         </section>
       )}
       <KidsReport hasProfiles={d.profiles.length > 0} />
-    </main>
+    </KidPage>
   );
 }
