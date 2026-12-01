@@ -88,5 +88,5 @@ test('étape 4 : style selon la tranche d’âge (3–5 très simple, 9–15 sob
   assert.match(read('components/KidPage.js'), /bandClass\(kid\?\.band\)/);
   const css = read('app/kids2.css');
   assert.match(css, /\.k2-b35 \.kh-cta \.btn \{ min-height: 76px/);
-  assert.match(css, /\.k2-b915 \.kh-card \{ flex-direction: row/);
+  assert.match(css, /\.k2-b915 \.kh-card \{[^}]*flex-direction: row/);
 });
