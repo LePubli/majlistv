@@ -1,0 +1,263 @@
+{
+  "project": "Mejliss Kids — Jardin de la foi",
+  "asset_group": "plante-assoiffee",
+  "date": "2026-12-01",
+  "status": "a_valider",
+  "origin": "Illustrations IA Mejliss Kids reprises de la livraison complémentaire du 01/12/2026, puis correction technique du canal alpha et optimisation WebP.",
+  "rights": "Validation finale des droits d'utilisation et de la direction artistique par Epok avant publication.",
+  "styles": {
+    "enfantin": "3–5 et 6–8 ans",
+    "realiste": "9–12 et 13–15 ans"
+  },
+  "webp_target": {
+    "width": 1024,
+    "height": 1024,
+    "foot_anchor_approx": {
+      "x": 512,
+      "y": 922
+    },
+    "max_bytes": 150000
+  },
+  "items": [
+    {
+      "style": "enfantin",
+      "stage": 1,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-1.webp",
+        "sha256": "42b7d649c49e1860b81a388d131d31e7beb0ea80c0cc864f33e3fda5a234924f",
+        "bytes": 18592,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-1.png",
+        "sha256": "61aeb9ee24d75a7e1f8018b020b45de0b472a0ab878f90251494719f48d8afe7",
+        "bytes": 162776,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "enfantin",
+      "stage": 2,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-2.webp",
+        "sha256": "666d78428826ffd4fb59c0972e4142807a8f648f51657deea7c2c9169c5ddd72",
+        "bytes": 26382,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-2.png",
+        "sha256": "7d52ae7165c0986a03ad050ab56fb821e07efbb24e9bb698052716b12f6a23db",
+        "bytes": 208259,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "enfantin",
+      "stage": 3,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-3.webp",
+        "sha256": "9db769e276e67f71c861cddc35189271bff6edac9eff227e619cb11aa4629b43",
+        "bytes": 49196,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-3.png",
+        "sha256": "bdab2a9e6903ba5e15b255e3c0dd8cd8287cad08ab888cdb0d9183f15e922608",
+        "bytes": 418498,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "enfantin",
+      "stage": 4,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-4.webp",
+        "sha256": "3f1d8dea104364961a828d5a96d128da2e53206b1886ddba1643e4a232a5446d",
+        "bytes": 74974,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-4.png",
+        "sha256": "37daa62b9a3fd3c8b444a07702da6edd85b28822d45b5fed831f380a605c3aa2",
+        "bytes": 562143,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "enfantin",
+      "stage": 5,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-5.webp",
+        "sha256": "15db3a46a7c518917367c611cb7bef2290c79ba97905ca6687bff840810ebd14",
+        "bytes": 90362,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-5.png",
+        "sha256": "165598cc7927393e5e6de89aa437e431fe748e8804a218fdf87bddfbd364f047",
+        "bytes": 1234145,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "enfantin",
+      "stage": 6,
+      "webp": {
+        "path": "web/public/kids/jardin/enfantin/plante-assoiffee-stade-6.webp",
+        "sha256": "93585cc2adb53e68f5c672ee1cb62f18af50e2c1088c9977ed310b7a575460fc",
+        "bytes": 111334,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/enfantin/plante-assoiffee-stade-6.png",
+        "sha256": "f6d944f6c880f1c7a8c4eee07c1d47d22a2d7f586572ac1e6d2cfa4b0458673f",
+        "bytes": 1565785,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 1,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-1.webp",
+        "sha256": "934d12a945a15b977874c3c8d610f3c4c0e9de5cbd313f94a7ef345b74b16bf3",
+        "bytes": 15718,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-1.png",
+        "sha256": "2842637c3015e46509bde0b105b0a05c4d18c2f1eaae1880e5a5c21c7f25e49c",
+        "bytes": 126085,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 2,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-2.webp",
+        "sha256": "329a8599f9c8cef705aa4db247bd76d5ff6ab2cc00ad40a73e5b6beeca4dd964",
+        "bytes": 27432,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-2.png",
+        "sha256": "3d24a428118b623ea7f2d682378526873e0d6f086ad68581b09d6c6e4e39cc1d",
+        "bytes": 183267,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 3,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-3.webp",
+        "sha256": "7bb8446e88ddf6adbfca4561565f4e5ac3dee7a01e2aa374f694971935d33819",
+        "bytes": 69264,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-3.png",
+        "sha256": "a21b13f70a2c3f1fa0640e99599b25c36a281b4241f2ad2d190c0dd8430284b7",
+        "bytes": 541589,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 4,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-4.webp",
+        "sha256": "b6ed49a2283774a83db5d48bceed18804ab94fdab4b86ee779a0eeedef121d8a",
+        "bytes": 79180,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-4.png",
+        "sha256": "cd34664e2f8c4cebaacc6cce1b988eb9e1d42c11fd12582fafd95510f1d30fd8",
+        "bytes": 583178,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 5,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-5.webp",
+        "sha256": "2cf1d6c7835aea0c49e3aa07ac93299a2fff6f5a0f86623be240dee07f407348",
+        "bytes": 89764,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-5.png",
+        "sha256": "0b66b5a023d865bf12663275496b0e0f398b9dff07a93848a05f89246777568b",
+        "bytes": 1355276,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    },
+    {
+      "style": "realiste",
+      "stage": 6,
+      "webp": {
+        "path": "web/public/kids/jardin/realiste/plante-assoiffee-stade-6.webp",
+        "sha256": "82d8c09c38b4d890468fa32f9e47fa83dc0b7321574f5f45bb22e1f5ad21c180",
+        "bytes": 132662,
+        "width": 1024,
+        "height": 1024,
+        "transparent": true
+      },
+      "png_source": {
+        "path": "docs/kids/illustrations/originaux-png/realiste/plante-assoiffee-stade-6.png",
+        "sha256": "1e1a3bb8d220b6de2cfb58d0dc30cb7a21b2dc104c3ac20dd4453ba2b9940ecf",
+        "bytes": 1798802,
+        "width": 1254,
+        "height": 1254,
+        "transparent": true
+      }
+    }
+  ]
+}
