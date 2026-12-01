@@ -276,3 +276,16 @@ body.kd-theme:has(.k2-night) { background: #0F2147; }
 .kd-quiz .kqt-good .kqz-ck { background: #2E9560; border-color: #2E9560; }
 .kd-quiz .kqt-fb p { background: #FFEBC2; border-radius: 18px; padding: 12px 14px; color: #14264A; }
 .kqz-next { margin-top: 14px; }
+
+/* Lot 2 : Activités (maquette Activités) */
+.kac-hero { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 4px 0 #E8DCC0; margin-bottom: 18px; }
+.kac-hero img { display: block; width: 100%; height: auto; }
+.kac-body { padding: 14px 18px 18px; color: #14264A; }
+.kac-body h2 { margin: 4px 0 12px; font-size: 1.4rem; color: #14264A; background: none; padding: 0; }
+.kac-body .kcd-go { text-decoration: none; }
+.kac-h { margin: 0 0 10px; font-size: 1.2rem; color: #14264A; background: none; padding: 0; }
+.kac-tiles { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.kac-tile { display: grid; gap: 4px; align-content: start; min-height: 150px; padding: 14px; border-radius: 24px; color: #14264A; text-decoration: none; }
+.kac-tile span:last-child { font-size: .85rem; opacity: .85; }
+.kac-ico { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .75); display: flex; align-items: center; justify-content: center; }
+@media (min-width: 701px) { .kac-tiles { grid-template-columns: repeat(3, 1fr); } }

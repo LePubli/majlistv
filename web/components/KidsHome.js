@@ -7,6 +7,8 @@ import { useApp } from './Providers';
 import { AVATAR_EMOJI, BADGE_CODES, Stars } from '../lib/kids';
 import KidBadge from './KidBadge';
 import KidPrayerPause from './KidPrayerPause';
+import KidTop from './KidTop';
+import KidActivities from './KidActivities';
 import { useKidTime, leftMin } from '../lib/kidTime';
 import { KidActions } from './KidsActions';
 import { KidRamadan } from './KidsRamadan';
@@ -85,7 +87,7 @@ export default function KidsHome() {
       {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab === 'garden' ? 'act' : tab} label={t('kdMenu')} note={t('kdMNote')} />}
       <main className={`page kd-page kd-home${pm ? ' pm-kd-body' : ''}`}>
         {!pm && tab === 'home' && <KidHomeHero />}
-        {!pm && tab !== 'garden' && tab !== 'home' && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}
+        {!pm && tab !== 'home' && <KidTop backHref="/kids" title={tab === 'garden' ? t('kgTMine') : tab === 'watch' ? t('kdMWatch') : tab === 'learn' ? t('kdMLearn') : t('kacTitle')} />}
         {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
 
         {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} />}
@@ -132,7 +134,7 @@ export default function KidsHome() {
         {tab === 'watch' && <><KidShorts /><KidCatalog /></>}
 
         {tab === 'act' && (
-          <section aria-labelledby="kd-act"><h2 id="kd-act">{t('kaTitle')}</h2><KidActions /></section>
+          <KidActivities feat={feat} />
         )}
 
         {tab === 'learn' && sum && (
