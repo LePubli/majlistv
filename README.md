@@ -792,6 +792,10 @@ Cette étape pose la base : feuille de style `web/app/kids2.css`, menu `KidTabs`
 **Testé / non testé.** Testé : tests web (`node --test web/tests/test_kids_design_step1.mjs`), compilation du site, captures réelles à 390 px et 1280 px (accueil, jardin, actions). Non testé : appareil réel, arabe en capture, TV, thème Premium (inchangé).
 **Reste (étapes suivantes).** Pages Badges, Pause, Sortie, « Qui joue ? », lecteur d'histoire, vidéos ; variantes 3–5 / 9–15 ans ; application téléphone et TV. (Ancienne liste : Pages Histoires, Quiz, Défis, Jeux, Grand Voyage, Aventure, Badges, Pause, Sortie, « Qui joue ? » ; variantes 3–5 / 9–15 ans ; application téléphone et TV.
 
+**Plantes assoiffées (livraison ChatGPT du 01/12).** Les 12 images (`plante-assoiffee-stade-1` à `6`, styles enfantin et réaliste, fond transparent) sont copiées depuis la branche `kids/univers`
+dans `web/public/kids/jardin/<style>/`. `THIRSTY_IMAGES` passe à `true` (site : `web/lib/garden.js` ; application : `mobile/src/lib/garden.ts`) : une plante qui a soif montre sa vraie image,
+sans filtre terni. Les images viennent du site : **déployer `majlistv-web`** suffit pour le site et l'application (l'application les charge depuis `SITE_URL`). Testé : tests web, 338 tests mobile, `tsc`. Non testé : rendu en capture, TV.
+
 **Étape design 4 (même jour) : variantes d'âge.** Le style suit la tranche d'âge du profil (`kid.band`, classe `k2-b35` / `k2-b68` / `k2-b915` posée par `bandClass`) :
 3–5 ans = une seule idée par ligne en énormes cartes, gros bouton, aucun bloc dense ; 6–8 ans = le design de base ; 9–15 ans = plus sobre (bandeau bas, idées du jour en lignes, coins moins ronds, images « réalistes » déjà fournies).
 Déploiement : `majlistv-web` seul. Testé : tests web, compilation, captures 390 px des profils 3–5 ans et 9–12 ans. Non testé : 13–15 ans, arabe, appareil réel.

@@ -4453,7 +4453,7 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kg-soil { left: 15%; top: 83%; width: 70%; height: 14%; }
 .kg-sprite { inset: 0; width: 100%; height: 100%; }
 /* Plante qui a soif : en attendant ses images (demandées à ChatGPT), le stade atteint un peu terni. */
-.kg-plant.thirsty .kg-sprite { filter: saturate(.45) brightness(.88); }
+.kg-plant.thirsty .kg-sprite { filter: none; } /* vraie image de plante assoiffée (01/12) */
 .kg-mine .kg-plant { height: 78%; left: 50%; bottom: 6%; transform: translateX(-50%); }
 .kg-card { display: grid; gap: 12px; padding: 16px 18px; border-radius: 24px; background: #16215F; border: 2px solid #34459F; color: #FFFFFF; }
 .kg-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }

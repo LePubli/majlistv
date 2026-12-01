@@ -21,7 +21,7 @@ function Plant({ style, stage, thirsty, size, label }: { style: string; stage: n
     <View style={{ width: size, height: size }} accessible={!!label} accessibilityLabel={label}>
       <Image source={{ uri: soilUrl(SITE_URL, style) }} style={{ position: 'absolute', left: size * 0.15, top: size * 0.83, width: size * 0.7, height: size * 0.14 }} />
       {/* Plante qui a soif : en attendant ses images, le stade atteint un peu terni. */}
-      <Image source={{ uri: plantUrl(SITE_URL, style, stage, thirsty) }} style={{ width: size, height: size, opacity: thirsty ? 0.7 : 1 }} />
+      <Image source={{ uri: plantUrl(SITE_URL, style, stage, thirsty) }} style={{ width: size, height: size, opacity: 1 }} />
     </View>
   );
 }

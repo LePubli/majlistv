@@ -6,7 +6,7 @@ export type Garden = {
   family: { id: string; name: string; avatar: string; stage: number; thirsty: boolean; me: boolean }[];
 };
 export const STAGES = 6;
-export const THIRSTY_IMAGES = false; // images « plante assoiffée » pas encore livrées (demandées à ChatGPT)
+export const THIRSTY_IMAGES = true; // images « plante assoiffée » livrées par ChatGPT le 01/12 (12 fichiers, deux styles)
 
 const dir = (site: string, style: string) => `${site.replace(/\/+$/, '')}/kids/jardin/${style === 'realiste' ? 'realiste' : 'enfantin'}`;
 export function plantUrl(site: string, style: string, stage: number, thirsty = false): string {

@@ -6,8 +6,8 @@ export const STYLES = ['enfantin', 'realiste'];
 const base = (style) => `/kids/jardin/${STYLES.includes(style) ? style : 'enfantin'}`;
 
 // Images d'une plante « assoiffée » : pas encore livrées (demandées à ChatGPT). Tant qu'elles manquent, la plante du stade atteint
-// est affichée un peu ternie (filtre CSS). Mettre à true quand les fichiers plante-assoiffee-stade-N.webp sont dans le dossier.
-export const THIRSTY_IMAGES = false;
+// est affichée un peu ternie (filtre CSS). Passé à true le 01/12 : les 12 images sont livrées dans le dossier.
+export const THIRSTY_IMAGES = true;
 
 export function plantSrc(style, stage, thirsty = false) {
   const s = Math.min(STAGES, Math.max(1, Number(stage) || 1));
