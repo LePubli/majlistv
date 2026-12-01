@@ -867,5 +867,4 @@ bash /root/verify-deploy.sh
 
 **Debug.** Barre absente : l'écran doit utiliser `<KScreen bar="…">`. Menu sans « Histoires du soir » : fonction `audyn` coupée dans Admin → Fonctions.
 
-**Honnêteté.** Typage et tests passent ; rien n'a été essayé sur un vrai téléphone ni une vraie télé (pas d'appareil ici). Lint non lancé (pas de configuration ESLint dans le dossier, il veut en installer une). Les autres écrans télé (quiz, défis, jeux, voyage, aventure, histoires) n'ont pas encore le menu de gauche ; « Apprendre » reste visible même pour une formule sans apprentissage ; pas de style 3–5/9–15 propre à la télé.
-
+**Honnêteté.** Typage et tests passent ; rien n'a été essayé sur un vrai téléphone ni une vraie télé (pas d'appareil ici). Lint non lancé (pas de configuration ESLint dans le dossier). Le menu de gauche est maintenant sur tous les écrans télé (cadre `TvKidFrame`), et « Apprendre » disparaît (barre, menu, télé) si la formule n'inclut pas l'apprentissage. Le focus à la télécommande dans la fenêtre « Pause prière » n'est pas vérifié. Site en arabe vérifié par captures (3–5, 9–12, « Qui joue ? », espace parents). Pas de style 3–5/9–15 propre à la télé ; lecteurs sans maquette dédiée.

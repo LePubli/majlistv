@@ -10,6 +10,7 @@ import { useTv } from '@/lib/tvTheme';
 import { AdventureHost } from '@/components/kids/AdventureHost';
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 /** Apple TV (tvOS) : react-native-webview n'y existe pas. */
@@ -36,6 +37,7 @@ export default function TvKidsAdventure() {
       </View>);
   }
   return (
+    <TvKidFrame active="aventure">
     <View style={[{ flex: 1, backgroundColor: KC.bg, paddingHorizontal: u(64), paddingVertical: u(36), gap: u(16) }, dirStyle]}>
       <Txt weight="extrabold" size={u(44)} color={KC.text}>🌍 {t('kvaTitle' as never)}</Txt>
       <AdventureHost onLeave={back}>
@@ -59,5 +61,6 @@ export default function TvKidsAdventure() {
         </>)}
       </AdventureHost>
     </View>
+    </TvKidFrame>
   );
 }

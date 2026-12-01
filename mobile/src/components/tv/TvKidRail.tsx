@@ -6,6 +6,8 @@ import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
+import { useAsync } from '@/lib/useAsync';
+import type { KidSummary } from '@/lib/types';
 import { KC, avatarEmoji } from '@/lib/kids';
 import { kidMenuSections } from '@/lib/kidNav';
 import { useTv } from '@/lib/tvTheme';
@@ -24,10 +26,11 @@ export const TV_RAIL_W = 400;
 /** `focusFirst` : la télécommande démarre sur l'entrée active du menu (faux quand l'écran a un bouton principal à atteindre en premier). */
 export function TvKidRail({ active, focusFirst = true }: { active: string; focusFirst?: boolean }) {
   const { t, feat } = useSession();
-  const { kid } = useKid();
+  const { kid, kidApi, epoch } = useKid();
+  const sum = useAsync(() => kidApi.get<KidSummary>('/kids/summary').catch(() => null), [kid?.profile.id, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   const { u } = useTv();
   const [pause, setPause] = useState(false);
-  const sections = kidMenuSections(feat);
+  const sections = kidMenuSections(feat).filter((s) => s.key !== 'learn' || sum.data?.learning !== false);
   const row = (key: string, label: string, onPress: () => void, opts: { first?: boolean; icon?: string; gold?: boolean } = {}) => (
     <Focusable key={key} first={opts.first} ring={false} scale={1.04} radius={u(22)} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
       {(on) => (

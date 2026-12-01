@@ -11,6 +11,7 @@ import { pagesOf, splitTag, type VoyageStep, type VoyageStory } from '@/lib/voya
 import { themeLangQuery } from '@/lib/themeQuiz';
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 type Fb = { correct: boolean; correctIndex: number; explanation: string };
@@ -66,6 +67,7 @@ export default function TvKidsVoyage() {
     {kind ? <Txt weight="bold" size={u(24)} color={KC.text2}>{t(kind === 'fiction' ? 'kvyFiction' as never : 'kvyParaphrase' as never)}</Txt> : null}
     <Txt size={u(32)} color={KC.text} style={{ lineHeight: u(46) }}>{b}</Txt></View>); };
   return (
+    <TvKidFrame active="voyage">
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(22), flexGrow: 1 }}>
       {!s ? (<>
         <Txt weight="extrabold" size={u(56)} color={KC.text}>🧭 {t('kvyTitle' as never)}</Txt>
@@ -113,5 +115,6 @@ export default function TvKidsVoyage() {
         </View>
       </>)}
     </ScrollView>
+    </TvKidFrame>
   );
 }

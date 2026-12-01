@@ -12,6 +12,7 @@ import { themeLangQuery, themeStars, type ThemeAnswer, type ThemeFinish, type Th
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
 import { starsText } from '@/components/kids/KidUi';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 
@@ -51,7 +52,9 @@ export default function TvKidsQuiz() {
 
   const pad = u(96);
   const frame = (body: React.ReactNode) => (
+    <TvKidFrame active="quiz">
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: pad, gap: u(26), flexGrow: 1 }}>{body}</ScrollView>
+    </TvKidFrame>
   );
 
   if (!playing) {

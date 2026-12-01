@@ -11,6 +11,7 @@ import { buildDeck, type GameFull, type GameHead } from '@/lib/games';
 import { themeLangQuery } from '@/lib/themeQuiz';
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 
@@ -51,6 +52,7 @@ export default function TvKidsGames() {
   const lab = (k: string) => { const key = `kgmF_${k}`; const v = t(key as never); return v === key ? '' : v; };
   const c = i >= 0 ? deck[i] : null;
   return (
+    <TvKidFrame active="jeux">
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(22), flexGrow: 1 }}>
       {!g ? (<>
         <Txt weight="extrabold" size={u(56)} color={KC.text}>🎲 {t('kgmTitle' as never)}</Txt>
@@ -85,5 +87,6 @@ export default function TvKidsGames() {
         </View>
       </>)}
     </ScrollView>
+    </TvKidFrame>
   );
 }

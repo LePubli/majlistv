@@ -11,6 +11,7 @@ import { challengeStateKey, type Challenge } from '@/lib/challenges';
 import { themeLangQuery } from '@/lib/themeQuiz';
 import { Txt } from '@/components/ui';
 import { TvButton } from '@/components/tv/TvButton';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 type T = (k: never, v?: Record<string, string | number>) => string;
 
@@ -41,6 +42,7 @@ export default function TvKidsChallenges() {
   };
   const sk = x ? challengeStateKey(x.state) : '';
   return (
+    <TvKidFrame active="defis">
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(24), flexGrow: 1 }}>
       <Txt weight="extrabold" size={u(56)} color={KC.text}>{t('kchTitle' as never)}</Txt>
       <KidEntryArt art={art} name="defis_du_mois" height={u(220)} />
@@ -60,5 +62,6 @@ export default function TvKidsChallenges() {
         <TvButton first={!x || (!!sk && !(items && items.length > 1))} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/garden')} {...acc} />
       </View>
     </ScrollView>
+    </TvKidFrame>
   );
 }

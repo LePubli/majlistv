@@ -11,6 +11,7 @@ import { KC } from '@/lib/kids';
 import { useTv } from '@/lib/tvTheme';
 import { Txt } from '@/components/ui';
 import { TvSquare } from '@/components/tv/TvSquare';
+import { TvKidFrame } from '@/components/tv/TvKidFrame';
 
 export default function TvKidsStories() {
   const { t, dirStyle } = useSession();
@@ -20,6 +21,7 @@ export default function TvKidsStories() {
   if (!kid) return <Redirect href="/tv/kids" />;
   const items = d.data?.items ?? [];
   return (
+    <TvKidFrame active="stories">
     <ScrollView style={[{ backgroundColor: KC.bg }, dirStyle]} contentContainerStyle={{ paddingTop: u(54), paddingBottom: u(80), paddingHorizontal: u(96), gap: u(30) }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: u(18) }}>
         <Feather name="moon" size={u(44)} color={KC.accent} />
@@ -35,5 +37,6 @@ export default function TvKidsStories() {
         ))}
       </View>
     </ScrollView>
+    </TvKidFrame>
   );
 }
