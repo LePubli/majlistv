@@ -197,3 +197,4 @@ body.kd-theme:has(.k2-page) .kd-modal-box .btn.ghost { color: #14264A; border-co
 .k2-b915 .kh-today ul, .k2-b915 .kh-today h2 { margin-inline: 0; max-width: none; width: 100%; box-sizing: border-box; }
 .k2-b915 .kh-today li { max-width: none; width: 100%; }
 .k2-b915 .kh-today { padding-inline: 0; }
+.k2-page .kd-home #kd-due, .k2-page .kd-home #kd-cont, .k2-page .kd-home #kd-bd, .k2-page .kd-home #kd-st, .k2-page .kd-home #kd-all, .k2-page .kd-home #kd-act { background: none; color: #14264A; padding: 0; }
