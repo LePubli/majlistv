@@ -179,6 +179,13 @@
   "name": "Chaque événement"
  },
  {
+  "path": "/explorer",
+  "dynamic": [],
+  "area": "public",
+  "slot": null,
+  "name": ""
+ },
+ {
   "path": "/fiche/[id]",
   "dynamic": [
    "id"
@@ -225,6 +232,20 @@
   "name": "Accueil Kids"
  },
  {
+  "path": "/kids/aventure",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
+ },
+ {
+  "path": "/kids/defis",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
+ },
+ {
   "path": "/kids/histoires",
   "dynamic": [],
   "area": "kids",
@@ -239,6 +260,20 @@
   "area": "kids",
   "slot": "/kids/histoires/*",
   "name": "Chaque histoire"
+ },
+ {
+  "path": "/kids/jeux",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
+ },
+ {
+  "path": "/kids/quiz",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
  },
  {
   "path": "/kids/serie/[id]",
@@ -273,6 +308,13 @@
   "area": "kids",
   "slot": "/kids/univers/*",
   "name": "Chaque univers Kids"
+ },
+ {
+  "path": "/kids/voyage",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
  },
  {
   "path": "/kids/watch/[id]",
@@ -386,6 +428,13 @@
   "area": "public",
   "slot": "/priere",
   "name": "Prière"
+ },
+ {
+  "path": "/profils",
+  "dynamic": [],
+  "area": "public",
+  "slot": null,
+  "name": ""
  },
  {
   "path": "/ramadan",
@@ -678,6 +727,13 @@
   "name": ""
  },
  {
+  "path": "/studio/series/import",
+  "dynamic": [],
+  "area": "studio",
+  "slot": null,
+  "name": ""
+ },
+ {
   "path": "/studio/settings",
   "dynamic": [],
   "area": "studio",
@@ -699,6 +755,13 @@
   "name": ""
  },
  {
+  "path": "/studio/shorts/import",
+  "dynamic": [],
+  "area": "studio",
+  "slot": null,
+  "name": ""
+ },
+ {
   "path": "/studio/stats",
   "dynamic": [],
   "area": "studio",
@@ -714,6 +777,13 @@
  },
  {
   "path": "/studio/subtitles/quality",
+  "dynamic": [],
+  "area": "studio",
+  "slot": null,
+  "name": ""
+ },
+ {
+  "path": "/studio/suggestions-categories",
   "dynamic": [],
   "area": "studio",
   "slot": null,

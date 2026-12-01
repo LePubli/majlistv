@@ -42,4 +42,4 @@ CREATE TABLE IF NOT EXISTS public_short_categories (
 );
 -- Les listes lues par le transcripteur peuvent servir aux shorts.
 ALTER TABLE import_jobs DROP CONSTRAINT IF EXISTS import_jobs_purpose_check;
-ALTER TABLE import_jobs ADD CONSTRAINT import_jobs_purpose_check CHECK (purpose IN ('videos', 'audyn', 'shorts'));
+ALTER TABLE import_jobs ADD CONSTRAINT import_jobs_purpose_check CHECK (purpose IN ('videos', 'audyn', 'shorts', 'series'));

@@ -8,6 +8,7 @@
 // facturation et profils enfants restent ceux du compte principal ; historique, favoris, quiz, révision et bilan sont propres au profil.
 import { z } from 'zod';
 import { pool } from '../db.js';
+import { patchOf } from '../zpatch.js';
 import { forgetUser } from '../userstate.js';
 
 export const PROFILE_AVATARS = ['lion', 'owl', 'fox', 'turtle', 'rabbit', 'bear', 'camel', 'star', 'moon', 'book', 'tree', 'sun'];
@@ -56,7 +57,7 @@ export default async function profilesRoutes(app) {
 
   app.patch('/me/profiles/:id', auth, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
-    const b = bodySchema.partial().parse(req.body ?? {});
+    const b = patchOf(bodySchema).parse(req.body ?? {});
     const account = req.user.account;
     const cur = (await pool.query('SELECT id FROM users WHERE id = $1 AND (id = $2 OR owner_id = $2)', [id, account])).rows[0];
     if (!cur) return reply.code(404).send({ error: 'Profil introuvable' });

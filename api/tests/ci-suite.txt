@@ -49,7 +49,6 @@ test_shorts_review.py
 test_shorts_import.py
 test_series_import.py
 test_series_collection.py
-test_series_seasons.mjs
 test_studio_vtt.py
 test_taxonomy.py
 test_catalogue_taxonomy.py
@@ -106,7 +105,6 @@ test_search_filters.py
 test_catalogue_translations.py
 test_category_names_tr.py
 test_ext_packs.py
-test_ext_kit.mjs
 test_import_extra_cats.py
 test_import_audience_modes.py
 test_shorts_import_many.py

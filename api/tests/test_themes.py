@@ -104,6 +104,8 @@ cur.execute("insert into quiz_attempts(user_id,talk_id,score,total,percent,passe
 cur.execute("insert into practice_commitments(user_id,talk_id,size,text_enc,niyya_enc,status,done_at) values (%s,%s,1,'x','','done',now())", (lid, t1))
 g = requests.post(B + "/me/selfcheck/goals", headers=L, json={"nature": "quality", "themeId": "Q2"}).json()
 requests.put(f"{B}/me/selfcheck/goals/{g['id']}/checkin", headers=L, json={"status": "progress"})
+# Le bilan est rangé dans le mois de son lundi : les 1er-6 du mois (avant le premier lundi) il tomberait dans le mois précédent. On le date du 1er du mois pour que le test ne dépende pas du jour.
+cur.execute("update self_checkins set week = date_trunc('month', now())::date where goal_id = %s", (g['id'],))
 d = requests.get(EV, headers=L).json()
 q = next(t for t in d["themes"] if t["id"] == "Q2"); d4 = next(t for t in d["themes"] if t["id"] == "D4")
 ok(q["watched"] == 1 and q["quizzes"] == 1, "appris : 1 conférence vue, 1 quiz réussi (deux tentatives = 1 conférence)")

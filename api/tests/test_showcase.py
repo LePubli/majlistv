@@ -88,11 +88,12 @@ for _ in range(14):
 
 # Le quiz est jouable sans compte et corrige la question affichée.
 d = requests.get(B + "/showcase").json(); tid = d["talk"]["id"]; q = d["question"]
-res = requests.post(f"{B}/talks/{tid}/quiz/submit", json={"answers": [{"questionId": q["id"], "index": 1}]}).json()
-mine = [x for x in res["results"] if x["questionId"] == q["id"]][0]
+# La vitrine corrige UNE question (POST /showcase/answer) ; le quiz complet exige toutes les réponses (pas de fuite par envoi partiel).
+res = requests.post(f"{B}/showcase/answer", json={"questionId": q["id"], "index": 1}).json(); mine = res["result"]
 ok(res["saved"] is False and mine["correct"] is True and mine["explanation"].startswith("Explication"), "visiteur : bonne réponse reconnue, explication fournie, rien d'enregistré")
-res = requests.post(f"{B}/talks/{tid}/quiz/submit", json={"answers": [{"questionId": q["id"], "index": 0}]}).json()
-mine = [x for x in res["results"] if x["questionId"] == q["id"]][0]
+ok(requests.post(f"{B}/talks/{tid}/quiz/submit", json={"answers": [{"questionId": q["id"], "index": 1}]}).status_code in (400, 403), "quiz complet : un envoi partiel est refusé (400, ou 403 si la vidéo est réservée)")
+ok(requests.post(f"{B}/showcase/answer", json={"questionId": str(uuid.uuid4()), "index": 1}).status_code == 404, "vitrine : question inconnue refusée")
+res = requests.post(f"{B}/showcase/answer", json={"questionId": q["id"], "index": 0}).json(); mine = res["result"]
 ok(mine["correct"] is False and mine["correctIndex"] == 1, "mauvaise réponse : la bonne est révélée après coup")
 
 # Une conférence non publiée n'est jamais proposée.

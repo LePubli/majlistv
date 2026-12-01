@@ -21,7 +21,7 @@ export const EXCLUDED_TABLES = {
 };
 // Colonnes qui désignent un membre de l'équipe auteur d'une action sur un contenu (créé par, relu par…) : pas des données de la personne.
 // Toute autre colonne qui pointe vers users est exportée d'office (le RGPD pardonne mal un oubli).
-export const STAFF_COLUMNS = ['created_by', 'updated_by', 'reviewed_by', 'handled_by', 'actor_id', 'requested_by', 'lock_user', 'rights_by', 'consent_recorded_by', 'closed_by', 'added_by'];
+export const STAFF_COLUMNS = ['created_by', 'updated_by', 'reviewed_by', 'handled_by', 'actor_id', 'requested_by', 'lock_user', 'rights_by', 'consent_recorded_by', 'closed_by', 'added_by', 'installed_by', 'saved_by'];
 // Données rattachées indirectement (par la ligne d'un tableau déjà exporté) : { tableEnfant: [colonne, tableParent] }.
 // Profils enfants (avancement, étoiles, quiz, révision, temps d'écran), éléments des listes, bilans de l'objectif.
 export const CHILD_TABLES = {

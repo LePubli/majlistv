@@ -1,7 +1,9 @@
 // Vitrine visiteur (étape E1) : une vraie vidéo, tirée au hasard parmi les plus vues, avec une vraie question de son quiz.
-// GET /showcase est public. Il ne renvoie jamais la bonne réponse : le visiteur répond via POST /talks/:id/quiz/submit
-// (ouvert aux visiteurs, rien n'est enregistré sans compte).
+// GET /showcase est public. Il ne renvoie jamais la bonne réponse : le visiteur répond via POST /showcase/answer
+// (une seule question, celle qui lui a été proposée ; rien n'est enregistré). Le quiz complet (POST /talks/:id/quiz/submit)
+// exige une réponse à TOUTES les questions pour ne pas livrer les bonnes réponses par un envoi partiel.
 import { SERIES_POSTER, posterOfRow } from '../../talkCards.js';
+import { z } from 'zod';
 import { pool } from '../../db.js';
 import { presignGet } from '../../storage.js';
 import { visibleSql } from '../../visibility.js';
@@ -55,5 +57,18 @@ export default async function showcaseRoutes(app) {
       question: { id: q.id, question: q.question, options: q.options },
     };
     return out;
+  });
+
+  // Correction d'UNE question proposée par la vitrine. Seules les questions validées d'une vidéo que la vitrine pourrait afficher
+  // (prête, visible, adulte, quiz proposé au public) sont corrigées : ce n'est pas une porte d'entrée vers le quiz des autres vidéos.
+  const answerBody = z.object({ questionId: z.guid(), index: z.number().int().min(0).max(3) });
+  app.post('/showcase/answer', async (req, reply) => {
+    const b = answerBody.parse(req.body ?? {});
+    const q = (await pool.query(
+      `SELECT q.id, q.talk_id, q.correct_index, q.explanation, q.evidence_ms, q.chapter_title
+         FROM quiz_questions q JOIN talks t ON t.id = q.talk_id
+        WHERE q.id = $1 AND q.status = 'approved' AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${adultSql('t')}`, [b.questionId])).rows[0];
+    if (!q || !(await ext.call('talk.quiz', { available: false, count: 0 }, q.talk_id)).available) return reply.code(404).send({ error: 'Question introuvable' });
+    return { saved: false, result: { questionId: q.id, chosen: b.index, correct: b.index === q.correct_index, correctIndex: q.correct_index, explanation: q.explanation, evidenceMs: q.evidence_ms, chapterTitle: q.chapter_title } };
   });
 }

@@ -101,7 +101,7 @@ ok(rq("POST", f"/kids/talks/{TQ}/quiz/submit", headers=KS, json={"answers": [{"q
 cur.execute("select id from quiz_questions where talk_id=%s limit 1", (TQ2,)); other = str(cur.fetchone()[0])
 ok(rq("POST", f"/kids/talks/{TQ}/quiz/submit", headers=KS, json={"answers": [{"questionId": other, "index": 1}]}).status_code == 400, "question d'une autre vidéo refusée")
 ok(rq("POST", f"/kids/talks/{TADULT}/quiz/submit", headers=KS, json={"answers": [{"questionId": other, "index": 1}]}).status_code == 404, "soumission sur une vidéo non Kids refusée")
-r = rq("POST", f"/talks/{TQ}/quiz/submit", headers=KS, json={"answers": [{"questionId": q0, "index": 1}]}); ok(r.json().get("saved") is False, "le quiz adulte traite le jeton enfant comme un visiteur : rien n'est enregistré au nom du parent")
+r = rq("POST", f"/talks/{TQ}/quiz/submit", headers=KS, json={"answers": [{"questionId": x["id"], "index": 1} for x in requests.get(B + f"/talks/{TQ}/quiz").json()["questions"]]}); ok(r.json().get("saved") is False, "le quiz adulte traite le jeton enfant comme un visiteur : rien n'est enregistré au nom du parent")
 cur.execute("select count(*) from quiz_attempts where user_id=%s", (uS,)); ok(cur.fetchone()[0] == 0, "aucune tentative écrite dans le compte du parent")
 
 # ================== palier Apprentissage : badges et révision ==================

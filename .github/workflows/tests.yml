@@ -64,11 +64,20 @@ jobs:
           npm ci --prefix api
           npm ci --prefix worker
           mkdir -p /tmp/claude-0   # dossier de travail attendu par quelques tests (ex. test_notes.py)
-          pip install requests psycopg2-binary
+          pip install requests psycopg2-binary boto3 pillow "moto[server]"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Vérifier la syntaxe de tout le code de l'API
         run: find api/src -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Démarrer le stockage S3 de test (moto)
+        run: |
+          nohup moto_server -p 5599 > "$RUNNER_TEMP/moto.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:5599/ >/dev/null && break; sleep 1; done
+          python3 - <<'PY'
+          import boto3
+          boto3.client('s3', endpoint_url='http://127.0.0.1:5599', aws_access_key_id='test', aws_secret_access_key='test', region_name='us-east-1').create_bucket(Bucket='majlis-videos')
+          PY
 
       - name: Démarrer l'API de test
         working-directory: api
@@ -79,6 +88,9 @@ jobs:
           SETTINGS_KEY: test-settings-key-0123456789
           ADMIN_EMAIL: admin@test.local
           ADMIN_PASSWORD: AdminPassw0rd-test
+          S3_ENDPOINT: http://127.0.0.1:5599
+          S3_ACCESS_KEY: test
+          S3_SECRET_KEY: test
           PORT: '3055'
           RATE_LIMIT_MAX: '100000'
           AUTH_RATE_MAX: '100000'

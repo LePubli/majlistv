@@ -21,9 +21,9 @@ function QuizStep({ talkId, question, t, call }) {
   const answer = async (i) => {
     if (res || busy) return;
     setPick(i); setBusy(true);
-    const r = await call(`/talks/${talkId}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: [{ questionId: question.id, index: i }] }) }, null);
+    const r = await call('/showcase/answer', { method: 'POST', body: JSON.stringify({ questionId: question.id, index: i }) }, null);
     setBusy(false);
-    const mine = r.ok ? r.data.results.find((x) => x.questionId === question.id) : null;
+    const mine = r.ok ? r.data.result : null;
     setRes(mine || { error: true });
   };
   return (

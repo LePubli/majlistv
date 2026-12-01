@@ -20,6 +20,7 @@ def cleanup():
         if k not in smtp_was: cur.execute("delete from app_settings where key=%s", (k,))
     if was: cur.execute("update app_settings set value=%s where key='shorts_review'", (was[0],))
     else: cur.execute("delete from app_settings where key='shorts_review'")
+    time.sleep(5.5)  # le réglage est mis en cache ~5 s par l'API : sans cette attente, le test suivant verrait encore la relecture activée
 
 
 def ok(c, m):
