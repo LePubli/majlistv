@@ -4526,3 +4526,9 @@ body.cinema-on .wb-backdrop { opacity: .35; }
 .kvy-quran { border-color: var(--gold, #e4b34a); border-width: 3px; }
 .kvy-badge { display: inline-block; margin: 0 0 6px; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .85rem; font-weight: 800; }
 .kvy-ar { font-size: 1.7rem; line-height: 2; }
+
+/* La grande aventure de l'espace enfant (étape 11) */
+.kva-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 78vh; border-radius: 22px; overflow: hidden; border: 2px solid var(--gold, #e4b34a); background: #000; }
+@media (max-width: 640px) { .kva-stage { aspect-ratio: 3 / 4; } }
+.kva-frame { width: 100%; height: 100%; border: 0; display: block; }
+.kva-over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 20px; text-align: center; background: rgba(8,12,40,.92); }

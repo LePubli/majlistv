@@ -25,6 +25,7 @@ import { QUIZ_LANGS, kidQuizSql, kidQuizLang } from '../../kidQuizSql.js';
 import { listForKid, playForKid, answerForKid, finishForKid, TQ_LANGS } from '../../kidTQuiz.js';
 import { challengesForKid, claimChallenge } from '../../kidChallenges.js';
 import { gamesForKid, gameForKid, playedGame } from '../../kidGames.js';
+import { adventureForKid, saveAdventure, milestone, restartAdventure, MILESTONE_RE } from '../../kidAdventure.js';
 import { voyageForKid, stepForKid, answerStep, arriveStep } from '../../kidVoyage.js';
 import { starsOf, starTotal, awardBadges, recordKidAttempt, KID_BADGES, KID_QUESTIONS } from '../../kidsLearning.js';
 
@@ -301,6 +302,37 @@ export default async function kidsRoutes(app) {
     if (!r) return reply.code(404).send({ error: 'Étape introuvable', code: 'no_step' });
     if (r.error) return reply.code(400).send({ error: 'Il manque des réponses', code: 'incomplete' });
     return r;
+  });
+
+  // ------------------------------------------------------------------ La grande aventure (étape Kids 11)
+  // Le jeu parle à la page Mejliss (messages), la page parle à ces routes. Démarrer demande du temps restant ; sauvegarder, jamais.
+  app.get('/kids/adventure', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const a = await adventureForKid(c.profile);
+    if (a.available && !(await tqGate(c, reply))) return;
+    return a;
+  });
+  app.put('/kids/adventure/save', { ...kidAuth, bodyLimit: 300 * 1024, config: { kidOk: true, rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const b = z.object({ version: z.number().int().min(1).max(999), data: z.record(z.string(), z.any()) }).safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: 'Sauvegarde refusée', code: 'bad_save' });
+    const r = await saveAdventure(c.profile, b.data.version, b.data.data);
+    if (r.error === 'too_big') return reply.code(413).send({ error: 'Sauvegarde trop grosse (256 Ko maximum)', code: 'save_too_big' });
+    if (r.error) return reply.code(404).send({ error: 'Aventure indisponible', code: 'no_adventure' });
+    return { ok: true };
+  });
+  app.post('/kids/adventure/milestone', { ...kidAuth, config: { kidOk: true, rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    const b = z.object({ id: z.string().regex(MILESTONE_RE) }).safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: 'Étape inconnue', code: 'bad_milestone' });
+    const r = await milestone(c.profile, b.data.id);
+    if (r.error === 'too_many') return reply.code(429).send({ error: 'Trop d’étapes', code: 'too_many' });
+    if (r.error) return reply.code(404).send({ error: 'Aventure indisponible', code: 'no_adventure' });
+    return r;
+  });
+  app.post('/kids/adventure/restart', kidAuth, async (req, reply) => {
+    const c = await ctx(req, reply); if (!c) return;
+    return restartAdventure(c.profile);
   });
 
   app.get('/kids/me', kidAuth, async (req, reply) => {

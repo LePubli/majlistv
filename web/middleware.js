@@ -73,9 +73,38 @@ export function buildCsp(nonce, { https, dev, media = [] }) {
   return parts.join('; ');
 }
 
+// La grande aventure (étape Kids 11) : le jeu est une page statique du site (/aventure/…) dans un cadre. Il n'a pas de nonce (il n'est pas rendu par Next) :
+// sa propre politique est PLUS stricte que celle du site sur le réseau (rien d'externe, aucune connexion hors du site, aucun cadre) et n'autorise que
+// ce qu'un moteur 3D exporté demande : ses scripts du site, le WebAssembly ('wasm-unsafe-eval'), les workers et blobs. Cette ouverture ne vaut QUE pour /aventure/.
+export function buildGameCsp({ https } = {}) {
+  const d = {
+    'default-src': ["'none'"],
+    'script-src': ["'self'", "'wasm-unsafe-eval'"],
+    'style-src': ["'self'", "'unsafe-inline'"],
+    'img-src': ["'self'", 'data:', 'blob:'],
+    'media-src': ["'self'", 'blob:', 'data:'],
+    'font-src': ["'self'", 'data:'],
+    'connect-src': ["'self'", 'data:', 'blob:'],
+    'worker-src': ["'self'", 'blob:'],
+    'child-src': ["'self'", 'blob:'],
+    'object-src': ["'none'"], 'base-uri': ["'none'"], 'form-action': ["'none'"],
+    'frame-ancestors': ["'self'"],
+  };
+  const parts = Object.entries(d).map(([k, v]) => `${k} ${v.join(' ')}`);
+  if (https) parts.push('upgrade-insecure-requests');
+  return parts.join('; ');
+}
+
 export async function middleware(req) {
   const mode = (process.env.CSP_MODE || 'enforce').toLowerCase();
   if (mode === 'off') return NextResponse.next();
+  if (req.nextUrl.pathname.startsWith('/aventure/')) {
+    const gproto = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
+    const g = NextResponse.next();
+    g.headers.set(mode === 'report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy', buildGameCsp({ https: gproto === 'https' }));
+    g.headers.set('Cache-Control', 'no-cache');
+    return g;
+  }
 
   const nonce = btoa(crypto.randomUUID());
   const proto = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');

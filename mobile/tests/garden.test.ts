@@ -152,3 +152,58 @@ test('voyage : écrans branchés (téléphone, télé, jardin)', () => {
   assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/voyage/);
   assert.match(read('src/app/kids/_layout.tsx'), /name="voyage"/);
 });
+
+// La grande aventure (étape 11)
+import { BRIDGE_JS, allowAdventureNavigation, hostMessage, initMessage, parseGameMessage, pauseMessage, toGameScript } from '../src/lib/adventure';
+
+test('aventure : messages du jeu valides et invalides (même cas que le site)', () => {
+  assert.deepEqual(parseGameMessage({ mejliss: 1, type: 'ready' }), { type: 'ready' });
+  assert.deepEqual(parseGameMessage(JSON.stringify({ mejliss: 1, type: 'milestone', id: 'niveau-1-fin' })), { type: 'milestone', id: 'niveau-1-fin' });
+  assert.equal(parseGameMessage({ mejliss: 1, type: 'milestone', id: 'Étape 1' }), null);
+  assert.equal(parseGameMessage({ mejliss: 2, type: 'ready' }), null);
+  assert.equal(parseGameMessage({ type: 'ready' }), null);
+  assert.equal(parseGameMessage('pas du json'), null);
+  assert.equal(parseGameMessage({ mejliss: 1, type: 'inconnu' }), null);
+  assert.deepEqual(parseGameMessage({ mejliss: 1, type: 'save', version: 3, data: { a: 1 } }), { type: 'save', version: 3, data: { a: 1 } });
+  assert.equal(parseGameMessage({ mejliss: 1, type: 'save', version: 0, data: {} }), null);
+  assert.equal(parseGameMessage({ mejliss: 1, type: 'save', version: 1, data: [1] }), null);
+  assert.equal(parseGameMessage({ mejliss: 1, type: 'save', version: 1, data: { x: 'a'.repeat(300 * 1024) } }), null);
+});
+
+test('aventure : messages de l\'application (init, pause) et pont natif', () => {
+  const i = initMessage({ lang: 'ar', save: { version: 1, data: { n: 1 } }, milestones: ['a1'] });
+  assert.equal(i.dir, 'rtl'); assert.equal(i.type, 'init'); assert.deepEqual(i.milestones, ['a1']);
+  assert.equal(initMessage({ lang: 'fr' }).save, null);
+  assert.equal(pauseMessage('prayer').reason, 'prayer'); assert.equal(pauseMessage('n\'importe quoi').reason, 'parent');
+  // Le script envoyé au jeu est exécutable et livre le message sous forme de chaîne JSON.
+  let got: unknown = null;
+  const win = { dispatchEvent: (e: { data: string }) => { got = JSON.parse(e.data); } };
+  class MessageEvent { data: string; constructor(_t: string, o: { data: string }) { this.data = o.data; } }
+  new Function('window', 'MessageEvent', toGameScript(hostMessage('saved')))(win, MessageEvent);
+  assert.deepEqual(got, { mejliss: 1, type: 'saved' });
+  // Le pont poste un objet ou une chaîne vers l'application.
+  const posted: string[] = [];
+  const w2: Record<string, unknown> = { ReactNativeWebView: { postMessage: (s: string) => posted.push(s) } };
+  new Function('window', BRIDGE_JS)(w2);
+  (w2.MejlissHost as { postMessage: (m: unknown) => void }).postMessage({ mejliss: 1, type: 'ready' });
+  assert.deepEqual(JSON.parse(posted[0]), { mejliss: 1, type: 'ready' });
+});
+
+test('aventure : le jeu ne quitte jamais son dossier /aventure/ du site', () => {
+  const site = 'https://majlisstv.le-publicitaire.fr';
+  assert.equal(allowAdventureNavigation(`${site}/aventure/index.html`, site), true);
+  assert.equal(allowAdventureNavigation(`${site}/aventure/Build/jeu.wasm`, site), true);
+  assert.equal(allowAdventureNavigation(`${site}/kids`, site), false);
+  assert.equal(allowAdventureNavigation('https://autre.example/aventure/index.html', site), false);
+  assert.equal(allowAdventureNavigation('javascript:alert(1)', site), false);
+  assert.equal(allowAdventureNavigation('about:blank', site), true);
+});
+
+test('aventure : écrans branchés (téléphone, télé, Apple TV, jardin)', () => {
+  assert.match(read('src/lib/tvRules.ts'), /'adventure'/);
+  assert.match(read('src/app/kids/garden.tsx'), /\/kids\/adventure/);
+  assert.match(read('src/app/tv/kids/garden.tsx'), /\/tv\/kids\/adventure/);
+  assert.match(read('src/app/kids/_layout.tsx'), /name="adventure"/);
+  assert.match(read('src/app/tv/kids/adventure.tsx'), /appleTv/);
+  assert.match(read('src/components/kids/AdventureHost.tsx'), /domStorageEnabled=\{false\}/);
+});

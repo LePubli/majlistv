@@ -6,7 +6,7 @@ import { pool } from './db.js';
 import { visibleSql } from './visibility.js';
 import { kidQuizSql } from './kidQuizSql.js';
 
-export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage'];
+export const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage', 'adventure'];
 
 /** Fiche vidéo d'un enfant : on retire le quiz et les langues de sous-titres qui ne sont pas validés. */
 export async function kidTalkFilter(talk, id, db = pool) {
@@ -70,7 +70,9 @@ const CANDIDATES = `
     FROM kid_games g CROSS JOIN LATERAL unnest(kid_game_langs(g.id)) l(lang)
   UNION ALL
   SELECT 'voyage', v.id, l.lang, COALESCE(NULLIF(v.texts -> 'fr' ->> 'titre', ''), v.key), true
-    FROM kid_voyage_steps v CROSS JOIN LATERAL unnest(kid_voyage_langs(v.id)) l(lang)`;
+    FROM kid_voyage_steps v CROSS JOIN LATERAL unnest(kid_voyage_langs(v.id)) l(lang)
+  UNION ALL
+  SELECT 'adventure', a.id, '', 'La grande aventure ' || a.version, (a.url <> '') FROM kid_adventure_config a WHERE a.url <> ''`;
 
 const JOINED = `SELECT c.kind, c.item_id AS id, c.lang, c.title, c.online,
     COALESCE(r.status, 'pending') AS state, COALESCE(r.reason, 'new') AS reason,
@@ -179,6 +181,8 @@ const LOADERS = {
       questions: t.questions.map((q) => ({ key: q.id, question: q.question, choices: q.choix, correct: q.bonne_reponse_index, explanation: q.explication || '', source: q.source })),
       closing: t.cloture_jeddi, geography: t.contexte_geographique || '', citations: v.citations, nature: v.nature, source: v.source };
   },
+  // La grande aventure : le jeu est un dossier de fichiers (livrés par ChatGPT) ; l'administrateur valide l'adresse et la version après SES essais.
+  adventure: (db, id) => one(db, 'SELECT url, version FROM kid_adventure_config WHERE id = $1 AND url <> \'\'', [id]),
   series: async (db, id) => {
     const s = await one(db, `SELECT title, description, speaker, poster_key, cover_key, audience, ARRAY(SELECT unnest(kids_bands) ORDER BY 1) AS bands FROM series WHERE id = $1`, [id]);
     if (!s) return null;

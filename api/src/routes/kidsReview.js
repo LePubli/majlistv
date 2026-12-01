@@ -11,6 +11,7 @@ import { importBody, importQuizzes } from '../kidTQuiz.js';
 import { challengeImport, importChallenges } from '../kidChallenges.js';
 import { gameImport, importGames } from '../kidGames.js';
 import { voyageImport, importVoyage } from '../kidVoyage.js';
+import { adventureConfig, setAdventure, URL_RE } from '../kidAdventure.js';
 import { pool } from '../db.js';
 import { managedSpeakers } from '../channelAccess.js';
 import { getSetting, isOn } from '../settings.js';
@@ -24,7 +25,7 @@ const listQuery = z.object({
 });
 const LABEL = {
   talk: 'vidéo', quiz: 'quiz', subs: 'sous-titres', story: 'histoire du soir', short: 'short', series: 'série',
-  collection: 'collection', universe: 'univers ou thème', tquiz: 'quiz thématique', challenge: 'défi du mois', game: 'jeu en famille', voyage: 'étape du Grand Voyage',
+  collection: 'collection', universe: 'univers ou thème', tquiz: 'quiz thématique', challenge: 'défi du mois', game: 'jeu en famille', voyage: 'étape du Grand Voyage', adventure: 'La grande aventure (jeu 3D)',
 };
 
 const sign = async (key) => (key ? presignGet(key).catch(() => null) : null);
@@ -82,6 +83,15 @@ export default async function kidsReviewRoutes(app) {
     if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
     const r = await importVoyage(b.data.elements);
     req.auditSummary = `Kids : import du Grand Voyage (${r.created} créées, ${r.updated} modifiées, ${r.unchanged} inchangées)`;
+    return r;
+  });
+  // La grande aventure : adresse du dossier du jeu (/aventure/…html) et version ; un changement remet « à valider ».
+  app.get('/admin/kids/adventure', adminOnly, async () => adventureConfig());
+  app.put('/admin/kids/adventure', adminOnly, async (req, reply) => {
+    const b = z.object({ url: z.string().max(140).refine((u) => u === '' || URL_RE.test(u), 'Adresse attendue : /aventure/…/index.html'), version: z.string().max(30).regex(/^[A-Za-z0-9._-]*$/) }).safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: `Réglage refusé : ${b.error.issues[0].message}`, code: 'bad_adventure' });
+    const r = await setAdventure(b.data);
+    req.auditSummary = `Kids : réglage de la grande aventure (${b.data.url || 'aucune'} ${b.data.version})`;
     return r;
   });
   app.get('/admin/kids/tquizzes', adminOnly, async () => {

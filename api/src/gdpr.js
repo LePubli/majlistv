@@ -29,7 +29,7 @@ export const CHILD_TABLES = {
   kid_progress: ['profile_id', 'kid_profiles'], kid_quiz_attempts: ['profile_id', 'kid_profiles'], kid_revision: ['profile_id', 'kid_profiles'],
   kid_usage: ['profile_id', 'kid_profiles'], user_list_items: ['list_id', 'user_lists'], self_checkins: ['goal_id', 'self_goals'],
   ramadan_kid_marks: ['profile_id', 'kid_profiles'], kid_story_resume: ['profile_id', 'kid_profiles'],
-  kid_garden: ['profile_id', 'kid_profiles'], kid_garden_events: ['profile_id', 'kid_profiles'], kid_tq_attempts: ['profile_id', 'kid_profiles'], kid_game_plays: ['profile_id', 'kid_profiles'], kid_voyage_arrivals: ['profile_id', 'kid_profiles'],
+  kid_garden: ['profile_id', 'kid_profiles'], kid_garden_events: ['profile_id', 'kid_profiles'], kid_tq_attempts: ['profile_id', 'kid_profiles'], kid_game_plays: ['profile_id', 'kid_profiles'], kid_voyage_arrivals: ['profile_id', 'kid_profiles'], kid_adventure_saves: ['profile_id', 'kid_profiles'], kid_adventure_milestones: ['profile_id', 'kid_profiles'],
 };
 // Valeurs jamais exportées, quel que soit le tableau.
 export const SENSITIVE_KEY = /(password|hash|secret|token|totp|recovery|(^|_)pin($|_))/i;

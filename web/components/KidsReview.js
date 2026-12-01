@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useApp } from './Providers';
 import { langName } from './Transcript';
 
-const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage'];
+const KINDS = ['talk', 'quiz', 'subs', 'story', 'short', 'series', 'collection', 'universe', 'tquiz', 'challenge', 'game', 'voyage', 'adventure'];
 const STATES = [['pending', 'kvrStPending'], ['legacy', 'kvrStLegacy'], ['approved', 'kvrStApproved']];
 const when = (d, locale) => (d ? new Date(d).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' }) : '');
 const reasonKey = (r) => `kvrR_${r || 'new'}`;
@@ -77,6 +77,12 @@ function Content({ kind, id, c, t, locale }) {
       <Text label={t('kvrTqAdult')} value={c.adultHelp} /><Text label={t('kvrChCalendar')} value={c.calendar} />
       <Text label={t('kvrTqNature')} value={c.nature} /><Text label={t('kvrTqSource')} value={src(c.source)} />
       <p className="meta">{t('kvrChHelp')}</p>
+    </>);
+  }
+  if (kind === 'adventure') {
+    return (<>
+      <Text label={t('kvrAdvUrl')} value={c.url} /><Text label={t('kvrAdvVersion')} value={c.version} />
+      <p className="meta">{t('kvrAdvHelp')}</p>
     </>);
   }
   if (kind === 'voyage') {
@@ -214,6 +220,29 @@ function Detail({ target, onBack, onDone }) {
   );
 }
 
+// Réglage de la grande aventure : adresse du dossier du jeu et version. Tout changement la remet « à valider ».
+function AdventureConfig({ onDone }) {
+  const { call, t } = useApp();
+  const [f, setF] = useState({ url: '', version: '' });
+  const [msg, setMsg] = useState(null);
+  useEffect(() => { call('/admin/kids/adventure').then((r) => { if (r.ok) setF({ url: r.data.url, version: r.data.version }); }); }, [call]);
+  const save = async (e) => {
+    e.preventDefault(); setMsg(null);
+    const r = await call('/admin/kids/adventure', { method: 'PUT', body: JSON.stringify(f) });
+    setMsg(r.ok ? { ok: t('kvrAdvSaved') } : { err: r.data?.error || t('kvrTqErr') });
+    if (r.ok) onDone?.();
+  };
+  return (
+    <form className="kr-import" onSubmit={save}>
+      <h3>{t('kvrAdvTitle')}</h3>
+      <label>{t('kvrAdvUrl')} <input value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="/aventure/index.html" maxLength={140} dir="ltr" /></label>
+      <label>{t('kvrAdvVersion')} <input value={f.version} onChange={(e) => setF({ ...f, version: e.target.value })} placeholder="0.1.0" maxLength={30} dir="ltr" /></label>
+      <button type="submit" className="btn ghost">{t('kvrAdvSave')}</button>
+      {msg?.ok && <p className="meta" role="status">{msg.ok}</p>}{msg?.err && <p className="error" role="alert">{msg.err}</p>}
+    </form>
+  );
+}
+
 // Import des fichiers JSON de ChatGPT (un quiz, ou un lot « elements »). Les quiz importés restent cachés des enfants jusqu'à validation.
 function TQuizImport({ onDone }) {
   const { call, t } = useApp();
@@ -273,6 +302,7 @@ export default function KidsReview({ onCounts }) {
     <div>
       <p className="meta">{t('kvrIntro')}</p>
       <TQuizImport onDone={() => { setPage(1); setState('pending'); load(); }} />
+      <AdventureConfig onDone={() => { setPage(1); setState('pending'); load(); }} />
       <div className="kr-bar" role="group" aria-label={t('kvrStates')}>
         {STATES.map(([id, key]) => (
           <button key={id} type="button" className={`btn ${state === id ? '' : 'ghost'}`} aria-pressed={state === id} onClick={() => pick(setState)(id)}>

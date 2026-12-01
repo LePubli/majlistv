@@ -80,7 +80,7 @@ export default function KidsGarden() {
     const items: [string, (() => void) | null][] = [
       ['video', () => router.push('/kids/home')], ['quiz', () => router.push('/kids/home')], ['tquiz', () => router.push('/kids/quiz')],
       ...(feat('audyn') ? [['story', () => router.push('/kids/stories')] as [string, () => void]] : []), ['action', () => router.push('/kids/home')],
-      ['voyage', () => router.push('/kids/voyage')], ['defi', () => router.push('/kids/challenges')], ['jeu', () => router.push('/kids/games')], ['aventure', null],
+      ['voyage', () => router.push('/kids/voyage')], ['defi', () => router.push('/kids/challenges')], ['jeu', () => router.push('/kids/games')], ['aventure', () => router.push('/kids/adventure')],
     ];
     return (
       <View style={{ paddingHorizontal: 12, gap: 10 }}>

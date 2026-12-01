@@ -648,3 +648,59 @@ docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER"
 - Import refusé (`bad_file`) : le message nomme le champ (bonne réponse hors des choix, identifiant, tranche d'âge inconnue…).
 
 **Tests.** `python3 api/tests/test_kids_voyage.py` ; `cd mobile && npm run check`.
+
+## Mejliss Kids, étape 11 : la grande aventure — intégration (site, téléphone, télé) (01/12)
+
+**Ce qui est livré, et ce qui ne l'est pas.** Le **jeu 3D n'existe pas encore dans le dépôt** : ChatGPT le développe (le projet Unity « Canaan V1 » a été analysé, aucun build Web n'a été livré ni vérifié). Cette étape livre **tout le côté Mejliss** : entrée par le profil enfant, sauvegarde par enfant sur le serveur, étapes accomplies qui font pousser la plante, protocole de messages v1, limite de temps, pause prière, validation par Epok, politique de sécurité du jeu. Elle est **testée avec un jeu d'essai** (`web/public/aventure/test/`) et non avec le vrai jeu.
+
+**Description.**
+- **Où** : Jardin → Activités → « La grande aventure » (site `/kids/aventure`, téléphone `/kids/adventure`, télé `/tv/kids/adventure`). Tant qu'Epok n'a pas réglé et validé un jeu : « L'aventure arrive bientôt ! ».
+- **Le jeu** est un dossier de fichiers statiques copié dans `web/public/aventure/<nom>/` et affiché dans un cadre du site (site, PWA) ou une WebView (application, Android TV). Il **ne connaît ni compte, ni jeton, ni API** : il échange des messages avec la page Mejliss (contrat complet : `docs/KIDS-AVENTURE-PROTOCOLE.md`).
+- **Chaque enfant a SA sauvegarde, sur le serveur** (une par profil, 256 Ko max). Au démarrage : reprise automatique ; bouton « Recommencer » (confirmation à l'enfant) qui efface la sauvegarde **sans jamais faire reculer la plante**.
+- **Étape accomplie = 2 points au Jardin, une seule fois par étape** (rejouer ou recommencer ne rapporte rien). L'enfant ne voit aucun chiffre.
+- **Code parental et temps** : l'aventure compte dans le temps du jour ; temps écoulé → démarrer est refusé par le serveur, et en cours de partie le jeu est mis en pause puis ne reprend plus ce jour-là (la sauvegarde de fin de partie est toujours acceptée). « Quitter » ne se fait pas sans passer par la page Mejliss (le code parental de l'espace enfant reste celui de l'étape 3). Bouton « Pause prière ».
+- **Validation par Epok** : Administration → Kids & familles → Validation → « La grande aventure : réglage » (adresse `/aventure/…html` + version). Le jeu reste invisible tant qu'il n'est pas validé dans la liste (type « La grande aventure (jeu 3D) ») ; changer l'adresse ou la version le remet « à valider ».
+- **Sécurité** : le site garde sa politique stricte (pas de WebAssembly). **Seul `/aventure/`** reçoit une politique dédiée : scripts du site + `'wasm-unsafe-eval'`, **aucune adresse externe**, aucun formulaire, cadre du site seulement. Le cadre est `sandbox="allow-scripts allow-same-origin"` : le jeu est donc **du code de confiance** (relu et validé par Epok avant d'être copié dans `web/public/aventure/`).
+- **Serveur** : migration `149_kid_adventure.sql` (tables `kid_adventure_config`, `kid_adventure_saves`, `kid_adventure_milestones`, verrou kind `adventure`, déclencheur du Jardin). Routes : `GET/PUT /admin/kids/adventure`, `GET /kids/adventure`, `PUT /kids/adventure/save`, `POST /kids/adventure/milestone`, `POST /kids/adventure/restart`.
+
+**Faisabilité (questions de l'étape).**
+- **CSP / WebAssembly** : possible, limité au dossier `/aventure/` (ci-dessus). Un export Unity WebGL compressé exige des en-têtes `Content-Encoding` corrects : **à vérifier au premier build réel** (non essayé).
+- **Application smartphone** : WebView, navigation limitée à `/aventure/`, pas de stockage local, pont natif `window.MejlissHost`.
+- **Android TV / Google TV** : même WebView avec la télécommande ; **non essayée sur un appareil réel**, performances inconnues.
+- **Apple TV** : **impossible** (pas de WebView) → message « pas encore disponible sur Apple TV ».
+
+**Limites.**
+- **Aucun vrai jeu essayé** : le protocole est vérifié avec le jeu d'essai (site : sauvegarde, étape, recommencer, pause, sortie, FR / AR, 390 et 1440 px). Les 5 défauts relevés dans le projet Unity (pause parentale, profils PlayerPrefs, shaders du build Web, langues / arabe, entrées) sont à faire corriger par ChatGPT avant tout essai.
+- **Téléphone et télé : tests de code seulement** (analyse des messages, pont natif, navigation limitée, écrans branchés) ; la WebView n'a pas été lancée sur un appareil.
+- Choix à confirmer (pris par moi) : 2 points par étape accomplie, une seule fois ; l'aventure ne peut pas reprendre après « temps écoulé » ; pas de lien direct depuis l'accueil Kids (seulement par le Jardin).
+- Le jeu d'essai est livré dans le site (`/aventure/test/`) mais reste invisible des enfants tant que son adresse n'est pas réglée et validée.
+- Contenus et fond religieux de l'aventure : à valider par Epok (rien n'est jugé par Claude).
+
+**Prérequis.** Aucune variable. Migration au démarrage de l'API : `149_kid_adventure.sql`.
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy dans cet ordre : `majlistv-api` (migration), puis `majlistv-web` (nouvelle politique `/aventure/` et dossier public). Application : le workflow GitHub « Application Android (APK) » se lance seul au push (`mobile/`).
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+Résultat attendu : 0 échec.
+
+**Utilisation (essai avec le jeu d'essai, administrateur).**
+1. Administration → Kids & familles → Validation → « La grande aventure : réglage » : adresse `/aventure/test/index.html`, version `test-1` → Enregistrer.
+2. Liste de validation → type « La grande aventure (jeu 3D) » → Valider.
+3. Profil enfant → Jardin → « La grande aventure » : faire quelques pas, « Terminer le niveau », « Recommencer », « Pause prière », « Quitter ». Vérifier que la plante gagne 2 points une seule fois.
+4. Avec le vrai jeu : copier son dossier dans `web/public/aventure/<nom>/`, régler `/aventure/<nom>/index.html` et sa version, essayer, puis valider.
+
+**Debug.**
+```
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select url, version, kid_ok('"'"'adventure'"'"', id, '"'"''"'"') as validee from kid_adventure_config"'
+docker exec -it dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select profile_id, version, pg_column_size(data) as octets, updated_at from kid_adventure_saves"'
+curl -sI https://majlisstv.le-publicitaire.fr/aventure/test/index.html | grep -i content-security-policy
+```
+- « L'aventure arrive bientôt ! » : adresse vide, ou non validée (voir la première commande).
+- Le jeu reste vide dans le cadre : console du navigateur → politique de sécurité (script dans la page au lieu d'un fichier `.js`, ressource externe) ; vérifier l'en-tête `content-security-policy` du dossier `/aventure/`.
+- Rien ne se sauvegarde : le jeu doit envoyer `{ mejliss: 1, type: 'save', version, data }` (voir `docs/KIDS-AVENTURE-PROTOCOLE.md`).
+
+**Tests.** `python3 api/tests/test_kids_adventure.py` ; `node web/tests/test_adventure_protocol.mjs` ; `cd mobile && npm run check`.

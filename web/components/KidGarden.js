@@ -64,7 +64,7 @@ function Activities({ t, feat, learning }) {
   const items = [
     ['video', '/kids?tab=watch', true], ['quiz', learning ? '/kids?tab=learn' : '/kids?tab=watch', true], ['tquiz', '/kids/quiz', true],
     ...(feat('audyn') ? [['story', '/kids/histoires', true]] : []), ['action', '/kids?tab=act', true],
-    ['voyage', '/kids/voyage', true], ['defi', '/kids/defis', true], ['jeu', '/kids/jeux', true], ['aventure', null, false],
+    ['voyage', '/kids/voyage', true], ['defi', '/kids/defis', true], ['jeu', '/kids/jeux', true], ['aventure', '/kids/aventure', true],
   ];
   return (
     <section className="kg-acts" aria-labelledby="kg-ah">

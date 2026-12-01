@@ -121,3 +121,4 @@ test_kids_tquiz.py
 test_kids_challenges.py
 test_kids_games.py
 test_kids_voyage.py
+test_kids_adventure.py

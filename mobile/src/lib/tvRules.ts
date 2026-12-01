@@ -4,7 +4,7 @@
 export const fmtTvCode = (code: string): string => (code.length === 8 ? `${code.slice(0, 4)} ${code.slice(4)}` : code);
 
 /** Écrans de l'espace Kids de la télé ouverts à l'enfant (tout le reste ramène à son accueil). */
-export const TV_KID_SCREENS = ['home', 'garden', 'quiz', 'challenges', 'games', 'voyage', 'watch', 'exit', 'stories', 'story', 'listen'];
+export const TV_KID_SCREENS = ['home', 'garden', 'quiz', 'challenges', 'games', 'voyage', 'adventure', 'watch', 'exit', 'stories', 'story', 'listen'];
 
 /**
  * Écran de la télé vers lequel ramener un chemin interdit (lien profond, notification, écran du téléphone) : /tv par défaut.
