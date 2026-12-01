@@ -23,7 +23,7 @@ assert.match(read('components/TableGuard.js'), /const SIZE = 25/);
 const css = read('app/skin-premium-admin.css');
 assert.match(css, /td:first-child:has\(input\[type="checkbox"\]\)/, 'colonne des cases à cocher étroite');
 assert.match(css, /\.bm-table-scroll \{ max-width: 100%/, 'tableau jamais plus large que son cadre');
-assert.match(read('app/back.css'), /tr\[hidden\] \{ display: none !important; \}/);
+assert.match(read('app/globals.css'), /tr\[hidden\] \{ display: none !important; \}/);
 
 // i18n : 3 langues
 const i18n = read('lib/i18n.js');
