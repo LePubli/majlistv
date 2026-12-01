@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import { KidIcon } from './KidTabs';
 import { AVATAR_EMOJI } from '../lib/kids';
 import { STAGES, bgSrc, gardenLayout, gardenMessage, plantSrc, soilSrc } from '../lib/garden';
 
@@ -32,29 +33,28 @@ function Plant({ style, stage, thirsty, alt, className = '' }) {
   );
 }
 
-function Mine({ g, t, onGrow }) {
+function Mine({ g, t }) {
   const msg = gardenMessage(g);
   return (
     <>
       <Scene style={g.style} className="kg-mine">
         <Plant style={g.style} stage={g.stage} thirsty={g.thirsty} alt={t('kgAlt').replace('{s}', stageName(t, g.stage))} />
       </Scene>
-      <section className="kg-card" aria-labelledby="kg-h">
+      <section className="kg-card kg-lvl" aria-labelledby="kg-h">
         <div className="kg-card-head">
           <h2 id="kg-h">{stageName(t, g.stage)}</h2>
           <span className="kg-of">{t('kgOf').replace('{n}', g.stage)}</span>
         </div>
-        <ol className="kg-steps" aria-label={t('kgSteps')}>
-          {Array.from({ length: STAGES }, (_, i) => (
-            <li key={i} className={i + 1 === g.stage ? 'on' : i + 1 < g.stage ? 'done' : ''} aria-current={i + 1 === g.stage ? 'step' : undefined}>
-              <img src={plantSrc(g.style, i + 1)} alt={stageName(t, i + 1)} />
-            </li>
-          ))}
-        </ol>
+        <p className="kg-bar" role="progressbar" aria-valuemin="0" aria-valuemax={STAGES} aria-valuenow={g.stage}><span style={{ width: `${Math.round((g.stage / STAGES) * 100)}%` }} /></p>
         <p className="kg-msg" role="status">
           {t(msg)}{msg === 'kgGrow' && ` ${t('kgNext').replace('{s}', stageName(t, g.stage + 1))}`}
         </p>
-        <button type="button" className="btn kg-cta" onClick={onGrow}>{t('kgCta')}</button>
+        <ul className="kg-quick">
+          <li><Link href="/kids?tab=watch" className="kg-q kg-q1"><KidIcon name="watch" size={22} /><span>{t('kdMWatch')}</span></Link></li>
+          <li><Link href="/kids/quiz" className="kg-q kg-q2"><KidIcon name="learn" size={22} /><span>{t('kgA_tquiz')}</span></Link></li>
+          <li><Link href="/kids?tab=act" className="kg-q kg-q3"><KidIcon name="act" size={22} /><span>{t('kdMAct')}</span></Link></li>
+        </ul>
+        <p className="kg-famlink"><Link href="/kids?tab=garden&view=family">{t('kgFamTitle')}</Link></p>
       </section>
     </>
   );
@@ -137,28 +137,15 @@ function Family({ g, t, locale }) {
   );
 }
 
-export default function KidGarden({ learning }) {
+export default function KidGarden({ learning, view = 'mine' }) {
   const { t, call, feat, locale, kid } = useApp();
   const [g, setG] = useState(undefined);
-  const [tab, setTab] = useState('mine');
   useEffect(() => { if (kid) call('/kids/garden').then((r) => setG(r.ok ? r.data : null)); }, [call, kid]);
   if (g === undefined) return <section className="kg" aria-busy="true"><p className="meta">…</p></section>;
   if (g === null) return null;
-  const TABS = [['mine', 'kgTMine'], ['acts', 'kgTActs'], ['stories', 'kgTStories'], ['family', 'kgTFamily']];
   return (
-    <section className="kg" aria-labelledby="kg-title">
-      <header className="kg-head">
-        <span className="kg-space">{t('kgSpace')}</span>
-        <h1 id="kg-title">{t(tab === 'family' ? 'kgFamTitle' : tab === 'acts' ? 'kgActTitle' : 'kgTitle')}</h1>
-      </header>
-      <nav className="kg-tabs" aria-label={t('kgTabs')}>
-        {TABS.map(([k, label]) => (k === 'stories'
-          ? (feat('audyn') ? <Link key={k} href="/kids/histoires" className="kg-tab">{t(label)}</Link> : null)
-          : <button key={k} type="button" className={`kg-tab${tab === k ? ' on' : ''}`} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{t(label)}</button>))}
-      </nav>
-      {tab === 'mine' && <Mine g={g} t={t} onGrow={() => setTab('acts')} />}
-      {tab === 'acts' && <Activities t={t} feat={feat} learning={learning} />}
-      {tab === 'family' && <Family g={g} t={t} locale={locale} />}
+    <section className="kg" aria-label={t('kgTMine')}>
+      {view === 'family' ? <Family g={g} t={t} locale={locale} /> : <Mine g={g} t={t} />}
     </section>
   );
 }

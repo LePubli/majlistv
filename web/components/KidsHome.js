@@ -42,7 +42,9 @@ export default function KidsHome() {
   const { t, call, kid, feat } = useApp();
   // Le nouveau design Kids (crème, menu du bas) remplace l'ancien haut d'accueil du thème Premium : il s'applique quel que soit le thème du site.
   const pm = false;
-  const tab0 = useSearchParams().get('tab');
+  const sp = useSearchParams();
+  const tab0 = sp.get('tab');
+  const view = sp.get('view') === 'family' ? 'family' : 'mine';
   const [d, setD] = useState(null);
   const [sum, setSum] = useState(null);
   const time = useKidTime(call, kid, d?.time);
@@ -85,12 +87,12 @@ export default function KidsHome() {
   return shell(
     <>
       {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab === 'garden' ? 'act' : tab} label={t('kdMenu')} note={t('kdMNote')} />}
-      <main className={`page kd-page kd-home${pm ? ' pm-kd-body' : ''}`}>
+      <main className={`page kd-page kd-home${tab === 'garden' && view === 'mine' ? ' kg-over' : ''}${pm ? ' pm-kd-body' : ''}`}>
         {!pm && tab === 'home' && <KidHomeHero />}
-        {!pm && tab !== 'home' && <KidTop backHref="/kids" title={tab === 'garden' ? t('kgTMine') : tab === 'watch' ? t('kdMWatch') : tab === 'learn' ? t('kdMLearn') : t('kacTitle')} />}
+        {!pm && tab !== 'home' && <KidTop backHref="/kids" title={tab === 'garden' ? t(view === 'family' ? 'kgFamTitle' : 'kgTMine') : tab === 'watch' ? t('kdMWatch') : tab === 'learn' ? t('kdMLearn') : t('kacTitle')} />}
         {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
 
-        {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} />}
+        {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} view={view} />}
 
         {tab === 'home' && (
           <>

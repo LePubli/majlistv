@@ -289,3 +289,17 @@ body.kd-theme:has(.k2-night) { background: #0F2147; }
 .kac-tile span:last-child { font-size: .85rem; opacity: .85; }
 .kac-ico { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .75); display: flex; align-items: center; justify-content: center; }
 @media (min-width: 701px) { .kac-tiles { grid-template-columns: repeat(3, 1fr); } }
+
+/* Lot 2 : Jardin (maquette Jardin) : la barre du haut flotte sur l'image, carte « niveau » en bas */
+.kg-over { position: relative; }
+.kg-over .kt-bar { position: absolute; z-index: 5; inset-inline: 16px; inset-block-start: 12px; margin: 0; }
+.kg-over .kt-title { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+.kg-over .kg-scene { margin-top: 0; border-radius: 0 0 28px 28px; }
+.kg-lvl { background: #fff; border-radius: 28px; padding: 16px; box-shadow: 0 4px 0 #E8DCC0; margin-top: -40px; position: relative; color: #14264A; }
+.kg-bar { height: 12px; border-radius: 6px; background: #E8DCC0; margin: 8px 0 10px; overflow: hidden; }
+.kg-bar span { display: block; height: 100%; background: #2E9560; border-radius: 6px; }
+.kg-quick { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kg-q { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; border-radius: 20px; color: #14264A; text-decoration: none; font-weight: 700; font-size: .85rem; text-align: center; }
+.kg-q1 { background: #C8E2FB; } .kg-q2 { background: #CBE9D1; } .kg-q3 { background: #FFE0A3; }
+.kg-famlink { margin: 8px 0 0; text-align: center; } .kg-famlink a { color: #14264A; font-weight: 700; }
+.k2-page .kg-over .kt-title, body.kd-theme .kg-over .kt-title { color: #fff; }
