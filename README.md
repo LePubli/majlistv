@@ -820,3 +820,7 @@ Bouton rond « 🕌 » (avec libellé sur grand écran) disponible sur toutes le
 ### Correctif : le nouveau design Kids s'applique avec le thème Premium
 
 Avec le thème « Premium » du site, l'accueil et l'en-tête de l'espace enfant gardaient l'ancien écran V20 mélangé au nouveau design (onglets inutilisables, boutons bleus). Désormais l'espace enfant utilise toujours le nouveau design (crème, menu du bas, boutons or), quel que soit le thème. Vérifié avec le thème Premium actif : les 5 onglets et le bouton « Arroser mon jardin » fonctionnent. Les maquettes : https://claude.ai/artifact/AwxBoCEt7qB16CB97Tarvw
+
+### Mejliss Kids : reprise fidèle des maquettes — lot 1 (cadre commun)
+
+Demande d'Epok : reprendre précisément les maquettes, pas un simple habillage. Lot 1 : plus de bandeau bleu en haut ; barre « retour · titre · étoiles » (`KidTop`), menu à 4 onglets (Accueil, Regarder, Apprendre, Agir ; le jardin s'ouvre depuis le bouton « Arroser mon jardin » et garde « Agir » allumé), avatar + étoiles sur l'accueil, écran « Quitter l'espace » avec clavier (`/kids/sortie`, même appel `POST /kids/exit`, code parental toujours obligatoire). Lot 2 (à venir) : chaque page à l'identique (Activités, Histoires, Quiz, Défis, Jeux, Voyage, Famille, Badges, Jardin). Déploiement : `majlistv-web` seul. Non fait : la pastille de temps restant n'est plus visible (le temps écoulé bloque toujours l'espace).

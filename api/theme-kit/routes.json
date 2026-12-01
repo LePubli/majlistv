@@ -301,6 +301,13 @@
   "name": "Chaque short Kids"
  },
  {
+  "path": "/kids/sortie",
+  "dynamic": [],
+  "area": "kids",
+  "slot": null,
+  "name": ""
+ },
+ {
   "path": "/kids/univers/[slug]",
   "dynamic": [
    "slug"

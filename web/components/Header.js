@@ -91,7 +91,7 @@ function KidsParentHeader() {
 export default function Header() {
   const { kid, user, ready, skin } = useApp();
   const path = usePathname();
-  if (kid) return <KidHeader />; // nouveau design Kids : même en-tête quel que soit le thème du site
+  if (kid) return null; // nouveau design Kids : pas de bandeau de site ; barre du haut propre à chaque page (KidTop), sortie par /kids/sortie
   if (ready && user && path && path.startsWith('/kids')) return <KidsParentHeader />;
   if (skin === 'premium') return <PmHeader />; // thème Premium : en-tête de la maquette V20
   return <MainHeader />;

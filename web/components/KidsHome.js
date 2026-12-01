@@ -68,7 +68,7 @@ export default function KidsHome() {
   const featuredHero = d?.heroMode === 'featured' ? talks.find((x) => x.featured && x.posterUrl) || null : null;
   const hero = featuredHero || (d?.resume || [])[0] || talks.find((x) => !x.completed) || talks[0] || null;
   const earned = sum?.badges?.length || 0;
-  const MENU = [['home', 'kdMHome', '/kids'], ['garden', 'kgTMine', '/kids?tab=garden'], ['watch', 'kdMWatch', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '/kids?tab=learn']] : []), ['act', 'kdMAct', '/kids?tab=act']];
+  const MENU = [['home', 'kdMHome', '/kids'], ['watch', 'kdMWatch', '/kids?tab=watch'], ...(sum?.learning !== false ? [['learn', 'kdMLearn', '/kids?tab=learn']] : []), ['act', 'kdMAct', '/kids?tab=act']];
   const Stars3 = () => sum && <p className="kd-total"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</p>;
   const Badges = ({ detail }) => sum?.learning && (
     <ul className={detail ? 'kd-badges kd-badges-big' : 'kd-badges'} aria-label={t('kdBadges')}>
@@ -82,7 +82,7 @@ export default function KidsHome() {
     : <div className={`kd-shell k2-page ${bandClass(kid.band)}`}><KidPrayerPause />{inner}</div>);
   return shell(
     <>
-      {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab} label={t('kdMenu')} note={t('kdMNote')} />}
+      {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab === 'garden' ? 'act' : tab} label={t('kdMenu')} note={t('kdMNote')} />}
       <main className={`page kd-page kd-home${pm ? ' pm-kd-body' : ''}`}>
         {!pm && tab === 'home' && <KidHomeHero />}
         {!pm && tab !== 'garden' && tab !== 'home' && <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>}

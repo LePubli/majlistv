@@ -24,10 +24,11 @@ test('textes du nouveau design en français, anglais et arabe', () => {
   }
 });
 
-test('l’accueil est la page d’arrivée et « Mon jardin » est un onglet à part', () => {
+test('l’accueil est la page d’arrivée ; le jardin s’ouvre depuis l’accueil (pas d’onglet à part, comme les maquettes)', () => {
   const s = read('components/KidsHome.js');
   assert.match(s, /\['home', 'garden', 'watch', 'learn', 'act'\]\.includes\(tab0\) \? tab0 : 'home'/);
-  assert.match(s, /\['garden', 'kgTMine', '\/kids\?tab=garden'\]/);
+  assert.doesNotMatch(s, /\['garden', 'kgTMine'/);
+  assert.match(s, /tab === 'garden' \? 'act' : tab/);
   assert.match(s, /<KidTabs /);
   assert.match(s, /k2-page/);
 });
@@ -65,8 +66,8 @@ test('étape 2 : les pages Histoires, Quiz, Défis, Jeux, Voyage et Aventure uti
 
 test('menu partagé : « Apprendre » seulement si la formule l’inclut', async () => {
   const { kidMenu } = await import('../lib/kidHome.js');
-  assert.deepEqual(kidMenu(true).map((x) => x[0]), ['home', 'garden', 'watch', 'learn', 'act']);
-  assert.deepEqual(kidMenu(false).map((x) => x[0]), ['home', 'garden', 'watch', 'act']);
+  assert.deepEqual(kidMenu(true).map((x) => x[0]), ['home', 'watch', 'learn', 'act']);
+  assert.deepEqual(kidMenu(false).map((x) => x[0]), ['home', 'watch', 'act']);
 });
 
 test('étape 3 : sortie par code et temps terminé dans le nouveau design, en trois langues', () => {

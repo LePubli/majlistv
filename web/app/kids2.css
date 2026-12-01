@@ -201,3 +201,22 @@ body.kd-theme:has(.k2-page) .kd-modal-box .btn.ghost { color: #14264A; border-co
 
 /* Thème Premium du site : le nouveau design Kids garde ses couleurs (or sur crème) */
 html[data-skin] body.kd-theme .k2-page .btn:not(.ghost):not(.kd-back) { background: #F5B63D; color: #14264A; border-color: transparent; box-shadow: 0 3px 0 #D99A1F; }
+
+/* Lot 1 : cadre des maquettes (barre du haut, sortie) */
+.kt-bar { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; margin: 0 0 12px; }
+.kt-back { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: #14264A; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #E8DCC0; cursor: pointer; }
+.kt-ghost { visibility: hidden; }
+.kt-title { margin: 0; text-align: center; font-size: 1.15rem; color: #14264A; background: none; padding: 0; }
+.kt-stars { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #F5B63D; color: #14264A; font-weight: 800; }
+.kh-hero { position: relative; }
+.kh-top { position: absolute; z-index: 2; inset-block-start: 10px; inset-inline: 12px; display: flex; justify-content: space-between; align-items: center; }
+.kh-me { width: 44px; height: 44px; border-radius: 50%; background: #F5B63D; color: #14264A; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.ks-page { text-align: center; }
+.ks-ico { width: 72px; height: 72px; margin: 8px auto; border-radius: 50%; background: #FBE2A5; color: #14264A; display: flex; align-items: center; justify-content: center; }
+.ks-text { color: #14264A; font-size: 1.1rem; max-width: 320px; margin: 0 auto 14px; }
+.ks-dots { display: flex; justify-content: center; gap: 14px; margin: 0 0 18px; }
+.ks-dots span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #E8DCC0; background: #FFF7E6; }
+.ks-dots span.on { background: #14264A; border-color: #14264A; }
+.ks-pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 12px; justify-content: center; margin: 0 auto 22px; }
+.ks-pad button { height: 54px; border: 0; border-radius: 27px; background: #fff; color: #14264A; font: inherit; font-size: 1.4rem; font-weight: 700; box-shadow: 0 2px 0 #E8DCC0; cursor: pointer; }
+.ks-stay { min-height: 48px; padding: 0 24px; border-radius: 999px; border: 2px solid #14264A; background: transparent; color: #14264A; font: inherit; font-weight: 700; cursor: pointer; }
