@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
 import { pagesOf, splitTag } from '../lib/voyage';
 
@@ -107,10 +108,10 @@ export default function KidVoyage() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <main className="page kd-page kvy-page">
+    <KidPage className="kvy-page">
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (open) { e.preventDefault(); setOpen(null); load(); } }}>← {t('kqtBack')}</Link></p>
       {open ? <Step id={open} onClose={() => { setOpen(null); load(); }} /> : (<>
-        <h1>🧭 {t('kvyTitle')}</h1>
+        <h1>{t('kvyTitle')}</h1>
         {d && <KidEntryArt art={d.art} name="grand_voyage" />}
         <p className="meta">{t('kvyIntro')}</p>
         {!d ? <p className="meta">…</p> : d.stories.length === 0 ? <p className="soon">{t('kvyEmpty')}</p> : d.stories.map((st) => (
@@ -128,6 +129,6 @@ export default function KidVoyage() {
             </ul>
           </section>))}
       </>)}
-    </main>
+    </KidPage>
   );
 }

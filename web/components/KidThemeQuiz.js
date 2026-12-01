@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
 import { Stars } from '../lib/kids';
 
@@ -100,10 +101,10 @@ export default function KidThemeQuiz() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <main className="page kd-page kqt-page">
+    <KidPage className="kqt-page">
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
       {play ? <Play id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
-        <h1>🧩 {t('kgA_tquiz')}</h1>
+        <h1>{t('kgA_tquiz')}</h1>
         {d && <KidEntryArt art={d.art} name="quiz" />}
         <p className="meta">{t('kqtIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kqtEmpty')}</p> : (
@@ -119,6 +120,6 @@ export default function KidThemeQuiz() {
               </li>))}
           </ul>)}
       </>)}
-    </main>
+    </KidPage>
   );
 }

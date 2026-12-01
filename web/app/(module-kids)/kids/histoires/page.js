@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from '../../../../components/Providers';
+import KidPage from '../../../../components/KidPage';
 import { fmtLong } from '../../../../lib/audyn';
 
 export default function KidsStories() {
@@ -12,9 +13,9 @@ export default function KidsStories() {
   if (!kid) return null;
   if (!feat('audyn')) return <main className="page kd-page"><p className="soon">{t('awOff')}</p></main>;
   return (
-    <main className="page kd-page aw-page">
+    <KidPage className="aw-page">
       <p><Link href="/kids" className="btn ghost">← {t('awkBack')}</Link></p>
-      <h1>🌙 {t('awkTitle')}</h1>
+      <h1>{t('awkTitle')}</h1>
       <p className="meta">{t('awkIntro')}</p>
       {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('awkEmpty')}</p> : (
         <ul className="aw-list">
@@ -32,6 +33,6 @@ export default function KidsStories() {
           ))}
         </ul>
       )}
-    </main>
+    </KidPage>
   );
 }

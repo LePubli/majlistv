@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidPage from './KidPage';
 import { useKidTime } from '../lib/kidTime';
 import { hostMessage, initMessage, parseGameMessage, pauseMessage } from '../lib/adventureProtocol';
 
@@ -73,9 +74,9 @@ export default function KidAdventure() {
 
   if (!kid) return null;
   return (
-    <main className="page kd-page kva-page">
+    <KidPage className="kva-page" tabs={!a?.available}>
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { e.preventDefault(); leave(); }}>← {t('kvaExit')}</Link></p>
-      <h1>🌍 {t('kvaTitle')}</h1>
+      <h1>{t('kvaTitle')}</h1>
       {a === undefined && <p className="meta">{t('kvaLoading')}</p>}
       {a?.error === 'kid_time_up' && <section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kvaTimeUp')}</h2></section>}
       {a?.error && a.error !== 'kid_time_up' && <p className="soon">{t('kvaError')}</p>}
@@ -96,6 +97,6 @@ export default function KidAdventure() {
         </div>
         <p><button type="button" className="btn ghost" onClick={() => doPause('prayer')}>🕌 {t('kvaPrayer')}</button></p>
       </>)}
-    </main>
+    </KidPage>
   );
 }

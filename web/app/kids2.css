@@ -8,6 +8,7 @@ body.kd-theme:has(.k2-page) {
   --bg: #FFF7E6; --surface: #FFFFFF; --surface-2: #FFF0C9; --line: #E8DCC0; --line-soft: #E8DCC0; --line-strong: #D9C79A;
   --accent: #F5B63D; --accent-hover: #FFC95E; --on-accent: #0F2147; --gold: #F5B63D; --gold-soft: rgba(245, 182, 61, .2);
   --text: #14264A; --text-2: #14264A; --muted: #46557A; --accent-light: #0F2147;
+  --kd-card: #FFFFFF; --kd-line: #E8DCC0; --panel: #FFFFFF; --panel-2: #FFF7E6; --border: #E8DCC0;
   background: #FFF7E6; color: #14264A;
 }
 body.kd-theme:has(.k2-page)::before { display: none; }
@@ -40,6 +41,7 @@ body.kd-theme:has(.k2-page) .kd-header .btn.ghost { color: #fff; border-color: r
 .k2-page .kd-side-note { color: #46557A; }
 @media (max-width: 900px) {
   .k2-page.kd-shell { padding-bottom: 104px; }
+  .k2-page{ padding-bottom: 24px; }
   .k2-page .kd-side { position: fixed; inset-inline: 0; bottom: 0; top: auto; margin: 0; padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 0; background: #fff; border-top: 1px solid #E8DCC0; box-shadow: 0 -4px 14px rgba(15, 33, 71, .08); z-index: 30; }
   .k2-page .kd-side nav { flex-direction: row; overflow: visible; gap: 4px; }
   .k2-page .kd-side nav a { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; min-height: 60px; padding: 4px 2px; border-radius: 16px; font-size: .82rem; font-weight: 500; justify-content: center; text-align: center; background: transparent; }
@@ -115,3 +117,25 @@ body.kd-theme:has(.k2-page) .kd-header .btn.ghost { color: #fff; border-color: r
 /* ---- « Qui joue ? » : grandes pastilles faciles à toucher ---- */
 .kd-profile { min-width: 140px; }
 .kd-profile b { font-size: 1.35rem; }
+
+/* ---- Pages Histoires, Quiz, Défis, Jeux, Grand Voyage, Aventure ---- */
+.k2-page .kd-page > p:first-child .btn.ghost { min-height: 48px; display: inline-flex; align-items: center; border-radius: 24px; border: 0; background: #fff; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; }
+.k2-page .kd-page h1 { color: #14264A; font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.15; }
+.k2-page .kd-page .meta { color: #46557A; }
+.k2-page .kd-entry { max-width: none; max-height: 240px; border-radius: 30px; }
+.k2-page .kd-quiz, .k2-page .kcd-card, .k2-page .kqt-card, .k2-page .kgm-card, .k2-page .aw-card { border: 0; border-radius: 28px; background: #fff; box-shadow: 0 3px 0 #E8DCC0; color: #14264A; }
+.k2-page .kqt-card:hover, .k2-page .kqt-card:focus-visible, .k2-page .aw-card:hover { box-shadow: 0 0 0 3px #F5B63D; }
+.k2-page .kqt-card em, .k2-page .kcd-wait, .k2-page .kd-almost { color: #8A5A00; }
+.k2-page .kd-ok, .k2-page .kcd-ok { color: #1F7A4A; }
+.k2-page .kd-option { min-height: 64px; display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 600; border: 3px solid #E8DCC0; border-radius: 24px; background: #fff; color: #14264A; }
+.k2-page .kd-option:hover, .k2-page .kd-option:focus-visible { border-color: #F5B63D; }
+.k2-page .kd-option.on { border-color: #F5B63D; background: #FFF0C9; }
+.k2-page .kd-option.kqt-good { border-color: #2F8F5B; background: #DFF5E6; box-shadow: none; }
+.k2-page .kqt-fb { background: #FFF0C9; border-radius: 22px; padding: 12px 16px; }
+.k2-page .kgm-back { border-top-color: #E8DCC0; }
+.k2-page .aw-card img, .k2-page .aw-ph { background: #FFF0C9; }
+.k2-page .soon { color: #46557A; }
+
+/* Page sans menu (le jeu de la grande aventure prend tout l'écran) */
+.k2-page.k2-bare { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .k2-page.k2-bare { padding-bottom: 24px; } }

@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
 import { buildDeck } from '../lib/games';
 
@@ -62,10 +63,10 @@ export default function KidGames() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <main className="page kd-page kgm-page">
+    <KidPage className="kgm-page">
       <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
       {play ? <Game id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
-        <h1>🎲 {t('kgmTitle')}</h1>
+        <h1>{t('kgmTitle')}</h1>
         {d && <KidEntryArt art={d.art} name="jeux_en_famille" />}
         <p className="meta">{t('kgmIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kgmEmpty')}</p> : (
@@ -80,6 +81,6 @@ export default function KidGames() {
               </li>))}
           </ul>)}
       </>)}
-    </main>
+    </KidPage>
   );
 }

@@ -52,3 +52,19 @@ test('en-tête enfant : libellé court de sortie sur téléphone, libellé compl
   assert.match(s, /aria-label=\{t\('kdLeave'\)\}/);
   assert.match(s, /kd-leave-short/);
 });
+
+test('étape 2 : les pages Histoires, Quiz, Défis, Jeux, Voyage et Aventure utilisent le cadre commun KidPage', () => {
+  for (const f of ['components/KidThemeQuiz.js', 'components/KidChallenges.js', 'components/KidGames.js', 'components/KidVoyage.js', 'components/KidAdventure.js', 'app/(module-kids)/kids/histoires/page.js']) {
+    const s = read(f);
+    assert.match(s, /<KidPage /, f);
+    assert.doesNotMatch(s, /<main className="page kd-page [a-z]+-page"/, `${f} : plus de cadre propre`);
+  }
+  assert.match(read('components/KidAdventure.js'), /tabs=\{!a\?\.available\}/, 'pas de menu pendant le jeu');
+  assert.match(read('components/KidPage.js'), /kidMenu\(learning\)/);
+});
+
+test('menu partagé : « Apprendre » seulement si la formule l’inclut', async () => {
+  const { kidMenu } = await import('../lib/kidHome.js');
+  assert.deepEqual(kidMenu(true).map((x) => x[0]), ['home', 'garden', 'watch', 'learn', 'act']);
+  assert.deepEqual(kidMenu(false).map((x) => x[0]), ['home', 'garden', 'watch', 'act']);
+});

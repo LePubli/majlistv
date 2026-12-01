@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from './Providers';
+import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
 
 const short = (l) => String(l || 'fr').slice(0, 2);
@@ -21,9 +22,9 @@ export default function KidChallenges() {
     setBusy(''); load();
   };
   return (
-    <main className="page kd-page kcd-page">
+    <KidPage className="kcd-page">
       <p><Link href="/kids" className="btn ghost">← {t('kqtBack')}</Link></p>
-      <h1>🎯 {t('kchTitle')}</h1>
+      <h1>{t('kchTitle')}</h1>
         {d && <KidEntryArt art={d.art} name="defis_du_mois" />}
       <p className="meta">{t('kcIntro')}</p>
       {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kchEmpty')}</p> : (
@@ -41,6 +42,6 @@ export default function KidChallenges() {
               {x.state === 'validated' && <p className="kcd-ok" role="status">⭐ {t('kcValidated')}</p>}
             </li>))}
         </ul>)}
-    </main>
+    </KidPage>
   );
 }
