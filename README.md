@@ -792,6 +792,9 @@ Cette étape pose la base : feuille de style `web/app/kids2.css`, menu `KidTabs`
 **Testé / non testé.** Testé : tests web (`node --test web/tests/test_kids_design_step1.mjs`), compilation du site, captures réelles à 390 px et 1280 px (accueil, jardin, actions). Non testé : appareil réel, arabe en capture, TV, thème Premium (inchangé).
 **Reste (étapes suivantes).** Pages Badges, Pause, Sortie, « Qui joue ? », lecteur d'histoire, vidéos ; variantes 3–5 / 9–15 ans ; application téléphone et TV. (Ancienne liste : Pages Histoires, Quiz, Défis, Jeux, Grand Voyage, Aventure, Badges, Pause, Sortie, « Qui joue ? » ; variantes 3–5 / 9–15 ans ; application téléphone et TV.
 
+**Étape design 3 (même jour) : sortie par code et temps de jeu terminé.** La fenêtre du code parental devient une boîte crème avec un gros champ et le bouton « Rester dans le jardin » (fr / en / ar) ;
+l'écran « temps de jeu terminé » est un écran calme bleu nuit et or (icône de lune en trait, plus d'emoji). Déploiement : `majlistv-web` seul. Testé : tests web, compilation, capture 390 px de la sortie. Non testé : l'écran de temps terminé en capture, arabe, appareil réel.
+
 **Étape design 2 (même jour) : Histoires, Quiz, Défis, Jeux en famille, Grand Voyage, La grande aventure.** Ces six pages utilisent le cadre commun `KidPage`
 (fond crème, menu du bas, cartes blanches arrondies, réponses de quiz en gros boutons, illustrations d'entrée arrondies). Pendant le jeu Unity, le menu du bas est masqué
 pour libérer l'écran. Les petits emoji des titres sont retirés. Déploiement : `majlistv-web` seul. Testé : tests web, compilation, captures 390 px (quiz, défis, jeux, voyage, aventure).

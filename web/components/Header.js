@@ -61,7 +61,7 @@ function KidHeader() {
             <p className="meta">{t('kdExitHelp')}</p>
             <input type="password" inputMode="numeric" autoComplete="off" pattern="\d{4,6}" maxLength={6} required autoFocus value={code} onChange={(e) => setCode(e.target.value)} aria-label={t('kdExitTitle')} />
             {err && <p className="error" role="alert">{err}</p>}
-            <div className="panel-actions"><button className="btn">{t('kdOk')}</button><button type="button" className="btn ghost" onClick={() => setOpen(false)}>{t('kdCancel')}</button></div>
+            <div className="panel-actions"><button className="btn">{t('kdOk')}</button><button type="button" className="btn ghost" onClick={() => setOpen(false)}>{t('kdStay')}</button></div>
           </form>
         </div>,
         document.body

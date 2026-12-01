@@ -45,12 +45,15 @@ export default function KidsHome() {
   if (!kid) return null;
   const left = leftMin(time);
   if (time?.timeUp) return (
+    <div className="k2-page">
     <main className="page kd-page kd-home">
-      <h1 className="kd-hello"><span aria-hidden="true">{AVATAR_EMOJI[kid.avatar] || '🦁'}</span> {t('kdHello').replace('{name}', kid.name)}</h1>
-      <section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>
-        {sum && <p className="kd-total"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</p>}
-        {feat('audyn') && <p><Link href="/kids/histoires" className="btn">🌙 {t('awkNav')}</Link></p>}</section>
+      <section className="kd-timeup" role="status">
+        <span className="kd-moon" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z" /></svg></span>
+        <h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>
+        {sum && <p className="kd-total">{t('kdStarsTotal').replace('{n}', sum.stars)}</p>}
+        {feat('audyn') && <p><Link href="/kids/histoires" className="btn">{t('awkNav')}</Link></p>}</section>
     </main>
+    </div>
   );
   // Nouveau design (validé le 01/12) : l'accueil (jardin en grand, bouton « Arroser », idées du jour) est la page d'arrivée ;
   // « Mon jardin » (le jardin lui-même, ses activités, la famille) est un onglet à part : /kids?tab=garden.

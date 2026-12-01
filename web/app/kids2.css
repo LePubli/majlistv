@@ -139,3 +139,17 @@ body.kd-theme:has(.k2-page) .kd-header .btn.ghost { color: #fff; border-color: r
 /* Page sans menu (le jeu de la grande aventure prend tout l'écran) */
 .k2-page.k2-bare { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) { .k2-page.k2-bare { padding-bottom: 24px; } }
+
+/* ---- Temps de jeu terminé : écran calme, bleu nuit et or ---- */
+.k2-page .kd-timeup { border: 0; border-radius: 32px; background: radial-gradient(120% 80% at 50% 0%, #1B3166, #0F2147 70%); color: #fff; box-shadow: 0 4px 0 rgba(15, 33, 71, .3); }
+.k2-page .kd-timeup h2, .k2-page .kd-timeup p { color: #fff; }
+.k2-page .kd-timeup .kd-moon { width: 120px; height: 120px; border-radius: 60px; background: rgba(245, 182, 61, .18); color: #F5B63D; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.k2-page .kd-timeup .kd-total { color: #F5B63D; }
+
+/* ---- Sortie par code parent : boîte crème, gros champ, bouton « Rester dans le jardin » ---- */
+body.kd-theme:has(.k2-page) .kd-modal { background: rgba(15, 33, 71, .72); }
+body.kd-theme:has(.k2-page) .kd-modal-box { background: #FFF7E6; color: #14264A; border: 0; border-radius: 32px; width: min(380px, 100%); box-shadow: 0 8px 0 rgba(15, 33, 71, .25); }
+body.kd-theme:has(.k2-page) .kd-modal-box h2 { color: #14264A; background: none; padding: 0; }
+body.kd-theme:has(.k2-page) .kd-modal-box input { min-height: 64px; border-radius: 24px; border: 3px solid #E8DCC0; background: #fff; color: #14264A; }
+body.kd-theme:has(.k2-page) .kd-modal-box .btn { min-height: 52px; }
+body.kd-theme:has(.k2-page) .kd-modal-box .btn.ghost { color: #14264A; border-color: #14264A; }

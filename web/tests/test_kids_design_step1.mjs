@@ -68,3 +68,11 @@ test('menu partagé : « Apprendre » seulement si la formule l’inclut', async
   assert.deepEqual(kidMenu(true).map((x) => x[0]), ['home', 'garden', 'watch', 'learn', 'act']);
   assert.deepEqual(kidMenu(false).map((x) => x[0]), ['home', 'garden', 'watch', 'act']);
 });
+
+test('étape 3 : sortie par code et temps terminé dans le nouveau design, en trois langues', () => {
+  for (const l of ['fr', 'en', 'ar']) assert.ok(DICT[l].kdStay, `${l}.kdStay`);
+  assert.match(read('components/Header.js'), /t\('kdStay'\)/);
+  const k = read('components/KidsHome.js');
+  assert.match(k, /if \(time\?\.timeUp\) return \(\s*<div className="k2-page">/);
+  assert.match(read('app/kids2.css'), /\.kd-modal-box \{ background: #FFF7E6/);
+});
