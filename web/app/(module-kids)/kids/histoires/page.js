@@ -13,26 +13,26 @@ export default function KidsStories() {
   if (!kid) return null;
   if (!feat('audyn')) return <main className="page kd-page"><p className="soon">{t('awOff')}</p></main>;
   return (
-    <KidPage className="aw-page">
-      <p><Link href="/kids" className="btn ghost">← {t('awkBack')}</Link></p>
-      <h1>{t('awkTitle')}</h1>
-      <p className="meta">{t('awkIntro')}</p>
-      {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('awkEmpty')}</p> : (
-        <ul className="aw-list">
-          {d.items.map((b) => (
+    <KidPage className="aw-page aw-night-page" night title={t('awkTitle')} backHref="/kids">
+      {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('awkEmpty')}</p> : (<>
+        <Link href={`/kids/histoires/${d.items[0].id}`} className="awn-hero">
+          {d.items[0].coverUrl ? <img src={d.items[0].coverUrl} alt="" /> : <span className="awn-ph" aria-hidden="true" />}
+          <span className="awn-cap"><strong>{d.items[0].title}</strong><span>{fmtLong(d.items[0].durationSeconds)} · {t('awListen')}</span></span>
+        </Link>
+        <Link href={`/kids/histoires/${d.items[0].id}`} className="kcd-go awn-go">▶ {t('awListen')}</Link>
+        {d.items.length > 1 && <h2 className="awn-h">{t('awnOthers')}</h2>}
+        <ul className="awn-list">
+          {d.items.slice(1).map((b) => (
             <li key={b.id}>
-              <Link href={`/kids/histoires/${b.id}`} className="aw-card">
-                {b.coverUrl ? <img src={b.coverUrl} alt="" width="96" height="96" loading="lazy" /> : <span className="aw-ph" aria-hidden="true">🌙</span>}
-                <span className="aw-info">
-                  <strong>{b.title}</strong>
-                  {b.narrator && <span>{t('awBy').replace('{name}', b.narrator)}</span>}
-                  <span className="meta">{b.chapters === 1 ? t('awChapter1') : t('awChapters').replace('{n}', b.chapters)} · {fmtLong(b.durationSeconds)}</span>
-                </span>
+              <Link href={`/kids/histoires/${b.id}`} className="awn-row">
+                {b.coverUrl ? <img src={b.coverUrl} alt="" width="64" height="64" loading="lazy" /> : <span className="awn-th" aria-hidden="true" />}
+                <span className="awn-info"><strong>{b.title}</strong><span>{fmtLong(b.durationSeconds)}</span></span>
+                <span className="awn-play" aria-hidden="true">▶</span>
               </Link>
             </li>
           ))}
         </ul>
-      )}
+      </>)}
     </KidPage>
   );
 }

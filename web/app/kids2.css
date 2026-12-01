@@ -243,3 +243,24 @@ html[data-skin] body.kd-theme .k2-page .btn:not(.ghost):not(.kd-back) { backgrou
 .kgm-rules { list-style: none; counter-reset: r; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
 .kgm-rules li { counter-increment: r; display: flex; align-items: center; gap: 12px; color: #14264A; }
 .kgm-rules li::before { content: counter(r); flex: 0 0 40px; height: 40px; border-radius: 50%; background: #F5B63D; color: #14264A; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+/* Lot 2 : Histoires du soir (maquette Histoires, version nuit) */
+body.kd-theme:has(.k2-night) { background: #0F2147; }
+.k2-night { background: #0F2147; color: #fff; min-height: 100vh; }
+.k2-night .kt-title, .k2-night .awn-h { color: #fff; }
+.k2-night .kt-back { background: #1B3166; color: #fff; box-shadow: none; }
+.k2-night .kd-side { background: #0F2147; }
+.k2-night .kd-tabbar a { color: #fff; }
+.awn-hero { position: relative; display: block; border-radius: 28px; overflow: hidden; min-height: 220px; background: #1B3166; margin-bottom: 14px; text-decoration: none; }
+.awn-hero img { display: block; width: 100%; height: 240px; object-fit: cover; }
+.awn-ph { display: block; height: 220px; }
+.awn-cap { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 40px 18px 16px; background: linear-gradient(transparent, rgba(15, 33, 71, .95)); color: #fff; display: grid; gap: 2px; }
+.awn-cap strong { font-size: 1.5rem; }
+.awn-go { text-decoration: none; margin-bottom: 18px; }
+.awn-h { margin: 0 0 10px; font-size: 1.15rem; background: none; padding: 0; }
+.awn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.awn-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 20px; background: #1E3160; color: #fff; text-decoration: none; }
+.awn-row img, .awn-th { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; background: #2B4380; flex: 0 0 64px; }
+.awn-info { flex: 1; display: grid; gap: 2px; }
+.awn-info span { color: #C9D3EC; font-size: .9rem; }
+.awn-play { width: 44px; height: 44px; border-radius: 50%; background: #F5B63D; color: #14264A; display: flex; align-items: center; justify-content: center; }
