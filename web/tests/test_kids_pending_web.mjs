@@ -10,7 +10,7 @@ assert.equal((h.match(/\{it\.kids && <KidsPendingBadge \/>\}/g) || []).length, 2
 assert.equal((read('components/MemberShell.js').match(/\{it\.key === 'kids' && <KidsPendingBadge \/>\}/g) || []).length, 2, 'barre latérale et barre du bas');
 for (const f of ['components/KidsActions.js', 'components/KidsRamadan.js']) assert.match(read(f), /load\(\); refreshKidsPending\(\);/, `pastille mise à jour après validation (${f})`);
 const p = read('components/KidsParent.js');
-assert.match(p, /d\.pending\?\.total > 0 && \(\n\s*<section className="kp-banner"/, 'bandeau « en attente »'); assert.match(p, /openPending\(p\)/, 'bouton Valider : ouvre la validation de l’enfant');
+assert.match(p, /d\.pending\?\.total > 0 && \(\n\s*<section className="kp-banner/, 'bandeau « en attente »'); assert.match(p, /openPending\(p\)/, 'bouton Valider : ouvre la validation de l’enfant');
 assert.match(p, /\/me\/kids\/pending-prefs/, 'préférence e-mail'); assert.match(p, /kids:pending-refresh/, 'bandeau mis à jour après validation');
 assert.match(read('app/unsubscribe/[token]/page.js'), /'kidspending' \? 'unKidsPending'/, 'désinscription en un clic : bon libellé');
 const i18n = read('lib/i18n.js');

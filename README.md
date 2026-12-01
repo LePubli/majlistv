@@ -830,3 +830,27 @@ Demande d'Epok : reprendre précisément les maquettes, pas un simple habillage.
 Refaites d'après les maquettes : Défis du mois, Jeux en famille, Histoires du soir (version nuit), Quiz du jardin, Activités (onglet Agir : « Activité du jour » + tuiles de couleur), Jardin (barre sur l'image, carte « niveau » avec barre de progression, 3 raccourcis Regarder / Quiz / Agir) et Notre jardin (famille, `/kids?tab=garden&view=family`). Écarts connus avec les maquettes : le Jardin n'a pas de boutons Arroser / Planter / Décorer (ces fonctions n'existent pas dans l'API ; ils sont remplacés par 3 raccourcis réels) ; les Histoires n'ont pas la pastille « 10 min » du minuteur ; les Défis affichent un point par défi du mois (l'API n'a pas de calendrier par jour). Pas encore refaits : Voyage, Badges, lecteur vidéo/histoire à l'identique. La pastille de temps restant reste affichée en bandeau dans la page. Déploiement : `majlistv-web` seul.
 
 Lot 2 (suite) : Mes badges (compteur + grille de 3) et Le grand voyage (chemin de pastilles : étape faite ✓, étape en cours, étapes suivantes verrouillées — elles ne s'ouvrent plus tant que la précédente n'est pas terminée, comme la maquette). Pas encore refaits : lecteur vidéo et lecteur d'histoire à l'identique.
+
+## Mejliss Kids : refonte web validée le 01/12 (cadre grand écran, trois styles d'âge, « Qui joue ? », espace parents)
+
+**Description.** Epok a jugé la reprise précédente « pas top » (parcours compliqué, bannières pas immersives, retour absent sur certaines pages, menu incomplet, fonds illisibles, pas de différence entre les âges)
+puis a validé les nouvelles maquettes (canvas « NOUVELLE VERSION WEB », écrans W1 à W10). Ce lot les code pour le **site** (appli téléphone et TV : lots suivants).
+- **Menu à rubriques** (ordinateur / TV, colonne bleu nuit de 300 px) : Accueil · Mon jardin (Ma plante, Le jardin de la famille) · Regarder (Vidéos, Histoires du soir) · Apprendre (Quiz du jardin, Mes badges, À rejouer) · Agir (Activités, Défis du mois, Jeux en famille, Le Grand Voyage, La Grande Aventure), avec « Pause prière » et « Quitter l'espace » en bas. Seule la rubrique ouverte déplie ses entrées. Téléphone : barre du bas bleu nuit (4 entrées).
+- **Retour partout** : toutes les pages ont la barre du haut (retour, titre, étoiles, lune = pause prière) ; l'accueil a aussi un retour (vers « Qui joue ? »).
+- **Accueil et jardin immersifs** : l'image occupe l'écran, texte blanc, gros bouton or « Arroser mon jardin », carte de niveau et 3 raccourcis posés sur le décor.
+- **Trois styles** : 3–5 ans fond jaune, aucun menu, 3 très grandes cartes (Histoire, Jeu, Mon jardin) ; 6–8 ans crème avec menu à gauche ; 9–15 ans bleu nuit sobre, menu en haut, carte « À reprendre », 4 chiffres, rangée « Pour toi ».
+- **« Qui joue aujourd'hui ? »** : jardin en fond, grands ronds avec l'initiale, « Ajouter », bouton « Espace parents ». **Espace parents** : en-tête bleu nuit, « Mes enfants » (Entrer / Réglages), réglages par enfant (contrôle parental, petites actions, Ramadan, modifier, supprimer), « À valider », code parental.
+- **Lecteurs** (vidéo, histoire du soir) : thème nuit, barre du haut avec retour, pause prière.
+
+**Prérequis / installation.** Aucun changement d'API, de base ni de variable. Fichiers : `web/app/kids3.css` (chargé après `kids2.css`), `web/components/KidTabs.js` (menu), `KidHomeSmall.js` (3–5), `KidHomeTeen.js` (9–15), `KidsParent.js`, `web/lib/kidHome.js` (`kidRail`, `railActive`).
+**Déploiement.** DockPanel → Git Deploy → Redeploy `majlistv-web` seul, puis sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+**Debug.** Menu de gauche absent sur grand écran : vérifier que la page est dans `KidPage` (classe `k2-page`) et que la largeur dépasse 900 px. Texte illisible en 9–15 ans : ajouter la classe de la carte à la liste « cartes sombres » de `kids3.css`.
+**Exemples.** `/kids` (accueil), `/kids?tab=garden`, `/kids?tab=garden&view=family`, `/kids/quiz`, `/kids/defis`, `/kids/jeux`, `/kids/voyage`, `/kids/aventure`, `/kids/histoires`.
+**Testé :** 109+ tests web, compilation, captures 1440 et 390 px (accueil 3–5, 6–8, 9–15, jardin, activités, quiz, badges, lecteur vidéo, « Qui joue ? », espace parents, réglages), accueil et activités en arabe (1440 px).
+**Non testé :** appareil réel, site déployé, lecteur d'histoire en capture (pas d'histoire dans la base de test), vidéo réellement lue (YouTube bloqué dans l'environnement de test), arabe sur les pages 3–5 et 9–15 et sur l'espace parents, réglages enfant dans les trois langues.

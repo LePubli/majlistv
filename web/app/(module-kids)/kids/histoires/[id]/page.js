@@ -28,8 +28,7 @@ export default function KidsStory() {
   const current = au.book?.id === b.id;
   const firstOk = Math.max(0, b.chapters.findIndex((c) => c.playable));
   return (
-    <KidPage className="aw-page">
-      <p><Link href="/kids/histoires" className="btn ghost">← {t('awkTitle')}</Link></p>
+    <KidPage className="aw-page" night title={t('awkTitle')} backHref="/kids/histoires">
       <div className="aw-head">
         {b.coverUrl ? <img src={b.coverUrl} alt="" width="200" height="200" /> : <span className="aw-ph big" aria-hidden="true">🌙</span>}
         <div>

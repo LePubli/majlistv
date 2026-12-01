@@ -8,8 +8,12 @@ import KidsControls from './KidsControls';
 import { KidActionsParent } from './KidsActions';
 import { KidRamadanParent } from './KidsRamadan';
 import KidsReport from './KidsReport';
-import KidsBanner from './KidsBanner';
 import KidPage from './KidPage';
+import { KidIcon } from './KidTabs';
+import { bgSrc } from '../lib/garden';
+
+const TINTS = ['#FFD27A', '#A9D7FF', '#B9E6C4', '#F6C6DC', '#D9C8F5'];
+const initial = (p) => (p.name || '?').slice(0, 1).toUpperCase();
 
 function Avatar({ a, size = 56 }) { return <span className="kd-avatar" style={{ fontSize: size * 0.7, width: size, height: size }} aria-hidden="true">{AVATAR_EMOJI[a] || '🦁'}</span>; }
 
@@ -70,6 +74,8 @@ export default function KidsParent() {
   const [act, setAct] = useState(null); // profil dont on gère les petites actions
   const [rm, setRm] = useState(null); // profil dont on suit le circuit de Ramadan (45F2)
   const [err, setErr] = useState('');
+  const [parents, setParents] = useState(null); // null = pas encore choisi ; false = « Qui joue ? » ; true = espace parents
+  const [sel, setSel] = useState(null); // enfant dont les réglages sont ouverts
   const load = useCallback(async () => {
     const r = await call('/me/kids');
     if (r.ok) { setD(r.data); setState('ok'); } else setState(r.status === 404 ? 'off' : 'error');
@@ -99,68 +105,105 @@ export default function KidsParent() {
   const full = d.profiles.length >= d.max; // d.max vaut 1000 quand il n'y a pas de plafond
   // Étape B5 : ouvre la validation de l'enfant (petites actions, sinon circuit de Ramadan) et y amène la page.
   const openPending = (p) => {
-    setManage(true); setEdit(null);
+    setParents(true); setEdit(null); setSel(p.id);
     if (p.actions > 0) { setAct(p.id); setRm(null); } else { setRm(p.id); setAct(null); }
     setTimeout(() => document.getElementById(`kd-p-${p.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   };
   const savePendingEmail = async (on) => { setD((x) => ({ ...x, pendingEmail: on })); await call('/me/kids/pending-prefs', { method: 'PUT', body: JSON.stringify({ email: on }) }); };
 
+  // Premier affichage : « Qui joue ? » s'il y a déjà un enfant, sinon directement l'espace parents (pour en créer un).
+  const showParents = parents === null ? d.profiles.length === 0 : parents;
+  const picked = d.profiles.find((p) => p.id === sel) || null;
+  const toggle = (setter, cur, id) => { setter(cur === id ? null : id); };
+
+  if (!showParents) return (
+    <KidPage tabs={false} prayer={false}>
+      <div className="kq-who">
+        <img className="kq-bg" src={bgSrc('enfantin', false)} alt="" />
+        <span className="kq-veil" aria-hidden="true" />
+        <header className="kq-whohead">
+          <b className="kq-brand">MEJLISS KIDS</b>
+          <button type="button" className="kq-pbtn" onClick={() => setParents(true)}><KidIcon name="shield" size={20} /> {t('kqParents')}</button>
+        </header>
+        <h1>{t('kqWho')}</h1>
+        {err && <p className="error" role="alert">{err}</p>}
+        <ul className="kq-circles">
+          {d.profiles.map((p, i) => (
+            <li key={p.id}><button type="button" className="kq-circle" onClick={() => enter(p)}><span className="kq-c" style={{ background: TINTS[i % TINTS.length] }}>{initial(p)}</span><b>{p.name}</b><small>{bandLabel(p.band, t)}</small></button></li>
+          ))}
+          {!full && <li><button type="button" className="kq-circle" onClick={() => { setParents(true); setEdit('new'); }}><span className="kq-c kq-plus" aria-hidden="true">+</span><b>{t('kqAddShort')}</b></button></li>}
+        </ul>
+      </div>
+    </KidPage>
+  );
+
   return (
-    <KidPage tabs={false}>
-      <KidsBanner variant="full" />
-      <h1>{t('kdWho')}</h1>
-      {d.pending?.total > 0 && (
-        <section className="kp-banner" aria-labelledby="kp-t" role="status">
-          <h2 id="kp-t">{t('kpTitle').replace('{n}', d.pending.total)}</h2>
-          <ul>
-            {d.pending.profiles.map((p) => (
-              <li key={p.id}>
-                <Avatar a={p.avatar} size={32} /><span><b>{p.name}</b> · {t('kpCount').replace('{n}', p.total)}</span>
-                <button type="button" className="btn" onClick={() => openPending(p)}>{t('kpGo')}</button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {err && <p className="error" role="alert">{err}</p>}
-      {d.profiles.length === 0 && !manage && <p className="meta">{t('kdNoProfile')}</p>}
-      <ul className="kd-profiles">
-        {d.profiles.map((p) => (
-          <li key={p.id}><button type="button" className="kd-profile" onClick={() => enter(p)}><Avatar a={p.avatar} size={88} /><b>{p.name}</b><span className="meta small">{bandLabel(p.band, t)}</span></button></li>
-        ))}
-      </ul>
-      <p><button type="button" className="btn ghost" onClick={() => { setManage((v) => !v); setEdit(null); }} aria-expanded={manage}>{t('kdManage')}</button></p>
-      {manage && (
-        <section className="kd-manage" aria-label={t('kdManage')}>
-          <PinForm t={t} call={call} hasPin={d.hasPin} onDone={load} />
-          <label className="chk kp-pref"><input type="checkbox" role="switch" checked={d.pendingEmail !== false} onChange={(e) => savePendingEmail(e.target.checked)} /> {t('kpEmail')}</label>
-          <div className="panel">
-            <h2 className="panel-title">{t('kdProfiles')} ({d.max >= 1000 ? d.profiles.length : `${d.profiles.length}/${d.max}`})</h2>
-            {!d.learning && <p className="meta small">{t('kdLimitUpgrade')}</p>}
-            <ul className="kd-list">
-              {d.profiles.map((p) => (
-                <li key={p.id} id={`kd-p-${p.id}`}>
-                  {edit === p.id ? <ProfileForm t={t} call={call} p={p} bands={d.bands} avatars={d.avatars} onDone={() => { setEdit(null); load(); }} onCancel={() => setEdit(null)} /> : (
-                    <div className="kd-row"><Avatar a={p.avatar} size={40} /><span><b>{p.name}</b> · {bandLabel(p.band, t)}</span>
-                      <button type="button" className="link u small" onClick={() => setCtrl(ctrl === p.id ? null : p.id)} aria-expanded={ctrl === p.id}>{t('kcOpen')}</button>
-                      <button type="button" className="link u small" onClick={() => setAct(act === p.id ? null : p.id)} aria-expanded={act === p.id}>{t('kaOpen')}</button>
-                      {feat('ramadan') && <button type="button" className="link u small" onClick={() => setRm(rm === p.id ? null : p.id)} aria-expanded={rm === p.id}>{t('kzOpen')}</button>}
-                      <button type="button" className="link u small" onClick={() => setEdit(p.id)}>{t('kdEdit')}</button>
-                      <button type="button" className="link u small" onClick={() => del(p)}>{t('delete')}</button></div>
-                  )}
-                  {ctrl === p.id && <KidsControls profile={p} onClose={() => setCtrl(null)} />}
-                  {act === p.id && <KidActionsParent profile={p} />}
-                  {rm === p.id && <KidRamadanParent profile={p} />}
+    <KidPage tabs={false} prayer={false}>
+      <div className="kq-parents">
+        <header className="kq-phead">
+          <b className="kq-brand">MEJLISS KIDS</b>
+          <h1>{t('kqParents')}</h1>
+          <span className="kq-pact">
+            {d.profiles.length > 0 && <button type="button" className="kq-ghost" onClick={() => setParents(false)}><KidIcon name="back" size={18} /> {t('kqBackWho')}</button>}
+            <Link href="/" className="kq-ghost">{t('kqBackSite')}</Link>
+          </span>
+        </header>
+        <div className="kq-pbody">
+          <div className="kq-main">
+            <h2 className="kq-h">{t('kqKids')}</h2>
+            {err && <p className="error" role="alert">{err}</p>}
+            {d.profiles.length === 0 && <p className="meta">{t('kdNoProfile')}</p>}
+            <ul className="kq-kids">
+              {d.profiles.map((p, i) => (
+                <li key={p.id} id={`kd-p-${p.id}`} className="kq-kid">
+                  <span className="kq-c kq-cs" style={{ background: TINTS[i % TINTS.length] }}>{initial(p)}</span>
+                  <b>{p.name}</b><small>{bandLabel(p.band, t)}</small>
+                  {(d.pending?.profiles || []).find((x) => x.id === p.id)?.total > 0 ? <span className="kq-badge">{t('kpCount').replace('{n}', d.pending.profiles.find((x) => x.id === p.id).total)}</span> : null}
+                  <span className="kq-kidbtns">
+                    <button type="button" className="btn" onClick={() => enter(p)}>{t('kqEnter')}</button>
+                    <button type="button" className="btn ghost" aria-expanded={sel === p.id} onClick={() => { setSel(sel === p.id ? null : p.id); setCtrl(null); setAct(null); setRm(null); setEdit(null); setTimeout(() => document.getElementById('kq-set-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }}>{t('kqSettings')}</button>
+                  </span>
                 </li>
               ))}
+              {!full && edit !== 'new' && <li className="kq-kid kq-addcard"><button type="button" className="kq-addbtn" onClick={() => setEdit('new')}><span className="kq-c kq-plus" aria-hidden="true">+</span><b>{t('kdAdd')}</b></button></li>}
             </ul>
-            {edit === 'new' ? <ProfileForm t={t} call={call} bands={d.bands} avatars={d.avatars} onDone={() => { setEdit(null); load(); }} onCancel={() => setEdit(null)} />
-              : <button type="button" className="btn" disabled={full} onClick={() => setEdit('new')}>{t('kdAdd')}</button>}
             {full && <p className="meta small">{t('kdLimitReached').replace('{n}', d.max).replace(/\{s\}/g, d.max > 1 ? 's' : '')}</p>}
+            {!d.learning && <p className="meta small">{t('kdLimitUpgrade')}</p>}
+            {edit === 'new' && <ProfileForm t={t} call={call} bands={d.bands} avatars={d.avatars} onDone={() => { setEdit(null); load(); }} onCancel={() => setEdit(null)} />}
+            {picked && (
+              <section className="kq-set" aria-labelledby="kq-set-h">
+                <h2 id="kq-set-h">{t('kqSettingsOf').replace('{name}', picked.name)}</h2>
+                <p className="kq-tabs">
+                  <button type="button" className={ctrl === picked.id ? 'on' : ''} aria-expanded={ctrl === picked.id} onClick={() => toggle(setCtrl, ctrl, picked.id)}>{t('kcOpen')}</button>
+                  <button type="button" className={act === picked.id ? 'on' : ''} aria-expanded={act === picked.id} onClick={() => toggle(setAct, act, picked.id)}>{t('kaOpen')}</button>
+                  {feat('ramadan') && <button type="button" className={rm === picked.id ? 'on' : ''} aria-expanded={rm === picked.id} onClick={() => toggle(setRm, rm, picked.id)}>{t('kzOpen')}</button>}
+                  <button type="button" className={edit === picked.id ? 'on' : ''} onClick={() => setEdit(edit === picked.id ? null : picked.id)}>{t('kdEdit')}</button>
+                  <button type="button" onClick={() => { del(picked); setSel(null); }}>{t('delete')}</button>
+                </p>
+                {edit === picked.id && <ProfileForm t={t} call={call} p={picked} bands={d.bands} avatars={d.avatars} onDone={() => { setEdit(null); load(); }} onCancel={() => setEdit(null)} />}
+                {ctrl === picked.id && <KidsControls profile={picked} onClose={() => setCtrl(null)} />}
+                {act === picked.id && <KidActionsParent profile={picked} />}
+                {rm === picked.id && <KidRamadanParent profile={picked} />}
+              </section>
+            )}
+            <KidsReport hasProfiles={d.profiles.length > 0} />
           </div>
-        </section>
-      )}
-      <KidsReport hasProfiles={d.profiles.length > 0} />
+          <aside className="kq-side">
+            {d.pending?.total > 0 && (
+              <section className="kp-banner kq-todo" aria-labelledby="kp-t" role="status">
+                <h2 id="kp-t"><KidIcon name="check" size={22} /> {t('kpTitle').replace('{n}', d.pending.total)}</h2>
+                <ul>
+                  {d.pending.profiles.map((p) => (
+                    <li key={p.id}><span><b>{p.name}</b> · {t('kpCount').replace('{n}', p.total)}</span><button type="button" className="btn" onClick={() => openPending(p)}>{t('kpGo')}</button></li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <PinForm t={t} call={call} hasPin={d.hasPin} onDone={load} />
+            <label className="chk kp-pref"><input type="checkbox" role="switch" checked={d.pendingEmail !== false} onChange={(e) => savePendingEmail(e.target.checked)} /> {t('kpEmail')}</label>
+          </aside>
+        </div>
+      </div>
     </KidPage>
   );
 }

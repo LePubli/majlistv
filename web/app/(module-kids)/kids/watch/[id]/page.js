@@ -62,7 +62,7 @@ export default function KidsWatch() {
 
   if (!kid) return null;
   if (talk === undefined) return <KidPage tabs={false} />;
-  const back = <p><Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link></p>;
+  const back = <p><Link className="btn kd-back" href="/kids?tab=watch">{t('kdBack')}</Link></p>;
   if (talk?.timeUp || time?.timeUp) return (
     <KidPage tabs={false}><section className="kd-timeup" role="status"><p className="kd-moon" aria-hidden="true">🌙</p><h2>{t('kdTimeUpTitle')}</h2><p>{t('kdTimeUpText')}</p>{back}</section></KidPage>
   );
@@ -78,11 +78,7 @@ export default function KidsWatch() {
   const next = list.filter((x) => x.id !== id).slice(0, 8);
   const openQuiz = () => { try { videoRef.current?.pause?.(); } catch { /* lecteur pas prêt */ } setQuiz(true); document.getElementById('kd-stage')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   return (
-    <KidPage className="kd-watch" tabs={false}>
-      <div className="kd-topbar">
-        <Link className="btn kd-back" href="/kids?tab=home">{t('kdBack')}</Link>
-        {sum && <span className="kd-chip kd-chip-stars"><span aria-hidden="true">⭐</span> {t('kdStarsTotal').replace('{n}', sum.stars)}</span>}
-      </div>
+    <KidPage className="kd-watch" tabs={false} night title={t('kdMWatch')} backHref="/kids?tab=watch">
       {leftMin(time) != null && leftMin(time) <= 5 && <p className="kd-timeleft low" role="status"><span aria-hidden="true">⏳</span> {t('kdTimeLow').replace('{n}', leftMin(time))}</p>}
       <div id="kd-stage" className={quiz ? 'kd-stage quiz-on' : 'kd-stage'}>
         <div className="player">{player}</div>
