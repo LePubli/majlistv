@@ -3,6 +3,7 @@
 // puis trois idées pour aujourd'hui. Le style d'image (enfantin ou réaliste) vient du serveur selon l'âge.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useApp } from './Providers';
 import { bgSrc, gardenMessage } from '../lib/garden';
 import { todayItems } from '../lib/kidHome';
@@ -13,6 +14,7 @@ export default function KidHomeHero() {
   const { t, call, kid, feat } = useApp();
   const [g, setG] = useState(null);
   const stars = useKidStars();
+  const router = useRouter();
   useEffect(() => { if (kid) call('/kids/garden').then((r) => setG(r.ok ? r.data : null)); }, [call, kid]);
   if (!kid) return null;
   const style = g?.style === 'realiste' ? 'realiste' : 'enfantin';
@@ -26,15 +28,17 @@ export default function KidHomeHero() {
         </picture>
         <span className="kh-fade" aria-hidden="true" />
         <div className="kh-top">
-          <Link href="/kids/sortie" className="kh-me" aria-label={t('kdLeave')} title={t('kdLeave')}>{(kid.name || '?').slice(0, 1).toUpperCase()}</Link>
+          <Link href="/kids/sortie" className="kt-back" aria-label={t('kdBack')} title={t('kdLeave')}><KidIcon name="back" size={22} /></Link>
+          <b className="kh-crumb">{t('kdMHome')}</b>
           <StarChip n={stars} />
+          <button type="button" className="kh-moon" aria-label={t('kpzBtn')} title={t('kpzBtn')} onClick={() => window.dispatchEvent(new Event('kpz-open'))}><KidIcon name="moon" size={20} /></button>
         </div>
         <div className="kh-text">
           <h1 id="kh-hello">{t('kdHello').replace('{name}', kid.name)}</h1>
           {msg && <p role="status"><KidIcon name="drop" size={16} /> {t(msg)}</p>}
+          <p className="kh-cta"><Link href="/kids?tab=garden" className="btn"><KidIcon name="drop" size={22} /> {t('kdHeroCta')}</Link></p>
         </div>
       </section>
-      <p className="kh-cta"><Link href="/kids?tab=garden" className="btn">{t('kdHeroCta')}</Link></p>
       <section aria-labelledby="kh-today" className="kh-today">
         <h2 id="kh-today">{t('kdToday')}</h2>
         <ul>

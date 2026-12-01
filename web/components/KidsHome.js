@@ -19,6 +19,8 @@ import { PmKidsTop } from './premium/PmKids';
 import KidGarden from './KidGarden';
 import KidTabs from './KidTabs';
 import KidHomeHero from './KidHomeHero';
+import KidHomeSmall from './KidHomeSmall';
+import KidHomeTeen from './KidHomeTeen';
 import { bandClass } from '../lib/kidHome';
 
 const mins = (s) => (s ? `${Math.max(1, Math.round(s / 60))} min` : '');
@@ -87,54 +89,24 @@ export default function KidsHome() {
     : <div className={`kd-shell k2-page ${bandClass(kid.band)}`}><KidPrayerPause />{inner}</div>);
   return shell(
     <>
-      {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab === 'garden' ? 'act' : tab} label={t('kdMenu')} note={t('kdMNote')} />}
+      {!pm && <KidTabs items={MENU.map(([k, label, href]) => [k, t(label), href])} tab={tab} view={view} label={t('kdMenu')} note={t('kdMNote')} />}
       <main className={`page kd-page kd-home${tab === 'garden' && view === 'mine' ? ' kg-over' : ''}${pm ? ' pm-kd-body' : ''}`}>
-        {!pm && tab === 'home' && <KidHomeHero />}
-        {!pm && tab !== 'home' && <KidTop backHref="/kids" title={tab === 'garden' ? t(view === 'family' ? 'kgFamTitle' : 'kgTMine') : tab === 'watch' ? t('kdMWatch') : tab === 'learn' ? t('kdMLearn') : t('kacTitle')} />}
+        {!pm && tab === 'home' && (kid.band === '3-5' ? <KidHomeSmall /> : kid.band === '9-12' || kid.band === '13-15' ? <KidHomeTeen d={d} sum={sum} /> : <KidHomeHero />)}
+        {!pm && tab !== 'home' && <KidTop backHref="/kids" crumb={tab === 'garden' && view !== 'family' ? t('krGarden') : null} title={tab === 'garden' ? t(view === 'family' ? 'kgFamTitle' : 'krMyPlant') : tab === 'watch' ? t('kdMWatch') : tab === 'learn' ? t('kdMLearn') : t('kacTitle')} />}
         {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
 
         {tab === 'garden' && <KidGarden learning={Boolean(sum?.learning)} view={view} />}
 
-        {tab === 'home' && (
+        {tab === 'home' && kid.band !== '3-5' && (
           <>
-            {hero && !pm && (
-              <section className="kd-hero" aria-label={t('kdMWatch')}>
-                <Link href={`/kids/watch/${hero.id}`} className="kd-hero-main" style={hero.posterUrl ? { backgroundImage: `url(${hero.posterUrl})` } : undefined}>
-                  <span className="kd-hero-shade" />
-                  <span className="kd-hero-text"><small>{(d?.resume || []).length ? t('kdContinue') : t('kdForYou')}</small><b>{hero.title}</b><span className="kd-hero-btn">▶ {t('kdMPlay')}</span></span>
-                </Link>
-              </section>
-            )}
-            {sum && (
-              <section className="kd-progress" aria-label={t('kdMProgress')}>
-                <div className="kd-pcard"><span className="kd-pico" aria-hidden="true">⭐</span><b>{sum.stars}</b><span>{t('kdMyStars')}</span></div>
-                {sum.learning && <div className="kd-pcard"><span className="kd-pico" aria-hidden="true">🏅</span><b>{earned} / {BADGE_CODES.length}</b><span>{t('kdBadges')}</span></div>}
-                <div className="kd-pcard"><span className="kd-pico" aria-hidden="true">📺</span><b>{seen} / {talks.length}</b><span>{t('kdMSeen')}</span>
-                  <i className="kd-pbar" aria-hidden="true"><u style={{ width: `${talks.length ? Math.round((seen / talks.length) * 100) : 0}%` }} /></i></div>
-                <Link href="/kids?tab=act" className="kd-pcard link-card"><span className="kd-pico" aria-hidden="true">🌱</span><b>{sum.actions?.validated ?? 0}</b><span>{t('kaValidatedCount')}</span></Link>
-                {sum.learning && <Link href="/kids?tab=learn" className="kd-pcard link-card"><span className="kd-pico" aria-hidden="true">🧠</span><b>{sum.due.length}</b><span>{t('kdDue')}</span></Link>}
-              </section>
-            )}
             <KidRamadan />
-            <section className="ka-home"><KidActions limit={3} onlyOpen hideEmpty title={t('kaTitle')} /></section>
-            {sum?.learning && earned > 0 && <section aria-labelledby="kd-bd"><h2 id="kd-bd">{t('kdBadges')}</h2><Badges /></section>}
-            {sum && sum.due.length > 0 && (
-              <section aria-labelledby="kd-due"><h2 id="kd-due">{t('kdDue')}</h2><ul className="kd-grid">{sum.due.slice(0, 4).map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul></section>
-            )}
-            {!pm && d && d.resume.length > 0 && (
+            {d && d.resume.length > 0 && kid.band !== '9-12' && kid.band !== '13-15' && (
               <section aria-labelledby="kd-cont"><h2 id="kd-cont">{t('kdContinue')}</h2><ul className="kd-grid">{d.resume.map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul></section>
             )}
-            {feat('audyn') && <section aria-labelledby="kd-st"><h2 id="kd-st">🌙 {t('awkNav')}</h2><p><Link href="/kids/histoires" className="btn">{t('awkIntro')}</Link></p></section>}
-            <KidShorts />
-            <KidUniverses />
-            {!pm && <section aria-labelledby="kd-all"><h2 id="kd-all">{t('kdForYou')}</h2>
-              {d && talks.length === 0 ? <p className="soon">{t('kdEmpty')}</p> : <ul className="kd-grid">{talks.slice(0, 8).map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul>}
-              {talks.length > 8 && <p><Link href="/kids?tab=watch" className="btn ghost">{t('kdMAll')}</Link></p>}
-            </section>}
           </>
         )}
 
-        {tab === 'watch' && <><KidShorts /><KidCatalog /></>}
+        {tab === 'watch' && <><KidShorts /><KidUniverses /><KidCatalog /></>}
 
         {tab === 'act' && (
           <KidActivities feat={feat} />

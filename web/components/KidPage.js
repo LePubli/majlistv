@@ -16,8 +16,10 @@ export default function KidPage({ className = '', tab = null, tabs = true, praye
     <div className={`kd-shell k2-page ${bandClass(kid?.band)}${tabs ? '' : ' k2-bare'}${night ? ' k2-night' : ''}`}>
       {tabs && <KidTabs items={kidMenu(learning).map(([k, label, href]) => [k, t(label), href])} tab={tab} label={t('kdMenu')} note={t('kdMNote')} />}
       {prayer && kid && <KidPrayerPause />}
-      {title && <KidTop title={title} backHref={backHref} onBack={onBack} />}
-      <main className={`page kd-page ${className}`} {...rest}>{children}</main>
+      <div className="kd-col">
+        {title && <KidTop title={title} backHref={backHref} onBack={onBack} />}
+        <main className={`page kd-page ${className}`} {...rest}>{children}</main>
+      </div>
     </div>
   );
 }

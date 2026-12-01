@@ -40,6 +40,7 @@ function Mine({ g, t }) {
       <Scene style={g.style} className="kg-mine">
         <Plant style={g.style} stage={g.stage} thirsty={g.thirsty} alt={t('kgAlt').replace('{s}', stageName(t, g.stage))} />
       </Scene>
+      <div className="kg-dock">
       <section className="kg-card kg-lvl" aria-labelledby="kg-h">
         <div className="kg-card-head">
           <h2 id="kg-h">{stageName(t, g.stage)}</h2>
@@ -49,13 +50,14 @@ function Mine({ g, t }) {
         <p className="kg-msg" role="status">
           {t(msg)}{msg === 'kgGrow' && ` ${t('kgNext').replace('{s}', stageName(t, g.stage + 1))}`}
         </p>
-        <ul className="kg-quick">
+        <p className="kg-famlink"><Link href="/kids?tab=garden&view=family">{t('kgFamTitle')}</Link></p>
+      </section>
+      <ul className="kg-quick">
           <li><Link href="/kids?tab=watch" className="kg-q kg-q1"><KidIcon name="watch" size={22} /><span>{t('kdMWatch')}</span></Link></li>
           <li><Link href="/kids/quiz" className="kg-q kg-q2"><KidIcon name="learn" size={22} /><span>{t('kgA_tquiz')}</span></Link></li>
           <li><Link href="/kids?tab=act" className="kg-q kg-q3"><KidIcon name="act" size={22} /><span>{t('kdMAct')}</span></Link></li>
         </ul>
-        <p className="kg-famlink"><Link href="/kids?tab=garden&view=family">{t('kgFamTitle')}</Link></p>
-      </section>
+      </div>
     </>
   );
 }

@@ -28,8 +28,9 @@ test('l’accueil est la page d’arrivée ; le jardin s’ouvre depuis l’accu
   const s = read('components/KidsHome.js');
   assert.match(s, /\['home', 'garden', 'watch', 'learn', 'act'\]\.includes\(tab0\) \? tab0 : 'home'/);
   assert.doesNotMatch(s, /\['garden', 'kgTMine'/);
-  assert.match(s, /tab === 'garden' \? 'act' : tab/);
   assert.match(s, /<KidTabs /);
+  assert.match(s, /view=\{view\}/);
+  assert.match(read('components/KidTabs.js'), /tab === 'garden' \? 'act' : tab/);
   assert.match(s, /k2-page/);
 });
 

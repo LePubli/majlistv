@@ -8,6 +8,8 @@ export default function KidPrayerPause() {
   const { t } = useApp();
   const [open, setOpen] = useState(false);
   const back = useRef(null);
+  // Le bouton « Pause prière » du menu de gauche (ordinateur / TV) ouvre le même écran.
+  useEffect(() => { const o = () => setOpen(true); window.addEventListener('kpz-open', o); return () => window.removeEventListener('kpz-open', o); }, []);
   useEffect(() => {
     if (!open) return;
     document.querySelectorAll('video, audio').forEach((m) => { try { m.pause(); } catch { /* lecteur pas prêt */ } });
