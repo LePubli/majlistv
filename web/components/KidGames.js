@@ -2,7 +2,6 @@
 // Jeux en famille de l'espace enfant (étape 9) : la liste, puis un jeu (règles, matériel) et son paquet de cartes à tirer.
 // Pas de score ni de classement. La réponse d'une carte reste cachée jusqu'à « Voir la réponse ». « On a joué ! » fait pousser la plante (une fois par jeu).
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import { useApp } from './Providers';
 import KidPage from './KidPage';
 import KidEntryArt from './KidEntryArt';
@@ -25,14 +24,14 @@ function Game({ id, onClose }) {
   const played = async () => { await call(`/kids/games/${id}/played`, { method: 'POST', body: JSON.stringify({ lang: g.lang }) }); setDone(true); };
   return (
     <section className="kgm-game" lang={g.lang} dir="auto">
-      <h1>{g.title}</h1>
+      {g.art && <KidEntryArt art={g.art} name="jeux_en_famille" />}
+      <p className="kgm-chips">{g.players && <span className="kgm-chip">{g.players}</span>}{g.duration && <span className="kgm-chip">{g.duration}</span>}</p>
+      <h2 className="kgm-name">{g.title}</h2>
       {g.fallback && <p className="meta small" role="note">{t('kdQuizOtherLang').replace('{l}', t(`kdLang_${g.lang}`))}</p>}
-      <p className="meta">{[g.players, g.duration].filter(Boolean).join(' · ')}</p>
       {i < 0 ? (<>
-        <h2>{t('kgmRules')}</h2>
         <ol className="kgm-rules">{g.rules.map((r, k) => <li key={k}>{r}</li>)}</ol>
         {g.materials.length > 0 && <p className="meta">{t('kgmWith').replace('{m}', g.materials.join(', '))}</p>}
-        <div className="panel-actions"><button type="button" className="btn" onClick={() => { setI(0); setShown(false); }}>{t('kgmDraw')}</button><button type="button" className="btn ghost" onClick={onClose}>{t('kgmBack')}</button></div>
+        <button type="button" className="kcd-go" onClick={() => { setI(0); setShown(false); }}>{t('kgmPlayFam')}</button>
       </>) : (<>
         <p className="meta">{t('kgmOf').replace('{i}', i + 1).replace('{n}', deck.length)}</p>
         <article className="kgm-card" aria-live="polite">
@@ -63,10 +62,8 @@ export default function KidGames() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <KidPage className="kgm-page">
-      <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (play) { e.preventDefault(); setPlay(null); load(); } }}>← {t('kqtBack')}</Link></p>
+    <KidPage className="kgm-page" title={t('kgmTitle')} backHref="/kids" onBack={play ? () => { setPlay(null); load(); } : null}>
       {play ? <Game id={play} onClose={() => { setPlay(null); load(); }} /> : (<>
-        <h1>{t('kgmTitle')}</h1>
         {d && <KidEntryArt art={d.art} name="jeux_en_famille" />}
         <p className="meta">{t('kgmIntro')}</p>
         {!d ? <p className="meta">…</p> : d.items.length === 0 ? <p className="soon">{t('kgmEmpty')}</p> : (

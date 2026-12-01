@@ -19,13 +19,13 @@ export function StarChip({ n }) {
   return <span className="kt-stars" aria-label={t('kdStarsTotal').replace('{n}', n ?? 0)}><KidIcon name="star" size={18} /><b>{n ?? 0}</b></span>;
 }
 
-export default function KidTop({ title, back = true, backHref = null }) {
+export default function KidTop({ title, back = true, backHref = null, onBack = null }) {
   const { t } = useApp();
   const router = useRouter();
   const stars = useKidStars();
   return (
     <header className="kt-bar">
-      {back ? <button type="button" className="kt-back" aria-label={t('kdBack')} onClick={() => (backHref ? router.push(backHref) : router.back())}><KidIcon name="back" size={22} /></button> : <span className="kt-back kt-ghost" aria-hidden="true" />}
+      {back ? <button type="button" className="kt-back" aria-label={t('kdBack')} onClick={() => (onBack ? onBack() : backHref ? router.push(backHref) : router.back())}><KidIcon name="back" size={22} /></button> : <span className="kt-back kt-ghost" aria-hidden="true" />}
       <h1 className="kt-title">{title}</h1>
       <StarChip n={stars} />
     </header>
