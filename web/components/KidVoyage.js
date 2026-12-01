@@ -3,9 +3,9 @@
 // Trois natures de texte restent bien séparées à l'écran : la mise en scène de Jeddi (imaginée), le récit en mots simples (ce n'est pas
 // une traduction) et le texte coranique (montré seulement s'il a été livré et validé). Les bonnes réponses restent sur le serveur.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useApp } from './Providers';
 import KidPage from './KidPage';
+import { KidIcon } from './KidTabs';
 import KidEntryArt from './KidEntryArt';
 import { pagesOf, splitTag } from '../lib/voyage';
 
@@ -108,26 +108,30 @@ export default function KidVoyage() {
   useEffect(() => { load(); }, [load]);
   if (!kid) return null;
   return (
-    <KidPage className="kvy-page">
-      <p><Link href="/kids" className="btn ghost" onClick={(e) => { if (open) { e.preventDefault(); setOpen(null); load(); } }}>← {t('kqtBack')}</Link></p>
+    <KidPage className="kvy-page" title={t('kvyTitle')} backHref="/kids" onBack={open ? () => { setOpen(null); load(); } : null}>
       {open ? <Step id={open} onClose={() => { setOpen(null); load(); }} /> : (<>
-        <h1>{t('kvyTitle')}</h1>
-        {d && <KidEntryArt art={d.art} name="grand_voyage" />}
-        <p className="meta">{t('kvyIntro')}</p>
-        {!d ? <p className="meta">…</p> : d.stories.length === 0 ? <p className="soon">{t('kvyEmpty')}</p> : d.stories.map((st) => (
-          <section key={st.story} className="kvy-story">
-            <h2>{st.title}</h2>
-            <ul className="kqt-list">
-              {st.steps.map((x) => (
-                <li key={x.id}>
-                  <button type="button" className="kqt-card" onClick={() => setOpen(x.id)} lang={x.lang} dir="auto">
-                    <b>{t('kvyStep').replace('{n}', x.n)} · {x.title}</b>
-                    <span>{x.subtitle}</span>
-                    <em>{x.done ? `✓ ${t('kvyArrived')}` : t('kvyStart')}</em>
-                  </button>
-                </li>))}
-            </ul>
-          </section>))}
+        {!d ? <p className="meta">…</p> : d.stories.length === 0 ? <p className="soon">{t('kvyEmpty')}</p> : d.stories.map((st) => {
+          const cur = st.steps.findIndex((x) => !x.done);
+          return (
+            <section key={st.story} className="kvy-story">
+              <div className="kvy-banner">
+                <KidEntryArt art={d.art} name="grand_voyage" />
+                <p className="kvy-cap"><b>{t('kvyOfN').replace('{i}', cur < 0 ? st.steps.length : cur + 1).replace('{n}', st.steps.length)}</b><span>{st.title}</span></p>
+              </div>
+              <ol className="kvy-path">
+                {st.steps.map((x, i) => {
+                  const state = x.done ? 'done' : i === cur ? 'cur' : 'lock';
+                  return (
+                    <li key={x.id} className={`kvy-node ${state}${i % 2 ? ' r' : ''}`}>
+                      <button type="button" disabled={state === 'lock'} onClick={() => setOpen(x.id)} lang={x.lang} dir="auto" aria-label={`${t('kvyStep').replace('{n}', x.n)} · ${x.title}`}>
+                        {state === 'done' ? <KidIcon name="check" size={26} /> : state === 'cur' ? <b>{x.n}</b> : <KidIcon name="lock" size={22} />}
+                      </button>
+                      <span className="kvy-lbl">{x.title}</span>
+                    </li>);
+                })}
+              </ol>
+            </section>);
+        })}
       </>)}
     </KidPage>
   );
