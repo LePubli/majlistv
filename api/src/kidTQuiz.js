@@ -25,7 +25,7 @@ const quizItem = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9_-]{2,80}$/),
   version: z.string().max(20).optional(),
   ordre: z.number().int().optional(),
-  tranches_age: z.array(z.enum(TQ_BANDS)).length(1, 'Une seule tranche d’âge par quiz'),
+  tranches_age: z.array(z.enum(TQ_BANDS)).min(1).max(4),
   fr: z.object({ titre: z.string().min(1).max(120), consigne: z.string().max(400).optional(), accompagnement_adulte: z.string().max(400).optional(), questions: z.array(qItem).min(1).max(MAX_Q) }).passthrough(),
   en: z.record(z.string(), z.any()).optional(), ar: z.record(z.string(), z.any()).optional(),
   nature: z.string().max(200).optional(),
@@ -51,17 +51,17 @@ export async function importQuizzes(elements) {
     await c.query('BEGIN');
     for (const q of elements) {
       const texts = clean(quizTexts(q));
-      const ex = (await c.query('SELECT id, band, position, texts, nature, source, version FROM kid_tquizzes WHERE key = $1 FOR UPDATE', [q.id])).rows[0];
+      const ex = (await c.query('SELECT id, band, bands, position, texts, nature, source, version FROM kid_tquizzes WHERE key = $1 FOR UPDATE', [q.id])).rows[0];
       let id, state = 'unchanged';
-      const row = { band: q.tranches_age[0], position: q.ordre ?? 0, texts, nature: q.nature ?? '', source: clean(q.source), version: q.version ?? '1.0.0' };
+      const row = { band: q.tranches_age[0], bands: [...new Set(q.tranches_age)], position: q.ordre ?? 0, texts, nature: q.nature ?? '', source: clean(q.source), version: q.version ?? '1.0.0' };
       if (!ex) {
-        id = (await c.query('INSERT INTO kid_tquizzes(key, version, band, position, texts, nature, source) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id',
-          [q.id, row.version, row.band, row.position, texts, row.nature, row.source])).rows[0].id;
+        id = (await c.query('INSERT INTO kid_tquizzes(key, version, band, bands, position, texts, nature, source) VALUES ($1,$2,$3,$8,$4,$5,$6,$7) RETURNING id',
+          [q.id, row.version, row.band, row.position, texts, row.nature, row.source, row.bands])).rows[0].id;
         state = 'created';
       } else {
         id = ex.id;
-        if (ex.band !== row.band || ex.position !== row.position || !same(ex.texts, row.texts) || ex.nature !== row.nature || !same(ex.source, row.source) || ex.version !== row.version) {
-          await c.query('UPDATE kid_tquizzes SET version=$2, band=$3, position=$4, texts=$5, nature=$6, source=$7, updated_at=now() WHERE id=$1', [id, row.version, row.band, row.position, row.texts, row.nature, row.source]);
+        if (ex.band !== row.band || !same(ex.bands, row.bands) || ex.position !== row.position || !same(ex.texts, row.texts) || ex.nature !== row.nature || !same(ex.source, row.source) || ex.version !== row.version) {
+          await c.query('UPDATE kid_tquizzes SET version=$2, band=$3, position=$4, texts=$5, nature=$6, source=$7, bands=$8, updated_at=now() WHERE id=$1', [id, row.version, row.band, row.position, row.texts, row.nature, row.source, row.bands]);
           state = 'updated';
         }
       }
@@ -104,7 +104,7 @@ export async function listForKid(profile, wanted) {
   const { rows } = await pool.query(
     `SELECT z.id, z.position, z.texts, (SELECT count(*)::int FROM kid_tquestions q WHERE q.quiz_id = z.id) AS count,
             (SELECT max(a.score::float / a.total) FROM kid_tq_attempts a WHERE a.profile_id = $1 AND a.quiz_id = z.id) AS best
-       FROM kid_tquizzes z WHERE z.band = $2 ORDER BY z.position, z.created_at`, [profile.id, profile.band]);
+       FROM kid_tquizzes z WHERE $2 = ANY(z.bands) ORDER BY z.position, z.created_at`, [profile.id, profile.band]);
   const out = [];
   for (const z of rows) {
     const lang = await tqLang(z.id, wanted);
@@ -116,8 +116,8 @@ export async function listForKid(profile, wanted) {
 }
 
 async function quizFor(profile, id, wanted) {
-  const z = (await pool.query('SELECT id, band, texts FROM kid_tquizzes WHERE id = $1', [id])).rows[0];
-  if (!z || z.band !== profile.band) return null;
+  const z = (await pool.query('SELECT id, bands, texts FROM kid_tquizzes WHERE id = $1', [id])).rows[0];
+  if (!z || !z.bands.includes(profile.band)) return null;
   const lang = await tqLang(id, wanted);
   if (!lang) return null;
   const qs = (await pool.query('SELECT id, texts FROM kid_tquestions WHERE quiz_id = $1 ORDER BY position, created_at', [id])).rows;

@@ -15,7 +15,7 @@ const card = z.object({
 }).passthrough();
 const game = z.object({
   id: z.string().regex(idRe), version: z.string().max(20).optional(), ordre: z.number().int().optional(),
-  tranches_age: z.array(z.enum(TQ_BANDS)).length(1, 'Une seule tranche d’âge par jeu'),
+  tranches_age: z.array(z.enum(TQ_BANDS)).min(1).max(4),
   fr: z.object({
     titre: z.string().min(1).max(120), nombre_joueurs: z.string().max(120).optional(), duree_indicative: z.string().max(120).optional(),
     materiel: z.array(z.string().max(200)).max(12).optional(), regles_completes: z.array(z.string().min(1).max(500)).min(1).max(15),
@@ -38,16 +38,16 @@ export async function importGames(elements) {
     await c.query('BEGIN');
     for (const x of elements) {
       const texts = clean({ fr: sideOf(x.fr), en: sideOf(x.en), ar: sideOf(x.ar) });
-      const row = { band: x.tranches_age[0], position: x.ordre ?? 0, texts, nature: x.nature ?? '', source: clean(x.source), version: x.version ?? '1.0.0' };
+      const row = { band: x.tranches_age[0], bands: [...new Set(x.tranches_age)], position: x.ordre ?? 0, texts, nature: x.nature ?? '', source: clean(x.source), version: x.version ?? '1.0.0' };
       const e = (await c.query('SELECT * FROM kid_games WHERE key = $1 FOR UPDATE', [x.id])).rows[0];
       let id, state = 'unchanged';
       if (!e) {
-        id = (await c.query('INSERT INTO kid_games(key, version, band, position, texts, nature, source) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id', [x.id, row.version, row.band, row.position, texts, row.nature, row.source])).rows[0].id;
+        id = (await c.query('INSERT INTO kid_games(key, version, band, bands, position, texts, nature, source) VALUES ($1,$2,$3,$8,$4,$5,$6,$7) RETURNING id', [x.id, row.version, row.band, row.position, texts, row.nature, row.source, row.bands])).rows[0].id;
         state = 'created';
       } else {
         id = e.id;
-        if (e.band !== row.band || e.position !== row.position || !same(e.texts, texts) || e.nature !== row.nature || !same(e.source, row.source) || e.version !== row.version) {
-          await c.query('UPDATE kid_games SET version=$2, band=$3, position=$4, texts=$5, nature=$6, source=$7, updated_at=now() WHERE id=$1', [id, row.version, row.band, row.position, texts, row.nature, row.source]);
+        if (e.band !== row.band || !same(e.bands, row.bands) || e.position !== row.position || !same(e.texts, texts) || e.nature !== row.nature || !same(e.source, row.source) || e.version !== row.version) {
+          await c.query('UPDATE kid_games SET version=$2, band=$3, position=$4, texts=$5, nature=$6, source=$7, bands=$8, updated_at=now() WHERE id=$1', [id, row.version, row.band, row.position, texts, row.nature, row.source, row.bands]);
           state = 'updated';
         }
       }
@@ -90,15 +90,15 @@ export async function gamesForKid(profile, wanted) {
   const { rows } = await pool.query(
     `SELECT g.id, g.texts, (SELECT count(*)::int FROM kid_game_cards c WHERE c.game_id = g.id) AS cards,
             EXISTS (SELECT 1 FROM kid_game_plays p WHERE p.profile_id = $1 AND p.game_id = g.id) AS played
-       FROM kid_games g WHERE g.band = $2 ORDER BY g.position, g.created_at`, [profile.id, profile.band]);
+       FROM kid_games g WHERE $2 = ANY(g.bands) ORDER BY g.position, g.created_at`, [profile.id, profile.band]);
   const out = [];
   for (const g of rows) { const lang = await langOf(g.id, wanted); if (lang) out.push(head(g, lang, wanted, { cards: g.cards, played: g.played })); }
   return out;
 }
 
 export async function gameForKid(profile, id, wanted) {
-  const g = (await pool.query('SELECT id, band, texts FROM kid_games WHERE id = $1', [id])).rows[0];
-  if (!g || g.band !== profile.band) return null;
+  const g = (await pool.query('SELECT id, bands, texts FROM kid_games WHERE id = $1', [id])).rows[0];
+  if (!g || !g.bands.includes(profile.band)) return null;
   const lang = await langOf(id, wanted);
   if (!lang) return null;
   const cards = (await pool.query('SELECT id, group_key, texts FROM kid_game_cards WHERE game_id = $1 ORDER BY position, created_at', [id])).rows;
@@ -107,8 +107,8 @@ export async function gameForKid(profile, id, wanted) {
 
 /** « On a joué ! » : 2 points au Jardin, une seule fois par jeu (le déclencheur est idempotent). */
 export async function playedGame(profile, id, wanted) {
-  const g = (await pool.query('SELECT band FROM kid_games WHERE id = $1', [id])).rows[0];
-  if (!g || g.band !== profile.band || !(await langOf(id, wanted))) return false;
+  const g = (await pool.query('SELECT bands FROM kid_games WHERE id = $1', [id])).rows[0];
+  if (!g || !g.bands.includes(profile.band) || !(await langOf(id, wanted))) return false;
   await pool.query('INSERT INTO kid_game_plays(profile_id, game_id) VALUES ($1, $2)', [profile.id, id]);
   return true;
 }

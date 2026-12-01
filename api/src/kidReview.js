@@ -147,11 +147,11 @@ const LOADERS = {
       p.name AS parent FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE kid_cat_uuid(c.id) = $1`, [id]),
   // Quiz thématique, dans UNE langue, avec ce que l'enfant verra ET ce que l'administrateur doit contrôler (source, bonne réponse).
   tquiz: async (db, id, lang) => {
-    const z = await one(db, 'SELECT key, band, texts, nature, source FROM kid_tquizzes WHERE id = $1', [id]);
+    const z = await one(db, 'SELECT key, band, bands, texts, nature, source FROM kid_tquizzes WHERE id = $1', [id]);
     if (!z || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_tq_langs($1::uuid))', [id, lang]))) return null;
     const qs = await many(db, 'SELECT key, texts, nature, source FROM kid_tquestions WHERE quiz_id = $1 ORDER BY position, created_at', [id]);
     const t = z.texts[lang] || {};
-    return { lang, key: z.key, band: z.band, title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '', nature: z.nature, source: z.source,
+    return { lang, key: z.key, band: z.bands.join(', '), title: t.titre, intro: t.consigne || '', adultHelp: t.accompagnement_adulte || '', nature: z.nature, source: z.source,
       questions: qs.map((q) => ({ key: q.key, question: q.texts[lang].question, choices: q.texts[lang].choix, correct: q.texts[lang].bonne_reponse_index,
         explanation: q.texts[lang].explication || '', nature: q.nature, source: q.source })) };
   },
@@ -164,11 +164,11 @@ const LOADERS = {
   },
   // Jeu en famille, dans UNE langue : règles et TOUTES les cartes (avec leurs réponses et leur source) pour que l'administrateur contrôle tout.
   game: async (db, id, lang) => {
-    const g = await one(db, 'SELECT key, band, texts, nature, source FROM kid_games WHERE id = $1', [id]);
+    const g = await one(db, 'SELECT key, band, bands, texts, nature, source FROM kid_games WHERE id = $1', [id]);
     if (!g || !/^(fr|en|ar)$/.test(lang) || !(await one(db, 'SELECT 1 AS x WHERE $2::text = ANY(kid_game_langs($1::uuid))', [id, lang]))) return null;
     const t = g.texts[lang];
     const cards = await many(db, 'SELECT key, group_key, texts, nature, source FROM kid_game_cards WHERE game_id = $1 ORDER BY position, created_at', [id]);
-    return { lang, key: g.key, band: g.band, title: t.titre, players: t.nombre_joueurs || '', duration: t.duree_indicative || '', materials: t.materiel || [], rules: t.regles_completes, nature: g.nature, source: g.source,
+    return { lang, key: g.key, band: g.bands.join(', '), title: t.titre, players: t.nombre_joueurs || '', duration: t.duree_indicative || '', materials: t.materiel || [], rules: t.regles_completes, nature: g.nature, source: g.source,
       cards: cards.map((c) => ({ key: c.key, group: c.group_key, fields: c.texts[lang], nature: c.nature, source: c.source })) };
   },
   // Étape du Grand Voyage, dans UNE langue : TOUT le contenu (récit, lectures de chaque âge, questions avec réponses, citations, sources).

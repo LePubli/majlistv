@@ -120,3 +120,4 @@ test_kids_challenges.py
 test_kids_games.py
 test_kids_voyage.py
 test_kids_adventure.py
+test_kids_chatgpt_import.py

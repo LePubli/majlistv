@@ -11,6 +11,7 @@ import { importBody, importQuizzes } from '../kidTQuiz.js';
 import { challengeImport, importChallenges } from '../kidChallenges.js';
 import { gameImport, importGames } from '../kidGames.js';
 import { voyageImport, importVoyage } from '../kidVoyage.js';
+import { adaptQuiz, adaptChallenges, adaptVoyage } from '../kidAdapt.js';
 import { adventureConfig, setAdventure, URL_RE } from '../kidAdventure.js';
 import { pool } from '../db.js';
 import { managedSpeakers } from '../channelAccess.js';
@@ -55,7 +56,7 @@ export default async function kidsReviewRoutes(app) {
 
   // Quiz thématiques : import des fichiers JSON de ChatGPT (un quiz ou un lot « elements »). Rien n'est visible des enfants avant validation.
   app.post('/admin/kids/tquizzes/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
-    const b = importBody.safeParse(req.body ?? {});
+    const b = importBody.safeParse(adaptQuiz(req.body ?? {}));
     if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
     const r = await importQuizzes(b.data.elements);
     req.auditSummary = `Kids : import de quiz thématiques (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
@@ -63,7 +64,7 @@ export default async function kidsReviewRoutes(app) {
   });
   // Défis du mois : même principe (fichier JSON de ChatGPT, `mois` facultatif, validation par langue).
   app.post('/admin/kids/challenges/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
-    const b = challengeImport.safeParse(req.body ?? {});
+    const b = challengeImport.safeParse(adaptChallenges(req.body ?? {}));
     if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
     const r = await importChallenges(b.data.elements);
     req.auditSummary = `Kids : import de défis du mois (${r.created} créés, ${r.updated} modifiés, ${r.unchanged} inchangés)`;
@@ -79,7 +80,7 @@ export default async function kidsReviewRoutes(app) {
   });
   // Grand Voyage : une étape par fichier (ou plusieurs dans « elements »), validation par langue.
   app.post('/admin/kids/voyage/import', { ...adminOnly, bodyLimit: 2 * 1024 * 1024 }, async (req, reply) => {
-    const b = voyageImport.safeParse(req.body ?? {});
+    const b = voyageImport.safeParse(adaptVoyage(req.body ?? {}));
     if (!b.success) return reply.code(400).send({ error: `Fichier refusé : ${b.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join(' ; ')}`, code: 'bad_file' });
     const r = await importVoyage(b.data.elements);
     req.auditSummary = `Kids : import du Grand Voyage (${r.created} créées, ${r.updated} modifiées, ${r.unchanged} inchangées)`;
@@ -96,7 +97,7 @@ export default async function kidsReviewRoutes(app) {
   });
   app.get('/admin/kids/tquizzes', adminOnly, async () => {
     const { rows } = await pool.query(
-      `SELECT z.id, z.key, z.band, z.version, z.texts -> 'fr' ->> 'titre' AS title, (SELECT count(*)::int FROM kid_tquestions q WHERE q.quiz_id = z.id) AS questions,
+      `SELECT z.id, z.key, z.band, z.bands, z.version, z.texts -> 'fr' ->> 'titre' AS title, (SELECT count(*)::int FROM kid_tquestions q WHERE q.quiz_id = z.id) AS questions,
               kid_tq_langs(z.id) AS langs,
               ARRAY(SELECT r.lang FROM kid_reviews r WHERE r.kind = 'tquiz' AND r.item_id = z.id AND r.status <> 'pending' ORDER BY r.lang) AS approved
          FROM kid_tquizzes z ORDER BY z.band, z.position, z.key`);

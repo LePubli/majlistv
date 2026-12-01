@@ -66,7 +66,7 @@ export async function challengesForKid(profile, wanted) {
     const lang = await langOf(c.id, wanted);
     if (!lang) continue;
     const t = c.texts[lang];
-    out.push({ id: c.id, lang, fallback: lang !== wanted, title: t.titre, instruction: t.consigne, steps: t.etapes, adultHelp: t.accompagnement || '', monthly: c.month != null, state: c.status === 'validated' ? 'validated' : c.status === 'claimed' ? 'claimed' : 'todo' });
+    out.push({ id: c.id, lang, fallback: lang !== wanted, title: t.titre, instruction: t.consigne, steps: t.etapes.length === 1 && t.etapes[0] === t.consigne ? [] : t.etapes, adultHelp: t.accompagnement || '', monthly: c.month != null, state: c.status === 'validated' ? 'validated' : c.status === 'claimed' ? 'claimed' : 'todo' });
   }
   return out;
 }

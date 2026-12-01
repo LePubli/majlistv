@@ -704,3 +704,26 @@ curl -sI https://majlisstv.le-publicitaire.fr/aventure/test/index.html | grep -i
 - Rien ne se sauvegarde : le jeu doit envoyer `{ mejliss: 1, type: 'save', version, data }` (voir `docs/KIDS-AVENTURE-PROTOCOLE.md`).
 
 **Tests.** `python3 api/tests/test_kids_adventure.py` ; `node web/tests/test_adventure_protocol.mjs` ; `cd mobile && npm run check`.
+
+## Mejliss Kids : importer la livraison complémentaire de ChatGPT (01/12)
+
+**Description.** Les fichiers JSON de ChatGPT (`contenus/…`) s'importent tels quels : l'API reconnaît leurs formats (quiz à plat, défis « thème + consigne », jeux pour 4 tranches, questions du voyage traduites une à une). Un quiz ou un jeu peut maintenant viser plusieurs tranches d'âge (migration 150).
+
+**Prérequis.** Compte administrateur. API déployée (la migration 150 s'applique au démarrage).
+
+**Déploiement (DockPanel).** Git Deploy → Redeploy `majlistv-api`, puis `majlistv-web`. Sur le VPS :
+```
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Importer.** Admin → « Kids & familles » → Validation → bouton d'import de chaque rubrique, un fichier à la fois :
+`quiz-thematiques-lot0-fr-en-ar.json` et `quiz-prototype-30-import-fr.json` (quiz), `defis-du-mois-48-import-fr.json` (défis), `jeux-en-famille-6-import.json` (jeux), puis les 22 fichiers de `grand-voyage/` (voyage). Un réimport identique ne change rien et garde ta validation ; un texte modifié remet la langue « à valider ».
+
+**Debug.** « Fichier refusé » : le message indique le champ fautif. Vérifier avec `bash ops/…` n'est pas nécessaire ; test : `python3 api/tests/test_kids_chatgpt_import.py` (API 3055 + PG 5544).
+
+**Exemple.** Les 30 questions de quiz donnent 5 quiz (par thème), chacun pour 9-12 et 13-15 ans. Rien n'apparaît chez les enfants tant que tu n'as pas validé, langue par langue.
+
+**Limites.** Les images ne sont pas encore affichées. Non importés : Unity V4, maquette hijab V10, plantes assoiffées, inventaire des programmes sans vidéo (jugés non prêts par ChatGPT).

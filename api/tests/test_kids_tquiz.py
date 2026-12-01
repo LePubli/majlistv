@@ -48,8 +48,8 @@ QUIZ = {"id": f"mk-quiz-test-{sfx}", "version": "1.0.0", "ordre": 1, "tranches_a
 
 # ------------------------------------------------------------------ Import (administrateur seul)
 ok(requests.post(B + "/admin/kids/tquizzes/import", json=QUIZ).status_code == 401, "import refusé sans compte")
-bad = copy.deepcopy(QUIZ); bad["tranches_age"] = ["6-8", "9-12"]
-ok(requests.post(B + "/admin/kids/tquizzes/import", headers=A, json=bad).status_code == 400, "deux tranches d'âge : fichier refusé")
+bad = copy.deepcopy(QUIZ); bad["tranches_age"] = ["6-8", "2-4"]
+ok(requests.post(B + "/admin/kids/tquizzes/import", headers=A, json=bad).status_code == 400, "tranche d'âge inconnue : fichier refusé")
 r = requests.post(B + "/admin/kids/tquizzes/import", headers=A, json=QUIZ).json()
 ok(r["created"] == 1 and r["quizzes"][0]["questions"] == 3, f"import : un quiz, trois questions ({r})")
 r = requests.post(B + "/admin/kids/tquizzes/import", headers=A, json={"elements": [QUIZ]}).json()
