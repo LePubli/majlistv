@@ -37,7 +37,7 @@ export default function TvKidsVoyage() {
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   useEffect(() => {
     const h = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (s) { setS(null); void load(); } else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/garden');
+      if (s) { setS(null); void load(); } else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/zone');
       return true;
     });
     return () => h.remove();
@@ -79,7 +79,7 @@ export default function TvKidsVoyage() {
               {st.steps.map((x, b) => <TvButton key={x.id} first={a === 0 && b === 0} label={`${x.done ? '✓ ' : ''}${t('kvyStep' as never, { n: x.n })}`} icon="compass" onPress={() => void open(x.id)} {...acc} />)}
             </View>
           </View>))}
-        <View style={{ flexDirection: 'row' }}><TvButton first={!stories || stories.length === 0} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/garden')} {...acc} /></View>
+        <View style={{ flexDirection: 'row' }}><TvButton first={!stories || stories.length === 0} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/zone')} {...acc} /></View>
       </>) : (<>
         <Txt size={u(24)} color={KC.text2}>{s.story} · {t('kvyStep' as never, { n: s.n })}</Txt>
         <Txt weight="extrabold" size={u(46)} color={KC.accent}>{s.title}</Txt>

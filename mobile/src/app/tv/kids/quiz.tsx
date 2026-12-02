@@ -45,7 +45,7 @@ export default function TvKidsQuiz() {
   const close = useCallback(() => { setQ(null); setBad(false); setTimeUp(false); void list(); }, [list]);
   const playing = q !== null || bad;
   useEffect(() => {
-    const s = BackHandler.addEventListener('hardwareBackPress', () => { if (playing) close(); else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/garden'); return true; });
+    const s = BackHandler.addEventListener('hardwareBackPress', () => { if (playing) close(); else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/zone'); return true; });
     return () => s.remove();
   }, [playing, close]);
   if (!kid) return <Redirect href="/tv/kids" />;
@@ -67,7 +67,7 @@ export default function TvKidsQuiz() {
           {items.map((x, n) => (
             <TvButton key={x.id} first={n === 0} big label={`${x.title} · ${x.perfect ? '⭐' : x.done ? '✓' : t('kqtQuestions' as never, { n: x.count })}`} icon="help-circle" onPress={() => void open(x.id)} {...acc} />))}
         </View>)}
-      <View style={{ flexDirection: 'row' }}><TvButton label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/garden')} {...acc} /></View>
+      <View style={{ flexDirection: 'row' }}><TvButton label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/zone')} {...acc} /></View>
     </>);
   }
   if (bad || !q) {

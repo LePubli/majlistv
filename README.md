@@ -855,6 +855,22 @@ bash /root/verify-deploy.sh
 **Testé :** 109+ tests web, compilation, captures 1440 et 390 px (accueil 3–5, 6–8, 9–15, jardin, activités, quiz, badges, lecteur vidéo, « Qui joue ? », espace parents, réglages), accueil et activités en arabe (1440 px).
 **Non testé :** appareil réel, site déployé, lecteur d'histoire en capture (pas d'histoire dans la base de test), vidéo réellement lue (YouTube bloqué dans l'environnement de test), arabe sur les pages 3–5 et 9–15 et sur l'espace parents, réglages enfant dans les trois langues.
 
+## Mejliss Kids : nouvelle base, accueil et rubriques en grandes cartes (02/12)
+
+**Description.** Validée par Epok (« c'est nickel je veux tout cela »). L'accueil de l'enfant, pour tous les âges, est le décor du jardin en plein écran avec « Salam … », le bouton « Arroser mon jardin » et des grandes cartes : Regarder, Apprendre (jardin + quiz + badges), Activités (quiz des vidéos, quiz du jardin, jeux en famille, défis, voyage, aventure, petites actions), Histoire du soir, plus « Changer de profil » et « Quitter l'espace Kids » (code parent). Chaque rubrique est une page de cartes au même décor ; les contenus (catalogue, séries, badges, à réviser, petites actions) s'ouvrent dans un panneau crème (`?v=…`). Même organisation sur le site, le téléphone (barre du bas à 5 boutons) et la télé (télécommande).
+
+**Prérequis.** Rien de nouveau : pas de migration, API inchangée.
+
+**Fichiers.** Site : `web/lib/kidZones.js` (logique pure testée), `web/components/KidZ.js`, `web/app/kids4.css`, `KidsHome.js`, `KidTop.js`, `KidTabs.js`, `KidExit.js` (`/kids/sortie?to=profile|site`), clés `kz*` dans `web/lib/i18n.js` (fr, en, ar). Appli : `mobile/src/lib/kidNav.ts` (`zoneCards`, `kidBar`), `app/kids/zone.tsx`, `app/tv/kids/zone.tsx`, `app/kids/home.tsx` (paramètre `v`), écrans `exit` (paramètre `to`). Tests : `web/tests/test_kid_zones.mjs`, `mobile/tests/kidNav.test.ts`.
+
+**Déploiement (DockPanel).** Git Deploy, Redeploy `majlistv-web` (l'API n'a pas changé). Puis sur le VPS : `/root/apply-limits.sh`, `grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*`, `nginx -t && systemctl reload nginx`, `bash /root/verify-deploy.sh`. Application : `cd mobile && node scripts/publish-update.mjs`.
+
+**Debug.** Page blanche sur /kids : regarder la console du navigateur ; carte sans image : vérifier `/kids/img/<style>/entree-*.webp`. « Changer de profil » : le code parent est demandé, puis retour au choix des profils.
+
+**Exemples.** `https://majlisstv.le-publicitaire.fr/kids?tab=act` (Activités), `/kids?tab=learn&v=badges` (badges), `/kids/sortie?to=profile` (changer de profil).
+
+**Essais réels.** Site : captures 390 et 1440 px en français et arabe (RTL) ; téléphone et télé : typage et tests seulement, jamais essayés sur appareil.
+
 ## Mejliss Kids : refonte téléphone et télévision (01/12)
 
 **Description.** L'application (Expo) reprend les maquettes validées : sur téléphone, une barre bleu nuit en bas (Accueil, Regarder, Apprendre, Agir, Menu) sur tous les écrans de l'espace enfant (sauf lecteurs, sortie, code parental), un accueil immersif (décor du jardin en grand, bonjour, bouton doré « Arroser mon jardin », cartes « Pour toi aujourd'hui »), un menu plein écran (profil, étoiles, rubriques, Pause prière, Quitter l'espace). Les tranches d'âge changent la taille (3–5 ans plus grand, 9–15 ans plus compact). Sur la télé, le menu de gauche bleu nuit remplace la rangée de boutons (accueil et jardin).

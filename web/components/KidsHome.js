@@ -22,6 +22,8 @@ import KidHomeHero from './KidHomeHero';
 import KidHomeSmall from './KidHomeSmall';
 import KidHomeTeen from './KidHomeTeen';
 import { bandClass } from '../lib/kidHome';
+import { KidZHome, KidZSection } from './KidZ';
+import { zoneView } from '../lib/kidZones';
 
 const mins = (s) => (s ? `${Math.max(1, Math.round(s / 60))} min` : '');
 
@@ -67,6 +69,10 @@ export default function KidsHome() {
   // Nouveau design (validé le 01/12) : l'accueil (jardin en grand, bouton « Arroser », idées du jour) est la page d'arrivée ;
   // « Mon jardin » (le jardin lui-même, ses activités, la famille) est un onglet à part : /kids?tab=garden.
   const tab = ['home', 'garden', 'watch', 'learn', 'act'].includes(tab0) ? tab0 : 'home';
+  // Nouvelle base (02/12) : l'accueil et les trois rubriques (Regarder, Apprendre, Activités) sont des pages de grandes cartes, pour tous les âges.
+  // Le jardin reste sa propre page immersive ; les contenus (catalogue, séries, badges…) s'ouvrent dans une vue ?v=… de la rubrique.
+  const v = tab !== 'garden' && tab !== 'home' ? zoneView(tab, sp.get('v')) : null;
+  const learningOn = sum?.learning !== false;
   const talks = d?.talks || [];
   const seen = talks.filter((x) => x.completed).length;
   // Thème Premium, réglage « Bandeau Kids = vidéo mise en avant » : la vidéo mise en avant (visible par l'enfant) prend le bandeau ;
@@ -84,6 +90,26 @@ export default function KidsHome() {
       ); })}
     </ul></>
   );
+  if (tab !== 'garden') {
+    const badgeBlock = sum?.learning ? (<><section className="kd-summary" aria-label={t('kdMyStars')}><Stars3 /></section><section aria-labelledby="kd-bd"><h2 id="kd-bd">{t('kdBadges')}</h2><Badges detail /></section></>) : null;
+    const dueBlock = sum ? (sum.due.length === 0 ? <p className="soon">{t('kdMDueNone')}</p> : <ul className="kd-grid">{sum.due.map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul>) : null;
+    return (
+      <>
+        <KidPrayerPause />
+        {tab === 'home' ? <KidZHome learning={learningOn} /> : (
+          <KidZSection section={tab} learning={learningOn} view={v}>
+            {left != null && <p className={left <= 5 ? 'kd-timeleft low' : 'kd-timeleft'} role="status"><span aria-hidden="true">⏳</span> {t(left <= 5 ? 'kdTimeLow' : 'kdTimeLeft').replace('{n}', left)}</p>}
+            {v === 'resume' && (d && d.resume.length > 0 ? <ul className="kd-grid">{d.resume.map((x) => <KidCard key={x.id} x={x} t={t} />)}</ul> : <p className="soon">{t('kdContinue')}</p>)}
+            {v === 'series' && <KidUniverses />}
+            {v === 'catalog' && <KidCatalog />}
+            {v === 'due' && dueBlock}
+            {v === 'badges' && badgeBlock}
+            {v === 'small' && <section aria-labelledby="kd-act"><h2 id="kd-act">{t('kaTitle')}</h2><KidActions /></section>}
+          </KidZSection>
+        )}
+      </>
+    );
+  }
   const shell = (inner) => (pm
     ? <div className="v20-app pm-page pm-kids"><div className="v20-kids-page v20-faithful-kids v20-kids-v8">{tab === 'home' && <PmKidsTop d={d} hero={hero} art={featuredHero ? featuredHero.posterUrl : null} />}{inner}</div></div>
     : <div className={`kd-shell k2-page ${bandClass(kid.band)}`}><KidPrayerPause />{inner}</div>);

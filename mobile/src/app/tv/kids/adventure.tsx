@@ -22,7 +22,7 @@ export default function TvKidsAdventure() {
   const { u } = useTv();
   const { kid } = useKid();
   const acc = { accent: KC.accent, onAccent: KC.onAccent };
-  const back = () => router.replace('/tv/kids/garden');
+  const back = () => router.replace('/tv/kids/zone');
   React.useEffect(() => {
     const s = BackHandler.addEventListener('hardwareBackPress', () => { back(); return true; });
     return () => s.remove();

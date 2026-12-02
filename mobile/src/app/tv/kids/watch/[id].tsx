@@ -19,7 +19,7 @@ import { ExternalVideo, type PlayerHandle } from '@/components/ExternalVideo';
 import { TvPlayerBar } from '@/components/tv/TvPlayerBar';
 import { TvMessage } from '@/components/tv/TvMessage';
 
-const back = () => { if (router.canGoBack()) router.back(); else router.replace('/tv/kids/garden'); };
+const back = () => { if (router.canGoBack()) router.back(); else router.replace('/tv/kids/zone'); };
 
 function Message({ text, moon }: { text: string; moon?: boolean }) {
   return <TvMessage text={text} icon={moon ? 'moon' : 'alert-circle'} bg={KC.bg} accent={KC.accent} onAccent={KC.onAccent} onBack={back} />;

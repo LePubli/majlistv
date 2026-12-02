@@ -104,7 +104,7 @@ export default function KidsThemeQuiz() {
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   if (!kid) return <Redirect href="/kids" />;
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/kids/garden'));
+  const leave = () => (router.canGoBack() ? router.back() : router.replace('/kids/zone'));
   return (
     <KScreen bar="learn">
       <ScrollView contentContainerStyle={{ padding: 20, gap: 14, flexGrow: 1 }}>

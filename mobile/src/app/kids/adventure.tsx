@@ -16,7 +16,7 @@ export default function KidsAdventure() {
   const t = tt as unknown as T;
   const { kid } = useKid();
   if (!kid) return <Redirect href="/kids" />;
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/kids/garden'));
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/kids/zone'));
   return (
     <KScreen bar="act">
       <View style={{ flex: 1, padding: 16, gap: 10 }}>

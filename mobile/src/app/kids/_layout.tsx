@@ -13,7 +13,7 @@ export default function KidsLayout() {
   // Sur l'accueil enfant (le Jardin, étape Kids 6), « retour » est absorbé (on ne quitte pas l'espace). Ailleurs, il revient à l'écran précédent de l'espace.
   useEffect(() => {
     if (!kid) return undefined;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => leaf === 'garden' || leaf === 'index');
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => leaf === 'garden' || leaf === 'zone' || leaf === 'index');
     return () => sub.remove();
   }, [kid, leaf]);
   return (
@@ -21,7 +21,7 @@ export default function KidsLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="garden" options={{ gestureEnabled: false }} />
       <Stack.Screen name="home" />
-      <Stack.Screen name="menu" />
+      <Stack.Screen name="zone" options={{ gestureEnabled: false }} />
       <Stack.Screen name="quiz" />
       <Stack.Screen name="challenges" />
       <Stack.Screen name="games" />

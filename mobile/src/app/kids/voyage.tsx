@@ -79,7 +79,7 @@ export default function KidsVoyage() {
                   <KButton label={x.done ? `✓ ${t('kvyArrived' as never)}` : t('kvyStart' as never)} onPress={() => void open(x.id)} />
                 </View>))}
             </View>))}
-          <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/garden'))} />
+          <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/zone'))} />
         </>) : (<>
           <KTxt color={KC.text2}>{s.story} · {t('kvyStep' as never, { n: s.n })}</KTxt>
           <KTxt weight="extrabold" size={24} accessibilityRole="header">{s.title}</KTxt>

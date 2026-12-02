@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useApp } from './Providers';
 import KidPage from './KidPage';
 import { KidIcon } from './KidTabs';
+import { exitTarget } from '../lib/kidZones';
 
 export default function KidExit() {
   const { t, call, login, kid } = useApp();
@@ -23,7 +24,7 @@ export default function KidExit() {
       return;
     }
     login(r.data.token, r.data.user);
-    router.push('/kids');
+    router.push(exitTarget(window.location.search)); // ?to=profile : retour au choix des profils ; sinon retour au site
   };
   const press = (d) => { if (busy) return; const c = (code + d).slice(0, 6); setCode(c); if (c.length >= 4) setTimeout(() => send(c), 150); };
   if (!kid) return null;

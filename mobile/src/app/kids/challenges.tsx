@@ -50,7 +50,7 @@ export default function KidsChallenges() {
                 : <KButton label={t('kcDo' as never)} loading={busy === x.id} onPress={() => void claim(x)} />}
             </View>);
         })}
-        <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/garden'))} />
+        <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/zone'))} />
       </ScrollView>
     </KScreen>
   );

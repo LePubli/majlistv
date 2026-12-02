@@ -30,7 +30,7 @@ export default function TvKidsChallenges() {
   }, [kidApi, locale]);
   useEffect(() => { if (kid) void load(); }, [load, kid, epoch]);
   useEffect(() => {
-    const s = BackHandler.addEventListener('hardwareBackPress', () => { if (router.canGoBack()) router.back(); else router.replace('/tv/kids/garden'); return true; });
+    const s = BackHandler.addEventListener('hardwareBackPress', () => { if (router.canGoBack()) router.back(); else router.replace('/tv/kids/zone'); return true; });
     return () => s.remove();
   }, []);
   if (!kid) return <Redirect href="/tv/kids" />;
@@ -59,7 +59,7 @@ export default function TvKidsChallenges() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: u(16) }}>
         {x && !sk ? <TvButton first big label={t('kcDo' as never)} icon="check" disabled={busy} onPress={() => void claim()} {...acc} /> : null}
         {items && items.length > 1 ? <TvButton first={!!sk} label={`${n + 1} / ${items.length}`} icon="chevron-right" onPress={() => setN((n + 1) % items.length)} {...acc} /> : null}
-        <TvButton first={!x || (!!sk && !(items && items.length > 1))} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/garden')} {...acc} />
+        <TvButton first={!x || (!!sk && !(items && items.length > 1))} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/zone')} {...acc} />
       </View>
     </ScrollView>
     </TvKidFrame>

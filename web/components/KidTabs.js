@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from './Providers';
 import { kidRail, railActive } from '../lib/kidHome';
+import { exitHref } from '../lib/kidZones';
 
 const PATHS = {
   home: 'M3 11l9-8 9 8M5 10v10h14V10',
@@ -21,6 +22,7 @@ const PATHS = {
   drop: 'M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z',
   moon: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z',
   act: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7',
+  swap: 'M7 7h12l-3-3M17 17H5l3 3',
 };
 
 export function KidIcon({ name, size = 26 }) {
@@ -60,11 +62,11 @@ export default function KidTabs({ items, tab, view = 'mine', label, note }) {
           })}
         </nav>
         <span className="kt-stars" aria-label={t('kdStarsTotal').replace('{n}', stars ?? 0)}><KidIcon name="star" size={18} /><b>{stars ?? 0}</b></span>
-        {kid && <Link href="/kids/sortie" className="k9-me" title={t('kdLeave')} aria-label={t('kdLeave')}>{(kid.name || '?').slice(0, 1).toUpperCase()}</Link>}
+        {kid && <Link href={exitHref('site')} className="k9-me" title={t('kdLeave')} aria-label={t('kdLeave')}>{(kid.name || '?').slice(0, 1).toUpperCase()}</Link>}
       </div>
       <div className="kr-rail">
         <p className="kr-brand">MEJLISS KIDS</p>
-        {kid && <Link href="/kids/sortie" className="kr-me" title={t('kdLeave')}><b>{(kid.name || '?').slice(0, 1).toUpperCase()}</b><span><strong>{kid.name}</strong><small>{String(kid.band || '').replace('-', '–')} {t('krYears')}</small></span></Link>}
+        {kid && <Link href={exitHref('site')} className="kr-me" title={t('kdLeave')}><b>{(kid.name || '?').slice(0, 1).toUpperCase()}</b><span><strong>{kid.name}</strong><small>{String(kid.band || '').replace('-', '–')} {t('krYears')}</small></span></Link>}
         <nav aria-label={label} className="kr-nav">
           {kidRail(learning, feat).map((s) => {
             const open = s.href ? active === s.key : s.items.some(([k]) => k === active);
@@ -82,7 +84,8 @@ export default function KidTabs({ items, tab, view = 'mine', label, note }) {
         </nav>
         <div className="kr-foot">
           <button type="button" className="kr-pause" onClick={() => window.dispatchEvent(new Event('kpz-open'))}><KidIcon name="moon" size={20} /><span>{t('kpzBtn')}</span></button>
-          <Link href="/kids/sortie" className="kr-quit"><KidIcon name="lock" size={20} /><span>{t('krQuit')}</span></Link>
+          <Link href={exitHref('profile')} className="kr-quit"><KidIcon name="swap" size={20} /><span>{t('kzSwap')}</span></Link>
+          <Link href={exitHref('site')} className="kr-quit"><KidIcon name="lock" size={20} /><span>{t('krQuit')}</span></Link>
         </div>
       </div>
       {note ? <p className="kd-side-note">{note}</p> : null}

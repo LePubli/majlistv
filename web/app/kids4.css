@@ -1,0 +1,90 @@
+/* Mejliss Kids, nouvelle base validée le 02/12/2026 : accueil et rubriques en grandes cartes sur fond de jardin (bleu nuit, or, texte blanc).
+   Téléphone : barre de 5 boutons en bas. Ordinateur et TV : pastilles de rubriques en haut. Arabe : tout se retourne (dir=rtl). */
+.kz-page { position: relative; min-height: 100vh; color: #fff; background: #0F2147; overflow-x: hidden; font-family: inherit; }
+.kz-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kz-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 33, 71, .75) 0%, rgba(15, 33, 71, .1) 40%, rgba(15, 33, 71, .9) 100%); }
+.kz-sec .kz-veil { background: linear-gradient(180deg, rgba(15, 33, 71, .88) 0%, rgba(15, 33, 71, .62) 45%, rgba(15, 33, 71, .94) 100%); }
+.kz-wrap { position: relative; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; padding: 28px 48px 32px; max-width: 1600px; margin: 0 auto; }
+.kz-page h1, .kz-page p { color: #fff; margin: 0; }
+
+.kz-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.kz-brand { color: #F5B63D; letter-spacing: .14em; font-size: 1.25rem; margin-inline-end: auto; }
+.kz-me { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1rem; }
+.kz-me i { width: 44px; height: 44px; border-radius: 50%; background: #FFD27A; color: #0F2147; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; }
+.kz-top .kt-stars { background: #F5B63D; color: #0F2147; }
+.kz-tools { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.kz-pill { min-height: 48px; padding: 0 20px; border-radius: 28px; border: 2px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .14); color: #fff; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+.kz-pill.kz-gold { background: #F5B63D; border-color: #F5B63D; color: #0F2147; }
+.kz-moon { width: 48px; padding: 0; justify-content: center; }
+.kz-pill:focus-visible, .kz-nav a:focus-visible, .kz-card:focus-visible, .kz-water:focus-visible, .kz-bar a:focus-visible { outline: 4px solid #F5B63D; outline-offset: 3px; }
+
+.kz-nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.kz-nav a { min-height: 54px; padding: 0 24px; border-radius: 30px; border: 2px solid rgba(255, 255, 255, .4); background: rgba(15, 33, 71, .55); color: #fff; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+.kz-nav a.on { background: #F5B63D; border-color: #F5B63D; color: #0F2147; }
+
+.kz-hero { margin-top: 56px; }
+.kz-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.6rem); line-height: 1.05; font-weight: 700; text-shadow: 0 2px 10px rgba(15, 33, 71, .55); }
+.kz-hero p { font-size: clamp(1.1rem, 2vw, 1.6rem); color: #D7E2FF; margin-top: 10px; }
+.kz-hero .kz-cta { margin-top: 26px; }
+.kz-water { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 68px; padding: 0 38px; border-radius: 26px; background: #F5B63D; color: #0F2147; font-weight: 700; font-size: 1.4rem; text-decoration: none; box-shadow: 0 4px 0 rgba(15, 33, 71, .35); }
+
+.kz-head { margin-top: 28px; }
+.kz-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05; font-weight: 700; }
+.kz-head p { font-size: clamp(1rem, 1.8vw, 1.5rem); color: #D7E2FF; margin-top: 8px; }
+
+.kz-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.kz-cards li { min-width: 0; display: flex; }
+.kz-row { margin-top: auto; padding-top: 28px; grid-template-columns: repeat(4, 1.45fr) 1fr 1fr; }
+.kz-grid { margin-top: 26px; grid-template-columns: repeat(4, 1fr); }
+.kz-grid.kz-n4 { grid-template-columns: repeat(4, 1fr); }
+.kz-card { flex: 1; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: #fff; color: #14264A; text-decoration: none; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); min-height: 280px; transition: transform .15s; }
+.kz-card:hover, .kz-card:focus-visible { transform: scale(1.03); box-shadow: 0 0 0 5px #F5B63D, 0 12px 30px rgba(0, 0, 0, .4); }
+.kz-card img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+.kz-txt { display: grid; gap: 4px; padding: 14px 20px 16px; }
+.kz-txt b { font-size: 1.35rem; font-weight: 600; color: #14264A; }
+.kz-txt small { font-size: 1rem; color: #4A5B7C; min-height: 2.6em; }
+.kz-util { background: linear-gradient(160deg, #243B7A, #14264A); border: 3px solid rgba(255, 255, 255, .35); justify-content: space-between; }
+.kz-util.kz-g { border-color: #F5B63D; }
+.kz-util-ico { flex: 1; display: flex; align-items: center; justify-content: center; }
+.kz-util-ico svg { width: 88px; height: 88px; padding: 22px; box-sizing: border-box; border-radius: 50%; background: #F5B63D; color: #0F2147; }
+.kz-util .kz-txt b { color: #fff; }
+.kz-util .kz-txt small { color: #D7E2FF; }
+
+.kz-panel { margin-top: 24px; background: #FFF8EA; color: #14264A; border-radius: 28px; padding: 22px 26px 28px; flex: 1; }
+.kz-panel h2, .kz-panel h3, .kz-panel p, .kz-panel li, .kz-panel b { color: #14264A; }
+.kz-backlink { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 26px; background: #0F2147; color: #fff; text-decoration: none; font-weight: 600; margin-bottom: 14px; }
+.kz-bar { display: none; }
+
+/* ---- Tablette et téléphone ---- */
+@media (max-width: 1100px) {
+  .kz-row { grid-template-columns: repeat(2, 1fr); }
+  .kz-grid, .kz-grid.kz-n4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .kz-wrap { padding: 20px 16px 110px; }
+  .kz-brand { font-size: 1.05rem; }
+  .kz-me span { display: none; }
+  .kz-hero { margin-top: 26px; }
+  .kz-hero .kz-cta, .kz-water { width: 100%; box-sizing: border-box; }
+  .kz-cards { gap: 12px; }
+  .kz-card { min-height: 200px; border-radius: 22px; }
+  .kz-txt { padding: 10px 12px 12px; }
+  .kz-txt b { font-size: 1.05rem; }
+  .kz-txt small { font-size: .88rem; }
+  .kz-util-ico svg { width: 64px; height: 64px; padding: 15px; }
+  .kz-nav { display: none; }
+  .kz-tools { width: 100%; }
+  .kz-tools .kz-pill { flex: 1; justify-content: center; min-height: 44px; padding: 0 10px; font-size: .95rem; }
+  .kz-bar { display: flex; position: fixed; inset-inline: 0; bottom: 0; z-index: 20; gap: 4px; padding: 8px 8px 14px; background: #0B1240; border-top: 2px solid rgba(255, 255, 255, .18); }
+  .kz-bar a { flex: 1; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #D7E2FF; text-decoration: none; font-size: .72rem; font-weight: 600; text-align: center; }
+  .kz-bar a.on { background: rgba(245, 182, 61, .18); color: #F5B63D; }
+}
+@media (prefers-reduced-motion: reduce) { .kz-card { transition: none; } }
+
+/* Cartes de même hauteur ; l'image garde un format fixe dans les grilles ; le bouton flottant « Pause prière » est remplacé par la lune de la barre du haut. */
+.kz-grid { grid-auto-rows: 1fr; }
+.kz-grid .kz-card img { flex: none; height: auto; aspect-ratio: 16 / 10; }
+.kz-row { grid-template-columns: repeat(4, 1.4fr) 1.1fr 1.1fr; }
+.kz-row .kz-card { min-height: 300px; }
+body:has(.kz-page) .kpz-btn { display: none; }
+@media (max-width: 1100px) { .kz-row { grid-template-columns: repeat(2, 1fr); } }

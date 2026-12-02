@@ -89,7 +89,7 @@ export default function KidsHub() {
 
   const go = async (id: string) => {
     setBusy(true); setMsg('');
-    try { await enter(id); router.replace('/kids/garden'); } catch (e) { fail(e); } finally { setBusy(false); }
+    try { await enter(id); router.replace('/kids/zone'); } catch (e) { fail(e); } finally { setBusy(false); }
   };
   const create = async () => {
     setBusy(true); setMsg('');

@@ -1,7 +1,7 @@
 // Sortie de l'espace Kids sur la télé : code parental (5 erreurs = blocage de 10 minutes côté serveur).
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
 import { ApiError } from '@/lib/api';
@@ -16,6 +16,7 @@ export default function TvKidsExit() {
   const { t, dirStyle } = useSession();
   const { u } = useTv();
   const { exit } = useKid();
+  const { to } = useLocalSearchParams<{ to?: string }>(); // to=profile : après le code, retour au choix des profils
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,7 @@ export default function TvKidsExit() {
   const submit = async () => {
     if (!validPin(code)) return;
     setBusy(true); setMsg('');
-    try { await exit(code); router.replace('/tv'); } catch (e) {
+    try { await exit(code); router.replace(to === 'profile' ? '/tv/profiles' : '/tv'); } catch (e) {
       const err = e instanceof ApiError ? e : null;
       setLocked(err?.code === 'locked');
       setMsg(exitMessage(err ? { status: err.status, code: err.code, data: err.data, message: err.message } : { status: 0 }, t));

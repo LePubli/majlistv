@@ -29,6 +29,7 @@ import './skin-bleu.css'; // thème « Mejliss bleu » (html[data-skin="bleu"], 
 import './skin-premium.css'; // thème « Premium » V20 (html[data-skin="premium"] : couleurs des écrans pas encore refaits)
 import './kids2.css'; // Mejliss Kids : nouveau design crème (pages marquées k2-page, étape design 1)
 import './kids3.css'; // Mejliss Kids : cadre grand écran (menu à rubriques, accueil et jardin immersifs, styles d'âge), validé le 01/12
+import './kids4.css'; // Mejliss Kids : nouvelle base du 02/12 (accueil et rubriques en grandes cartes sur fond de jardin)
 import Providers from '../components/Providers';
 import Header from '../components/Header';
 import Footer from '../components/Footer';

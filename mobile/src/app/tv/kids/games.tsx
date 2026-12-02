@@ -35,7 +35,7 @@ export default function TvKidsGames() {
   const deck = useMemo(() => (g ? buildDeck(g.cards) : []), [g]);
   useEffect(() => {
     const s = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (g) { setG(null); void load(); } else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/garden');
+      if (g) { setG(null); void load(); } else if (router.canGoBack()) router.back(); else router.replace('/tv/kids/zone');
       return true;
     });
     return () => s.remove();
@@ -62,7 +62,7 @@ export default function TvKidsGames() {
             {items.map((x, n) => <TvButton key={x.id} first={n === 0} label={`${x.played ? '✓ ' : ''}${x.title}`} icon="grid" onPress={() => void open(x.id)} {...acc} />)}
           </View>)}
         <View style={{ flexDirection: 'row' }}>
-          <TvButton first={!items || items.length === 0} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/garden')} {...acc} />
+          <TvButton first={!items || items.length === 0} label={t('kqtBack' as never)} icon="arrow-left" onPress={() => router.replace('/tv/kids/zone')} {...acc} />
         </View>
       </>) : (<>
         <Txt weight="extrabold" size={u(52)} color={KC.accent}>{g.title}</Txt>

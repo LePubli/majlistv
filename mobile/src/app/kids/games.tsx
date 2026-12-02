@@ -55,7 +55,7 @@ export default function KidsGames() {
               <KTxt weight="bold" color={x.played ? KC.ok : KC.text2}>{x.played ? `✓ ${t('kgmPlayed' as never)}` : t('kgmCards' as never, { n: x.cards ?? 0 })}</KTxt>
               <KButton label={t('kgmDraw' as never)} onPress={() => void open(x.id)} />
             </View>))}
-          <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/garden'))} />
+          <KButton label={t('kqtBack' as never)} variant="soft" onPress={() => (router.canGoBack() ? router.back() : router.replace('/kids/zone'))} />
         </>) : (<>
           <KTxt weight="extrabold" size={26} accessibilityRole="header">{g.title}</KTxt>
           {g.fallback ? <KTxt size={13} color={KC.text2}>{t('kdQuizOtherLang' as never, { l: t(`kdLang_${g.lang}` as never) })}</KTxt> : null}

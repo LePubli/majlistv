@@ -2,7 +2,7 @@
 // du profil et du catalogue choisi par le parent ; rien ne mène hors de l'espace (sortie : code parental).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useSession } from '@/lib/session';
 import { useKid } from '@/lib/kidSession';
@@ -20,6 +20,9 @@ export default function KidsHome() {
   const { t, locale, isRTL, feat } = useSession();
   const { kid, kidApi, epoch, time, setTime } = useKid();
   const { width } = useWindowDimensions();
+  // Vue ciblée depuis les cartes d'Apprendre et d'Activités : v = due (quiz à revoir), badges, small (petites actions). Sans v : catalogue complet.
+  const { v } = useLocalSearchParams<{ v?: string }>();
+  const only = v === 'due' || v === 'badges' || v === 'small' ? v : null;
   const cardW = Math.round(Math.min(280, Math.max(160, (width - 40) / (width >= 700 ? 3.2 : 1.7))));
   const cat = useAsync(async () => {
     const d = await kidApi.get<KidCatalog>('/kids/catalog');
@@ -93,6 +96,7 @@ export default function KidsHome() {
           </Pressable>
         </View>
 
+        {!only ? <>
         <View style={{ marginHorizontal: 20, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, minHeight: 56, borderRadius: 28, backgroundColor: KC.surface, borderWidth: 2, borderColor: KC.line }}>
           <Feather name="search" size={20} color={KC.muted} />
           <TextInput accessibilityLabel={t('kcSearchLabel')} placeholder={t('kcSearchPh')} placeholderTextColor={KC.muted} value={q} onChangeText={setQ} maxLength={80} autoCorrect={false} returnKeyType="search"
@@ -114,10 +118,11 @@ export default function KidsHome() {
             <KTxt weight="extrabold" size={15} color={KC.accent}>⭐ {t('kdStarsTotal', { n: sm.stars })}</KTxt></View> : null}
         </View>
 
+        </> : null}
         {cat.loading && !d ? <KTxt style={{ paddingHorizontal: 20 }} color={KC.text2}>…</KTxt> : null}
         {cat.error && !d ? <View style={{ paddingHorizontal: 20, gap: 12 }}><KTxt color={KC.text2}>{t('common.error')}</KTxt><KButton label={t('common.retry')} variant="soft" onPress={cat.reload} /></View> : null}
 
-        {searching ? (
+        {only ? null : searching ? (
           <View style={{ gap: 12 }} accessibilityLiveRegion="polite">
             <KTxt weight="extrabold" size={20} style={{ paddingHorizontal: 20 }}>{t('kcResults')}</KTxt>
             {found === null ? <KTxt style={{ paddingHorizontal: 20 }} color={KC.text2}>…</KTxt>
@@ -137,9 +142,10 @@ export default function KidsHome() {
             </View>
           ))
         ) : null}
-        {!searching && !chosen && sm ? (
+        {(only || (!searching && !chosen)) && sm ? (
           <>
-            {sm.learning && sm.due.length > 0 ? (
+            {only === 'due' && (!sm.learning || sm.due.length === 0) ? <KTxt style={{ paddingHorizontal: 20 }} color={KC.text2}>{t('kdMDueNone' as never)}</KTxt> : null}
+            {sm.learning && sm.due.length > 0 && (!only || only === 'due') ? (
               <View style={{ gap: 10 }}>
                 <KTxt weight="extrabold" size={20} accessibilityRole="header" style={{ paddingHorizontal: 20 }}>🧠 {t('kdDue')}</KTxt>
                 <FlatList horizontal data={dueCards(sm.due)} keyExtractor={(x) => x.id} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 20 }}
@@ -147,9 +153,9 @@ export default function KidsHome() {
               </View>
             ) : null}
             {/* Étape M4 : actions de Ramadan du jour (pendant Ramadan seulement). */}
-            <KidRamadan />
-            {actionsOpenCount(sm.actions) > 0 ? <View style={{ paddingHorizontal: 20 }}><KidActionsList limit={5} onlyOpen hideEmpty title={`🌱 ${t('kaTitle')}`} onChange={sum.reload} /></View> : null}
-            {sm.learning && sm.badges.length > 0 ? (
+            {!only ? <KidRamadan /> : null}
+            {(only ? only === 'small' : actionsOpenCount(sm.actions) > 0) ? <View style={{ paddingHorizontal: 20 }}><KidActionsList limit={only ? 50 : 5} onlyOpen={!only} hideEmpty={!only} title={`🌱 ${t('kaTitle')}`} onChange={sum.reload} /></View> : null}
+            {sm.learning && (only ? only === 'badges' : sm.badges.length > 0) ? (
               <View style={{ gap: 10, paddingHorizontal: 20 }}>
                 <KTxt weight="extrabold" size={20} accessibilityRole="header">{t('kdBadges')}</KTxt>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
