@@ -1630,7 +1630,7 @@ Les clés `pm*` (voir section 3, groupes « Thème Premium ») ne s'appliquent q
 
 ## Annexe B : toutes les classes CSS du site
 
-Liste lue dans `web/app/*.css` (4274 classes). Une classe existante peut être redéfinie ; n'en inventez pas : elle ne ferait rien.
+Liste lue dans `web/app/*.css` (4275 classes). Une classe existante peut être redéfinie ; n'en inventez pas : elle ne ferait rien.
 
 #### back.css (811 classes)
 
@@ -1648,9 +1648,9 @@ Liste lue dans `web/app/*.css` (4274 classes). Une classe existante peut être r
 
 .aw-card .aw-head .btn .ghost .k2-b35 .k2-b915 .k2-bare .k2-night .k2-page .k35-home .k35-me .k35-moon .k35-tile .k35-tiles .k35-top .k9-btn .k9-card .k9-grid .k9-h .k9-hero .k9-ico .k9-links .k9-me .k9-meta .k9-row .k9-shade .k9-stats .k9-text .k9-top .ka-after .ka-item .kac-h .kac-hero .kac-tile .kbd-count .kc-chip .kc-search .kcd-card .kcd-go .kcd-hero .kcd-kick .kcd-month .kd-badge .kd-badge-name .kd-badges-big .kd-card .kd-chip .kd-col .kd-home .kd-option .kd-page .kd-pcard .kd-quiz .kd-shell .kd-side .kd-side-note .kd-tab-ico .kd-tabbar .kd-theme .kd-watch .kg-act .kg-card .kg-dock .kg-lvl .kg-over .kg-q .kg-quick .kg-scene .kg-tab .kgm-card .kgm-chip .kh-card .kh-crumb .kh-cta .kh-fade .kh-hero .kh-moon .kh-text .kh-today .kh-top .kpz-btn .kq-addbtn .kq-addcard .kq-badge .kq-bg .kq-brand .kq-c .kq-circle .kq-circles .kq-cs .kq-ghost .kq-h .kq-kid .kq-kidbtns .kq-kids .kq-main .kq-pact .kq-parents .kq-pbody .kq-pbtn .kq-phead .kq-plus .kq-set .kq-side .kq-tabs .kq-todo .kq-veil .kq-who .kq-whohead .kqt-card .kr-brand .kr-foot .kr-me .kr-nav .kr-pause .kr-quit .kr-rail .kr-sec .kr-top .kt-back .kt-bar .kt-crumb .kt-moon .kt-right .kt-stars .kt-title .kvy-node .meta .on .panel .soon
 
-#### kids4.css (31 classes)
+#### kids4.css (32 classes)
 
-.kt-stars .kz-backlink .kz-bar .kz-bg .kz-brand .kz-card .kz-cards .kz-cta .kz-g .kz-gold .kz-grid .kz-head .kz-hero .kz-me .kz-moon .kz-n4 .kz-nav .kz-page .kz-panel .kz-pill .kz-row .kz-sec .kz-tools .kz-top .kz-txt .kz-util .kz-util-ico .kz-veil .kz-water .kz-wrap .on
+.kpz-btn .kt-stars .kz-backlink .kz-bar .kz-bg .kz-brand .kz-card .kz-cards .kz-cta .kz-g .kz-gold .kz-grid .kz-head .kz-hero .kz-me .kz-moon .kz-n4 .kz-nav .kz-page .kz-panel .kz-pill .kz-row .kz-sec .kz-tools .kz-top .kz-txt .kz-util .kz-util-ico .kz-veil .kz-water .kz-wrap .on
 
 #### skin-bleu.css (157 classes)
 
