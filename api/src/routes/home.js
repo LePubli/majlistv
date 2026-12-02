@@ -8,19 +8,20 @@ import { getSetting, getNumber, isOn, saveSettings } from '../settings.js';
 import * as ext from '../ext.js'; // étape M3a : séries fournies par le module series
 import { featureOn } from '../features.js';
 import { inCategorySql, adultSql } from '../taxonomy.js';
+import { posterOfRow, SERIES_POSTER } from '../talkCards.js';
 
 const HERO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const CARD = `t.id, t.title, t.speaker, t.language, t.access, t.source, t.video_ref, t.category_id AS "categoryId", c.name AS category, c.tr AS "categoryTr", t.level, (SELECT slug FROM formats WHERE id = t.format_id) AS format, 
-  t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, t.description`;
+  t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key, t.description`;
 const FROM = 'FROM talks t LEFT JOIN category_names c ON c.id = t.category_id';
 const clip = (s, n) => { const x = String(s || '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x; };
 
 // Même mise en forme que les autres listes : lien de miniature temporaire, pas de clé interne.
 async function card(r, { withDescription = false } = {}) { // summary : extrait pour la vignette agrandie
   const out = { ...r };
-  out.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null);
+  out.posterUrl = await posterOfRow(r); // la sienne, sinon l'affiche de sa série, sinon celle de la plateforme
   out.summary = clip(r.description, withDescription ? 240 : 170);
-  for (const k of ['poster_key', 'external_thumb', 'description']) delete out[k];
+  for (const k of ['poster_key', 'external_thumb', 'series_poster_key', 'description']) delete out[k];
   if (out.source === 'upload') delete out.video_ref;
   return out;
 }
@@ -59,10 +60,10 @@ export default async function homeRoutes(app) {
   app.get('/home/kids', async () => {
     if (!isOn(await getSetting('kids_enabled'))) return { enabled: false, talks: [] };
     const { rows } = await pool.query(
-      `SELECT t.id, t.title, t.speaker, t.access, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb
+      `SELECT t.id, t.title, t.speaker, t.access, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key
          FROM talks t WHERE cardinality(t.kids_bands) > 0 AND t.video_status = 'ready' AND ${visibleSql('t')} AND kid_ok('talk', t.id)
         ORDER BY COALESCE(t.publish_at, t.created_at) DESC LIMIT 10`);
-    for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; }
+    for (const r of rows) { r.posterUrl = await posterOfRow(r); delete r.poster_key; delete r.external_thumb; delete r.series_poster_key; }
     return { enabled: true, talks: rows };
   });
 

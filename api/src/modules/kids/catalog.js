@@ -14,6 +14,7 @@
 import { z } from 'zod';
 import { pool } from '../../db.js';
 import { presignGet } from '../../storage.js';
+import { posterOfRow, SERIES_POSTER } from '../../talkCards.js';
 import { visibleSql } from '../../visibility.js';
 import { isOn, getSetting } from '../../settings.js';
 import { bandOkSql, inCategorySql } from '../../taxonomy.js';
@@ -123,7 +124,7 @@ export default async function kidCatalogRoutes(app) {
   };
   // « rubricIds » d'une vidéo = ses univers actifs (catégorie principale ou supplémentaire, sous-catégories comprises).
   const CARD = `t.id, t.title, t.speaker, t.access, t.source, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds",
-      t.poster_key, t.external_thumb, COALESCE(t.publish_at, t.created_at) AS "at",
+      t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key, COALESCE(t.publish_at, t.created_at) AS "at",
       COALESCE(k.completed, false) AS completed, COALESCE(k.position_ms, 0) AS "positionMs",
       (SELECT COALESCE(array_agg(u.id ORDER BY u.display_order, u.id), '{}') FROM categories u
         WHERE u.catalogue_type = 'kids' AND u.parent_id IS NULL ${KID_OK('u')} AND ${inCategorySql('t', 'u.id')}) AS "rubricIds",
@@ -133,7 +134,7 @@ export default async function kidCatalogRoutes(app) {
       WHERE t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)`;
   const params = async (c) => [c.profile.id, c.profile.band, await parentAllowed(c.parent.sub, c.parent.role), c.profile.catalog_mode];
   async function withPosters(rows) {
-    for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; delete r.at; delete r.pop; }
+    for (const r of rows) { r.posterUrl = await posterOfRow(r); delete r.poster_key; delete r.external_thumb; delete r.series_poster_key; delete r.at; delete r.pop; }
     return rows;
   }
 

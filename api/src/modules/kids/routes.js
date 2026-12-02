@@ -13,6 +13,7 @@ import { patchOf } from '../../zpatch.js';
 import bcrypt from 'bcryptjs';
 import { pool } from '../../db.js';
 import { presignGet } from '../../storage.js';
+import { posterOfRow, SERIES_POSTER } from '../../talkCards.js';
 import { visibleSql } from '../../visibility.js';
 import { hasActiveSubscription, hasLearningTier } from '../../access.js';
 import { getNumber, getSetting, isOn } from '../../settings.js';
@@ -350,7 +351,7 @@ export default async function kidsRoutes(app) {
     const quizDefault = isOn(await getSetting('quiz_default_enabled'));
     const { rows } = await pool.query(
       `SELECT t.id, t.title, t.speaker, t.language, t.access, t.source, t.kids_bands AS "kidsBands", t.duration_seconds AS "durationSeconds",
-              t.poster_key, t.external_thumb, t.featured, left(regexp_replace(t.description, '\\s+', ' ', 'g'), 140) AS summary,
+              t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key, t.featured, left(regexp_replace(t.description, '\\s+', ' ', 'g'), 140) AS summary,
               COALESCE(k.completed, false) AS completed, COALESCE(k.position_ms, 0) AS "positionMs",
               (COALESCE(t.quiz_enabled, $5::boolean) AND ${kidHasQuizSql('t.id', '$6')}) AS "hasQuiz",
               (SELECT max(stars) FROM kid_quiz_attempts a WHERE a.profile_id = $1 AND a.talk_id = t.id) AS stars
@@ -359,8 +360,8 @@ export default async function kidsRoutes(app) {
         ORDER BY (t.kids_bands[1] = $4) DESC, COALESCE(t.publish_at, t.created_at) DESC LIMIT 60`,
       [c.profile.id, c.profile.band, open, c.profile.band, quizDefault, minQ, c.profile.catalog_mode]);
     for (const r of rows) {
-      r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null);
-      delete r.poster_key; delete r.external_thumb;
+      r.posterUrl = await posterOfRow(r);
+      delete r.poster_key; delete r.external_thumb; delete r.series_poster_key;
     }
     const resume = rows.filter((r) => r.positionMs >= 5000 && !r.completed).slice(0, 6);
     // Bandeau Kids du thème Premium : « illustration » (défaut) ou image de la vidéo mise en avant (réglage Admin → Paramètres → Kids).
@@ -461,12 +462,12 @@ export default async function kidsRoutes(app) {
       out.badges = (await pool.query('SELECT code, earned_at AS "earnedAt" FROM kid_badges WHERE profile_id = $1 ORDER BY earned_at', [c.profile.id])).rows;
       const open = await parentAllowed(c.parent.sub, c.parent.role);
       const { rows } = await pool.query(
-        `SELECT t.id, t.title, t.speaker, t.source, t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb
+        `SELECT t.id, t.title, t.speaker, t.source, t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key
            FROM kid_revision r JOIN talks t ON t.id = r.talk_id
           WHERE r.profile_id = $1 AND r.due_on IS NOT NULL AND r.due_on <= (now() AT TIME ZONE 'Europe/Paris')::date
             AND t.video_status = 'ready' AND ${visibleSql('t')} AND ${bandOkSql('t', 2)} AND ${catalogSql('t', 1, 4)} AND kid_ok('talk', t.id) AND kid_quiz_ok(t.id) AND ($3::boolean OR t.access = 'free') AND NOT EXISTS (SELECT 1 FROM sale_offers so_ WHERE so_.kind = 'talk' AND so_.item_id = t.id)
           ORDER BY r.due_on LIMIT 6`, [c.profile.id, c.profile.band, open, c.profile.catalog_mode]);
-      for (const r of rows) { r.posterUrl = r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null); delete r.poster_key; delete r.external_thumb; }
+      for (const r of rows) { r.posterUrl = await posterOfRow(r); delete r.poster_key; delete r.external_thumb; delete r.series_poster_key; }
       out.due = rows;
     }
     out.actions = await actionCounts(c.profile.id);

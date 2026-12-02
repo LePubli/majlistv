@@ -11,6 +11,7 @@ import { saleMap, notOnSaleSql } from '../sales.js';
 import { INDEX, meili, meiliConf, queryWords } from '../search.js';
 import { filterShape, filterSql, hasFilters } from '../talkFilters.js';
 import * as ext from '../ext.js'; // étape M3a : séries fournies par le module series
+import { posterOfRow, SERIES_POSTER } from '../talkCards.js';
 
 const schema = z.object({
   q: z.string().trim().min(1).max(100),
@@ -22,7 +23,7 @@ const schema = z.object({
 });
 
 const CARD = `t.id, t.title, t.speaker, t.language, t.access, t.source, t.video_ref, t.organizer_id, c.name AS category, c.tr AS "categoryTr", t.level, (SELECT slug FROM formats WHERE id = t.format_id) AS format, 
-  t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, t.description`;
+  t.duration_seconds AS "durationSeconds", t.poster_key, t.external_thumb, ${SERIES_POSTER} AS series_poster_key, t.description`;
 const PRE = '⟦';
 const POST = '⟧';
 
@@ -139,7 +140,7 @@ export default async function searchRoutes(app) {
       hits.push({
         id: r.id, title: r.title, speaker: r.speaker, language: r.language, access: r.access, source: r.source, level: r.level,
         video_ref: r.source === 'upload' ? undefined : r.video_ref, category: r.category, durationSeconds: r.durationSeconds,
-        posterUrl: r.poster_key ? await presignGet(r.poster_key) : (r.external_thumb || null),
+        posterUrl: await posterOfRow(r),
         snippet: snip ? snip.text : null,
         snippetFrom: snip ? snip.field : null,
         moments: moments.get(r.id) || [],
