@@ -108,6 +108,8 @@ export default function StudioShell({ children }) {
     groups.push({ key: 'audience', title: t('sdGrpAudience'), items: [row(analyticsHref)] });
     groups.push({ key: 'settings', title: t('sdGrpSettings'), items: [row('/studio/settings')] });
   }
+  // Quiz en lot (05/12) : la file « Questions à relire » est accessible directement depuis le menu (visible si la fonction « quiz » est active).
+  if (!isModOnly) groups.find((g) => g.key === 'publish').items.push(['/studio/quiz', t('qzReviewTitle'), ICONS.check]);
   if (isAdmin) groups.find((g) => g.key === 'audience').items.push(['/studio/moderation', t('modNav'), ICONS.check]);
   // TV en direct (La Mecque, Médine…) : administrateur, fonction « livetv », indépendante du module « Événements en direct ».
   if (isAdmin && feat('livetv')) groups.find((g) => g.key === 'publish').items.push(['/studio/live', t('lvAdminTitle'), ICONS.film]);
