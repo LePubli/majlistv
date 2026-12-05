@@ -811,6 +811,13 @@ iframe.hc-video { width: 177.78%; height: 100%; margin-inline-start: -38.89%; } 
 .qz-warn { color: var(--accent); margin: 0; }
 .qz-list { margin-block: 22px; display: grid; gap: 14px; }
 .qz-list-head .panel-title { margin: 0; }
+.qz-batch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.qz-sticky { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: var(--bg, #fff); border-block-end: 1px solid rgba(128,128,128,.25); }
+.qz-batch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 320px; overflow: auto; }
+.qz-batch-list label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qz-batch-list input[type=checkbox], .qz-pick > input[type=checkbox] { inline-size: 20px; block-size: 20px; flex: none; }
+.qz-pick { display: flex; align-items: flex-start; gap: 10px; }
+.qz-batch-msg { flex-basis: 100%; }
 .qz-group > summary { cursor: pointer; padding: 6px 0; }
 .qz-group[open] > summary { margin-bottom: 8px; }
 .qz-card { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line-soft); border-inline-start: 3px solid var(--line-strong); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; }

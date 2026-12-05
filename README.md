@@ -884,3 +884,29 @@ bash /root/verify-deploy.sh
 **Debug.** Barre absente : l'écran doit utiliser `<KScreen bar="…">`. Menu sans « Histoires du soir » : fonction `audyn` coupée dans Admin → Fonctions.
 
 **Honnêteté.** Typage et tests passent ; rien n'a été essayé sur un vrai téléphone ni une vraie télé (pas d'appareil ici). Lint non lancé (pas de configuration ESLint dans le dossier). Le menu de gauche est maintenant sur tous les écrans télé (cadre `TvKidFrame`), et « Apprendre » disparaît (barre, menu, télé) si la formule n'inclut pas l'apprentissage. Le focus à la télécommande dans la fenêtre « Pause prière » n'est pas vérifié. Site en arabe vérifié par captures (3–5, 9–12, « Qui joue ? », espace parents). Pas de style 3–5/9–15 propre à la télé ; lecteurs sans maquette dédiée.
+
+## Quiz des vidéos et propositions en lot (05/12)
+
+**Description.** Studio → *Questions à relire* : on peut proposer les quiz de plusieurs vidéos d'un coup, puis valider, refuser ou supprimer plusieurs questions proposées par l'IA en une seule action. Rien n'est publié sans validation, et les règles sont celles de la validation à l'unité (explication et minute obligatoires, maximum de questions validées par quiz).
+
+**Prérequis.** Transcription prête sur les vidéos ; service `majlistv-translator` actif (c'est lui qui génère les questions, comme avant).
+
+**Déploiement.** DockPanel → Git Deploy → Redeploy `majlistv-api`, puis `majlistv-web`. Aucune migration. Ensuite sur le VPS :
+
+```bash
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Utilisation.**
+1. Studio → *Questions à relire*. En haut : « Générer les quiz en lot ». Cochez des vidéos (ou « Cocher celles sans quiz »), cliquez « Proposer des questions pour N vidéo(s) ». Les vidéos déjà complètes ou déjà en cours sont ignorées avec la raison.
+2. Quelques minutes plus tard, actualisez : les propositions apparaissent à relire, groupées par vidéo.
+3. Cochez les questions (ou « Tout sélectionner »), puis « Valider la sélection », « Refuser la sélection » ou « Supprimer la sélection ». Une question sans explication ou sans minute n'est pas validée : elle reste à relire, avec la raison affichée.
+
+**API.** `GET /studio/quiz/overview` ; `POST /studio/quiz/generate-batch` `{talkIds[≤50], count?}` ; `POST /studio/quiz/questions/batch` `{ids[≤100], action: approve|reject|delete}`. Réponse : un résultat par élément (`done`/`queued` ou `skipped` + raison).
+
+**Tests et debug.** `python3 api/tests/test_quiz_batch.py` (API 3055 + PG 5544) ; `node --no-warnings --test web/tests/test_quiz_batch.mjs`. Si rien n'arrive après la mise en file : `docker logs --tail 100 dockpanel-git-majlistv-translator`.
+
+**Limites connues.** Écran non vu en capture ; génération IA réelle non essayée ici ; fonction réservée au Studio (site), pas dans l'appli téléphone/télé.

@@ -263,6 +263,77 @@ export default async function quizRoutes(app) {
     return reply.code(202).send({ ok: true });
   });
 
+  // ------------------------------------------------------------------ En lot : vidéos à qui l'on peut proposer un quiz
+  app.get('/studio/quiz/overview', organizer, async (req) => {
+    const lim = await limits();
+    const { rows } = await pool.query(
+      `SELECT t.id, t.title,
+              (SELECT count(*)::int FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'approved') AS approved,
+              (SELECT count(*)::int FROM quiz_questions q WHERE q.talk_id = t.id AND q.status = 'draft') AS drafts,
+              j.status AS job_status
+         FROM talks t LEFT JOIN quiz_jobs j ON j.talk_id = t.id
+        WHERE t.transcript_status = 'ready' AND ($1::boolean OR t.organizer_id = $2)
+        ORDER BY t.created_at DESC LIMIT 500`, [req.user.role === 'admin', req.user.sub]);
+    return {
+      max: lim.max, generateCount: lim.generateCount,
+      talks: rows.map((r) => ({ id: r.id, title: r.title, approved: r.approved, drafts: r.drafts, jobStatus: r.job_status, full: r.approved >= lim.max })),
+    };
+  });
+
+  // Génération pour plusieurs vidéos : chacune est mise en file (ou écartée avec sa raison), le service translator les traite une à une.
+  app.post('/studio/quiz/generate-batch', organizer, async (req) => {
+    const b = z.object({ talkIds: z.array(z.guid()).min(1).max(50), count: z.number().int().min(3).max(15).optional() }).parse(req.body ?? {});
+    const lim = await limits();
+    const results = [];
+    for (const id of [...new Set(b.talkIds)]) {
+      const { rows } = await pool.query(
+        `SELECT id, organizer_id, transcript_status, transcript_language, language FROM talks WHERE id = $1`, [id]);
+      const t = rows[0];
+      if (!t || (req.user.role !== 'admin' && t.organizer_id !== req.user.sub && !(await viaChannel(req.user, id)))) { results.push({ id, status: 'skipped', reason: 'not_found' }); continue; }
+      if (t.transcript_status !== 'ready') { results.push({ id, status: 'skipped', reason: 'not_ready' }); continue; }
+      if ((await approvedCount(id)) >= lim.max) { results.push({ id, status: 'skipped', reason: 'full' }); continue; }
+      const cur = (await pool.query('SELECT status FROM quiz_jobs WHERE talk_id = $1', [id])).rows[0];
+      if (cur && ['pending', 'processing'].includes(cur.status)) { results.push({ id, status: 'skipped', reason: 'busy' }); continue; }
+      await pool.query(
+        `INSERT INTO quiz_jobs(talk_id, lang, status, wanted) VALUES ($1, $2, 'pending', $3)
+         ON CONFLICT (talk_id) DO UPDATE SET lang = EXCLUDED.lang, status = 'pending', wanted = EXCLUDED.wanted, produced = 0, dropped = 0,
+           error = NULL, attempts = 0, created_at = now(), updated_at = now()`,
+        [id, sourceOf(t), b.count ?? lim.generateCount]);
+      results.push({ id, status: 'queued' });
+    }
+    return { results, queued: results.filter((r) => r.status === 'queued').length };
+  });
+
+  // Relecture en lot : valider, refuser ou supprimer plusieurs questions d'un coup. Chaque question suit les mêmes règles qu'une validation
+  // à l'unité (explication et minute obligatoires, plafond par quiz) ; celles qui ne passent pas sont renvoyées avec leur raison.
+  app.post('/studio/quiz/questions/batch', organizer, async (req) => {
+    const b = z.object({ ids: z.array(z.guid()).min(1).max(100), action: z.enum(['approve', 'reject', 'delete']) }).parse(req.body ?? {});
+    const lim = await limits();
+    const results = [];
+    const approvedNow = new Map(); // compte validé par vidéo, tenu à jour au fil du lot
+    for (const id of [...new Set(b.ids)]) {
+      const { rows } = await pool.query(
+        `SELECT q.*, t.organizer_id FROM quiz_questions q JOIN talks t ON t.id = q.talk_id WHERE q.id = $1`, [id]);
+      const q = rows[0];
+      if (!q || (req.user.role !== 'admin' && q.organizer_id !== req.user.sub && !(await viaChannel(req.user, q.talk_id)))) { results.push({ id, status: 'skipped', reason: 'not_found' }); continue; }
+      if (b.action === 'delete') { await pool.query('DELETE FROM quiz_questions WHERE id = $1', [id]); results.push({ id, status: 'done' }); continue; }
+      const next = b.action === 'approve' ? 'approved' : 'rejected';
+      if (next === 'approved' && q.status !== 'approved') {
+        if (!approvedNow.has(q.talk_id)) approvedNow.set(q.talk_id, await approvedCount(q.talk_id));
+        const why = approvable(q, lim.max, approvedNow.get(q.talk_id));
+        if (why) { results.push({ id, status: 'skipped', reason: why }); continue; }
+        approvedNow.set(q.talk_id, approvedNow.get(q.talk_id) + 1);
+      } else if (next === 'rejected' && q.status === 'approved' && approvedNow.has(q.talk_id)) {
+        approvedNow.set(q.talk_id, approvedNow.get(q.talk_id) - 1);
+      }
+      await pool.query('UPDATE quiz_reports SET resolved_at = now() WHERE question_id = $1 AND resolved_at IS NULL', [id]);
+      await pool.query(
+        `UPDATE quiz_questions SET status = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now() WHERE id = $1`, [id, next, req.user.sub]);
+      results.push({ id, status: 'done' });
+    }
+    return { results, done: results.filter((r) => r.status === 'done').length };
+  });
+
   // ------------------------------------------------------------------ Questions
   app.post('/talks/:id/studio/quiz/questions', organizer, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
