@@ -57,16 +57,17 @@ function Player({ talk, startSec }: { talk: Talk; startSec: number }) {
   const embed = useRef<PlayerHandle>(null);
   const [embedPlaying, setEmbedPlaying] = useState(true);
   const pos = useRef(startSec);
+  const [clock, setClock] = useState({ c: startSec, d: talk.durationSeconds || 0 });
   const onEmbed = (m: EmbedMessage) => {
-    if (m.t === 'time') { pos.current = m.c; setEmbedPlaying(m.playing); tracker.update(m.c * 1000, (m.d || talk.durationSeconds || 0) * 1000, m.playing); }
+    if (m.t === 'time') { pos.current = m.c; setClock({ c: m.c, d: m.d || talk.durationSeconds || 0 }); setEmbedPlaying(m.playing); tracker.update(m.c * 1000, (m.d || talk.durationSeconds || 0) * 1000, m.playing); }
     else if (m.t === 'state') setEmbedPlaying(m.playing);
   };
 
   if (src.embed) {
     return (
       <View style={{ flex: 1, backgroundColor: '#000' }}>
-        <ExternalVideo ref={embed} kind={src.embed.kind} id={src.embed.id} startSeconds={startSec} limitSeconds={0} onMessage={onEmbed} />
-        <TvPlayerBar title={talk.title} subtitle={talk.speaker} playing={embedPlaying}
+        <ExternalVideo ref={embed} kind={src.embed.kind} id={src.embed.id} startSeconds={startSec} limitSeconds={0} onMessage={onEmbed} noFocus />
+        <TvPlayerBar title={talk.title} subtitle={talk.speaker} playing={embedPlaying} position={clock.c} duration={clock.d}
           onToggle={() => (embedPlaying ? embed.current?.pause() : embed.current?.play())}
           onSeekBy={(d) => embed.current?.seek(Math.max(0, pos.current + d))} />
       </View>

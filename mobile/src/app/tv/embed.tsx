@@ -19,7 +19,7 @@ export default function TvEmbed() {
   const onMsg = (m: EmbedMessage) => { if (m.t === 'time' || m.t === 'state') setPlaying(m.playing); };
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
-      <ExternalVideo ref={ref} kind={k} id={id} startSeconds={0} limitSeconds={0} onMessage={onMsg} />
+      <ExternalVideo ref={ref} kind={k} id={id} startSeconds={0} limitSeconds={0} onMessage={onMsg} noFocus />
       <TvPlayerBar title={title} subtitle={live === '1' ? t('lv.live') : undefined} playing={playing} onToggle={() => (playing ? ref.current?.pause() : ref.current?.play())} />
     </View>
   );

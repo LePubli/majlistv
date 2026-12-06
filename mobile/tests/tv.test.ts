@@ -162,3 +162,15 @@ test('TV-R : écrans redessinés (menu repliable, accueil plein écran, fiche, l
     'tv.manageOnSite', 'tv.logoutTv', 'tv.backToTv', 'tv.kidsResume', 'tv.kidsPick', 'tv.updateReady', 'tv.moreVideos', 'tv.latest', 'tv.quiz'];
   for (const l of ['fr', 'en', 'ar'] as const) for (const k of keys) assert.ok((DICT[l] as Record<string, string>)[k], `${l}:${k}`);
 });
+
+test('lecteur TV : progression, barre et commandes', () => {
+  const { tvProgress } = require('../src/lib/tvRules');
+  assert.equal(tvProgress(30, 120), 0.25);
+  assert.equal(tvProgress(500, 120), 1, 'jamais au-delà de 1');
+  assert.equal(tvProgress(10, 0), 0, 'direct : durée inconnue');
+  const bar = read('src/components/tv/TvPlayerBar.tsx');
+  for (const k of ['tv.back30', 'tv.fwd30', 'tvProgress']) assert.ok(bar.includes(k), k);
+  assert.ok(read('src/app/tv/play/[id].tsx').includes('duration={clock.d}'), 'la barre reçoit la durée');
+  assert.ok(read('src/components/ExternalVideo.tsx').includes('noFocus'), 'la page du lecteur ne prend pas le focus');
+  for (const l of ['fr', 'en', 'ar'] as const) for (const k of ['tv.back30', 'tv.fwd30'] as const) assert.ok(DICT[l][k], `${l}.${k}`);
+});

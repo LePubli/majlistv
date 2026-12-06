@@ -14,10 +14,11 @@ export type PlayerHandle = { seek: (s: number) => void; play: () => void; pause:
 type Props = {
   kind: EmbedKind; id: string; playerId?: string; startSeconds: number; limitSeconds: number;
   onMessage: (m: EmbedMessage) => void;
+  noFocus?: boolean; // télé : la page du lecteur ne prend pas le focus de la télécommande (sinon les boutons ne répondent plus)
   noCaptions?: boolean; // espace enfant : sous-titres de la plateforme coupés, voile sur le lecteur, navigation limitée au lecteur
 };
 
-export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVideo({ kind, id, playerId, startSeconds, limitSeconds, onMessage, noCaptions }, ref) {
+export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVideo({ kind, id, playerId, startSeconds, limitSeconds, onMessage, noCaptions, noFocus }, ref) {
   const web = useRef<{ injectJavaScript: (s: string) => void } | null>(null);
   // La page n'est construite qu'une fois : changer de position ne doit pas recharger le lecteur.
   const html = useMemo(
@@ -30,9 +31,10 @@ export const ExternalVideo = forwardRef<PlayerHandle, Props>(function ExternalVi
   }));
   const handle = (e: WebEvent) => { const m = parseEmbedMessage(e.nativeEvent.data); if (m) onMessage(m); };
   return (
-    <View style={{ flex: 1, backgroundColor: '#000' }}>
+    <View style={{ flex: 1, backgroundColor: '#000' }} focusable={!noFocus}>
       <WebView
         ref={web}
+        focusable={!noFocus}
         source={{ html, baseUrl: SITE_URL }}
         originWhitelist={['https://*', 'about:*']}
         onShouldStartLoadWithRequest={(r: { url: string }) => allowEmbedNavigation(r.url, SITE_URL, !!noCaptions)}

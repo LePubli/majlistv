@@ -109,3 +109,6 @@ export function tvLeftMin(positionMs?: number | null, durationSec?: number | nul
   const left = durationSec - positionMs / 1000;
   return left > 0 ? Math.max(1, Math.ceil(left / 60)) : 0;
 }
+
+/** Avancement du lecteur, de 0 à 1 (0 si la durée est inconnue, comme pour un direct). */
+export const tvProgress = (pos: number, dur: number): number => (dur > 0 ? Math.min(1, Math.max(0, pos / dur)) : 0);
