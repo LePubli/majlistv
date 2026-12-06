@@ -174,3 +174,17 @@ test('lecteur TV : progression, barre et commandes', () => {
   assert.ok(read('src/components/ExternalVideo.tsx').includes('noFocus'), 'la page du lecteur ne prend pas le focus');
   for (const l of ['fr', 'en', 'ar'] as const) for (const k of ['tv.back30', 'tv.fwd30'] as const) assert.ok(DICT[l][k], `${l}.${k}`);
 });
+
+test('accueil TV : grandes affiches défilantes et vignettes à 4,3 par ligne', () => {
+  const { tvRowCardWidth } = require('../src/lib/tvRules');
+  // 1920 px de large mis à l'échelle 0,5 : 960 pt, retrait 100 pt, écart 14 pt.
+  const w = tvRowCardWidth(960, 100, 14, 4.3);
+  assert.ok(w * 4.3 + 14 * 4 <= 960 - 100 + 1, 'quatre vignettes entières et 0,3 de la suivante tiennent à l’écran');
+  assert.ok(w > 173, 'plus grande qu’avant (4,4 par ligne)');
+  assert.ok(tvRowCardWidth(10, 100, 14) >= 150, 'plancher de largeur');
+  const home = read('src/app/tv/index.tsx');
+  assert.ok(home.includes('TvHero') && home.includes('slice(0, 5)') && home.includes('tvRowCardWidth(W, pad, u(28), 4.3)'));
+  const hero = read('src/components/tv/TvHero.tsx');
+  for (const k of ['TV_HERO_MS', 'tv.heroPrev', 'tv.heroNext', 'chevron']) assert.ok(hero.includes(k), k);
+  for (const l of ['fr', 'en', 'ar'] as const) for (const k of ['tv.heroPrev', 'tv.heroNext'] as const) assert.ok(DICT[l][k], `${l}.${k}`);
+});

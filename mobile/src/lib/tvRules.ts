@@ -112,3 +112,12 @@ export function tvLeftMin(positionMs?: number | null, durationSec?: number | nul
 
 /** Avancement du lecteur, de 0 à 1 (0 si la durée est inconnue, comme pour un direct). */
 export const tvProgress = (pos: number, dur: number): number => (dur > 0 ? Math.min(1, Math.max(0, pos / dur)) : 0);
+
+/**
+ * Largeur d'une vignette de rangée pour que `perRow` vignettes (fractionnaire : la suivante dépasse) tiennent entre le retrait de
+ * départ et le bord de l'écran, écarts compris. Toutes les valeurs dans la même unité (points de l'écran).
+ */
+export function tvRowCardWidth(screenW: number, padStart: number, gap: number, perRow = 4.3): number {
+  const n = Math.ceil(perRow) - 1; // écarts visibles entre les vignettes
+  return Math.max(150, Math.floor((screenW - padStart - gap * n) / perRow));
+}

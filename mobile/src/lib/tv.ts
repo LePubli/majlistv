@@ -17,4 +17,4 @@ function webTvPreview(): boolean {
   } catch { return false; }
 }
 
-export { fmtTvCode, tvRouteFor, tvRows, audynRows, tvResumeSeconds, tvMenuWidth, tvCardWidth, tvScale, tvKeyboardKeys, tvKeyApply, tvBackdropUrls, tvClock, tvProgress, tvLeftMin, TV_RAIL, TV_RAIL_OPEN } from './tvRules';
+export { fmtTvCode, tvRouteFor, tvRows, audynRows, tvResumeSeconds, tvMenuWidth, tvCardWidth, tvScale, tvKeyboardKeys, tvKeyApply, tvBackdropUrls, tvClock, tvProgress, tvRowCardWidth, tvLeftMin, TV_RAIL, TV_RAIL_OPEN } from './tvRules';
