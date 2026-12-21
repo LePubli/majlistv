@@ -96,13 +96,22 @@ def fetch_info(url, opts):
         raise readable_error(err) from err
 
 
+# Miniature personnalisée YouTube (« hq720_custom_2.jpg?sqp=…&rs=… ») : cette adresse finit par répondre 404. On garde
+# l'adresse stable de la même image (« hq720.jpg »).
+_YT_CUSTOM_THUMB = re.compile(r"^(https://i\.ytimg\.com/vi(?:_webp)?/[\w-]{11}/[a-z0-9]+)_custom_\d+(\.(?:jpg|webp))(?:\?.*)?$")
+
+
+def stable_thumbnail(url):
+    return _YT_CUSTOM_THUMB.sub(r"\1\2", url) if url else url
+
+
 def best_thumbnail(info):
     thumbs = [t for t in (info.get("thumbnails") or []) if t.get("url")]
     if not thumbs:
-        return info.get("thumbnail")
+        return stable_thumbnail(info.get("thumbnail"))
     thumbs.sort(key=lambda t: (t.get("width") or 0) * (t.get("height") or 0) or t.get("preference") or 0)
     good = [t for t in thumbs if (t.get("width") or 0) <= 1280]
-    return (good or thumbs)[-1]["url"]
+    return stable_thumbnail((good or thumbs)[-1]["url"])
 
 
 _PLATFORM_URL = re.compile(r"(https?://)?(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com|dai\.ly|archive\.org)/\S*", re.I)

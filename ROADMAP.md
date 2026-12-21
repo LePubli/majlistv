@@ -805,3 +805,4 @@ Décision d'Epok : après le plan 45 (fonctions livrées sans contenu), on encha
 - ✅ **Quiz des vidéos et propositions en lot** (05/12) : génération des quiz de plusieurs vidéos d'un coup et validation / refus / suppression en lot des questions proposées (Studio → Questions à relire). Déploiement : `majlistv-api` puis `majlistv-web`.
 - 🔄 **Télé : lecteur intégré (YouTube…)** (06/12) : barre de progression, −30 / −10 / +10 / +30, pause / lecture, focus de la télécommande ; à essayer sur la vraie télé.
 - ✅ **Télé : accueil refait** (06/12) : bandeau de grandes affiches défilantes (5 vidéos à la une max), vignettes à 4,3 par ligne ; à juger sur la vraie télé.
+- 🔄 **Images manquantes (miniatures YouTube expirées)** (21/12) : à vérifier après redéploiement. Ensuite, sur « go » : application mobile puis TV à la charte et à l'agencement du site (alternance des formats conservée).

@@ -179,5 +179,12 @@ external.fetch_info = _fake2
 t, ents = external.list_videos("https://www.youtube.com/@x/playlists", {}, 10)
 ok([e["id"] for e in ents] == ["aaaaaaaaaa1", "aaaaaaaaaa2"] and ents[0]["playlist"] == "Série A", "onglet Playlists d'une chaîne : vidéos regroupées, playlist privée ignorée")
 external.fetch_info = _orig
+
+# --- Miniatures personnalisées YouTube (adresses qui expirent) ----------------------------------
+_base = "https://i.ytimg.com/vi/Yay_J9AhGWE/"
+ok(external.stable_thumbnail(_base + "hq720_custom_2.jpg?sqp=abc&rs=def") == _base + "hq720.jpg", "miniature personnalisée : adresse stable")
+ok(external.stable_thumbnail(_base + "hq720.jpg?sqp=abc&rs=def") == _base + "hq720.jpg?sqp=abc&rs=def", "miniature ordinaire : inchangée")
+ok(external.stable_thumbnail(None) is None, "pas de miniature : rien")
+ok(external.best_thumbnail({"thumbnails": [{"url": _base + "hq720_custom_1.jpg?x=1", "width": 720, "height": 404}]}) == _base + "hq720.jpg", "best_thumbnail applique l'adresse stable")
 print("TOUT OK" if not fails else f"{fails} ÉCHEC(S)")
 sys.exit(1 if fails else 0)

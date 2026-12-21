@@ -122,3 +122,4 @@ test_kids_voyage.py
 test_kids_adventure.py
 test_kids_chatgpt_import.py
 test_kids_review_batch.py
+test_youtube_thumbs.py

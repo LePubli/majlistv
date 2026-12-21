@@ -910,3 +910,28 @@ bash /root/verify-deploy.sh
 **Tests et debug.** `python3 api/tests/test_quiz_batch.py` (API 3055 + PG 5544) ; `node --no-warnings --test web/tests/test_quiz_batch.mjs`. Si rien n'arrive après la mise en file : `docker logs --tail 100 dockpanel-git-majlistv-translator`.
 
 **Limites connues.** Écran non vu en capture ; génération IA réelle non essayée ici ; fonction réservée au Studio (site), pas dans l'appli téléphone/télé.
+
+## Images manquantes : miniatures YouTube qui expirent (21/12)
+
+**Description.** Les miniatures personnalisées YouTube enregistrées sous la forme `hq720_custom_N.jpg?sqp=…` finissent par répondre 404 : cases vides sur l'accueil, les pages et la veille. Elles sont remplacées par l'adresse stable `hq720.jpg`, pour l'existant (migrations `151_youtube_thumbs.sql` et `shorts/006_youtube_thumbs.sql`) et pour les prochains imports (transcripteur). Les contenus soumis à la validation Kids ne sont pas modifiés (les changer les cacherait aux enfants).
+
+**Prérequis.** Aucun réglage, aucune variable.
+
+**Déploiement.** DockPanel → Git Deploy → Redeploy `majlistv-api` (migrations au démarrage), puis `majlistv-transcriber`. Ensuite sur le VPS :
+
+```bash
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+**Vérification / debug.** Nombre d'adresses périmées restantes (seuls des contenus Kids peuvent rester) :
+
+```bash
+docker exec dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select count(*) from talks where external_thumb like \'%\\_custom\\_%\'"'
+```
+
+**Exemple.** `…/vi/ID/hq720_custom_2.jpg?sqp=…` devient `…/vi/ID/hq720.jpg`.
+
+**Tests.** `python3 transcriber/tests/test_external.py` ; `python3 api/tests/test_youtube_thumbs.py` (API 3055 + PG 5544).
