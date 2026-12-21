@@ -929,7 +929,9 @@ bash /root/verify-deploy.sh
 **Vérification / debug.** Nombre d'adresses périmées restantes (seuls des contenus Kids peuvent rester) :
 
 ```bash
-docker exec dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select count(*) from talks where external_thumb like \'%\\_custom\\_%\'"'
+docker exec -i dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+select count(*) from talks where external_thumb like '%\_custom\_%';
+SQL
 ```
 
 **Exemple.** `…/vi/ID/hq720_custom_2.jpg?sqp=…` devient `…/vi/ID/hq720.jpg`.
