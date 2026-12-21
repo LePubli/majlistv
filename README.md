@@ -937,3 +937,29 @@ SQL
 **Exemple.** `…/vi/ID/hq720_custom_2.jpg?sqp=…` devient `…/vi/ID/hq720.jpg`.
 
 **Tests.** `python3 transcriber/tests/test_external.py` ; `python3 api/tests/test_youtube_thumbs.py` (API 3055 + PG 5544).
+
+## Application et TV à la charte du site ; cases de thèmes retirées (21/12)
+
+**Description**
+- Application mobile : thème « Premium » (bleu nuit, texte blanc, logo bleu). Accueil dans le même ordre que le site : à la une,
+  reprises, rangées en alternance 16:9 / 2:3, sélection après la 4e rangée, Shorts après la 7e, 2e sélection après la 10e,
+  collections, Kids, « Mon espace Apprendre », « La découverte continue ». Titres posés sur les images.
+- Application TV : mêmes couleurs et mêmes cartes, rangées en alternance, grandes sélections, rangée des Shorts YouTube.
+- Shorts : l'application n'affichait que les fichiers envoyés chez nous ; elle lit maintenant aussi les Shorts YouTube.
+- Site mobile, PWA et application : les 5 cases de thèmes sous la bannière sont retirées (les thèmes restent dans « Explorer »).
+- Écarts assumés avec le site : la TV n'a pas de rangée « Séries » (pas d'écran Série sur la TV) et ne montre pas les Shorts
+  envoyés en fichier. L'application garde ses blocs propres (« À faire aujourd'hui », saison, visite guidée, événements) sous la bannière.
+
+**Prérequis** : aucun nouveau. Pas de migration, pas de variable, pas de nouvelle bibliothèque (mise à jour de contenu, sans réinstaller).
+
+**Déploiement** : DockPanel → `majlistv-web` → Redeploy, puis les commandes VPS habituelles. L'application et la TV sont publiées
+par GitHub Actions (« Application Android (APK) ») au push : rouvrir l'application deux fois après la fin du workflow.
+
+**Debug** : si l'application reste noir et or, vérifier que GitHub Actions est vert (étape de publication de la mise à jour) et que
+`curl https://api-majlisstv.le-publicitaire.fr/config` renvoie `"skin":{"def":"premium"}`.
+
+**Exemples**
+```bash
+cd mobile && npm ci && npx tsc --noEmit && npm test
+```
+L'icône, l'écran de démarrage natif et l'animation du logo à l'ouverture restent dorés (hors de ce lot).

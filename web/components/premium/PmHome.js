@@ -9,7 +9,7 @@ import { useApp } from '../Providers';
 import { BlocksView } from '../PageBlocks';
 import { DIR } from '../../lib/locales';
 import {
-  PmHeroSection, PmUniversesSection, PmContinueSection, PmFeedSection, PmKidsSection, PmLearnSection, PmDiscoverSection,
+  PmHeroSection, PmContinueSection, PmFeedSection, PmKidsSection, PmLearnSection, PmDiscoverSection,
 } from './PmHomeSections';
 
 // Accueil publié dans l'éditeur (adresse interne /_home), adapté à la personne par le serveur. undefined = on vérifie, null = pas d'accueil en blocs.
@@ -31,7 +31,6 @@ function DefaultHome() {
     <div className="v20-app pm-home pm-ott">
       <div className="v20-signature-home v20-faithful-home">
         <PmHeroSection />
-        <PmUniversesSection />
         <main className="pm-ott-body">
           <PmContinueSection />
           <PmFeedSection />

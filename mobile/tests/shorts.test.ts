@@ -12,7 +12,9 @@ test('playableList : écarte ce qui n’est pas lisible, sans planter sur un con
   assert.deepEqual(playableList([mk('a'), mk('b', null), mk('c', '')]).map((s) => s.id), ['a']);
   assert.deepEqual(playableList(null), []);
   assert.deepEqual(playableList({ error: 'x' }), []);
-  assert.deepEqual(playableList([null, 3, { id: 'z', videoUrl: 'u' }]), []); // sans vidéo : écarté
+  assert.deepEqual(playableList([null, 3, { id: 'z', videoUrl: null }]), []); // sans vidéo : écarté
+  const yt = { ...mk('y', null), play: 'youtube', youtubeId: '0tCudzxW4ng', talk: null };
+  assert.deepEqual(playableList([yt, { ...yt, id: 'bad', youtubeId: 'x' }]).map((s) => s.id), ['y']); // YouTube sans conférence
 });
 
 test('mergeShorts : la page suivante s’ajoute sans doublon, l’ordre est gardé', () => {

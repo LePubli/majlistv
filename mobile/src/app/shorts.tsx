@@ -2,7 +2,7 @@
 // en boucle ; le son se coupe d'un bouton ; favori, liste, partage ; « Voir la vidéo complète » ouvre la fiche (jamais le site).
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Share, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useEvent, useEventListener } from 'expo';
 import { VideoView, useVideoPlayer } from 'expo-video';
@@ -11,7 +11,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSession } from '@/lib/session';
 import { registerMedia } from '@/lib/mediaRegistry';
 import { SITE_URL } from '@/lib/config';
-import { hasMore, mergeShorts, playableList, shortRatio } from '@/lib/shorts';
+import { hasMore, mergeShorts, playableList, shortRatio, youtubeShortId } from '@/lib/shorts';
+import { ExternalVideo, type PlayerHandle } from '@/components/ExternalVideo';
+import type { EmbedMessage } from '@/lib/embed';
 import type { Short } from '@/lib/types';
 import { colors, veil } from '@/lib/theme';
 import { Button, Txt } from '@/components/ui';
@@ -32,6 +34,7 @@ export default function ShortsScreen() {
   const [muted, setMuted] = useState(false);
   const [focused, setFocused] = useState(true);
   const [listFor, setListFor] = useState<string | null>(null);
+  const { id: startId } = useLocalSearchParams<{ id?: string }>();
   const onViewable = useRef(({ viewableItems }: { viewableItems: { index?: number | null }[] }) => { const i = viewableItems[0]?.index; if (i != null) setIndex(i); }).current;
 
   // Quitter l'écran (fiche d'une vidéo) arrête la lecture ; y revenir la reprend.
@@ -52,6 +55,9 @@ export default function ShortsScreen() {
   }, [api]);
   useEffect(() => { void load(0); }, [load]);
 
+  const startAt = Math.max(0, data.findIndex((x) => x.id === startId));
+  useEffect(() => { if (startAt > 0) setIndex(startAt); }, [startAt]);
+
   const needLogin = (go: () => void) => { if (!user) router.push({ pathname: '/login', params: { mode: 'register' } }); else go(); };
 
   return (
@@ -66,12 +72,12 @@ export default function ShortsScreen() {
       {state === 'ready' && data.length === 0 ? <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}><Txt style={{ textAlign: 'center' }} color={colors.text2}>{t('shorts.empty')}</Txt></View> : null}
       {h > 0 && data.length > 0 ? (
         <FlatList
-          data={data} keyExtractor={(s) => s.id} pagingEnabled showsVerticalScrollIndicator={false} onViewableItemsChanged={onViewable} viewabilityConfig={{ itemVisiblePercentThreshold: 80 }}
+          data={data} keyExtractor={(s) => s.id} pagingEnabled showsVerticalScrollIndicator={false} initialScrollIndex={startAt} onViewableItemsChanged={onViewable} viewabilityConfig={{ itemVisiblePercentThreshold: 80 }}
           getItemLayout={(_, i) => ({ length: h, offset: h * i, index: i })} windowSize={3} initialNumToRender={1} maxToRenderPerBatch={2}
           onEndReachedThreshold={1.5} onEndReached={() => { if (more && state === 'ready') void load(data.length); }}
           renderItem={({ item, index: i }) => (
-            <Page s={item} h={h} top={insets.top} bottom={insets.bottom} active={i === index && focused} muted={muted} fav={favs.has(item.talk.id)}
-              onFav={() => needLogin(() => { void toggleFav(item.talk.id); })} onList={() => needLogin(() => setListFor(item.talk.id))} />
+            <Page s={item} h={h} top={insets.top} bottom={insets.bottom} active={i === index && focused} muted={muted} fav={!!item.talk && favs.has(item.talk.id)}
+              onFav={() => needLogin(() => { if (item.talk) void toggleFav(item.talk.id); })} onList={() => needLogin(() => setListFor(item.talk?.id ?? null))} />
           )}
         />
       ) : null}
@@ -109,16 +115,20 @@ function Page({ s, h, top, bottom, active, muted, fav, onFav, onList }: {
 }) {
   const { t } = useSession();
   const [ratio, setRatio] = useState(0);
+  const yt = youtubeShortId(s);
+  const talk = s.talk;
   return (
     <View style={{ height: h, backgroundColor: '#000' }}>
       {s.posterUrl ? <Image source={{ uri: s.posterUrl }} style={{ position: 'absolute', inset: 0 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      {active ? <ActiveShort s={s} muted={muted} onRatio={setRatio} /> : null}
+      {active ? (yt ? <YoutubeShort s={s} id={yt} onRatio={setRatio} /> : <ActiveShort s={s} muted={muted} onRatio={setRatio} />) : null}
 
+      {talk ? (
       <View pointerEvents="box-none" style={{ position: 'absolute', end: 6, bottom: bottom + 150, gap: 6, alignItems: 'center' }}>
         <RailButton icon="bookmark" label={t('talk.fav')} active={fav} onPress={onFav} />
         <RailButton icon="list" label={t('wbList')} onPress={onList} />
-        <RailButton icon="share-2" label={t('wbShare')} onPress={() => { void Share.share({ message: `${s.title} — ${SITE_URL}/talks/${s.talk.id}` }); }} />
+        <RailButton icon="share-2" label={t('wbShare')} onPress={() => { void Share.share({ message: `${s.title} — ${SITE_URL}/talks/${talk.id}` }); }} />
       </View>
+      ) : null}
 
       <View pointerEvents="box-none" style={{ position: 'absolute', start: 0, end: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 28, paddingBottom: bottom + 18, gap: 8, backgroundColor: 'rgba(0,0,0,0.5)' }}>
         {s.channel ? (
@@ -128,10 +138,12 @@ function Page({ s, h, top, bottom, active, muted, fav, onFav, onList }: {
           </Pressable>
         ) : null}
         <Txt weight="extrabold" size={18} numberOfLines={2} style={{ paddingEnd: 64 }}>{s.title}</Txt>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('shorts.full')} onPress={() => router.push({ pathname: '/talk/[id]', params: { id: s.talk.id } })}
+        {talk ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={t('shorts.full')} onPress={() => router.push({ pathname: '/talk/[id]', params: { id: talk.id } })}
           style={{ alignSelf: 'flex-start', minHeight: 44, paddingHorizontal: 18, borderRadius: 999, justifyContent: 'center', borderWidth: 1, borderColor: colors.gold, backgroundColor: veil(0.55) }}>
           <Txt weight="bold" size={14} color={colors.goldLight}>{t('shorts.full')}</Txt>
         </Pressable>
+        ) : null}
       </View>
       <View style={{ position: 'absolute', start: 0, end: 0, bottom: 0, height: 3, backgroundColor: 'rgba(255,255,255,0.2)' }}>
         <View style={{ width: `${ratio * 100}%`, height: 3, backgroundColor: colors.gold }} />
@@ -158,5 +170,29 @@ function ActiveShort({ s, muted, onRatio }: { s: Short; muted: boolean; onRatio:
       <VideoView player={player} style={{ flex: 1 }} contentFit="contain" nativeControls={false} allowsPictureInPicture={false} />
       {!isPlaying ? <View style={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center' }} pointerEvents="none"><Feather name="play" size={56} color="rgba(255,255,255,0.85)" /></View> : null}
     </Pressable>
+  );
+}
+
+/** Short YouTube : lecteur intégré, en boucle ; toucher = lecture / pause ; pause demandée par la prière. */
+function YoutubeShort({ s, id, onRatio }: { s: Short; id: string; onRatio: (r: number) => void }) {
+  const { api } = useSession();
+  const ref = useRef<PlayerHandle>(null);
+  const playing = useRef(true);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { void api.post(`/shorts/${s.id}/view`).catch(() => { /* une vue non comptée n'est pas grave */ }); }, [s.id, api]);
+  useEffect(() => registerMedia({ isPlaying: () => playing.current, pause: () => ref.current?.pause(), play: () => ref.current?.play() }), []);
+  const onMessage = (m: EmbedMessage) => {
+    if (m.t === 'time') onRatio(shortRatio(m.c, m.d));
+    if (m.t === 'state') { playing.current = m.playing; setPaused(!m.playing); }
+    if (m.t === 'ended') { ref.current?.seek(0); ref.current?.play(); }
+  };
+  return (
+    <View style={{ position: 'absolute', inset: 0 }}>
+      <View pointerEvents="none" style={{ flex: 1 }}><ExternalVideo ref={ref} kind="youtube" id={id} startSeconds={0} limitSeconds={0} onMessage={onMessage} noFocus /></View>
+      <Pressable accessibilityRole="button" accessibilityLabel={s.title} onPress={() => (playing.current ? ref.current?.pause() : ref.current?.play())}
+        style={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center' }}>
+        {paused ? <Feather name="play" size={56} color="rgba(255,255,255,0.85)" /> : null}
+      </Pressable>
+    </View>
   );
 }

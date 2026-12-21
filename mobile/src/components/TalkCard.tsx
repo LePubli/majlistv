@@ -6,7 +6,8 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import type { Card } from '@/lib/types';
-import { colors, gradientFor, radius } from '@/lib/theme';
+import { colors, currentSkin, gradientFor, radius } from '@/lib/theme';
+import { OverlayTitle, PlayDot, Tag } from './premium/OverlayTitle';
 import { LEVEL_COLOR, levelLabel, minutesLabel, progressOf, subLine, thumbOf } from '@/lib/media';
 import { useSession } from '@/lib/session';
 import { useFormatName } from '@/lib/formats';
@@ -70,6 +71,29 @@ export function TalkCard({ talk, width, progress, variant = 'wide' }: { talk: Ca
   const badge = talk.quizState
     ? (talk.quizState === 'retry' ? `${t('qpRevise')} · ${talk.bestPercent ?? 0} %` : talk.quizState === 'review' ? t('revBadge') : t('qpTodo'))
     : talk.nextUp ? t('nextEp') : on('access') ? t(talk.access) : '';
+  if (currentSkin() === 'premium') {
+    // Comme le site : une étiquette (état du quiz ou épisode suivant, sinon format), le titre sur l'image, rien dessous.
+    const tag = talk.quizState || talk.nextUp ? badge : fmt;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${talk.title}, ${talk.speaker}`}
+        onPress={() => openTalk(talk.id, !!talk.quizState && talk.quizState !== 'review')}
+        style={({ pressed }) => ({ width: width ?? '100%', opacity: pressed ? 0.85 : 1 })}
+      >
+        <Poster talk={talk} ratio={variant === 'tall' ? 2 / 3 : 16 / 9} radiusPx={radius.card}>
+          <OverlayTitle title={talk.title} />
+          <Tag label={tag} />
+          <PlayDot />
+          {pct > 0 && on('progress') ? (
+            <View style={{ position: 'absolute', start: 0, end: 0, bottom: 0, height: 4, backgroundColor: 'rgba(255,255,255,0.22)' }}>
+              <View style={{ width: `${Math.round(pct * 100)}%`, height: 4, backgroundColor: colors.goldLight }} />
+            </View>
+          ) : null}
+        </Poster>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"

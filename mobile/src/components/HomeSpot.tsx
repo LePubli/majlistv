@@ -5,7 +5,8 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSession } from '@/lib/session';
 import type { Card } from '@/lib/types';
-import { colors, radius, veil } from '@/lib/theme';
+import { colors, currentSkin, radius, veil } from '@/lib/theme';
+import { premiumTallWidth } from '@/lib/homeLayout';
 import { thumbOf } from '@/lib/media';
 import { Txt } from './ui';
 import { GUTTER } from './Rail';
@@ -25,6 +26,28 @@ export function HomeSpot({ c }: { c: HomeCollection }) {
   const { width } = useWindowDimensions();
   const uri = thumbOf(c.talks[0]);
   const cardW = Math.floor((width - GUTTER * 2 - 32 - 12) / 2);
+  if (currentSkin() === 'premium') {
+    // Comme le site : pleine largeur, image de la collection en fond, grand titre, deux affiches verticales.
+    return (
+      <View style={{ backgroundColor: colors.bg }}>
+        {uri ? <Image source={{ uri }} contentFit="cover" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, opacity: 0.45 }} /> : null}
+        <LinearGradient colors={[colors.bg, veil(0.55), colors.bg]} locations={[0, 0.3, 1]} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} />
+        <View style={{ paddingHorizontal: GUTTER, paddingVertical: 26, gap: 10 }}>
+          <Txt weight="bold" size={11} color={colors.text2} style={{ letterSpacing: 2, textTransform: 'uppercase' }}>{t('pmSelection', { name: config?.appName ?? 'Mejliss TV' })}</Txt>
+          <Txt weight="extrabold" size={30} color="#fff" style={{ lineHeight: 35, textTransform: 'uppercase' }} accessibilityRole="header">{c.title}</Txt>
+          {c.description ? <Txt size={14} color={colors.text2} numberOfLines={3}>{c.description}</Txt> : null}
+          {c.mode !== 'personal' ? (
+            <Pressable accessibilityRole="link" onPress={() => openCollection(c.id)} hitSlop={8}>
+              <Txt weight="bold" size={13} color="#fff">{t('pmExploreCollection')} ↗</Txt>
+            </Pressable>
+          ) : null}
+          <View style={{ flexDirection: 'row', gap: 12, marginTop: 4 }}>
+            {c.talks.slice(0, 2).map((x) => <TalkCard key={x.id} talk={x} variant="tall" width={Math.min(cardW + 16, Math.round(premiumTallWidth(width) * 1.15))} />)}
+          </View>
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={{ marginHorizontal: GUTTER, borderRadius: radius.panel, overflow: 'hidden', backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border }}>
       {uri ? <Image source={{ uri }} blurRadius={30} contentFit="cover" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, opacity: 0.55 }} /> : null}

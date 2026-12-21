@@ -2,7 +2,8 @@
 import React from 'react';
 import { FlatList, Pressable, View, useWindowDimensions } from 'react-native';
 import { useSession } from '@/lib/session';
-import { colors } from '@/lib/theme';
+import { colors, currentSkin } from '@/lib/theme';
+import { premiumTallWidth, premiumWideWidth } from '@/lib/homeLayout';
 import { Txt } from './ui';
 
 export const GUTTER = 16;
@@ -23,18 +24,21 @@ export function Rail<T extends { id: string }>({ title, badge, items, render, on
 }) {
   const { t } = useSession();
   const base = useCardWidth();
-  const w = size === 'tall' ? Math.round(base * 0.7) : size === 'big' ? Math.round(base * 1.45) : base;
+  const { width: screen } = useWindowDimensions();
+  const premium = currentSkin() === 'premium';
+  const w = premium ? (size === 'tall' ? premiumTallWidth(screen) : premiumWideWidth(screen))
+    : size === 'tall' ? Math.round(base * 0.7) : size === 'big' ? Math.round(base * 1.45) : base;
   if (!items.length) return null;
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, paddingHorizontal: GUTTER }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
-          <Txt weight="extrabold" size={19} color="#fff" accessibilityRole="header" style={{ flexShrink: 1 }}>{title}</Txt>
+          <Txt weight={premium ? 'bold' : 'extrabold'} size={premium ? 17 : 19} color={premium ? colors.muted : '#fff'} accessibilityRole="header" style={{ flexShrink: 1 }}>{title}</Txt>
           {badge ? <View style={{ paddingHorizontal: 8, paddingVertical: 1, borderRadius: 999, backgroundColor: colors.goldTint }}><Txt weight="bold" size={11} color={colors.goldLight}>{badge}</Txt></View> : null}
         </View>
         {onSeeAll ? (
           <Pressable accessibilityRole="link" onPress={onSeeAll} hitSlop={8}>
-            <Txt weight="bold" size={13} color={colors.goldLight}>{seeAllLabel ?? t('rowSeeAll')} ›</Txt>
+            <Txt weight="bold" size={13} color={premium ? colors.text2 : colors.goldLight}>{seeAllLabel ?? t('rowSeeAll')} ›</Txt>
           </Pressable>
         ) : null}
       </View>
@@ -43,7 +47,7 @@ export function Rail<T extends { id: string }>({ title, badge, items, render, on
         data={items}
         keyExtractor={(x) => x.id}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 12 }}
+        contentContainerStyle={{ paddingHorizontal: GUTTER, gap: premium ? 10 : 12 }}
         renderItem={({ item }) => render(item, w, size)}
       />
     </View>

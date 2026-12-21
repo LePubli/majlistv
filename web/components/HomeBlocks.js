@@ -28,7 +28,7 @@ import { useReducedMotion } from './HomeHero';
 import { authPath } from '../lib/nav';
 import { tx } from '../lib/blocks';
 import {
-  PmHeroSection, PmUniversesSection, PmContinueSection, PmRowsSection, PmCollectionsSection, PmSpotSection, PmShortsSection, PmKidsSection, PmLearnSection, PmDiscoverSection,
+  PmHeroSection, PmContinueSection, PmRowsSection, PmCollectionsSection, PmSpotSection, PmShortsSection, PmKidsSection, PmLearnSection, PmDiscoverSection,
 } from './premium/PmHomeSections';
 import { PmCatFrame } from './premium/PmCatalogueSections';
 import { WatchBlock } from './WatchCtx';
@@ -312,13 +312,12 @@ function KidsBlock() {
 // Sur un autre thème que Premium, ces blocs restent vides.
 function PmFrame({ type, p, lang }) {
   const { skin } = useApp();
-  if (skin !== 'premium') return null;
+  if (skin !== 'premium' || type === 'pm_universes') return null; // cases de thèmes retirées (21/12)
   const title = tx(p.title, lang) || undefined;
-  const hero = type === 'pm_hero' || type === 'pm_universes';
+  const hero = type === 'pm_hero';
   let inner = null;
   switch (type) {
     case 'pm_hero': inner = <PmHeroSection count={p.count} />; break;
-    case 'pm_universes': inner = <PmUniversesSection />; break;
     case 'pm_continue': inner = <PmContinueSection title={title} limit={p.limit} />; break;
     case 'pm_rows': inner = <PmRowsSection max={p.max} />; break;
     case 'pm_collections': inner = <PmCollectionsSection limit={p.limit} spots={p.spots !== '0'} />; break;

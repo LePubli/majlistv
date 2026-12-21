@@ -16,6 +16,8 @@ type Props = {
   /** Texte court dans le rond (« −10 ») à la place de l'icône. */
   text?: string;
   big?: boolean;
+  /** Bouton principal clair (comme « Regarder maintenant » sur le site). */
+  light?: boolean;
   disabled?: boolean;
   /** Couleurs Kids (or vif) : `accent` remplace le blanc du focus. */
   accent?: string;
@@ -23,18 +25,18 @@ type Props = {
   onFocus?: () => void;
 };
 
-export function TvButton({ label, onPress, icon, first, circle, text, big, disabled, accent = tvc.text, onAccent = tvc.onLight, onFocus }: Props) {
+export function TvButton({ label, onPress, icon, first, circle, text, big, light, disabled, accent = tvc.text, onAccent = tvc.onLight, onFocus }: Props) {
   const { u } = useTv();
   const h = u(big ? 92 : circle ? 76 : 76);
   return (
     <Focusable first={first} ring={false} scale={1.06} radius={999} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled }} onPress={onPress} onFocus={() => onFocus?.()} style={{ opacity: disabled ? 0.45 : 1 }}>
       {(on) => {
-        const fg = on ? onAccent : tvc.text;
+        const fg = on ? onAccent : light ? tvc.onLight : tvc.text;
         return (
           <View style={{
             height: h, minWidth: h, borderRadius: 999, paddingHorizontal: circle ? 0 : u(38), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: u(14),
-            backgroundColor: on ? accent : tvc.glass, borderWidth: u(6), borderColor: on ? (accent === tvc.text ? tvc.halo : 'rgba(255,255,255,0.4)') : 'transparent',
+            backgroundColor: on ? accent : light ? '#E9ECEF' : tvc.glass, borderWidth: u(6), borderColor: on ? (accent === tvc.text ? tvc.halo : 'rgba(255,255,255,0.4)') : 'transparent',
           }}>
             {text ? <Txt weight="bold" size={u(20)} color={fg}>{text}</Txt> : icon ? <Feather name={icon} size={u(big ? 34 : 26)} color={fg} /> : null}
             {!circle ? <Txt weight="bold" size={u(26)} color={fg} numberOfLines={1}>{label}</Txt> : null}

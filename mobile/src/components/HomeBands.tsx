@@ -1,4 +1,5 @@
 // Bandeaux de l'accueil : « Explorer par format » et bande « Espace Kids ».
+import { emblem } from '@/lib/brand';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -54,7 +55,7 @@ export function KidsBand({ data }: { data: KidsHome }) {
   return (
     <View style={{ marginHorizontal: GUTTER, padding: 16, borderRadius: radius.panel, backgroundColor: '#0A1038', borderWidth: 1, borderColor: '#34459F', gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Image source={require('../../assets/brand/emblem.png')} style={{ width: 40, height: 43 }} contentFit="contain" />
+        <Image source={emblem()} style={{ width: 40, height: 43 }} contentFit="contain" />
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Txt weight="extrabold" size={17}>{config?.appName ?? 'Mejliss TV'}</Txt><KidsWord />

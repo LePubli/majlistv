@@ -4,12 +4,13 @@ import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import type { SeriesItem } from '@/lib/types';
-import { colors } from '@/lib/theme';
+import { colors, currentSkin } from '@/lib/theme';
+import { OverlayTitle, PlayDot, Tag } from './premium/OverlayTitle';
 import { LEVEL_COLOR, levelLabel } from '@/lib/media';
 import { Poster, Badge } from './TalkCard';
 import { Txt } from './ui';
 
-export function SeriesCard({ series, width }: { series: SeriesItem; width?: number }) {
+export function SeriesCard({ series, width, tall }: { series: SeriesItem; width?: number; tall?: boolean }) {
   const { t } = useSession();
   const access = series.access === 'mixed' ? t('mixed') : t(series.access);
   const count = series.hasSeasons && (series.seasonCount ?? 0) > 1
@@ -17,6 +18,19 @@ export function SeriesCard({ series, width }: { series: SeriesItem; width?: numb
     : t('episodeCount', { n: series.episodeCount });
   const pct = series.watched && series.episodeCount ? Math.min(100, Math.round((series.watched / series.episodeCount) * 100)) : 0;
   const lvl = levelLabel(series.level, t);
+  if (currentSkin() === 'premium') {
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={series.title} onPress={() => router.push({ pathname: '/series/[id]', params: { id: series.id } })}
+        style={({ pressed }) => ({ width: width ?? '100%', opacity: pressed ? 0.85 : 1 })}>
+        <Poster talk={{ id: series.id, posterUrl: series.posterUrl, source: 'upload' }} ratio={tall ? 2 / 3 : 16 / 9} radiusPx={8}>
+          <OverlayTitle title={series.title} />
+          <Tag label={t('seriesTag')} />
+          <PlayDot />
+          {pct > 0 ? <View style={{ position: 'absolute', start: 0, end: 0, bottom: 0, height: 4, backgroundColor: 'rgba(255,255,255,0.22)' }}><View style={{ width: `${pct}%`, height: 4, backgroundColor: colors.goldLight }} /></View> : null}
+        </Poster>
+      </Pressable>
+    );
+  }
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={series.title} onPress={() => router.push({ pathname: '/series/[id]', params: { id: series.id } })}
       style={({ pressed }) => ({ width: width ?? '100%', gap: 6, opacity: pressed ? 0.85 : 1 })}>

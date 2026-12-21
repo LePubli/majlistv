@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useSession } from '@/lib/session';
 import { minutesLabel } from '@/lib/media';
+import { useFormatName } from '@/lib/formats';
 import { tvc, useTv } from '@/lib/tvTheme';
 import type { Card } from '@/lib/types';
 import { Txt } from '@/components/ui';
@@ -31,6 +32,7 @@ type Props = {
 export function TvHero({ items, custom, override, onHeroFocus, firstFocus, featured, pad }: Props) {
   const { t, user, feat, inMyList, toggleMyList, isRTL } = useSession();
   const { u } = useTv();
+  const fmtName = useFormatName();
   const [i, setI] = useState(0);
   const lastManual = useRef(0);
   const n = items.length;
@@ -43,7 +45,7 @@ export function TvHero({ items, custom, override, onHeroFocus, firstFocus, featu
   const hero = n ? items[Math.min(i, n - 1)] : null;
   const canList = feat('favorites') || feat('watchlater');
   const mine = hero ? inMyList(hero.id) : false;
-  const meta = hero ? [hero.speaker, minutesLabel(hero.durationSeconds, t), hero.category].filter(Boolean).join('  ·  ') : '';
+  const meta = hero ? [fmtName(hero.format), minutesLabel(hero.durationSeconds, t)].filter(Boolean).join('  •  ') : '';
 
   return (
     <View>
@@ -51,12 +53,15 @@ export function TvHero({ items, custom, override, onHeroFocus, firstFocus, featu
       <View style={{ paddingTop: u(170), paddingStart: pad, width: pad + u(1000), minHeight: u(760), gap: u(24) }}>
         {hero ? (
           <>
-            <Txt weight="bold" size={u(22)} color={tvc.accentLight} style={{ letterSpacing: u(2.6), textTransform: 'uppercase' }}>{featured ? t('tv.featured') : t('tv.latest')}</Txt>
-            <Txt weight="extrabold" size={u(78)} numberOfLines={3} style={{ lineHeight: u(84) }}>{hero.title}</Txt>
-            {meta ? <Txt weight="bold" size={u(26)} color={tvc.text2} numberOfLines={1}>{meta}</Txt> : null}
+            <View style={{ alignSelf: 'flex-start', paddingHorizontal: u(24), paddingVertical: u(8), borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.45)', backgroundColor: 'rgba(11,33,57,0.72)' }}>
+              <Txt weight="bold" size={u(20)} style={{ textTransform: 'uppercase' }}>{hero.category || (featured ? t('tv.featured') : t('tv.latest'))}</Txt>
+            </View>
+            <Txt size={u(66)} numberOfLines={3} style={{ lineHeight: u(76), textTransform: 'uppercase' }}>{hero.title}</Txt>
+            {hero.speaker ? <Txt size={u(38)} numberOfLines={1}>{hero.speaker}</Txt> : null}
+            {meta ? <Txt size={u(24)} color={tvc.text2} numberOfLines={1}>{meta}</Txt> : null}
             {hero.summary ? <Txt size={u(28)} color={tvc.text2} numberOfLines={3} style={{ lineHeight: u(40), maxWidth: u(860) }}>{hero.summary}</Txt> : null}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: u(20), marginTop: u(14) }}>
-              <TvButton first={firstFocus} label={t('tv.watch')} icon="play" onFocus={onHeroFocus} onPress={() => router.push({ pathname: '/tv/talk/[id]', params: { id: hero.id } })} />
+              <TvButton first={firstFocus} light label={t('watchNow')} icon="play" onFocus={onHeroFocus} onPress={() => router.push({ pathname: '/tv/talk/[id]', params: { id: hero.id } })} />
               {canList ? (
                 <TvButton label={mine ? t('tv.inMyList') : t('tv.myList')} icon={mine ? 'check' : 'plus'} onFocus={onHeroFocus}
                   onPress={() => { if (!user) router.push('/tv/account'); else void toggleMyList(hero.id); }} />
@@ -72,7 +77,7 @@ export function TvHero({ items, custom, override, onHeroFocus, firstFocus, featu
           </>
         ) : custom ? (
           <>
-            <Txt weight="extrabold" size={u(78)} numberOfLines={3} style={{ lineHeight: u(84) }}>{custom.title}</Txt>
+            <Txt size={u(66)} numberOfLines={3} style={{ lineHeight: u(76), textTransform: 'uppercase' }}>{custom.title}</Txt>
             {custom.subtitle ? <Txt size={u(30)} color={tvc.text2} numberOfLines={3} style={{ lineHeight: u(42), maxWidth: u(860) }}>{custom.subtitle}</Txt> : null}
           </>
         ) : null}

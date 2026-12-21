@@ -1,17 +1,17 @@
-// Refonte TV (étape TV-R) : couleurs « bleu nuit » de l'application TV (maquette validée du 19/11) et tailles à l'échelle de l'écran.
+// Refonte TV (étape TV-R), couleurs alignées le 21/12 sur le thème « Premium » du site (maquette validée du 19/11 pour la disposition) et tailles à l'échelle de l'écran.
 // Les écrans TV donnent leurs tailles en pixels de la maquette 1920 × 1080 ; u() les convertit en points de l'écran
 // (0,5 sur une télé 1080p ordinaire ; plus petit si l'écran est plus bas, pour que rien ne soit coupé).
 import { useWindowDimensions } from 'react-native';
 import { TV_RAIL, tvScale } from './tvRules';
 
 export const tvc = {
-  bg: '#061022',
-  rail: '#040B18',
-  panel: '#0D1E35',
-  line: '#24406A',
+  bg: '#05070D',
+  rail: '#031222',
+  panel: '#0B1322',
+  line: '#1D2B45',
   text: '#FFFFFF',
-  text2: '#C9D6E8',
-  muted: '#8FA9CC',
+  text2: '#DBE6F3',
+  muted: '#B4BFCC',
   faint: '#4A6488',
   accent: '#1677E8',
   accentLight: '#45A3FF',
@@ -25,7 +25,7 @@ export const tvc = {
 } as const;
 
 /** Fond translucide (voiles sur les images). */
-export const tvVeil = (a: number) => `rgba(6,16,34,${a})`;
+export const tvVeil = (a: number) => `rgba(5,7,13,${a})`;
 
 export function useTv() {
   const { width, height } = useWindowDimensions();

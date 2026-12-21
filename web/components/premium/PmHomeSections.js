@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../Providers';
 import { useReducedMotion } from '../HomeHero';
 import { thumbOf, posterArt } from '../../lib/thumb';
-import Glyph, { glyphOfCategory } from './Glyph';
+import Glyph from './Glyph';
 import { OttCard, OttRail } from './PmOtt';
 import { useClip, ClipLayer, useInView } from './PmClip';
 import PmShortRailCard from './PmShortRailCard';
@@ -143,17 +143,10 @@ export function PmHeroSection({ count = 5 }) {
   return home ? <Hero items={items} t={t} /> : <section className="v20-hero v20-faithful-hero v20-hero-home" aria-busy="true" />;
 }
 
-/** Univers : les 4 premières catégories (téléphone). */
+/** Cases de thèmes sur téléphone : retirées (demande du 21/12). Le bloc reste connu de l'éditeur pour les pages déjà enregistrées,
+ *  mais n'affiche plus rien ; les thèmes restent dans « Explorer ». */
 export function PmUniversesSection() {
-  const { t, cats } = useApp();
-  const univ = (cats || []).slice(0, 4);
-  if (!univ.length) return null;
-  return (
-    <nav className="v20-mobile-universes v20-shell" aria-label={t('pmUniverses')}>
-      {univ.map((c) => <Link key={c.id} href={`/catalogue?cat=${c.id}`} className="v20-mobile-universe"><Glyph name={glyphOfCategory(c.name)} /><span>{c.name}</span></Link>)}
-      <Link href="/explorer" className="v20-mobile-universe"><Glyph name="grid" /><span>{t('pmMore')}</span></Link>
-    </nav>
-  );
+  return null;
 }
 
 /** Continuer à regarder (la personne connectée). */

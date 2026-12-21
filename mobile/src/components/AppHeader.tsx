@@ -1,4 +1,5 @@
 // En-tête de l'application : logo (emblème + nom), recherche, menu. Même rôle que l'en-tête du site.
+import { emblem, wordmark } from '@/lib/brand';
 import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
@@ -19,8 +20,8 @@ export function AppHeader() {
     <View style={[{ paddingTop: insets.top + 6, paddingBottom: 8, paddingHorizontal: 14, backgroundColor: veil(0.96), borderBottomWidth: 1, borderBottomColor: colors.borderSoft,
       flexDirection: 'row', alignItems: 'center', gap: 10 }, dirStyle]}>
       <Pressable accessibilityRole="link" accessibilityLabel="Mejliss TV" onPress={() => router.navigate('/')} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
-        <Image source={require('../../assets/brand/emblem.png')} style={{ width: 32, height: 34 }} contentFit="contain" />
-        <Image source={require('../../assets/brand/wordmark.png')} style={{ width: 88, height: 18 }} contentFit="contain" />
+        <Image source={emblem()} style={{ width: 32, height: 34 }} contentFit="contain" />
+        <Image source={wordmark()} style={{ width: 88, height: 18 }} contentFit="contain" />
       </Pressable>
       <PrayerPill compact={width < 460} /> {/* petit écran : le logo complet garde sa place, la pastille ne montre que le compte à rebours */}
       <Pressable accessibilityRole="button" accessibilityLabel={t('hmSearch')} onPress={() => router.push('/search')} hitSlop={8}

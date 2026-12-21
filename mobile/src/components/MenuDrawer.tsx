@@ -1,4 +1,5 @@
 // Menu latéral (comme le tiroir du site) : pages à découvrir, catégories, compte, langue.
+import { emblem, wordmark } from '@/lib/brand';
 import React, { useState } from 'react';
 import { Linking, Modal, Pressable, ScrollView, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -68,8 +69,8 @@ export function MenuDrawer({ visible, onClose }: { visible: boolean; onClose: ()
         <View style={{ width: '82%', maxWidth: 360, backgroundColor: colors.bg, borderEndWidth: 1, borderColor: colors.border, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Image source={require('../../assets/brand/emblem.png')} style={{ width: 32, height: 34 }} contentFit="contain" />
-              <Image source={require('../../assets/brand/wordmark.png')} style={{ width: 88, height: 18 }} contentFit="contain" />
+              <Image source={emblem()} style={{ width: 32, height: 34 }} contentFit="contain" />
+              <Image source={wordmark()} style={{ width: 88, height: 18 }} contentFit="contain" />
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={t('hmClose')} onPress={onClose} hitSlop={10}><Feather name="x" size={22} color={colors.text} /></Pressable>
           </View>

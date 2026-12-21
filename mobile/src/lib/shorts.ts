@@ -2,9 +2,14 @@
 // ajout de la page suivante sans doublon, savoir s'il en reste à charger.
 import type { Short } from './types';
 
-/** Ne garde que les shorts lisibles (identifiant et vidéo présents) ; tout autre contenu est ignoré. */
+/** Short lu chez YouTube (la plupart des shorts publiés) : identifiant YouTube valide, pas de fichier chez nous. */
+export const youtubeShortId = (s: Pick<Short, 'play' | 'youtubeId'>): string | null =>
+  s.play === 'youtube' && typeof s.youtubeId === 'string' && /^[\w-]{11}$/.test(s.youtubeId) ? s.youtubeId : null;
+
+/** Ne garde que les shorts lisibles (fichier chez nous ou vidéo YouTube) ; la conférence d'origine est facultative. */
 export const playableList = (list: unknown): Short[] =>
-  (Array.isArray(list) ? (list as Short[]) : []).filter((s) => s && typeof s.id === 'string' && typeof s.videoUrl === 'string' && s.videoUrl.length > 0 && s.talk && typeof s.talk.id === 'string');
+  (Array.isArray(list) ? (list as Short[]) : []).filter((s) => s && typeof s.id === 'string'
+    && ((typeof s.videoUrl === 'string' && s.videoUrl.length > 0) || !!youtubeShortId(s)));
 
 /** Ajoute une page au fil, sans doublon (un short publié entre deux chargements décale les pages). */
 export function mergeShorts(prev: Short[], next: Short[]): Short[] {
