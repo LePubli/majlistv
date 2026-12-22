@@ -807,3 +807,4 @@ Décision d'Epok : après le plan 45 (fonctions livrées sans contenu), on encha
 - ✅ **Télé : accueil refait** (06/12) : bandeau de grandes affiches défilantes (5 vidéos à la une max), vignettes à 4,3 par ligne ; à juger sur la vraie télé.
 - 🔄 **Images manquantes (miniatures YouTube expirées)** (21/12) : à vérifier après redéploiement. Ensuite, sur « go » : application mobile puis TV à la charte et à l'agencement du site (alternance des formats conservée).
 - 🔄 **Application et TV à la charte et à l'agencement du site ; cases de thèmes retirées** (21/12) : à vérifier sur le téléphone et sur la vraie télé (dont l'arabe sur la TV). Reste hors lot : icône, écran de démarrage, animation du logo (dorés).
+- 🔄 **Veille : ajout automatique par chaîne** (22/12) : réglages par chaîne, « tout ajouter », brouillon ou publication directe ; à vérifier après redéploiement. Ensuite : quiz et « Passer à l'action » automatiques, puis rattrapage des vidéos déjà publiées.

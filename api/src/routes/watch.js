@@ -1,11 +1,14 @@
 // Étape 23b — Veille des chaînes : l'administrateur suit des chaînes / comptes YouTube, Dailymotion ou Vimeo ;
 // le transcripteur les relit à intervalle régulier (réglage watch_interval_hours, 6 h par défaut) et les nouvelles
 // vidéos arrivent dans une liste à traiter : « Ajouter » (avec l'attestation des droits) ou « Ignorer ».
-// Rien n'est ajouté au catalogue sans une action de l'administrateur. Aucune notification hors de l'admin.
+// Par défaut, rien n'est ajouté sans une action de l'administrateur. L'ajout automatique se règle chaîne par chaîne
+// (voir ../watchAdd.js). Aucune notification hors de l'admin.
 import { z } from 'zod';
 import { pool } from '../db.js';
-import { TRANSLATION_LANGS, baseLang } from '../langs.js';
+import { TRANSLATION_LANGS } from '../langs.js';
 import { getNumber } from '../settings.js';
+import { BANDS } from '../taxonomy.js';
+import { addInTransaction, sourceOptions, tooShort } from '../watchAdd.js';
 
 const idSchema = z.object({ id: z.guid() });
 const HOSTS = {
@@ -43,7 +46,29 @@ const addItemSchema = z.object({
   translateTo: z.array(z.enum(TRANSLATION_LANGS)).max(TRANSLATION_LANGS.length).default([]),
   // Attestation : l'administrateur déclare avoir l'accord de l'auteur (sans elle : pas de transcription).
   rightsConfirmed: z.boolean().default(false),
+  publication: z.enum(['draft', 'published']).default('published'),
+  showAdults: z.boolean().default(true),
+  kidsBands: z.array(z.enum(BANDS)).max(BANDS.length).default([]),
+  autoCategory: z.boolean().default(false),
+}).refine((b) => b.showAdults || b.kidsBands.length > 0, "Choisissez au moins une tranche d'âge pour les vidéos Kids");
+
+// Réglages d'une chaîne : envoyés en bloc par le formulaire.
+const settingsSchema = z.object({
+  autoAdd: z.boolean(),
+  publication: z.enum(['draft', 'published']),
+  speakerFromChannel: z.boolean(),
+  speaker: z.string().trim().max(200).default(''),
+  categoryId: z.number().int().positive().nullable(),
+  autoCategory: z.boolean(),
+  audience: z.enum(['adult', 'kids', 'both']),
+  kidsBands: z.array(z.enum(BANDS)).max(BANDS.length).default([]),
+  language: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/),
+  translateTo: z.array(z.enum(TRANSLATION_LANGS)).max(TRANSLATION_LANGS.length).default([]),
+  access: z.enum(['free', 'premium']),
+  minMinutes: z.number().int().min(0).max(600),
+  rightsConfirmed: z.boolean(),
 });
+const publicationSchema = z.object({ ids: z.array(z.guid()).min(1).max(200), publication: z.enum(['draft', 'published']) });
 
 export default async function watchRoutes(app) {
   const adminOnly = { preHandler: app.requireRole('admin') };
@@ -58,7 +83,10 @@ export default async function watchRoutes(app) {
     const { rows } = await pool.query(
       `SELECT s.id, s.url, s.platform, s.label, s.active, s.baselined, s.check_requested AS "checkRequested",
               s.last_check_at AS "lastCheckAt", s.last_ok_at AS "lastOkAt", s.last_error AS "lastError", s.last_count AS "lastCount", s.created_at AS "createdAt",
-              (SELECT count(*)::int FROM watch_items i WHERE i.source_id = s.id AND i.status = 'new') AS "newCount"
+              (SELECT count(*)::int FROM watch_items i WHERE i.source_id = s.id AND i.status = 'new') AS "newCount",
+              s.auto_add AS "autoAdd", s.configured, s.publication, s.speaker_from_channel AS "speakerFromChannel", s.speaker,
+              s.category_id AS "categoryId", s.auto_category AS "autoCategory", s.audience, s.kids_bands AS "kidsBands", s.language,
+              s.translate_to AS "translateTo", s.access, s.min_minutes AS "minMinutes", s.rights_confirmed AS "rightsConfirmed"
        FROM watch_sources s ORDER BY s.created_at DESC`);
     return { sources: rows, intervalHours: await getNumber('watch_interval_hours') };
   });
@@ -99,6 +127,70 @@ export default async function watchRoutes(app) {
     return reply.code(204).send();
   });
 
+  // Réglages d'ajout (automatique ou groupé) d'une chaîne.
+  app.put('/admin/watch/:id/settings', adminOnly, async (req, reply) => {
+    const { id } = idSchema.parse(req.params);
+    const b = settingsSchema.parse(req.body);
+    const bands = b.audience === 'adult' ? [] : [...new Set(b.kidsBands)];
+    if (b.audience !== 'adult' && !bands.length) return reply.code(400).send({ error: "Choisissez au moins une tranche d'âge pour les vidéos Kids" });
+    if (b.categoryId) {
+      const cat = (await pool.query('SELECT catalogue_type FROM categories WHERE id = $1', [b.categoryId])).rows[0];
+      if (!cat) return reply.code(400).send({ error: 'Catégorie inconnue' });
+      if (cat.catalogue_type === 'kids' ? b.audience === 'adult' : b.audience === 'kids') {
+        return reply.code(400).send({ error: 'Cette catégorie ne correspond pas au public choisi' });
+      }
+    }
+    // L'activation fixe le point de départ ; les vidéos déjà en attente ne partent que par « Tout ajouter ».
+    const { rows } = await pool.query(
+      `UPDATE watch_sources SET configured = true,
+              auto_since = CASE WHEN NOT $2 THEN NULL WHEN auto_add THEN auto_since ELSE now() END,
+              auto_add = $2, publication = $3, speaker_from_channel = $4, speaker = $5, category_id = $6, auto_category = $7,
+              audience = $8, kids_bands = $9, language = $10, translate_to = $11, access = $12, min_minutes = $13,
+              rights_confirmed_at = CASE WHEN NOT $14 THEN NULL WHEN rights_confirmed THEN rights_confirmed_at ELSE now() END,
+              rights_by = CASE WHEN NOT $14 THEN NULL WHEN rights_confirmed THEN rights_by ELSE $15::uuid END,
+              rights_confirmed = $14
+        WHERE id = $1 RETURNING COALESCE(NULLIF(label, ''), url) AS name`,
+      [id, b.autoAdd, b.publication, b.speakerFromChannel, b.speaker, b.categoryId, b.autoCategory, b.audience, bands,
+        b.language, b.rightsConfirmed ? [...new Set(b.translateTo)] : [], b.access, b.minMinutes, b.rightsConfirmed, req.user.sub]);
+    if (!rows[0]) return reply.code(404).send({ error: 'Source introuvable' });
+    req.auditSummary = `Veille : réglages de « ${rows[0].name.slice(0, 120)} » (ajout automatique ${b.autoAdd ? 'activé' : 'désactivé'}, `
+      + `${b.publication === 'published' ? 'publication directe' : 'brouillon'}, droits ${b.rightsConfirmed ? 'attestés' : 'non attestés'})`;
+    return { ok: true };
+  });
+
+  // « Tout ajouter » : les vidéos en attente d'une chaîne, avec ses réglages. 200 par appel.
+  app.post('/admin/watch/:id/add-all', adminOnly, async (req, reply) => {
+    const { id } = idSchema.parse(req.params);
+    const s = (await pool.query('SELECT * FROM watch_sources WHERE id = $1', [id])).rows[0];
+    if (!s) return reply.code(404).send({ error: 'Source introuvable' });
+    if (!s.configured) return reply.code(409).send({ error: "Enregistrez d'abord les réglages de cette chaîne" });
+    const { rows } = await pool.query("SELECT id, duration FROM watch_items WHERE source_id = $1 AND status = 'new' ORDER BY found_at, id LIMIT 200", [id]);
+    const out = { added: 0, already: 0, short: 0, failed: 0 };
+    for (const it of rows) {
+      if (tooShort(s.min_minutes, it.duration)) { out.short += 1; continue; } // reste « à examiner »
+      try {
+        const r = await addInTransaction(it.id, sourceOptions(s), req.user.sub, { from: ['new'] });
+        if (r.status === 'added') out.added += 1; else if (r.status === 'already') out.already += 1;
+      } catch (err) {
+        req.log.warn(`Veille, tout ajouter (${it.id}) : ${err.message}`);
+        out.failed += 1;
+      }
+    }
+    req.auditSummary = `Veille : « tout ajouter » (${out.added} ajoutée(s))`;
+    return out;
+  });
+
+  // Publier / repasser en brouillon des vidéos ajoutées par la veille (seulement celles-là).
+  app.post('/admin/watch/items/publication', adminOnly, async (req) => {
+    const b = publicationSchema.parse(req.body);
+    const { rowCount } = await pool.query(
+      `UPDATE talks SET publication = $2, publish_at = NULL
+        WHERE publication <> $2 AND id IN (SELECT talk_id FROM watch_items WHERE id = ANY($1::uuid[]) AND status = 'added' AND talk_id IS NOT NULL)`,
+      [b.ids, b.publication]);
+    req.auditSummary = `Veille : ${rowCount} vidéo(s) ${b.publication === 'published' ? 'publiée(s)' : 'repassée(s) en brouillon'}`;
+    return { changed: rowCount };
+  });
+
   // « Vérifier maintenant » : le transcripteur la prend dans la minute.
   app.post('/admin/watch/:id/check', adminOnly, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
@@ -112,8 +204,9 @@ export default async function watchRoutes(app) {
     const q = itemsQuery.parse(req.query);
     const { rows } = await pool.query(
       `SELECT i.id, i.platform, i.video_id AS "videoId", i.title, i.duration, i.thumb, i.status, i.found_at AS "foundAt",
-              i.talk_id AS "talkId", s.id AS "sourceId", COALESCE(NULLIF(s.label, ''), s.url) AS "sourceLabel"
-       FROM watch_items i JOIN watch_sources s ON s.id = i.source_id
+              i.talk_id AS "talkId", s.id AS "sourceId", COALESCE(NULLIF(s.label, ''), s.url) AS "sourceLabel",
+              i.auto_added AS "autoAdded", i.skip_reason AS "skipReason", i.auto_error AS "autoError", t.publication
+       FROM watch_items i JOIN watch_sources s ON s.id = i.source_id LEFT JOIN talks t ON t.id = i.talk_id
        WHERE i.status = $1 AND ($2::uuid IS NULL OR i.source_id = $2)
        ORDER BY i.found_at DESC, i.title LIMIT $3`, [q.status, q.sourceId ?? null, q.limit]);
     return rows;
@@ -138,37 +231,16 @@ export default async function watchRoutes(app) {
   app.post('/admin/watch/items/:id/add', adminOnly, async (req, reply) => {
     const { id } = idSchema.parse(req.params);
     const b = addItemSchema.parse(req.body);
-    const client = await pool.connect();
+    let r;
     try {
-      await client.query('BEGIN');
-      const it = (await client.query("SELECT * FROM watch_items WHERE id = $1 AND status IN ('new', 'ignored') FOR UPDATE", [id])).rows[0];
-      if (!it) { await client.query('ROLLBACK'); return reply.code(404).send({ error: 'Vidéo introuvable ou déjà traitée' }); }
-      const dup = (await client.query('SELECT id FROM talks WHERE source = $1 AND video_ref = $2 LIMIT 1', [it.platform, it.video_id])).rows[0];
-      if (dup) {
-        await client.query("UPDATE watch_items SET status = 'added', talk_id = $2, handled_at = now() WHERE id = $1", [id, dup.id]);
-        await client.query('COMMIT');
-        return reply.code(200).send({ talkId: dup.id, already: true });
-      }
-      const langs = [...new Set(b.translateTo)].filter((l) => l !== baseLang(b.language));
-      const { rows } = await client.query(
-        `INSERT INTO talks(organizer_id, title, speaker, language, category_id, access, source, video_ref, video_status,
-                           transcript_status, rights_confirmed, duration_seconds, external_thumb)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'ready', $9, $10, $11, $12) RETURNING id`,
-        [req.user.sub, it.title || it.video_id, b.speaker, b.language, b.categoryId ?? null, b.access, it.platform, it.video_id,
-          b.rightsConfirmed ? 'pending' : 'unavailable', b.rightsConfirmed, it.duration ?? null, it.thumb ?? null]);
-      if (b.rightsConfirmed && langs.length) {
-        await client.query('INSERT INTO transcript_translations(talk_id, lang) SELECT $1, unnest($2::text[])', [rows[0].id, langs]);
-      }
-      await client.query("UPDATE watch_items SET status = 'added', talk_id = $2, handled_at = now() WHERE id = $1", [id, rows[0].id]);
-      await client.query('COMMIT');
-      req.auditSummary = `Veille : « ${(it.title || it.video_id).slice(0, 120)} » ajoutée (${it.platform}${b.rightsConfirmed ? ', droits attestés' : ', sans transcription'})`;
-      return reply.code(201).send({ talkId: rows[0].id });
+      r = await addInTransaction(id, b, req.user.sub);
     } catch (err) {
-      await client.query('ROLLBACK').catch(() => {});
       if (err.code === '23503') return reply.code(400).send({ error: 'Catégorie inconnue' });
       throw err;
-    } finally {
-      client.release();
     }
+    if (r.status === 'gone') return reply.code(404).send({ error: 'Vidéo introuvable ou déjà traitée' });
+    if (r.status === 'already') return reply.code(200).send({ talkId: r.talkId, already: true });
+    req.auditSummary = `Veille : « ${r.title.slice(0, 120)} » ajoutée (${r.platform}${b.rightsConfirmed ? ', droits attestés' : ', sans transcription'})`;
+    return reply.code(201).send({ talkId: r.talkId });
   });
 }

@@ -1,7 +1,8 @@
-"""23b : veille des chaînes — API admin (sources, nouveautés, ignorer, ajouter avec attestation), droits, fonction activable.
+"""23b : veille des chaînes — API admin (sources, nouveautés, ignorer, ajouter avec attestation), droits, fonction activable,
+réglages par chaîne, ajout automatique, « tout ajouter », publication.
 Le contrôle réseau du transcripteur n'est pas lancé ici : on joue ses requêtes SQL sur la base de test.
 Prérequis : API de test (3055)."""
-import os, sys, requests, psycopg2
+import os, subprocess, sys, requests, psycopg2
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "transcriber", "src"))
 import watch  # noqa: E402
@@ -18,7 +19,7 @@ def ok(c, m):
 
 adm = requests.post(B + "/auth/login", json={"email": "admin@test.local", "password": "AdminPassw0rd-test"}).json()
 A = {"authorization": "Bearer " + adm["token"]}
-cur.execute("delete from watch_sources"); cur.execute("delete from talks where source = 'youtube' and video_ref like 'wtch%'")
+cur.execute("delete from watch_sources"); cur.execute("delete from talks where video_ref like 'wtch%'")
 
 # 1) Droits : sans jeton / non-admin refusés
 ok(requests.get(B + "/admin/watch").status_code == 401, "sans jeton : 401")
@@ -122,7 +123,82 @@ ok(requests.delete(B + f"/admin/watch/{srcs['vimeo']}", headers=A).status_code =
 # 8) Journal d'audit
 cur.execute("select count(*) from audit_log where route like '/admin/watch%' and summary like 'Veille%'"); ok(cur.fetchone()[0] >= 5, "actions inscrites au journal")
 
-# 9) Fonction coupée dans Admin → Fonctions : routes fermées ; remise en route
+# 9) Réglages par chaîne, ajout automatique, « tout ajouter », publication
+def auto_pass():
+    """Une passe de l'ajout automatique, sans attendre la minuterie de l'API."""
+    env = dict(os.environ, DATABASE_URL="postgres://majlis:pw@127.0.0.1:5544/majlis")
+    env.setdefault("JWT_SECRET", "0123456789abcdef0123456789abcdef-test")
+    subprocess.run(["node", "--input-type=module", "-e",
+                    "const m = await import('./src/watchAdd.js'); await m.runWatchAuto(console); process.exit(0);"],
+                   cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), env=env, check=True, timeout=60)
+
+
+dm = srcs["dailymotion"]
+cur.execute("update watch_sources set active = false where id <> %s", (dm,))
+cur.execute("update watch_sources set label = 'Cheikh Test' where id = %s", (dm,))
+D = lambda i, d=1800: {"id": i, "source": "dailymotion", "title": "Titre " + i, "duration": d, "thumb": None}
+run_check(dm, [D("wtchD000000")], False)
+run_check(dm, [D("wtchD000001")], True)  # en attente AVANT l'activation
+cur.execute("select id from categories where is_active and catalogue_type = 'adult' order by id limit 1"); CAT = cur.fetchone()[0]
+cur.execute("select id from categories where is_active and catalogue_type = 'kids' order by id limit 1"); row = cur.fetchone()
+KCAT = row[0] if row else None
+S = {"autoAdd": True, "publication": "draft", "speakerFromChannel": True, "speaker": "", "categoryId": CAT, "autoCategory": True,
+     "audience": "adult", "kidsBands": [], "language": "fr", "translateTo": ["en"], "access": "premium", "minMinutes": 5, "rightsConfirmed": True}
+put = lambda sid, body, h=A: requests.put(B + f"/admin/watch/{sid}/settings", headers=h, json=body)
+ok(requests.post(B + f"/admin/watch/{dm}/add-all", headers=A).status_code == 409, "tout ajouter sans réglages : refusé")
+ok(put(dm, S, O).status_code == 403, "réglages : organisateur refusé")
+ok(put(dm, {**S, "audience": "kids", "categoryId": None}).status_code == 400, "Kids sans tranche d'âge : refusé")
+if KCAT:
+    ok(put(dm, {**S, "categoryId": KCAT}).status_code == 400, "catégorie Kids pour un public adulte : refusée")
+ok(put(dm, {**S, "audience": "kids", "kidsBands": ["6-8"]}).status_code == 400, "catégorie adulte pour un public Kids : refusée")
+r = put(dm, S); ok(r.status_code == 200, f"réglages enregistrés ({r.status_code} {r.text[:120]})")
+src = [x for x in requests.get(B + "/admin/watch", headers=A).json()["sources"] if x["id"] == dm][0]
+ok(src["autoAdd"] and src["configured"] and src["publication"] == "draft" and src["minMinutes"] == 5 and src["rightsConfirmed"], "réglages relus")
+
+run_check(dm, [D("wtchD000002"), D("wtchD000003", 60), D("wtchD000004", None)], True)
+auto_pass()
+def item(v):
+    cur.execute("select status, auto_added, skip_reason, talk_id from watch_items where source_id = %s and video_id = %s", (dm, v)); return cur.fetchone()
+ok(item("wtchD000001")[0] == "new", "trouvée avant l'activation : pas ajoutée seule")
+ok(item("wtchD000002")[:2] == ("added", True), "nouvelle vidéo ajoutée automatiquement")
+ok(item("wtchD000003")[0] == "ignored" and item("wtchD000003")[2] == "short", "trop courte : écartée")
+ok(item("wtchD000004")[0] == "new", "durée inconnue : laissée à examiner")
+tid = item("wtchD000002")[3]
+cur.execute("select speaker, category_id, publication, access, show_adults, kids_bands, rights_confirmed, transcript_status from talks where id = %s", (tid,))
+ok(cur.fetchone() == ("Cheikh Test", CAT, "draft", "premium", True, [], True, "pending"), "intervenant = nom de la chaîne, catégorie, brouillon, droits")
+cur.execute("select count(*) from transcript_translations where talk_id = %s", (tid,)); ok(cur.fetchone()[0] == 1, "traduction demandée")
+cur.execute("select apply_now from category_jobs where talk_id = %s", (tid,)); ok(cur.fetchone() == (True,), "catégorisation automatique demandée")
+
+# une vidéo trop courte remise dans la liste n'est pas écartée de nouveau
+cur.execute("select id from watch_items where source_id = %s and video_id = 'wtchD000003'", (dm,)); short_id = str(cur.fetchone()[0])
+requests.post(B + f"/admin/watch/items/{short_id}/restore", headers=A); auto_pass()
+ok(item("wtchD000003")[0] == "new", "trop courte remise à la main : reste à examiner")
+
+# enfants : publication directe, mais cachée tant que non validée
+ok(put(dm, {**S, "publication": "published", "audience": "kids", "kidsBands": ["6-8"], "categoryId": KCAT, "autoCategory": False,
+            "speakerFromChannel": False, "speaker": "", "minMinutes": 0, "rightsConfirmed": False}).status_code == 200, "réglages Kids enregistrés")
+r = requests.post(B + f"/admin/watch/{dm}/add-all", headers=A)
+ok(r.status_code == 200 and r.json()["added"] == 3 and r.json()["failed"] == 0, f"tout ajouter : 3 vidéos ({r.text[:120]})")
+tk = item("wtchD000001")[3]
+cur.execute("select speaker, category_id, publication, show_adults, kids_bands, transcript_status, kid_ok('talk', id) from talks where id = %s", (tk,))
+ok(cur.fetchone() == ("", None, "published", False, ["6-8"], "unavailable", False), "Kids : sans intervenant, sans transcription, cachée aux enfants")
+if KCAT:
+    cur.execute("select count(*) from talk_categories where talk_id = %s and category_id = %s", (tk, KCAT)); ok(cur.fetchone()[0] == 1, "catégorie Kids en catégorie supplémentaire")
+
+# publier / dépublier un brouillon ajouté par la veille
+cur.execute("select id from watch_items where source_id = %s and video_id = 'wtchD000002'", (dm,)); it2 = str(cur.fetchone()[0])
+pub = lambda p: requests.post(B + "/admin/watch/items/publication", headers=A, json={"ids": [it2], "publication": p})
+ok(pub("published").json() == {"changed": 1}, "publier un brouillon")
+lst = [i for i in requests.get(B + "/admin/watch/items?status=added", headers=A).json() if i["id"] == it2][0]
+ok(lst["publication"] == "published" and lst["autoAdded"] is True, "liste des ajoutées : publication et origine")
+ok(pub("draft").json() == {"changed": 1}, "repasser en brouillon")
+
+# désactivé : plus rien n'est ajouté
+ok(put(dm, {**S, "autoAdd": False}).status_code == 200, "ajout automatique coupé")
+run_check(dm, [D("wtchD000005")], True); auto_pass()
+ok(item("wtchD000005")[0] == "new", "coupé : la vidéo reste à examiner")
+
+# 10) Fonction coupée dans Admin → Fonctions : routes fermées ; remise en route
 r = requests.put(B + "/admin/features", headers=A, json={"values": {"watch": False}})
 ok(r.status_code == 200, "coupure de la fonction « Veille »")
 r = requests.get(B + "/admin/watch", headers=A)

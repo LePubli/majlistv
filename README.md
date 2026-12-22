@@ -963,3 +963,51 @@ par GitHub Actions (« Application Android (APK) ») au push : rouvrir l'applica
 cd mobile && npm ci && npx tsc --noEmit && npm test
 ```
 L'icône, l'écran de démarrage natif et l'animation du logo à l'ouverture restent dorés (hors de ce lot).
+
+## Veille : ajout automatique, réglé chaîne par chaîne (22/12)
+
+### Description
+Admin → Veille → **Réglages** sur chaque source :
+
+| Réglage | Effet |
+|---|---|
+| Ajout automatique | Les vidéos repérées **à partir de l'activation** sont ajoutées seules (désactivé par défaut) |
+| Intervenant | Nom de la source, ou un autre nom, ou aucun |
+| Durée minimale | En automatique, une vidéo plus courte est écartée (visible dans les ignorées). Durée inconnue : laissée à examiner |
+| Publication | Brouillon (par défaut) ou directe |
+| Public | Adultes, Kids (tranches 3-5, 6-8, 9-12, 13-15) ou les deux |
+| Catégorie | Une catégorie fixe et/ou la catégorisation par IA (appliquée à partir de 70 % de confiance, 20 minutes après l'ajout) |
+| Accès, langue, traductions | Comme à l'ajout à la main |
+| Accord de l'auteur | Attestation pour toute la chaîne ; sans elle, ni transcription ni traduction |
+
+- **Tout ajouter** : ajoute les vidéos déjà en attente avec les réglages de la chaîne (200 par clic).
+- Onglet des vidéos ajoutées : **Publier**, **Dépublier**, **Publier les brouillons**.
+- Une vidéo Kids reste **cachée aux enfants** tant qu'elle n'est pas validée, même en publication directe.
+- Quiz et actions « Passer à l'action » automatiques : étape suivante, pas encore faite.
+
+### Prérequis
+La fonction « Veille des chaînes » activée. Pour la catégorisation par IA : module « Catégories automatiques » et service `majlistv-translator` configuré.
+
+### Installation et configuration
+Aucune variable `.env` nouvelle. La migration `152_watch_auto.sql` passe au démarrage de l'API.
+
+### Déploiement (DockPanel)
+Git Deploy → Redeploy `majlistv-api`, puis `majlistv-web`. Puis sur le VPS :
+
+```bash
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+### Debug
+```bash
+docker logs dockpanel-git-majlistv-api 2>&1 | grep -i "veille" | tail -30
+docker logs dockpanel-git-majlistv-transcriber 2>&1 | grep -i "veille" | tail -30
+```
+La lecture des chaînes reste faite par le transcripteur ; l'ajout automatique est fait par l'API, chaque minute. Un échec d'ajout est affiché sur la carte de la vidéo (« ajout automatique impossible »), qui reste à traiter à la main.
+
+### Exemples
+- Chaîne d'un seul prédicateur, de confiance : ajout automatique, publication directe, intervenant = nom de la source, catégorie fixe.
+- Chaîne à plusieurs intervenants : brouillon, intervenant vide, catégorisation par IA, durée minimale de 5 minutes.

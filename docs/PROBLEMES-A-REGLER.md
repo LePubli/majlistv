@@ -460,3 +460,4 @@ RESTENT : aucun point de la relecture API. | En attente du « go » d'Epok, poin
 | 438 | **Cases de thèmes sur téléphone jugées laides** (21/12) | Demande d'Epok | Retirées du site mobile, de la PWA et de l'application. Le bloc « univers » de l'éditeur n'affiche plus rien. | 🟡 À vérifier |
 | 439 | Icône, écran de démarrage et animation du logo encore dorés (21/12) | Constaté en faisant #436 | Demande un nouvel APK pour l'icône et l'écran de démarrage. | Ouvert |
 | 440 | TV en arabe : sur la capture navigateur, le menu recouvre le bord droit de l'accueil (21/12) | Capture de contrôle | Peut venir de la seule version navigateur ; à vérifier sur la vraie télé. | À vérifier |
+| 441 | **Veille : ajout automatique des nouvelles vidéos, réglé par chaîne** (22/12) | Demande d'Epok | Migration 152, `watchAdd.js`, écran « Réglages ». Testé sur base de test ; pas avec une vraie chaîne en production. | 🟡 À vérifier |

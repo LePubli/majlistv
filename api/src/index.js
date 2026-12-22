@@ -71,6 +71,7 @@ import speakersRoutes from './routes/speakers.js';
 import formatRoutes from './routes/formats.js'; // étape B : formats de contenu et page Catalogue
 import * as ext from './ext.js'; // étape M3a : le menu « Séries » n'apparaît que s'il y a une série (fournie par le module series)
 import { startMailer } from './mailer.js';
+import { startWatchAuto } from './watchAdd.js';
 import { reqSerializer } from './logRedact.js'; // relecture 25/11 : jetons masqués dans le journal
 import { startSearchSync } from './search.js';
 
@@ -252,4 +253,5 @@ startHealth(app.log); // étape 29 : mesures du serveur + alertes
 startErrors(app.log); // étape 39 : nettoyage quotidien des erreurs enregistrées
 startLifecycle(app.log); // étape 33 : reprise, bienvenue, retour (désactivé tant que l'admin ne l'active pas)
 startMailer(app.log); // file d'e-mails (inactive tant que l'envoi n'est pas configuré)
+startWatchAuto(app.log); // veille : ajout automatique des nouveautés, chaîne par chaîne
 await startModules(app); // tâches de fond de chaque module (citations, e-mails de révision, bilan, Kids, chaînes, statistiques, alertes…)
