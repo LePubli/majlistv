@@ -17,6 +17,7 @@ import { MODULE_ADMIN_TABS } from '../../lib/modules'; // étape M3b : écrans d
 // Audit 11/2026 (P2) : chaque écran d'administration est chargé à la demande, à l'ouverture de son onglet
 // (avant : tous les écrans étaient téléchargés dès l'arrivée sur /admin).
 const WatchAdmin = lazy(() => import('../../components/WatchAdmin'));
+const AiAutoAdmin = lazy(() => import('../../components/AiAutoAdmin'));
 const AdsAdmin = lazy(() => import('../../components/AdsAdmin'));
 const ExperimentsAdmin = lazy(() => import('../../components/ExperimentsAdmin'));
 const MenusAdmin = lazy(() => import('../../components/MenusAdmin'));
@@ -1525,7 +1526,7 @@ export default function Admin() {
   if (!ready || !user) return null;
   if (user.role !== 'admin') return <main className="studio-page"><p>Cette page est réservée aux administrateurs.</p></main>;
   // Les sections se choisissent dans le menu latéral (Administration).
-  const titles = { dashboard: 'Tableau de bord', users: 'Utilisateurs', settings: 'Paramètres', features: 'Fonctions', modules: 'Modules', appearance: 'Apparence', texts: 'Textes', pages: 'Pages', legal: 'Pages légales', categories: 'Catégories et formats', speakers: 'Intervenants', audit: "Journal des actions", watch: 'Veille', ads: 'Publicités', experiments: 'Tests A/B', menus: 'Menus', health: 'Santé du serveur', errors: 'Erreurs', referral: 'Parrainages', regions: 'Tarifs par pays', sales: 'Ventes à l\'unité', finance: 'Revenus & abonnements', kids: 'Kids & familles', seasons: 'Saisons', friday: 'Vendredi', athkar: 'Adhkar', ramadan: 'Circuit de Ramadan', quran: 'Coran', ask: 'Questions IA', lifecycle: 'E-mails de cycle de vie' };
+  const titles = { dashboard: 'Tableau de bord', users: 'Utilisateurs', settings: 'Paramètres', features: 'Fonctions', modules: 'Modules', appearance: 'Apparence', texts: 'Textes', pages: 'Pages', legal: 'Pages légales', categories: 'Catégories et formats', speakers: 'Intervenants', audit: "Journal des actions", watch: 'Veille', autogen: 'Quiz et actions', ads: 'Publicités', experiments: 'Tests A/B', menus: 'Menus', health: 'Santé du serveur', errors: 'Erreurs', referral: 'Parrainages', regions: 'Tarifs par pays', sales: 'Ventes à l\'unité', finance: 'Revenus & abonnements', kids: 'Kids & familles', seasons: 'Saisons', friday: 'Vendredi', athkar: 'Adhkar', ramadan: 'Circuit de Ramadan', quran: 'Coran', ask: 'Questions IA', lifecycle: 'E-mails de cycle de vie' };
   const moduleTab = MODULE_ADMIN_TABS.find((m) => m.tab === tab) || null; // écran fourni par un module (cartes cadeaux, rémunération, statistiques…)
   return (
     <main className="admin studio-page">
@@ -1547,6 +1548,7 @@ export default function Admin() {
         {tab === 'speakers' && <Speakers />}
         {tab === 'audit' && <AuditLog />}
         {tab === 'watch' && <WatchAdmin />}
+        {tab === 'autogen' && <AiAutoAdmin />}
         {tab === 'ads' && <AdsAdmin />}
         {tab === 'experiments' && <ExperimentsAdmin />}
         {tab === 'menus' && <MenusAdmin />}

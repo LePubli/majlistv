@@ -26,6 +26,7 @@ function AddForm({ item, source, cats, onDone, onCancel }) {
       speaker: o.speaker, language: o.language, access: o.access, publication: o.publication, autoCategory: o.autoCategory,
       categoryId: o.categoryId ? Number(o.categoryId) : null, kidsBands: o.audience === 'adult' ? [] : o.kidsBands, showAdults: o.audience !== 'kids',
       rightsConfirmed: o.rightsConfirmed, translateTo: o.rightsConfirmed ? o.translateTo : [],
+      genQuiz: o.genQuiz, genPractice: o.genPractice, genPublication: o.genPublication,
     };
     const r = await call(`/admin/watch/items/${item.id}/add`, { method: 'POST', body: JSON.stringify(body) });
     setBusy(false);

@@ -16,6 +16,7 @@ export function fromSource(s) {
     speakerFromChannel: s?.configured ? s.speakerFromChannel : true, speaker: s?.speaker || '',
     categoryId: s?.categoryId ? String(s.categoryId) : '', autoCategory: !!s?.autoCategory,
     audience: s?.audience || 'adult', kidsBands: s?.kidsBands || [], language: s?.language || 'fr',
+    genQuiz: !!s?.genQuiz, genPractice: !!s?.genPractice, genPublication: s?.genPublication || 'draft',
     translateTo: s?.translateTo || [], access: s?.access || 'free', minMinutes: s?.minMinutes || 0, rightsConfirmed: !!s?.rightsConfirmed,
   };
 }
@@ -71,13 +72,28 @@ export function CommonFields({ o, set, cats, auto = true }) {
       {auto && <label className="check"><input type="checkbox" checked={o.autoCategory} onChange={(e) => set({ autoCategory: e.target.checked })} /> Catégoriser automatiquement avec l'IA (appliqué à partir de 70 % de confiance)</label>}
       <label className="check rights"><input type="checkbox" checked={o.rightsConfirmed} onChange={(e) => set({ rightsConfirmed: e.target.checked })} /> {t('rightsConfirm')}</label>
       {o.rightsConfirmed ? (
+        <>
+        <fieldset className="langs">
+          <legend>Après la transcription</legend>
+          <label className="check"><input type="checkbox" checked={o.genQuiz} onChange={(e) => set({ genQuiz: e.target.checked })} /> Générer le quiz (IA)</label>
+          {o.audience !== 'kids' && <label className="check"><input type="checkbox" checked={o.genPractice} onChange={(e) => set({ genPractice: e.target.checked })} /> Générer les actions « Passer à l'action » (IA)</label>}
+          {(o.genQuiz || (o.genPractice && o.audience !== 'kids')) && (
+            <label>Quiz et actions générés
+              <select value={o.genPublication} onChange={(e) => set({ genPublication: e.target.value })}>
+                <option value="draft">Je les valide avant publication</option>
+                <option value="published">Publication automatique (sans relecture)</option>
+              </select>
+            </label>
+          )}
+        </fieldset>
         <fieldset className="langs">
           <legend>{t('translateTo')}</legend>
           {WATCH_LANGS.filter((c) => c !== o.language.split('-')[0]).map((c) => (
             <label key={c} className="check"><input type="checkbox" checked={o.translateTo.includes(c)} onChange={() => set({ translateTo: toggle(o.translateTo, c) })} /> {langName(c, locale)}</label>
           ))}
         </fieldset>
-      ) : <p className="meta">Sans l'accord de l'auteur, la vidéo est ajoutée mais n'est ni transcrite ni traduite.</p>}
+        </>
+      ) : <p className="meta">Sans l'accord de l'auteur, la vidéo est ajoutée mais n'est ni transcrite ni traduite (donc ni quiz ni actions).</p>}
     </>
   );
 }

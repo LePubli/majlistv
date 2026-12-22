@@ -72,6 +72,8 @@ import formatRoutes from './routes/formats.js'; // étape B : formats de contenu
 import * as ext from './ext.js'; // étape M3a : le menu « Séries » n'apparaît que s'il y a une série (fournie par le module series)
 import { startMailer } from './mailer.js';
 import { startWatchAuto } from './watchAdd.js';
+import { startAiAuto } from './aiAuto.js';
+import aiAutoRoutes from './routes/aiAuto.js';
 import { reqSerializer } from './logRedact.js'; // relecture 25/11 : jetons masqués dans le journal
 import { startSearchSync } from './search.js';
 
@@ -205,6 +207,7 @@ await app.register(seoRoutes);
 await app.register(legalRoutes);
 await app.register(importRoutes);
 await app.register(watchRoutes);
+await app.register(aiAutoRoutes);
 await app.register(adsRoutes);
 await app.register(experimentsRoutes);
 await app.register(menusRoutes);
@@ -254,4 +257,5 @@ startErrors(app.log); // étape 39 : nettoyage quotidien des erreurs enregistré
 startLifecycle(app.log); // étape 33 : reprise, bienvenue, retour (désactivé tant que l'admin ne l'active pas)
 startMailer(app.log); // file d'e-mails (inactive tant que l'envoi n'est pas configuré)
 startWatchAuto(app.log); // veille : ajout automatique des nouveautés, chaîne par chaîne
+startAiAuto(app.log); // quiz et « Passer à l'action » automatiques (veille et rattrapage)
 await startModules(app); // tâches de fond de chaque module (citations, e-mails de révision, bilan, Kids, chaînes, statistiques, alertes…)

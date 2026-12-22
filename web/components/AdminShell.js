@@ -43,13 +43,14 @@ export default function AdminShell({ children }) {
   // Audit 11/2026 (navigation, lot A) : les mêmes écrans, rangés par métier en six groupes. Aucune adresse ne change.
   const groups = [
     { key: 'pilot', title: t('adGrpPilot'), items: [['dashboard', pm ? t('boOverview') : t('admDashboard'), ICONS.dash], ['users', t('admUsers'), ICONS.users], ['stats', pm ? t('boStats') : t('adStats'), ICONS.chart], ['finance', t('fnNav'), ICONS.tag], ['revenue', pm ? t('rvAdminNav') : t('adRevenue'), ICONS.tag], ['kids', t('kdAdmNav'), ICONS.heart]] },
-    { key: 'cat', title: t('adGrpCat'), items: [['categories', t('adCatFmt'), ICONS.tag], ['speakers', t('adSpeakers'), ICONS.users], ['watch', t('admWatch'), ICONS.eye]] },
+    { key: 'cat', title: t('adGrpCat'), items: [['categories', t('adCatFmt'), ICONS.tag], ['speakers', t('adSpeakers'), ICONS.users], ['watch', t('admWatch'), ICONS.eye], ['autogen', t('admAutoGen'), ICONS.layers]] },
     { key: 'practice', title: t('adGrpPractice'), items: [['quran', t('qrAdNav'), ICONS.doc], ['athkar', t('atTab'), ICONS.doc], ['ramadan', t('rzNav'), ICONS.eye], ['seasons', t('seasonAdmin'), ICONS.eye], ['friday', t('fdAdminNav'), ICONS.eye]] },
     { key: 'growth', title: t('adGrpGrowth'), items: [['ads', t('admAds'), ICONS.tag], ['experiments', 'Tests A/B', ICONS.chart], ['gifts', t('admGifts'), ICONS.heart], ['sales', t('saNav'), ICONS.tag], ['referral', t('refAdmin'), ICONS.users], ['regions', t('regAdmin'), ICONS.tag], ['lifecycle', t('admLifecycle'), ICONS.gear]] },
     { key: 'site', title: t('adGrpSite'), items: [['/editeur', 'Éditeur du site', ICONS.brush], ['appearance', t('admAppearance'), ICONS.brush], ['pages', t('admPages'), ICONS.doc], ['menus', 'Menus', ICONS.layers], ['texts', t('admTexts'), ICONS.doc], ['legal', t('admLegal'), ICONS.doc], ['features', t('admFeatures'), ICONS.gear], ['modules', t('admModules'), ICONS.layers], ['settings', t('admSettings'), ICONS.gear]] },
     { key: 'tech', title: t('adGrpTech'), items: [['health', t('admHealth'), ICONS.gear], ['errors', t('admErrors'), ICONS.shield], ['ask', t('admAsk'), ICONS.shield], ['audit', t('admAudit'), ICONS.shield]] },
   ];
   const visible = (id) => {
+    if (id === 'autogen') return feat('quiz') || feat('practice');
     if (FEATURE_OF_TAB[id]) return feat(FEATURE_OF_TAB[id]);
     const mod = MODULE_OF_TAB[id];
     if (mod) return hasWebModule(mod) && feat(mod);

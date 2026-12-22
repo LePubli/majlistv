@@ -3,6 +3,7 @@
 import { pool } from './db.js';
 import { baseLang } from './langs.js';
 import { featureOn } from './features.js';
+import { requestGeneration } from './aiAuto.js';
 
 const EVERY_MS = 60 * 1000;
 
@@ -20,6 +21,9 @@ export function sourceOptions(s) {
     showAdults: s.audience !== 'kids',
     translateTo: s.translate_to,
     rightsConfirmed: s.rights_confirmed,
+    genQuiz: s.gen_quiz,
+    genPractice: s.gen_practice && s.audience !== 'kids', // pas d'écran « actions » dans l'espace enfants
+    genPublish: s.gen_publication === 'published',
   };
 }
 
@@ -71,6 +75,9 @@ export async function addWatchItem(client, itemId, o, userId, { auto = false, fr
                           VALUES ($1, $2, 'pending', true, now() + interval '20 minutes') ON CONFLICT (talk_id) DO NOTHING`, [talkId, o.language]);
     } catch { await client.query('ROLLBACK TO SAVEPOINT watch_autocat'); } // module Catégories automatiques absent
   }
+  // Quiz et actions : demandés dès que la transcription sera prête (il faut donc l'accord de l'auteur).
+  if (o.rightsConfirmed && o.genQuiz) await requestGeneration(client, talkId, 'quiz', !!o.genPublish);
+  if (o.rightsConfirmed && o.genPractice) await requestGeneration(client, talkId, 'practice', !!o.genPublish);
   await client.query("UPDATE watch_items SET status = 'added', talk_id = $2, handled_at = now(), auto_added = $3, auto_error = '' WHERE id = $1", [itemId, talkId, auto]);
   return { status: 'added', talkId, title: it.title || it.video_id, platform: it.platform };
 }

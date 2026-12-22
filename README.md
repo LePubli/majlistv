@@ -1011,3 +1011,42 @@ La lecture des chaînes reste faite par le transcripteur ; l'ajout automatique e
 ### Exemples
 - Chaîne d'un seul prédicateur, de confiance : ajout automatique, publication directe, intervenant = nom de la source, catégorie fixe.
 - Chaîne à plusieurs intervenants : brouillon, intervenant vide, catégorisation par IA, durée minimale de 5 minutes.
+
+## Quiz et « Passer à l'action » automatiques, et rattrapage (22/12)
+
+### Description
+- **Par chaîne** (Admin → Veille → Réglages, rubrique « Après la transcription ») : générer le quiz, les actions, ou les deux, avec au choix **validation manuelle** ou **publication automatique**. Vaut pour les ajouts automatiques, « Tout ajouter » et l'ajout à la main.
+- **Vidéos déjà publiées** (Admin → **Quiz et actions**) : compte ce qui manque, lance la génération (avec confirmation du nombre), permet d'annuler les demandes en attente, liste les échecs et les vidéos sans transcription.
+
+### Règles
+- La génération attend la transcription (et le résumé, s'il est en cours). Sans accord de l'auteur : ni transcription, ni quiz, ni actions.
+- Une vidéo qui a déjà un brouillon ou des propositions validées n'est pas regénérée.
+- Au plus 3 demandes automatiques par type à la fois ; le translator les traite une par une.
+- Publication automatique : **aucune relecture humaine**. Restent les contrôles du translator (passage cité mot pour mot dans la transcription ; actions contenant une citation religieuse ou un avis juridique écartées). Ils ne garantissent pas l'exactitude d'une question.
+- Kids : un quiz publié automatiquement reste caché aux enfants jusqu'à validation. Pas d'actions pour les vidéos réservées aux enfants.
+- Une fonction coupée (Admin → Fonctions) laisse les demandes en attente.
+
+### Prérequis
+Service translator démarré, moteur « Résumés et chapitres » configuré (Admin → Paramètres). Génération par IA payante selon le moteur.
+
+### Déploiement
+DockPanel → Git Deploy → Redeploy `majlistv-api` (migration `153_ai_auto.sql`), puis `majlistv-web`. Le translator ne change pas. Puis sur le VPS :
+```bash
+/root/apply-limits.sh
+grep -n proxy_pass /etc/nginx/sites-enabled/*majlisstv*
+nginx -t && systemctl reload nginx
+bash /root/verify-deploy.sh
+```
+
+### Debug
+```bash
+docker logs --tail 200 dockpanel-git-majlistv-api 2>&1 | grep -i "automatiques\|153_ai"
+docker logs --tail 200 dockpanel-git-majlistv-translator 2>&1 | grep -i "\[quiz\|\[pratique"
+docker exec dockpanel-app-postgres-majlisstv sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT kind, status, count(*) FROM ai_auto GROUP BY 1,2 ORDER BY 1,2"'
+```
+Les demandes restent « en attente » : transcription absente, résumé en cours ou fonction coupée. Elles restent « en cours » : translator arrêté ou moteur non configuré.
+Test : `python3 tests/test_ai_auto.py` (depuis `api/`, API de test sur 3055).
+
+### Exemples
+- Chaîne de confiance : publication directe, quiz et actions en publication automatique.
+- Rattrapage prudent : Admin → Quiz et actions → « Je valide avant publication » → Lancer, puis « Relire ».

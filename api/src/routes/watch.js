@@ -50,6 +50,9 @@ const addItemSchema = z.object({
   showAdults: z.boolean().default(true),
   kidsBands: z.array(z.enum(BANDS)).max(BANDS.length).default([]),
   autoCategory: z.boolean().default(false),
+  genQuiz: z.boolean().default(false),
+  genPractice: z.boolean().default(false),
+  genPublication: z.enum(['draft', 'published']).default('draft'),
 }).refine((b) => b.showAdults || b.kidsBands.length > 0, "Choisissez au moins une tranche d'âge pour les vidéos Kids");
 
 // Réglages d'une chaîne : envoyés en bloc par le formulaire.
@@ -67,6 +70,9 @@ const settingsSchema = z.object({
   access: z.enum(['free', 'premium']),
   minMinutes: z.number().int().min(0).max(600),
   rightsConfirmed: z.boolean(),
+  genQuiz: z.boolean().default(false),
+  genPractice: z.boolean().default(false),
+  genPublication: z.enum(['draft', 'published']).default('draft'),
 });
 const publicationSchema = z.object({ ids: z.array(z.guid()).min(1).max(200), publication: z.enum(['draft', 'published']) });
 
@@ -86,7 +92,8 @@ export default async function watchRoutes(app) {
               (SELECT count(*)::int FROM watch_items i WHERE i.source_id = s.id AND i.status = 'new') AS "newCount",
               s.auto_add AS "autoAdd", s.configured, s.publication, s.speaker_from_channel AS "speakerFromChannel", s.speaker,
               s.category_id AS "categoryId", s.auto_category AS "autoCategory", s.audience, s.kids_bands AS "kidsBands", s.language,
-              s.translate_to AS "translateTo", s.access, s.min_minutes AS "minMinutes", s.rights_confirmed AS "rightsConfirmed"
+              s.translate_to AS "translateTo", s.access, s.min_minutes AS "minMinutes", s.rights_confirmed AS "rightsConfirmed",
+              s.gen_quiz AS "genQuiz", s.gen_practice AS "genPractice", s.gen_publication AS "genPublication"
        FROM watch_sources s ORDER BY s.created_at DESC`);
     return { sources: rows, intervalHours: await getNumber('watch_interval_hours') };
   });
@@ -148,10 +155,10 @@ export default async function watchRoutes(app) {
               audience = $8, kids_bands = $9, language = $10, translate_to = $11, access = $12, min_minutes = $13,
               rights_confirmed_at = CASE WHEN NOT $14 THEN NULL WHEN rights_confirmed THEN rights_confirmed_at ELSE now() END,
               rights_by = CASE WHEN NOT $14 THEN NULL WHEN rights_confirmed THEN rights_by ELSE $15::uuid END,
-              rights_confirmed = $14
+              rights_confirmed = $14, gen_quiz = $16, gen_practice = $17, gen_publication = $18
         WHERE id = $1 RETURNING COALESCE(NULLIF(label, ''), url) AS name`,
       [id, b.autoAdd, b.publication, b.speakerFromChannel, b.speaker, b.categoryId, b.autoCategory, b.audience, bands,
-        b.language, b.rightsConfirmed ? [...new Set(b.translateTo)] : [], b.access, b.minMinutes, b.rightsConfirmed, req.user.sub]);
+        b.language, b.rightsConfirmed ? [...new Set(b.translateTo)] : [], b.access, b.minMinutes, b.rightsConfirmed, req.user.sub, b.genQuiz, b.genPractice, b.genPublication]);
     if (!rows[0]) return reply.code(404).send({ error: 'Source introuvable' });
     req.auditSummary = `Veille : réglages de « ${rows[0].name.slice(0, 120)} » (ajout automatique ${b.autoAdd ? 'activé' : 'désactivé'}, `
       + `${b.publication === 'published' ? 'publication directe' : 'brouillon'}, droits ${b.rightsConfirmed ? 'attestés' : 'non attestés'})`;
@@ -233,7 +240,7 @@ export default async function watchRoutes(app) {
     const b = addItemSchema.parse(req.body);
     let r;
     try {
-      r = await addInTransaction(id, b, req.user.sub);
+      r = await addInTransaction(id, { ...b, genPublish: b.genPublication === 'published', genPractice: b.genPractice && b.showAdults }, req.user.sub);
     } catch (err) {
       if (err.code === '23503') return reply.code(400).send({ error: 'Catégorie inconnue' });
       throw err;

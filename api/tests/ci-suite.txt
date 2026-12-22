@@ -58,6 +58,7 @@ test_texts.py
 test_themes.py
 test_users_admin.py
 test_watch.py
+test_ai_auto.py
 test_health.py
 test_errors.py
 test_backup.py

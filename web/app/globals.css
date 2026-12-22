@@ -4563,3 +4563,17 @@ tr[hidden] { display: none !important; }
 /* Quiz thématiques : couverture du thème et images de réponses (3-5 ans, enfants non lecteurs). */
 .kqt-cover { display: block; width: 100%; max-height: 140px; object-fit: cover; border-radius: 16px; margin-bottom: 8px; }
 .kqt-img { display: block; width: 100%; max-width: 220px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; margin: 0 auto 8px; }
+
+/* Admin → Quiz et actions */
+.ai-auto { display: grid; gap: 14px; width: 100%; max-width: 900px; align-content: start; }
+.ai-auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+.ai-auto-card { padding: 18px; border-radius: 16px; min-width: 0; margin: 0; background: var(--card, rgba(255,255,255,.04)); border: 1px solid var(--line, rgba(255,255,255,.1)); }
+.ai-auto-card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.ai-auto-card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+.ai-auto-card dd { margin: 0; text-align: end; }
+.ai-auto-card label.check { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.ai-auto-card label.check input { width: auto; }
+.ai-auto-card select { max-width: 340px; width: 100%; }
+.ai-auto-card .studio-tools { margin-top: 12px; flex-wrap: wrap; }
+.ai-auto-card ul { margin: 0; padding-inline-start: 18px; overflow-wrap: anywhere; }
+.watch-add fieldset label.check { display: flex; flex-direction: row; align-items: center; gap: 8px; }
